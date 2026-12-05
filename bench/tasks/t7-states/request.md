@@ -1,0 +1,1 @@
+I'm writing a piece for our local news site on how unemployment changed in each state between 2019 and 2024 (states.csv). Make the main graphic for the story. Readers should be able to find their own state, and it has to work on phones, since most of our readers are on one.

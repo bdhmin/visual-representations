@@ -1,0 +1,81 @@
+{
+ "run": "t8-budget-v1",
+ "page": "out/index.html",
+ "cost_usd": 3.1065077999999997,
+ "minutes": 14.4,
+ "turns": 46,
+ "finished": "success",
+ "files": [
+  "index.html"
+ ],
+ "page_kb": 43.3,
+ "desk": {
+  "texts": 60,
+  "tiny": 10,
+  "tiny_examples": [
+   "Unit",
+   "FY2025 budget",
+   "Change",
+   "%",
+   "$0",
+   "$100M"
+  ],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 17,
+  "small_targets": 0,
+  "overflow_px": 0,
+  "page_height": 836,
+  "svg": 1,
+  "canvas": 0,
+  "title": "Operating budget FY2024 to FY2025: where the money goes and what grew",
+  "h1": "Where the operating budget goes, and what grew from FY2024 to FY2025",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "desk_dark": {
+  "tiny": 10,
+  "overlaps": 0,
+  "errors": []
+ },
+ "phone": {
+  "texts": 56,
+  "tiny": 6,
+  "tiny_examples": [
+   "Unit",
+   "Change",
+   "%",
+   "$0",
+   "$200M",
+   "$400M"
+  ],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 17,
+  "small_targets": 0,
+  "overflow_px": 0,
+  "page_height": 1262,
+  "svg": 1,
+  "canvas": 0,
+  "title": "Operating budget FY2024 to FY2025: where the money goes and what grew",
+  "h1": "Where the operating budget goes, and what grew from FY2024 to FY2025",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "controls": {
+  "1280x800": {
+   "checked": 17,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  },
+  "390x844": {
+   "checked": 17,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  }
+ }
+}

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+skills/visual-representations/tests/results/
+bench/runs-local/
+bench/judge-local/
+shots/

@@ -1,0 +1,97 @@
+{
+ "run": "t3-deseq-v1",
+ "page": "out/index.html",
+ "cost_usd": 4.780760599999999,
+ "minutes": 26.6,
+ "turns": 51,
+ "finished": "success",
+ "files": [
+  "build/build.py",
+  "build/shots/1280-expression-view-with-a-selection.png",
+  "build/shots/1280-focus-on-lower-genes.png",
+  "build/shots/1280-loosest-cutoffs-whole-list-open.png",
+  "build/shots/1280-reference-genes-labelled-one-selected.png",
+  "build/shots/1280-resting-view.png",
+  "build/shots/1280-search-for-COL.png",
+  "build/shots/1280-ten-pins-and-a-selection.png",
+  "build/shots/390-expression-view-with-a-selection.png",
+  "build/shots/390-focus-on-lower-genes.png",
+  "build/shots/390-loosest-cutoffs-whole-list-open.png",
+  "build/shots/390-reference-genes-labelled-one-selected.png",
+  "build/shots/390-resting-view.png",
+  "build/shots/390-search-for-COL.png",
+  "build/shots/390-ten-pins-and-a-selection.png",
+  "build/template.html",
+  "index.html"
+ ],
+ "page_kb": 177.7,
+ "desk": {
+  "texts": 117,
+  "tiny": 19,
+  "tiny_examples": [
+   "\u22126",
+   "\u22124",
+   "\u22122",
+   "0",
+   "2",
+   "4"
+  ],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 47,
+  "small_targets": 13,
+  "overflow_px": 0,
+  "page_height": 830,
+  "svg": 1,
+  "canvas": 0,
+  "title": "TGF-\u03b2 vs control \u00b7 dermal fibroblasts \u00b7 DESeq2 volcano",
+  "h1": "TGF-\u03b2 vs control: which genes move?",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "desk_dark": {
+  "tiny": 19,
+  "overlaps": 0,
+  "errors": []
+ },
+ "phone": {
+  "texts": 83,
+  "tiny": 25,
+  "tiny_examples": [
+   "\u22126",
+   "\u22124",
+   "\u22122",
+   "0",
+   "2",
+   "4"
+  ],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 32,
+  "small_targets": 6,
+  "overflow_px": 0,
+  "page_height": 1309,
+  "svg": 1,
+  "canvas": 0,
+  "title": "TGF-\u03b2 vs control \u00b7 dermal fibroblasts \u00b7 DESeq2 volcano",
+  "h1": "TGF-\u03b2 vs control: which genes move?",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "controls": {
+  "1280x800": {
+   "checked": 42,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  },
+  "390x844": {
+   "checked": 42,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  }
+ }
+}

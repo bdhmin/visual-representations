@@ -1,0 +1,1182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Does sleep matter for grades? · Survey of 80 classmates</title>
+<style>
+:root{
+  --bg:#f6f5f1; --paper:#ffffff; --ink:#1a1e26; --ink2:#394150; --muted:#636b78; --line:#dcd8ce; --grid:#e9e6de;
+  --light:#0072B2; --heavy:#D55E00; --neutral:#3d4a5c;
+  --radius:12px;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5;font-size:17px}
+b,strong{font-weight:650}
+.light-t{color:var(--light);font-weight:650}
+.heavy-t{color:var(--heavy);font-weight:650}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left));
+  background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{font-weight:650;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.topbar a{color:var(--ink2);font-size:14px;text-decoration:none;white-space:nowrap}
+.topbar a:hover{text-decoration:underline}
+.btn{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#000}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn[aria-pressed="true"]{background:var(--heavy);border-color:var(--heavy);color:#fff}
+:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+
+/* ---------- sections ---------- */
+.slide{padding:56px 20px 60px;border-bottom:1px solid var(--line);scroll-margin-top:52px}
+.slide:nth-child(even){background:#fbfaf7}
+.inner{max-width:1120px;margin:0 auto}
+.kicker{margin:0 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:650}
+h1,h2{margin:0 0 12px;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,1.2rem + 4vw,3.6rem)}
+h2{font-size:clamp(1.45rem,1rem + 1.9vw,2.3rem);max-width:30ch}
+h3{font-size:1.02rem;margin:0 0 8px}
+.lede{font-size:clamp(1.02rem,.95rem + .35vw,1.2rem);color:var(--ink2);max-width:62ch;margin:0 0 18px}
+.source{font-size:13px;color:var(--muted);margin:14px 0 0;max-width:80ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chip{display:inline-flex;align-items:baseline;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+.chip b{font-size:15px}
+
+.chart{position:relative;height:clamp(300px,64vw,470px);font-size:13px;touch-action:manipulation}
+.chart svg{display:block;width:100%;height:100%;overflow:visible}
+.chart text{fill:var(--ink2)}
+.chart text.halo{paint-order:stroke;stroke:#fbfaf7;stroke-width:4px;stroke-linejoin:round}
+@media (max-width:600px){#chGroups{height:560px}#chRobust{height:400px}#chPartial{height:400px}#chDose{height:400px}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:0 0 8px;color:var(--ink2)}
+.legend .sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.legend .hollow{background:#fff;border:2px solid #8a919c}
+.legend .solid{background:var(--ink)}
+
+.split{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:28px;align-items:start}
+.chartcol{min-width:0}
+.side{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.card p{margin:0;font-size:15px;color:var(--ink2)}
+.card h3{margin-bottom:4px}
+@media (max-width:820px){.split{grid-template-columns:1fr;gap:20px}}
+
+/* title */
+.title-slide .answer{font-size:clamp(1.25rem,1rem + 1.4vw,2rem);font-weight:600;max-width:30ch;margin:6px 0 26px;line-height:1.3}
+.stats3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 22px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;border-top:5px solid var(--neutral)}
+.stat.l{border-top-color:var(--light)} .stat.h{border-top-color:var(--heavy)}
+.stat .v{font-size:clamp(2rem,1.4rem + 2.2vw,3.2rem);font-weight:700;line-height:1;letter-spacing:-.02em}
+.stat.l .v{color:var(--light)} .stat.h .v{color:var(--heavy)}
+.stat .k{margin-top:8px;font-size:15px;color:var(--ink2)}
+@media (max-width:700px){.stats3{grid-template-columns:1fr}}
+.hint{font-size:14px;color:var(--muted)}
+kbd{font:600 12px ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 5px;background:#fff}
+
+/* 2x2 */
+table.g2{border-collapse:separate;border-spacing:6px;width:100%;margin:0 -6px}
+table.g2 th{font-size:13px;font-weight:600;color:var(--muted);text-align:left;padding:0 4px}
+table.g2 thead th{text-align:center}
+table.g2 td{text-align:center;border-radius:10px;padding:12px 6px;font-size:26px;font-weight:700;line-height:1.1}
+table.g2 td small{display:block;font-size:12px;font-weight:500;color:var(--ink2);margin-top:4px}
+
+/* slider */
+.sliderrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 10px}
+.sliderrow label{font-weight:600;font-size:15px}
+input[type=range]{width:min(360px,100%);accent-color:var(--heavy);height:28px}
+.readout{font-size:16px;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--heavy);border-radius:10px;padding:10px 14px;margin:0 0 10px;max-width:70ch}
+
+/* caveats */
+ol.cav{margin:0;padding-left:1.2em;display:grid;gap:10px}
+ol.cav li{font-size:15px;color:var(--ink2)}
+ol.cav b{color:var(--ink)}
+
+/* explorer */
+.ex{display:grid;grid-template-columns:minmax(250px,290px) minmax(0,1fr);gap:24px;align-items:start}
+.ex-side,.ex-main{display:flex;flex-direction:column;gap:16px;min-width:0}
+.ctl{display:grid;gap:10px}
+.ctl label{display:grid;gap:3px;font-size:13px;font-weight:600;color:var(--muted)}
+.ctl select{font:inherit;font-weight:500;font-size:15px;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.fgroup{display:grid;gap:6px}
+.fgroup .fl{font-size:13px;font-weight:600;color:var(--muted)}
+.tog{display:flex;flex-wrap:wrap;gap:6px}
+.tog button{font:inherit;font-size:13.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+.tog button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--ink2)}
+.check input{margin-top:3px;width:16px;height:16px;accent-color:var(--heavy);flex:none}
+.ctl label.check{display:flex;font-weight:400;font-size:14px;color:var(--ink2)}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.presets button{font:inherit;font-size:13px;padding:5px 10px;border-radius:8px;border:1px dashed #a9a395;background:#fff;cursor:pointer;color:var(--ink2)}
+.presets button:hover{border-style:solid;border-color:var(--ink)}
+.exstats{display:grid;gap:10px}
+.kpis{display:flex;flex-wrap:wrap;gap:8px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:90px}
+.kpi .kl{font-size:12px;color:var(--muted);font-weight:600}
+.kpi .kv{font-size:20px;font-weight:700}
+.kpi .ks{font-size:12.5px;color:var(--ink2)}
+.exsentence{font-size:15.5px;color:var(--ink);background:#fff;border-left:4px solid var(--neutral);padding:8px 12px;border-radius:6px;margin:0}
+table.gt{border-collapse:collapse;font-size:14px;width:100%}
+table.gt th,table.gt td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--grid);white-space:nowrap}
+table.gt th{font-size:12px;color:var(--muted);font-weight:600}
+.tablewrap{overflow-x:auto}
+@media (max-width:820px){
+  .ex{display:flex;flex-direction:column;align-items:stretch}
+  .ex-side,.ex-main{display:contents}
+  #exAxes{order:1} #exChartWrap{order:2} #exStats{order:3} #exFilters{order:4}
+}
+
+/* methods */
+.methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:820px){.methods{grid-template-columns:minmax(0,1fr)}}
+.methods > div,#exStats,#exChartWrap,.exstats{min-width:0}
+.methods p,.methods li{font-size:15px;color:var(--ink2)}
+.methods ul{padding-left:1.1em;margin:0}
+details{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin-top:14px}
+summary{cursor:pointer;font-weight:600}
+.datatable{max-height:420px;overflow:auto;margin-top:10px}
+.datatable table{border-collapse:collapse;font-size:13px;width:100%}
+.datatable th,.datatable td{padding:4px 8px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}
+.datatable th{position:sticky;top:0;background:#fff;color:var(--muted)}
+.datatable td:nth-child(-n+3),.datatable th:nth-child(-n+3){text-align:left}
+
+/* tooltip */
+#tip{position:fixed;z-index:50;pointer-events:none;background:#14171d;color:#fff;font-size:13px;line-height:1.4;padding:8px 10px;border-radius:8px;max-width:240px;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#tip.on{opacity:1;transform:none}
+#tip b{font-size:14px}
+#tip .tg{color:#c9ced8}
+.pt{transition:r .1s}
+.pt.hot{stroke:#000;stroke-width:2.5}
+
+/* ---------- present mode ---------- */
+#pnav{display:none}
+body.present{overflow:hidden;font-size:clamp(17px,.95vw + .55vh,27px);background:#fff}
+body.present .topbar{display:none}
+body.present .slide{display:none;height:100vh;height:100dvh;padding:4.5vh 4.5vw 9vh;border:0;background:#fff;overflow:auto}
+body.present .slide.active{display:flex}
+body.present .inner{max-width:1500px;width:100%;display:flex;flex-direction:column;min-height:100%}
+body.present .body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+body.present .body > .chart, body.present .chartcol > .chart{flex:1 1 auto;height:auto;min-height:220px}
+body.present .split{flex:1 1 auto;min-height:0;grid-template-rows:minmax(0,1fr);align-items:stretch}
+body.present .body.split{display:grid}
+body.present .side{overflow:auto;min-height:0}
+body.present .chartcol{display:flex;flex-direction:column;min-height:0}
+body.present .chart{font-size:clamp(13px,.7vw + .6vh,21px)}
+body.present .more{display:none}
+body.present h2{font-size:2.05em;max-width:34ch}
+body.present .lede{font-size:1.12em;max-width:70ch}
+body.present .kicker{font-size:.72em}
+body.present .card p,body.present ol.cav li{font-size:.9em}
+body.present .legend{font-size:.85em}
+body.present .source{font-size:.7em}
+body.present .chip{font-size:.8em} body.present .chip b{font-size:.9em}
+body.present .readout{font-size:.95em}
+body.present table.g2 td{font-size:1.7em}
+body.present table.g2 th{font-size:.72em}
+body.present .stat .k{font-size:.85em}
+body.present .title-slide .inner{justify-content:center}
+body.present #s-explore .chart{height:56vh;flex:none}
+body.present #s-explore,body.present #s-methods{font-size:clamp(15px,.75vw + .5vh,21px)}
+body.present #pnav{display:flex;position:fixed;right:14px;bottom:12px;z-index:30;gap:6px;align-items:center;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:999px;padding:4px 6px;font-size:14px;opacity:.55;transition:opacity .2s}
+body.present #pnav:hover,body.present #pnav:focus-within{opacity:1}
+#pnav button{font:inherit;border:0;background:transparent;cursor:pointer;padding:4px 9px;border-radius:999px;color:var(--ink)}
+#pnav button:hover{background:#eee}
+#pcount{min-width:52px;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+#pbar{position:fixed;left:0;top:0;height:4px;background:var(--heavy);z-index:30;display:none;transition:width .25s}
+body.present #pbar{display:block}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <span class="brand">Sleep &amp; grades · 80 classmates</span>
+  <a href="#s-explore">Explore</a>
+  <a href="#s-methods">Methods</a>
+  <button class="btn" id="presentBtn" title="Full-screen slides (P)">▶ Present</button>
+</header>
+<div id="pbar"></div>
+
+<main id="deck">
+
+<!-- 1 TITLE -->
+<section class="slide title-slide" id="s-title" aria-labelledby="t-title">
+ <div class="inner">
+  <p class="kicker">Psych stats project · survey of 80 classmates</p>
+  <h1 id="t-title">Does sleep matter for grades?</h1>
+  <p class="answer">Yes, but mostly for students who also work long hours at a paid job.</p>
+  <div class="stats3">
+    <div class="stat"><div class="v num" data-s="r_all">.49</div><div class="k">correlation between hours of sleep and GPA, all <span data-s="n">80</span> students</div></div>
+    <div class="stat l"><div class="v num" data-s="b_light">+0.05</div><div class="k">GPA per extra hour of sleep for students working <b>15 h/week or less</b> (n = <span data-s="n_light">58</span>)</div></div>
+    <div class="stat h"><div class="v num" data-s="b_heavy">+0.37</div><div class="k">GPA per extra hour of sleep for students working <b>16+ h/week</b> (n = <span data-s="n_heavy">22</span>)</div></div>
+  </div>
+  <p class="lede" style="font-size:1rem">This is correlational survey data. It shows <em>for whom</em> sleep is linked to grades. It can't show that sleep causes better grades.</p>
+  <p class="hint more">Scroll to read, or press <kbd>P</kbd> / <b>▶ Present</b> for full-screen slides (<kbd>→</kbd> next, <kbd>Esc</kbd> exit). The <a href="#s-explore">explorer</a> near the end lets you slice the data yourself.</p>
+ </div>
+</section>
+
+<!-- 2 OVERALL -->
+<section class="slide" id="s-overall" aria-labelledby="t-overall">
+ <div class="inner">
+  <p class="kicker">1 · The overall pattern</p>
+  <h2 id="t-overall">Students who sleep more tend to have higher GPAs</h2>
+  <p class="lede">Each extra hour of sleep goes with about <b data-s="b_all">+0.12</b> GPA. Sleep alone accounts for <b data-s="r2_all">24%</b> of the differences in GPA between classmates.</p>
+  <div class="chips">
+    <span class="chip">r = <b class="num" data-s="r_all">.49</b> <span class="num" data-s="r_all_ci">[.30, .64]</span></span>
+    <span class="chip"><b class="num" data-s="p_all">p &lt; .001</b></span>
+    <span class="chip">n = <b data-s="n">80</b></span>
+  </div>
+  <div class="body"><div class="chart" id="chOverall"></div></div>
+  <p class="source">Each dot is one classmate (hover or tap for details). Line: least-squares fit with 95% confidence band.</p>
+ </div>
+</section>
+
+<!-- 3 BEDTIME / CAFFEINE -->
+<section class="slide" id="s-confounds" aria-labelledby="t-confounds">
+ <div class="inner">
+  <p class="kicker">2 · Bedtime, caffeine, and jobs</p>
+  <h2 id="t-confounds">Once you know how long someone sleeps, bedtime and caffeine don't reliably predict GPA</h2>
+  <p class="lede">Night owls have lower GPAs only because they sleep less. Job hours are different: they still predict lower GPA after accounting for sleep.</p>
+  <div class="body split">
+    <div class="chartcol">
+      <div class="legend"><span><span class="sw hollow"></span>On its own</span><span><span class="sw solid"></span>After accounting for hours of sleep</span></div>
+      <div class="chart" id="chPartial"></div>
+    </div>
+    <div class="side">
+      <div class="card"><h3>Bedtime</h3><p><span class="num" data-s="bed_r">−.40</span> on its own → <b class="num" data-s="bed_pr">−.01</b> once sleep hours are known. Later bedtime and shorter sleep go hand in hand (r = <span data-s="bed_sleep_r">−.81</span>).</p></div>
+      <div class="card"><h3>Caffeine</h3><p>Not linked to GPA (r = <span data-s="caf_r">−.05</span>), but heavy caffeine users sleep less (r = <span data-s="caf_sleep_r">−.41</span>). Holding sleep constant it tilts slightly positive (<span data-s="caf_pr">.19</span>), but the CI includes 0.</p></div>
+      <div class="card"><h3>Job hours</h3><p><span class="num" data-s="work_r">−.40</span> → <b class="num" data-s="work_pr">−.31</b>: work predicts lower GPA even among students who sleep the same amount.</p></div>
+      <p class="source more" style="margin:0">Sleep still predicts GPA with bedtime, caffeine and job hours all held constant (partial r = <span data-s="sleep_pr">.29</span>, <span data-s="sleep_pr_p">p = .009</span>).</p>
+    </div>
+  </div>
+  <p class="source">Pearson and partial correlations with 95% CIs (lines). Values left of 0 mean “more of this goes with lower GPA.”</p>
+ </div>
+</section>
+
+<!-- 4 FOR WHOM -->
+<section class="slide" id="s-whom" aria-labelledby="t-whom">
+ <div class="inner">
+  <p class="kicker">3 · For whom?</p>
+  <h2 id="t-whom">Sleep is linked to grades far more strongly for students who work 16+ hours a week</h2>
+  <p class="lede">Each extra hour of sleep goes with <span class="light-t" data-s="b_light">+0.05</span> GPA for students working 15 h/week or less, and <span class="heavy-t" data-s="b_heavy">+0.37</span> for those working 16+ hours.</p>
+  <div class="body split">
+    <div class="chartcol">
+      <div class="legend" id="lgWhom"></div>
+      <div class="chart" id="chWhom"></div>
+    </div>
+    <div class="side">
+      <div class="card">
+        <h3>Average GPA</h3>
+        <table class="g2" id="tbl2x2" aria-label="Average GPA by sleep and job hours"></table>
+      </div>
+      <div class="card"><p>Short sleep <em>alone</em> isn't linked to much lower grades. Short sleep <em>plus</em> a heavy job is.</p></div>
+    </div>
+  </div>
+  <p class="source">The slopes differ (sleep × job-group interaction, <span data-s="int2_p">p &lt; .001</span>). Cutoffs: 15 h/week of work, a threshold often used in research on working students; 7 h of sleep, the recommended adult minimum.</p>
+ </div>
+</section>
+
+<!-- 5 DOSE -->
+<section class="slide" id="s-dose" aria-labelledby="t-dose">
+ <div class="inner">
+  <p class="kicker">4 · It's not just where I drew the line</p>
+  <h2 id="t-dose">The more hours someone works, the more sleep seems to matter</h2>
+  <p class="lede more">Treat job hours as a number (no cutoff at all) and the sleep–GPA slope still climbs steadily with work hours (interaction <span data-s="intc_p">p &lt; .001</span>). Drag the slider.</p>
+  <div class="sliderrow">
+    <label for="workSlider">Paid work: <span id="workVal" class="num">20</span> h/week</label>
+    <input type="range" id="workSlider" min="0" max="30" step="1" value="20" aria-describedby="doseReadout">
+  </div>
+  <div class="readout" id="doseReadout" aria-live="polite"></div>
+  <div class="body"><div class="chart" id="chDose"></div></div>
+  <p class="source">Line and band: GPA regressed on sleep, job hours and sleep × job hours, with 95% CI. Dots: the slope inside each work-hours group (0, 1–9, 10–15, 16–22, 23–30 h), ±95% CI.</p>
+ </div>
+</section>
+
+<!-- 6 YEAR / MAJOR -->
+<section class="slide" id="s-groups" aria-labelledby="t-groups">
+ <div class="inner">
+  <p class="kicker">5 · Year and major</p>
+  <h2 id="t-groups">Class year doesn't change the picture. Major might, but that rests on one student</h2>
+  <p class="lede">Arts majors show the steepest slope, but much of it comes from one student (S038: 5.1 h sleep, 23 h job, GPA 1.91).</p>
+  <div class="sliderrow">
+    <button class="btn ghost" id="drop38" aria-pressed="false">Leave out S038</button>
+    <span class="chip">Slopes differ by year? <b class="num" id="pYear">p = .17</b></span>
+    <span class="chip">By major? <b class="num" id="pMajor">p = .007</b></span>
+  </div>
+  <div class="body"><div class="chart" id="chGroups"></div></div>
+  <p class="source">Dots: sleep–GPA slope (GPA per extra hour of sleep) within each group, ±95% CI. Dashed line: everyone. p-values: F-test of the sleep × group interaction.</p>
+ </div>
+</section>
+
+<!-- 7 TRUST -->
+<section class="slide" id="s-trust" aria-labelledby="t-trust">
+ <div class="inner">
+  <p class="kicker">6 · How much to trust this</p>
+  <h2 id="t-trust">The pattern survives removing extreme cases, but it can't show that sleep causes better grades</h2>
+  <div class="body split">
+    <div class="chartcol">
+      <div class="legend"><span><span class="sw" style="background:var(--light)"></span>Works ≤15 h/week</span><span><span class="sw" style="background:var(--heavy)"></span>Works 16+ h/week</span></div>
+      <div class="chart" id="chRobust"></div>
+    </div>
+    <div class="side">
+      <ol class="cav">
+        <li><b>Correlation, not causation.</b> A heavy job could cut into sleep <em>and</em> study time; struggling in class could cause poor sleep. This survey can't tell these apart.</li>
+        <li><b>A few students matter a lot.</b> Dropping the two lowest GPAs (S037, S038) shrinks the gap but doesn't erase it.</li>
+        <li><b>Small groups.</b> Only <span data-s="n_heavy">22</span> students work 16+ h; the short-sleep + heavy-job group has <span data-s="c_sh_n">13</span>.</li>
+        <li><b>Several looks at the data.</b> I tested 4 possible moderators against a Bonferroni-corrected bar (α = .0125). Job hours passes with or without the extreme students. Major passes only while S038 is included. Year and caffeine never do.</li>
+        <li><b>Self-report, not a random sample.</b> Sleep, caffeine and GPA are what classmates told me.</li>
+      </ol>
+    </div>
+  </div>
+  <p class="source">Dots: sleep–GPA slope in each job group, ±95% CI. Right: test that the two slopes differ.</p>
+ </div>
+</section>
+
+<!-- 8 EXPLORE -->
+<section class="slide" id="s-explore" aria-labelledby="t-explore">
+ <div class="inner">
+  <p class="kicker">7 · Explore</p>
+  <h2 id="t-explore">Explore the data yourself</h2>
+  <p class="lede more">Choose the axes, color the dots by group, and filter. Every number below recalculates for the students currently shown. Hover or tap a dot for details.</p>
+  <div class="ex">
+    <div class="ex-side">
+      <div id="exAxes" class="ctl">
+        <label>Horizontal axis<select id="exX"></select></label>
+        <label>Vertical axis<select id="exY"></select></label>
+        <label>Color dots by<select id="exC"></select></label>
+        <label>Trend lines<select id="exL"><option value="groups">One per color group</option><option value="overall">One for everyone shown</option><option value="none">None</option></select></label>
+        <div class="fgroup"><span class="fl">Quick views</span>
+          <div class="presets">
+            <button data-p="sleep,gpa,work">Sleep × job</button>
+            <button data-p="bed,gpa,none">Bedtime → GPA</button>
+            <button data-p="caf,sleep,none">Caffeine → sleep</button>
+            <button data-p="work,gpa,none">Job → GPA</button>
+          </div>
+        </div>
+      </div>
+      <div id="exFilters" class="ctl">
+        <div class="fgroup"><span class="fl">Class year</span><div class="tog" id="fYear"></div></div>
+        <div class="fgroup"><span class="fl">Major area</span><div class="tog" id="fMajor"></div></div>
+        <div class="fgroup"><span class="fl">Paid work</span><div class="tog" id="fJob"></div></div>
+        <label class="check"><input type="checkbox" id="fDrop"> <span>Leave out S037 &amp; S038 (the two lowest GPAs, the most influential points)</span></label>
+        <div><button class="btn ghost" id="exReset">Reset everything</button></div>
+      </div>
+    </div>
+    <div class="ex-main">
+      <div id="exChartWrap">
+        <div class="legend" id="exLegend"></div>
+        <div class="chart" id="chEx"></div>
+      </div>
+      <div id="exStats" class="exstats" aria-live="polite"></div>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- 9 METHODS -->
+<section class="slide" id="s-methods" aria-labelledby="t-methods">
+ <div class="inner">
+  <p class="kicker">Appendix</p>
+  <h2 id="t-methods">Methods &amp; data</h2>
+  <div class="methods">
+    <div>
+      <h3>What was measured</h3>
+      <ul>
+        <li><b>80 classmates</b> (23 first-years, 19 sophomores, 18 juniors, 20 seniors) answered a survey: average sleep per night, usual bedtime, caffeine (mg/day), paid work (h/week), and GPA. Everything is self-reported.</li>
+        <li><b>Bedtime</b> is coded as hours relative to midnight, so 11:30 pm = −0.5 and 12:46 am = +0.77. Times before noon are counted as after midnight.</li>
+      </ul>
+      <h3 style="margin-top:14px">How it was analysed</h3>
+      <ul>
+        <li>Pearson correlations with Fisher-z 95% CIs; partial correlations by residualising both variables.</li>
+        <li>Ordinary least-squares regression. “For whom” is tested with interaction terms (sleep × job group; sleep × job hours with both centred; sleep × year and sleep × major via F-tests).</li>
+        <li>Moderators examined: job hours, caffeine, class year, major (4 tests, Bonferroni α = .0125). Caffeine: <span data-s="caf_int_p">p = .67</span>.</li>
+        <li>Group cutoffs (15 h/week of work, 7 h of sleep) are conventional thresholds and are used only for display. The continuous-hours model needs no cutoff. Full disclosure: in this data the slope also jumps between 15 and 16 h.</li>
+        <li>All numbers are computed live in this page from the raw responses and were cross-checked against a separate Python analysis.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Model A · GPA ~ sleep + bedtime + caffeine + job hours</h3>
+      <div class="tablewrap"><table class="gt" id="tblA"></table></div>
+      <p class="source" id="fitA"></p>
+      <h3 style="margin-top:16px">Model B · GPA ~ sleep × job hours (centred)</h3>
+      <div class="tablewrap"><table class="gt" id="tblB"></table></div>
+      <p class="source" id="fitB"></p>
+    </div>
+  </div>
+  <details>
+    <summary>All 80 responses</summary>
+    <p class="source" style="margin-top:6px"><a id="dlcsv" download="sleep.csv" href="#">Download as CSV</a></p>
+    <div class="datatable" id="dataTable"></div>
+  </details>
+ </div>
+</section>
+
+</main>
+
+<nav id="pnav" aria-label="Slide controls">
+  <button id="pPrev" aria-label="Previous slide">‹</button>
+  <span id="pcount">1 / 9</span>
+  <button id="pNext" aria-label="Next slide">›</button>
+  <button id="pFull" aria-label="Toggle full screen" title="Full screen (F)">⛶</button>
+  <button id="pExit" aria-label="Exit presentation" title="Exit (Esc)">✕</button>
+</nav>
+<div id="tip" role="tooltip"></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   DATA (sleep.csv, 80 rows, inlined so the page works offline)
+   ===================================================================== */
+const CSV = `student_id,class_year,major_area,avg_sleep_hours,usual_bedtime,caffeine_mg_per_day,work_hours_per_week,gpa
+S001,Junior,Arts,7.6,23:50,77,0,3.29
+S002,First-year,STEM,7.4,22:34,143,0,2.96
+S003,First-year,Social science,6.9,23:44,388,16,3.12
+S004,First-year,Social science,7.0,23:35,111,7,3.13
+S005,First-year,Humanities,8.0,22:56,0,28,3.5
+S006,Sophomore,Humanities,7.8,23:13,0,8,3.03
+S007,First-year,STEM,7.7,23:55,253,20,3.35
+S008,Junior,STEM,8.6,23:14,0,10,3.18
+S009,First-year,STEM,8.8,23:08,56,0,3.31
+S010,Sophomore,Humanities,9.0,21:49,138,0,3.58
+S011,Senior,STEM,5.6,00:46,331,12,2.92
+S012,Senior,Arts,7.8,23:19,215,0,3.46
+S013,Sophomore,STEM,8.6,23:24,83,5,3.16
+S014,First-year,Social science,7.7,23:28,304,0,3.23
+S015,Sophomore,Social science,7.6,22:23,293,6,3.07
+S016,First-year,STEM,8.2,22:53,178,0,3.32
+S017,Senior,Arts,7.4,23:19,223,12,3.32
+S018,Sophomore,Social science,7.4,22:21,155,0,3.07
+S019,First-year,Humanities,7.6,22:54,131,26,3.17
+S020,Sophomore,Humanities,6.4,23:41,174,22,2.8
+S021,First-year,Arts,5.7,23:33,82,0,3.23
+S022,Junior,Arts,7.9,23:22,190,0,3.51
+S023,First-year,Social science,7.5,23:22,259,17,3.06
+S024,Sophomore,Social science,6.6,23:08,288,17,3.2
+S025,Sophomore,STEM,5.8,00:54,344,0,3.39
+S026,Senior,Humanities,7.5,00:02,192,10,3.13
+S027,Sophomore,Social science,8.3,23:00,210,0,3.05
+S028,Senior,Arts,5.9,23:35,74,26,2.61
+S029,Sophomore,Social science,6.4,00:13,32,29,2.92
+S030,First-year,Social science,7.1,23:40,290,30,3.24
+S031,First-year,Social science,7.1,23:02,80,5,3.13
+S032,Senior,Social science,5.1,00:48,367,12,3.3
+S033,Sophomore,Arts,7.7,23:20,140,0,3.28
+S034,Junior,Humanities,5.0,01:05,393,0,3.54
+S035,Senior,Arts,8.3,22:49,59,0,3.36
+S036,Junior,STEM,8.4,22:32,14,0,3.42
+S037,Junior,Social science,4.5,01:27,250,18,2.29
+S038,First-year,Arts,5.1,00:23,270,23,1.91
+S039,Senior,STEM,7.3,23:24,337,0,3.21
+S040,First-year,Humanities,8.0,23:11,194,9,3.24
+S041,Senior,Arts,5.6,00:52,114,0,3.02
+S042,Sophomore,STEM,8.2,22:52,212,9,3.08
+S043,First-year,Arts,8.0,22:50,0,0,3.21
+S044,Senior,STEM,4.9,00:51,403,11,3.15
+S045,Sophomore,STEM,5.9,00:57,388,27,2.68
+S046,Junior,Social science,8.5,23:24,84,5,3.2
+S047,Junior,STEM,7.0,23:09,284,0,3.71
+S048,Junior,STEM,7.0,23:14,287,0,3.19
+S049,Sophomore,STEM,7.5,23:31,273,0,3.2
+S050,Junior,Humanities,5.8,00:08,132,6,3.19
+S051,Senior,STEM,6.3,23:33,151,16,2.94
+S052,Sophomore,Arts,7.1,00:04,331,0,3.1
+S053,Senior,Social science,6.6,23:57,376,5,2.86
+S054,First-year,Humanities,7.4,23:27,257,0,3.03
+S055,Senior,Social science,6.3,23:41,104,11,2.89
+S056,First-year,Social science,6.4,00:24,126,10,3.3
+S057,Senior,STEM,8.6,22:20,146,6,3.32
+S058,First-year,Arts,6.8,23:06,199,24,3.07
+S059,Senior,Arts,6.8,00:25,219,21,3.16
+S060,Junior,Arts,6.5,00:24,156,23,2.71
+S061,First-year,STEM,6.5,23:52,163,12,3.19
+S062,Junior,STEM,6.1,00:32,335,0,2.98
+S063,Junior,STEM,8.0,23:20,100,0,3.25
+S064,Junior,Humanities,7.7,23:25,91,22,2.89
+S065,Senior,Arts,6.8,23:11,350,21,3.07
+S066,Junior,Social science,8.2,22:57,128,7,2.63
+S067,Junior,Social science,7.1,23:34,152,8,3.09
+S068,Senior,Social science,7.3,23:37,122,25,3.22
+S069,Junior,Social science,6.7,00:44,206,0,3.18
+S070,Senior,Social science,6.3,23:47,181,0,3.01
+S071,Sophomore,STEM,8.9,23:07,0,0,2.92
+S072,First-year,STEM,7.0,00:35,137,30,2.82
+S073,Senior,Arts,8.7,23:20,349,0,3.53
+S074,Senior,STEM,9.2,22:14,207,15,3.63
+S075,Sophomore,Humanities,9.6,22:19,97,0,3.49
+S076,First-year,STEM,9.3,22:24,94,0,3.58
+S077,Sophomore,STEM,8.8,22:34,258,0,3.2
+S078,Sophomore,Humanities,6.3,23:52,121,10,3.27
+S079,First-year,Humanities,8.6,22:57,237,6,3.49
+S080,Junior,Humanities,7.5,23:30,109,18,3.43`;
+
+const DATA = CSV.trim().split('\n').slice(1).map(line => {
+  const [id, year, major, sleep, bed, caf, work, gpa] = line.split(',');
+  const [h, m] = bed.split(':').map(Number);
+  let mins = h * 60 + m; if (h < 12) mins += 1440;          // after midnight = same night
+  return { id, year, major, sleep: +sleep, bedStr: bed, bed: (mins - 1440) / 60, caf: +caf, work: +work, gpa: +gpa };
+});
+const BY_ID = Object.fromEntries(DATA.map(r => [r.id, r]));
+const YEARS = ['First-year', 'Sophomore', 'Junior', 'Senior'];
+const MAJORS = ['STEM', 'Social science', 'Arts', 'Humanities'];
+const isHeavy = r => r.work > 15;
+
+/* =====================================================================
+   STATS (plain JS: OLS, t / F distributions, correlations)
+   ===================================================================== */
+const Stat = (() => {
+  const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+  const sd = a => { const m = mean(a); return Math.sqrt(a.reduce((s, v) => s + (v - m) ** 2, 0) / (a.length - 1)); };
+  function lgamma(x) {
+    const c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059,
+      12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+    if (x < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * x)) - lgamma(1 - x);
+    x -= 1; let a = c[0]; const t = x + 7.5;
+    for (let i = 1; i < 9; i++) a += c[i] / (x + i);
+    return 0.5 * Math.log(2 * Math.PI) + (x + 0.5) * Math.log(t) - t + Math.log(a);
+  }
+  function betacf(a, b, x) {
+    const FP = 1e-300; let c = 1, d = 1 - (a + b) * x / (a + 1); if (Math.abs(d) < FP) d = FP; d = 1 / d; let h = d;
+    for (let m = 1; m <= 300; m++) {
+      const m2 = 2 * m; let aa = m * (b - m) * x / ((a - 1 + m2) * (a + m2));
+      d = 1 + aa * d; if (Math.abs(d) < FP) d = FP; c = 1 + aa / c; if (Math.abs(c) < FP) c = FP; d = 1 / d; h *= d * c;
+      aa = -(a + m) * (a + b + m) * x / ((a + m2) * (a + 1 + m2));
+      d = 1 + aa * d; if (Math.abs(d) < FP) d = FP; c = 1 + aa / c; if (Math.abs(c) < FP) c = FP; d = 1 / d;
+      const del = d * c; h *= del; if (Math.abs(del - 1) < 3e-14) break;
+    }
+    return h;
+  }
+  function ibeta(a, b, x) {
+    if (x <= 0) return 0; if (x >= 1) return 1;
+    const bt = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(1 - x));
+    return x < (a + 1) / (a + b + 2) ? bt * betacf(a, b, x) / a : 1 - bt * betacf(b, a, 1 - x) / b;
+  }
+  const pT = (t, df) => ibeta(df / 2, 0.5, df / (df + t * t));               // two-sided
+  const pF = (F, d1, d2) => F <= 0 ? 1 : ibeta(d2 / 2, d1 / 2, d2 / (d2 + d1 * F));
+  const tcCache = {};
+  function tCrit(df) {
+    if (tcCache[df]) return tcCache[df];
+    let lo = 0, hi = 100;
+    for (let i = 0; i < 100; i++) { const mid = (lo + hi) / 2; if (pT(mid, df) > 0.05) lo = mid; else hi = mid; }
+    return (tcCache[df] = (lo + hi) / 2);
+  }
+  function fisherCI(r, nEff) {
+    if (nEff <= 0 || Math.abs(r) >= 1) return [NaN, NaN];
+    const z = Math.atanh(r), se = 1 / Math.sqrt(nEff);
+    return [Math.tanh(z - 1.959964 * se), Math.tanh(z + 1.959964 * se)];
+  }
+  function pearson(x, y, k = 0) {          // k = number of variables partialled out (for df)
+    const n = x.length; if (n < 4 + k) return null;
+    const mx = mean(x), my = mean(y); let sxy = 0, sxx = 0, syy = 0;
+    for (let i = 0; i < n; i++) { const a = x[i] - mx, b = y[i] - my; sxy += a * b; sxx += a * a; syy += b * b; }
+    if (sxx < 1e-12 || syy < 1e-12) return null;
+    const r = sxy / Math.sqrt(sxx * syy), df = n - 2 - k;
+    const t = r * Math.sqrt(df / Math.max(1e-15, 1 - r * r));
+    const [lo, hi] = fisherCI(r, n - 3 - k);
+    return { r, p: pT(t, df), lo, hi, n };
+  }
+  function inv(M) {
+    const n = M.length, A = M.map((row, i) => [...row, ...row.map((_, j) => (i === j ? 1 : 0))]);
+    for (let c = 0; c < n; c++) {
+      let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
+      if (Math.abs(A[p][c]) < 1e-12) return null;
+      [A[c], A[p]] = [A[p], A[c]];
+      const pv = A[c][c]; A[c] = A[c].map(v => v / pv);
+      for (let r = 0; r < n; r++) if (r !== c) { const f = A[r][c]; if (f) A[r] = A[r].map((v, j) => v - f * A[c][j]); }
+    }
+    return A.map(row => row.slice(n));
+  }
+  // X: rows of predictors (no intercept column)
+  function ols(X, y) {
+    const n = y.length, Xd = X.map(r => [1, ...r]), k = Xd[0].length;
+    if (n <= k) return null;
+    const XtX = Array.from({ length: k }, (_, a) => Array.from({ length: k }, (_, b) => { let s = 0; for (let i = 0; i < n; i++) s += Xd[i][a] * Xd[i][b]; return s; }));
+    const Xty = Array.from({ length: k }, (_, a) => { let s = 0; for (let i = 0; i < n; i++) s += Xd[i][a] * y[i]; return s; });
+    const XtXi = inv(XtX); if (!XtXi) return null;
+    const b = XtXi.map(row => row.reduce((s, v, j) => s + v * Xty[j], 0));
+    const res = y.map((v, i) => v - Xd[i].reduce((s, x, j) => s + x * b[j], 0));
+    const sse = res.reduce((s, e) => s + e * e, 0), df = n - k, s2 = sse / df;
+    const my = mean(y), sst = y.reduce((s, v) => s + (v - my) ** 2, 0);
+    const cov = XtXi.map(row => row.map(v => v * s2)), tc = tCrit(df);
+    const se = b.map((_, j) => Math.sqrt(cov[j][j]));
+    return { n, k, df, b, se, cov, res, sse, s2, r2: 1 - sse / sst,
+      t: b.map((v, j) => v / se[j]), p: b.map((v, j) => pT(v / se[j], df)),
+      lo: b.map((v, j) => v - tc * se[j]), hi: b.map((v, j) => v + tc * se[j]) };
+  }
+  function partial(rows, xk, yk, ctrl) {
+    const C = rows.map(r => ctrl.map(c => r[c]));
+    const mx = ols(C, rows.map(r => r[xk])), my = ols(C, rows.map(r => r[yk]));
+    if (!mx || !my) return null;
+    return pearson(mx.res, my.res, ctrl.length);
+  }
+  function fTest(m0, m1) {
+    const q = m1.k - m0.k, F = ((m0.sse - m1.sse) / q) / (m1.sse / m1.df);
+    return { F, d1: q, d2: m1.df, p: pF(F, q, m1.df) };
+  }
+  return { mean, sd, pT, pF, tCrit, pearson, ols, partial, fTest };
+})();
+
+/* simple regression of yk on xk inside rows */
+function fit(rows, xk, yk) {
+  if (rows.length < 4) return null;
+  const xs = rows.map(r => r[xk]);
+  if (Math.max(...xs) - Math.min(...xs) < 1e-9) return null;
+  const m = Stat.ols(xs.map(v => [v]), rows.map(r => r[yk]));
+  if (!m) return null;
+  m.xmin = Math.min(...xs); m.xmax = Math.max(...xs);
+  m.slope = m.b[1]; m.slo = m.lo[1]; m.shi = m.hi[1]; m.sp = m.p[1];
+  m.band = x => { const v = m.cov[0][0] + 2 * x * m.cov[0][1] + x * x * m.cov[1][1]; return Stat.tCrit(m.df) * Math.sqrt(Math.max(0, v)); };
+  m.at = x => m.b[0] + m.b[1] * x;
+  return m;
+}
+/* sleep x group interaction F-test */
+function groupF(rows, key, levels) {
+  const present = levels.filter(l => rows.some(r => r[key] === l));
+  const others = present.slice(1);
+  const base = rows.map(r => [r.sleep, ...others.map(l => +(r[key] === l))]);
+  const full = rows.map((r, i) => [...base[i], ...others.map(l => r.sleep * (r[key] === l))]);
+  const y = rows.map(r => r.gpa);
+  const m0 = Stat.ols(base, y), m1 = Stat.ols(full, y);
+  return m0 && m1 ? Stat.fTest(m0, m1) : null;
+}
+/* sleep x heavy-job interaction (dummy) */
+function dummyInt(rows) {
+  const ms = Stat.mean(rows.map(r => r.sleep));
+  return Stat.ols(rows.map(r => [r.sleep - ms, +isHeavy(r), (r.sleep - ms) * isHeavy(r)]), rows.map(r => r.gpa));
+}
+/* sleep x job hours (continuous, centred) */
+function contInt(rows) {
+  const ms = Stat.mean(rows.map(r => r.sleep)), mw = Stat.mean(rows.map(r => r.work));
+  const m = Stat.ols(rows.map(r => [r.sleep - ms, r.work - mw, (r.sleep - ms) * (r.work - mw)]), rows.map(r => r.gpa));
+  m.ms = ms; m.mw = mw;
+  m.slopeAt = w => { const d = w - mw; const est = m.b[1] + m.b[3] * d;
+    const v = m.cov[1][1] + d * d * m.cov[3][3] + 2 * d * m.cov[1][3]; const h = Stat.tCrit(m.df) * Math.sqrt(v);
+    return { est, lo: est - h, hi: est + h }; };
+  return m;
+}
+
+/* =====================================================================
+   FORMATTING
+   ===================================================================== */
+const MINUS = '−';
+const sgn = (v, d = 2) => (v < 0 ? MINUS : '+') + Math.abs(v).toFixed(d);
+const num = (v, d = 2) => (v < 0 && Math.abs(v) >= 0.5 * 10 ** -d ? MINUS : '') + Math.abs(v).toFixed(d);
+const rf = r => num(r, 2).replace(/^(−?)0\./, '$1.');
+const pv = p => p < 0.001 ? '< .001' : (p < 0.1 ? p.toFixed(3) : p.toFixed(2)).replace(/^0/, '');
+const pf = p => p < 0.001 ? 'p < .001' : 'p = ' + pv(p);
+const ci = (lo, hi, f) => `[${f(lo)}, ${f(hi)}]`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function clock(v) { const mins = Math.round(((v * 60) % 1440 + 1440) % 1440); const h = Math.floor(mins / 60), m = mins % 60;
+  return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h >= 12 ? 'pm' : 'am'}`; }
+const hourLabel = v => { const h = ((v % 24) + 24) % 24; return `${h % 12 || 12} ${h >= 12 ? 'pm' : 'am'}`; };
+const sizeWord = r => { const a = Math.abs(r); return a < 0.1 ? 'negligible' : a < 0.3 ? 'small' : a < 0.5 ? 'moderate' : 'strong'; };
+
+const VARS = {
+  sleep: { label: 'Sleep (hours per night)', short: 'Sleep', dom: [4.2, 9.9], ticks: [5, 6, 7, 8, 9], tf: v => v + ' h', vf: v => v.toFixed(1) + ' h', per: 1, perTxt: 'per extra hour of sleep', unit: 'h of sleep', dp: 2 },
+  bed:   { label: 'Usual bedtime', short: 'Bedtime', dom: [-2.45, 1.72], ticks: [-2, -1, 0, 1], tf: hourLabel, vf: clock, per: 1, perTxt: 'per hour later to bed', unit: 'h later bedtime', dp: 2 },
+  caf:   { label: 'Caffeine (mg per day)', short: 'Caffeine', dom: [-15, 425], ticks: [0, 100, 200, 300, 400], tf: v => v, vf: v => Math.round(v) + ' mg', per: 100, perTxt: 'per extra 100 mg of caffeine', unit: 'mg caffeine', dp: 0 },
+  work:  { label: 'Paid work (hours per week)', short: 'Job hours', dom: [-1.5, 31.5], ticks: [0, 10, 20, 30], tf: v => v, vf: v => Math.round(v) + ' h/wk', per: 10, perTxt: 'per extra 10 job hours a week', unit: 'job h/wk', dp: 1 },
+  gpa:   { label: 'GPA', short: 'GPA', dom: [1.8, 3.85], ticks: [2, 2.5, 3, 3.5], tf: v => v.toFixed(1), vf: v => v.toFixed(2), per: 1, perTxt: 'per GPA point', unit: 'GPA', dp: 2 },
+};
+const COL = { light: '#0072B2', heavy: '#D55E00', neutral: '#3d4a5c', q: ['#0072B2', '#E69F00', '#009E73', '#CC79A7'] };
+const GROUPINGS = {
+  work: { label: 'Job hours (≤15 vs 16+ h/week)', groups: [
+    { key: 'light', label: 'Works ≤15 h/week', test: r => !isHeavy(r), color: COL.light },
+    { key: 'heavy', label: 'Works 16+ h/week', test: isHeavy, color: COL.heavy }] },
+  year: { label: 'Class year', groups: YEARS.map((v, i) => ({ key: v, label: v, test: r => r.year === v, color: COL.q[i] })) },
+  major: { label: 'Major area', groups: MAJORS.map((v, i) => ({ key: v, label: v, test: r => r.major === v, color: COL.q[i] })) },
+  caf: { label: 'Caffeine level', groups: [
+    { key: 'lo', label: '<150 mg/day', test: r => r.caf < 150, color: COL.q[0] },
+    { key: 'mid', label: '150–249 mg', test: r => r.caf >= 150 && r.caf < 250, color: COL.q[1] },
+    { key: 'hi', label: '250+ mg', test: r => r.caf >= 250, color: COL.q[3] }] },
+  none: { label: 'Nothing (one color)', groups: [{ key: 'all', label: 'Students shown', test: () => true, color: COL.neutral }] },
+};
+
+/* =====================================================================
+   HEADLINE NUMBERS (computed once, written into [data-s] slots)
+   ===================================================================== */
+const S = {};
+(function computeHeadline() {
+  const all = fit(DATA, 'sleep', 'gpa'), rAll = Stat.pearson(DATA.map(r => r.sleep), DATA.map(r => r.gpa));
+  const L = DATA.filter(r => !isHeavy(r)), H = DATA.filter(isHeavy);
+  const fl = fit(L, 'sleep', 'gpa'), fh = fit(H, 'sleep', 'gpa');
+  const col = k => DATA.map(r => r[k]);
+  const corr = (a, b) => Stat.pearson(col(a), col(b));
+  const cell = (sl, hv) => { const g = DATA.filter(r => (r.sleep < 7) === sl && isHeavy(r) === hv).map(r => r.gpa); return { m: Stat.mean(g), n: g.length }; };
+  const mc = Stat.mean(col('caf')), ms = Stat.mean(col('sleep'));
+  const cafInt = Stat.ols(DATA.map(r => [r.sleep - ms, r.caf - mc, (r.sleep - ms) * (r.caf - mc)]), col('gpa'));
+  Object.assign(S, {
+    n: DATA.length, rAll, all, fl, fh,
+    r_all: rf(rAll.r), r_all_ci: ci(rAll.lo, rAll.hi, rf), p_all: pf(rAll.p),
+    b_all: sgn(all.slope), r2_all: Math.round(all.r2 * 100) + '%',
+    n_light: L.length, n_heavy: H.length, b_light: sgn(fl.slope), b_heavy: sgn(fh.slope),
+    int2_p: pf(dummyInt(DATA).p[3]), intc_p: pf(contInt(DATA).p[3]),
+    bed_r: rf(corr('bed', 'gpa').r), bed_pr: rf(Stat.partial(DATA, 'bed', 'gpa', ['sleep']).r), bed_sleep_r: rf(corr('bed', 'sleep').r),
+    caf_r: rf(corr('caf', 'gpa').r), caf_pr: rf(Stat.partial(DATA, 'caf', 'gpa', ['sleep']).r), caf_sleep_r: rf(corr('caf', 'sleep').r),
+    work_r: rf(corr('work', 'gpa').r), work_pr: rf(Stat.partial(DATA, 'work', 'gpa', ['sleep']).r),
+    sleep_pr: rf(Stat.partial(DATA, 'sleep', 'gpa', ['bed', 'caf', 'work']).r), sleep_pr_p: pf(Stat.partial(DATA, 'sleep', 'gpa', ['bed', 'caf', 'work']).p),
+    caf_int_p: pf(cafInt.p[3]),
+    cells: { sl: cell(true, false), sh: cell(true, true), el: cell(false, false), eh: cell(false, true) },
+  });
+  S.c_sh_n = S.cells.sh.n;
+  document.querySelectorAll('[data-s]').forEach(el => { const v = S[el.dataset.s]; if (v !== undefined && typeof v !== 'object') el.textContent = v; });
+})();
+
+/* =====================================================================
+   SVG HELPERS
+   ===================================================================== */
+const lin = (d0, d1, r0, r1) => v => r0 + (v - d0) / (d1 - d0) * (r1 - r0);
+function niceTicks(lo, hi, n) {
+  const span = hi - lo; let step = 10 ** Math.floor(Math.log10(span / n)); const e = span / n / step;
+  step *= e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1;
+  const out = []; for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(10)); return out;
+}
+const leftFor = (ticks, tf, fs) => fs * 2.0 + Math.max(...ticks.map(t => String(tf(t)).length)) * fs * 0.6;
+function chartBox(el) { const W = el.clientWidth, H = el.clientHeight; const fs = parseFloat(getComputedStyle(el).fontSize) || 13; return { W, H, fs }; }
+function svgOpen(W, H, label) { return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">`; }
+function axesXY({ W, H, fs, m, xs, ys, X, Y, xLabel, yLabel, xTicks, yTicks, xtf, ytf }) {
+  let s = '';
+  for (const t of yTicks) { const y = ys(t); s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y}" y2="${y}" stroke="#e9e6de"/>`;
+    s += `<text x="${m.l - fs * 0.5}" y="${y}" text-anchor="end" dominant-baseline="middle" font-size="${fs}">${esc(ytf(t))}</text>`; }
+  for (const t of xTicks) { const x = xs(t); s += `<line x1="${x}" x2="${x}" y1="${m.t}" y2="${H - m.b}" stroke="#efece5"/>`;
+    s += `<text x="${x}" y="${H - m.b + fs * 1.35}" text-anchor="middle" font-size="${fs}">${esc(xtf(t))}</text>`; }
+  s += `<line x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}" stroke="#9aa0a8"/>`;
+  s += `<text x="${(m.l + W - m.r) / 2}" y="${H - fs * 0.35}" text-anchor="middle" font-size="${fs * 1.05}" font-weight="600" style="fill:#1a1e26">${esc(xLabel)}</text>`;
+  s += `<text transform="translate(${fs * 1.0},${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle" font-size="${fs * 1.05}" font-weight="600" style="fill:#1a1e26">${esc(yLabel)}</text>`;
+  return s;
+}
+
+/* ---------- tooltip ---------- */
+const tip = document.getElementById('tip');
+let hotEl = null;
+function tipHTML(r) {
+  return `<b>${r.id}</b> <span class="tg">· ${esc(r.year)} · ${esc(r.major)}</span><br>
+  Sleep <b>${r.sleep.toFixed(1)} h</b> · to bed ${clock(r.bed)}<br>
+  Caffeine ${r.caf} mg/day · Job ${r.work} h/week<br>GPA <b>${r.gpa.toFixed(2)}</b>`;
+}
+function showTip(id, cx, cy, circle) {
+  tip.innerHTML = tipHTML(BY_ID[id]); tip.classList.add('on');
+  const tw = tip.offsetWidth, th = tip.offsetHeight;
+  let x = cx + 14, y = cy - th - 10;
+  if (x + tw > window.innerWidth - 8) x = cx - tw - 14;
+  if (y < 8) y = cy + 16;
+  tip.style.left = Math.max(8, x) + 'px'; tip.style.top = y + 'px';
+  if (hotEl && hotEl !== circle) hotEl.classList.remove('hot');
+  if (circle) { circle.classList.add('hot'); hotEl = circle; }
+}
+function hideTip() { tip.classList.remove('on'); if (hotEl) { hotEl.classList.remove('hot'); hotEl = null; } }
+document.addEventListener('click', hideTip);
+window.addEventListener('scroll', hideTip, { passive: true });
+function bindPoints(el) {
+  const nearest = (e, rad) => {
+    const pts = el._pts; if (!pts || !pts.length) return null;
+    const b = el.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+    let best = null, bd = rad * rad;
+    for (const p of pts) { const d = (p.x - x) ** 2 + (p.y - y) ** 2; if (d < bd) { bd = d; best = p; } }
+    return best;
+  };
+  const circleFor = id => el.querySelector(`circle[data-id="${id}"]`);
+  el.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const p = nearest(e, 16); if (p) showTip(p.id, e.clientX, e.clientY, circleFor(p.id)); else hideTip(); });
+  el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(); });
+  el.addEventListener('click', e => { const p = nearest(e, 26); if (p) { e.stopPropagation(); showTip(p.id, e.clientX, e.clientY, circleFor(p.id)); } });
+}
+
+/* =====================================================================
+   CHART: scatter with group fits
+   ===================================================================== */
+function drawScatter(el, o) {
+  const { W, H, fs } = chartBox(el); if (W < 60 || H < 60) return;
+  const X = VARS[o.x], Y = VARS[o.y];
+  const m = { l: leftFor(Y.ticks, Y.tf, fs), r: fs * 0.8, t: fs * 0.7, b: fs * 3.1 };
+  const xs = lin(X.dom[0], X.dom[1], m.l, W - m.r), ys = lin(Y.dom[0], Y.dom[1], H - m.b, m.t);
+  let s = svgOpen(W, H, o.aria || `${Y.short} against ${X.short}`);
+  s += axesXY({ W, H, fs, m, xs, ys, X, Y, xLabel: X.label, yLabel: Y.label, xTicks: X.ticks, yTicks: Y.ticks, xtf: X.tf, ytf: Y.tf });
+  const fits = [];
+  if (o.lines !== 'none') {
+    const sets = o.lines === 'groups' ? o.groups.map(g => ({ g, rows: o.rows.filter(g.test) })) : [{ g: { color: o.groups.length === 1 ? o.groups[0].color : '#1a1e26' }, rows: o.rows }];
+    for (const { g, rows } of sets) {
+      const f = fit(rows, o.x, o.y); if (!f) continue; fits.push({ g, f });
+      const N = 40, top = [], bot = [];
+      for (let i = 0; i <= N; i++) { const x = f.xmin + (f.xmax - f.xmin) * i / N, yh = f.at(x), h = f.band(x);
+        top.push(`${xs(x).toFixed(1)},${ys(yh + h).toFixed(1)}`); bot.push(`${xs(x).toFixed(1)},${ys(yh - h).toFixed(1)}`); }
+      s += `<polygon points="${top.join(' ')} ${bot.reverse().join(' ')}" fill="${g.color}" fill-opacity="0.13"/>`;
+    }
+    for (const { g, f } of fits)
+      s += `<line x1="${xs(f.xmin)}" y1="${ys(f.at(f.xmin))}" x2="${xs(f.xmax)}" y2="${ys(f.at(f.xmax))}" stroke="${g.color}" stroke-width="${Math.max(2.5, fs * 0.22)}" stroke-linecap="round"/>`;
+  }
+  const rad = Math.min(8.5, Math.max(4.2, fs * 0.42)); const pts = [];
+  for (const r of o.rows) {
+    const g = o.groups.find(g => g.test(r)) || { color: COL.neutral };
+    const cx = xs(r[o.x]), cy = ys(r[o.y]); pts.push({ id: r.id, x: cx, y: cy });
+    s += `<circle class="pt" data-id="${r.id}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad}" fill="${g.color}" fill-opacity="0.85" stroke="#fff" stroke-width="1.2"/>`;
+  }
+  if (o.labelIds) for (const id of o.labelIds) { const r = o.rows.find(r => r.id === id); if (!r) continue;
+    s += `<text x="${xs(r[o.x]) + rad + 4}" y="${ys(r[o.y]) + fs * 0.35}" font-size="${fs * 0.9}" font-weight="600">${id}</text>`; }
+  s += '</svg>'; el.innerHTML = s; el._pts = pts;
+  return fits;
+}
+
+/* =====================================================================
+   CHART: raw vs partial correlations (dumbbell)
+   ===================================================================== */
+function drawDumbbell(el, rows) {
+  const { W, H, fs } = chartBox(el); if (W < 60 || H < 60) return;
+  const m = { l: fs * 0.6, r: fs * 1.2, t: fs * 0.3, b: fs * (W < 600 ? 4.4 : 3.1) };
+  const xs = lin(-0.72, 0.72, m.l, W - m.r), rowH = (H - m.t - m.b) / rows.length;
+  let s = svgOpen(W, H, 'Correlation with GPA on its own and after accounting for sleep hours: ' + rows.map(r => `${r.label} ${rf(r.raw.r)} to ${rf(r.part.r)}`).join('; '));
+  for (const t of [-0.6, -0.4, -0.2, 0, 0.2, 0.4, 0.6]) { const x = xs(t);
+    s += `<line x1="${x}" x2="${x}" y1="${m.t}" y2="${H - m.b}" stroke="${t === 0 ? '#7d838c' : '#ebe8e0'}" stroke-width="${t === 0 ? 1.5 : 1}"/>`;
+    s += `<text x="${x}" y="${H - m.b + fs * 1.35}" text-anchor="middle" font-size="${fs}">${t === 0 ? '0' : rf(t)}</text>`; }
+  const narrow = W < 600, yHint = H - fs * 0.35, yTitle = narrow ? H - m.b + fs * 2.75 : yHint;
+  s += `<text x="${m.l}" y="${yHint}" font-size="${fs * 0.92}">← lower GPA</text>`;
+  s += `<text x="${W - m.r}" y="${yHint}" text-anchor="end" font-size="${fs * 0.92}">higher GPA →</text>`;
+  s += `<text x="${(m.l + W - m.r) / 2}" y="${yTitle}" text-anchor="middle" font-size="${fs * 1.02}" font-weight="600" style="fill:#1a1e26">Correlation with GPA</text>`;
+  const pr = Math.max(5, fs * 0.5);
+  rows.forEach((r, i) => {
+    const y0 = m.t + i * rowH, yA = y0 + rowH * 0.52, yB = y0 + rowH * 0.78;
+    s += `<text x="${m.l}" y="${y0 + fs * 1.25}" font-size="${fs * 1.08}" font-weight="700" style="fill:#1a1e26">${esc(r.label)}</text>`;
+    if (i > 0) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y0}" y2="${y0}" stroke="#dcd8ce"/>`;
+    // raw
+    s += `<line x1="${xs(r.raw.lo)}" x2="${xs(r.raw.hi)}" y1="${yA}" y2="${yA}" stroke="#aab0b8" stroke-width="2"/>`;
+    s += `<circle cx="${xs(r.raw.r)}" cy="${yA}" r="${pr}" fill="#fff" stroke="#8a919c" stroke-width="2.2"/>`;
+    // partial
+    s += `<line x1="${xs(r.part.lo)}" x2="${xs(r.part.hi)}" y1="${yB}" y2="${yB}" stroke="#1a1e26" stroke-width="2.2"/>`;
+    s += `<circle cx="${xs(r.part.r)}" cy="${yB}" r="${pr}" fill="#1a1e26"/>`;
+    // labels to the right of each CI
+    const lab = (v, x, y, bold) => { const right = x + fs * 0.6 < W - m.r - fs * 2.6;
+      return `<text class="halo" x="${right ? x + fs * 0.6 : x - fs * 0.6}" y="${y}" dominant-baseline="middle" text-anchor="${right ? 'start' : 'end'}" font-size="${fs}" ${bold ? 'font-weight="700" style="fill:#1a1e26"' : ''}>${rf(v)}</text>`; };
+    s += lab(r.raw.r, xs(r.raw.hi), yA, false) + lab(r.part.r, xs(r.part.hi), yB, true);
+  });
+  s += '</svg>'; el.innerHTML = s;
+}
+
+/* =====================================================================
+   CHART: slope vs job hours (dose)
+   ===================================================================== */
+const CONT = contInt(DATA);
+const BINS = [[0, 0, '0 h'], [1, 9, '1–9 h'], [10, 15, '10–15 h'], [16, 22, '16–22 h'], [23, 30, '23–30 h']].map(([a, b, lab]) => {
+  const rows = DATA.filter(r => r.work >= a && r.work <= b), f = fit(rows, 'sleep', 'gpa');
+  return { lab, n: rows.length, x: Stat.mean(rows.map(r => r.work)), est: f.slope, lo: f.slo, hi: f.shi, heavy: a > 15 };
+});
+function drawDose(el, w) {
+  const { W, H, fs } = chartBox(el); if (W < 60 || H < 60) return;
+  const m = { l: leftFor([0.6], v => '+0.6', fs), r: fs * 1, t: fs * 0.8, b: fs * 3.1 };
+  const xs = lin(-1.5, 31.5, m.l, W - m.r), ys = lin(-0.15, 0.68, H - m.b, m.t);
+  let s = svgOpen(W, H, 'Slope of GPA on sleep rises with job hours: ' + BINS.map(b => `${b.lab}: ${sgn(b.est)}`).join(', '));
+  const narrow = W < 600;
+  s += axesXY({ W, H, fs, m, xs, ys, xLabel: 'Paid work (hours per week)', yLabel: narrow ? 'GPA per hour of sleep' : 'GPA per extra hour of sleep',
+    xTicks: [0, 5, 10, 15, 20, 25, 30], yTicks: [0, 0.2, 0.4, 0.6], xtf: v => v, ytf: v => v === 0 ? '0' : sgn(v, 1) });
+  s += `<line x1="${m.l}" x2="${W - m.r}" y1="${ys(0)}" y2="${ys(0)}" stroke="#7d838c" stroke-width="1.5"/>`;
+  // threshold shading
+  s += `<rect x="${xs(15.5)}" y="${m.t}" width="${xs(31.5) - xs(15.5)}" height="${H - m.b - m.t}" fill="#D55E00" fill-opacity="0.05"/>`;
+  // model band + line
+  const top = [], bot = [], line = [];
+  for (let i = 0; i <= 60; i++) { const ww = 30 * i / 60, q = CONT.slopeAt(ww);
+    top.push(`${xs(ww).toFixed(1)},${ys(q.hi).toFixed(1)}`); bot.push(`${xs(ww).toFixed(1)},${ys(q.lo).toFixed(1)}`); line.push(`${xs(ww).toFixed(1)},${ys(q.est).toFixed(1)}`); }
+  s += `<polygon points="${top.join(' ')} ${bot.reverse().join(' ')}" fill="#3d4a5c" fill-opacity="0.12"/>`;
+  s += `<polyline points="${line.join(' ')}" fill="none" stroke="#3d4a5c" stroke-width="${Math.max(2.5, fs * 0.2)}"/>`;
+  // bins
+  const pr = Math.max(5.5, fs * 0.5);
+  for (const b of BINS) { const x = xs(b.x), c = b.heavy ? COL.heavy : COL.light;
+    s += `<line x1="${x}" x2="${x}" y1="${ys(b.lo)}" y2="${ys(b.hi)}" stroke="${c}" stroke-width="${Math.max(2.5, fs * 0.2)}" stroke-linecap="round"/>`;
+    s += `<circle cx="${x}" cy="${ys(b.est)}" r="${pr}" fill="${c}" stroke="#fff" stroke-width="1.5"/>`;
+    s += `<text class="halo" x="${x}" y="${ys(b.hi) - fs * 0.55}" text-anchor="middle" font-size="${fs * (narrow ? 0.8 : 0.9)}">${narrow ? 'n=' + b.n : b.lab + ' · n=' + b.n}</text>`; }
+  // marker
+  const q = CONT.slopeAt(w), xm = xs(w);
+  s += `<line x1="${xm}" x2="${xm}" y1="${m.t}" y2="${H - m.b}" stroke="#1a1e26" stroke-dasharray="4 4"/>`;
+  s += `<circle cx="${xm}" cy="${ys(q.est)}" r="${pr * 1.1}" fill="#fff" stroke="#1a1e26" stroke-width="3"/>`;
+  s += '</svg>'; el.innerHTML = s;
+}
+function updateDoseReadout(w) {
+  const q = CONT.slopeAt(w);
+  document.getElementById('workVal').textContent = w;
+  document.getElementById('doseReadout').innerHTML =
+    `At <b>${w} h/week</b> of paid work, each extra hour of sleep goes with <b class="${w > 15 ? 'heavy-t' : 'light-t'}">${sgn(q.est)} GPA</b> <span class="num" style="color:var(--muted)">(95% CI ${sgn(q.lo)} to ${sgn(q.hi)})</span>. ` +
+    `So two classmates sleeping 6 h vs 8 h would differ by about <b>${num(2 * q.est)}</b> GPA.`;
+}
+
+/* =====================================================================
+   CHART: forest (rows of estimates with CIs)
+   ===================================================================== */
+function drawForest(el, o) {
+  const { W, H, fs } = chartBox(el); if (W < 60 || H < 60) return;
+  const stacked = W < 600;                         // phones: row labels sit above each row
+  const tightRows = (H - fs * 3.5) / o.rows.length < fs * 2.5;
+  const maxLab = Math.max(...o.rows.map(r => r.label.length + (tightRows && r.sub ? 2 + r.sub.length * 0.8 : 0)));
+  const maxRight = Math.max(0, ...o.rows.map(r => (r.right || '').length));
+  const labW = stacked ? 0 : Math.min(W * 0.4, fs * maxLab * 0.62);
+  const valW = o.rows.some(r => r.points && r.points.some(p => p.label)) ? fs * 3.2 : fs;
+  const m = { l: labW + fs * 0.8, r: (stacked ? 0 : maxRight * fs * 0.58) + valW, t: fs * 0.4, b: fs * 3.1 };
+  const xs = lin(o.dom[0], o.dom[1], m.l, W - m.r), rowH = (H - m.t - m.b) / o.rows.length;
+  let s = svgOpen(W, H, o.aria || '');
+  // thin ticks if they would collide (keep 0)
+  const gap = xs(o.ticks[1]) - xs(o.ticks[0]); let step = 1; while (gap * step < fs * 3.3) step++;
+  const i0 = Math.max(0, o.ticks.indexOf(0));
+  for (const [i, t] of o.ticks.entries()) { const x = xs(t);
+    s += `<line x1="${x}" x2="${x}" y1="${m.t}" y2="${H - m.b}" stroke="${t === 0 ? '#7d838c' : '#ebe8e0'}" stroke-width="${t === 0 ? 1.5 : 1}"/>`;
+    if ((i - i0) % step === 0) s += `<text x="${x}" y="${H - m.b + fs * 1.35}" text-anchor="middle" font-size="${fs}">${t === 0 ? '0' : sgn(t, 1)}</text>`; }
+  s += `<text x="${(m.l + W - m.r) / 2}" y="${H - fs * 0.35}" text-anchor="middle" font-size="${fs * 1.02}" font-weight="600" style="fill:#1a1e26">${esc(o.xLabel)}</text>`;
+  if (o.ref != null) { const x = xs(o.ref);
+    s += `<line x1="${x}" x2="${x}" y1="${m.t}" y2="${H - m.b}" stroke="#1a1e26" stroke-dasharray="5 4" stroke-width="1.5"/>`;
+    s += `<text class="halo" x="${x + 4}" y="${m.t + fs * 0.9}" font-size="${fs * 0.85}">${esc(o.refLabel)}</text>`; }
+  const pr = Math.max(5, fs * 0.46);
+  o.rows.forEach((r, i) => {
+    const top = m.t + rowH * i;
+    let yc = top + rowH * 0.5;
+    if (r.header) { s += `<text x="${fs * 0.2}" y="${top + rowH * 0.62}" font-size="${fs * 0.95}" font-weight="700" style="fill:#636b78;letter-spacing:.04em">${esc(r.label.toUpperCase())}</text>`; return; }
+    if (stacked) {
+      const extra = [r.sub, r.right].filter(Boolean).join(' · ');
+      s += `<text class="halo" x="${fs * 0.2}" y="${top + fs * 1.0}" font-size="${fs}" font-weight="600" style="fill:#1a1e26">${esc(r.label)}<tspan font-weight="400" font-size="${fs * 0.82}" style="fill:#394150">${extra ? '  ' + esc(extra) : ''}</tspan></text>`;
+      yc = top + fs * 1.0 + (rowH - fs * 1.0) * 0.55;
+    } else {
+      const tight = tightRows;
+      s += `<text x="${fs * 0.2}" y="${yc}" dominant-baseline="middle" font-size="${fs}" font-weight="600" style="fill:#1a1e26">${esc(r.label)}${tight && r.sub ? `<tspan font-weight="400" font-size="${fs * 0.8}" style="fill:#394150">  ${esc(r.sub)}</tspan>` : ''}</text>`;
+      if (r.sub && !tight) s += `<text x="${fs * 0.2}" y="${yc + fs * 1.05}" dominant-baseline="middle" font-size="${fs * 0.8}">${esc(r.sub)}</text>`;
+      if (r.right) s += `<text x="${W - fs * 0.2}" y="${yc}" dominant-baseline="middle" text-anchor="end" font-size="${fs * 0.95}" font-weight="600" style="fill:#1a1e26">${esc(r.right)}</text>`;
+    }
+    const pts = r.points, k = pts.length;
+    const spread = stacked ? Math.min((rowH - fs * 1.3) * 0.42, fs * 1.2) : Math.min(rowH * 0.36, fs * 1.3);
+    pts.forEach((p, j) => {
+      const y = yc + (k > 1 ? (j - (k - 1) / 2) * spread : 0);
+      const lo = Math.max(o.dom[0], p.lo), hi = Math.min(o.dom[1], p.hi);
+      s += `<line x1="${xs(lo)}" x2="${xs(hi)}" y1="${y}" y2="${y}" stroke="${p.color}" stroke-width="${Math.max(2.5, fs * 0.2)}" stroke-linecap="round"/>`;
+      s += `<circle cx="${xs(p.est)}" cy="${y}" r="${pr}" fill="${p.color}" stroke="#fff" stroke-width="1.5"/>`;
+      if (p.label) s += `<text class="halo" x="${xs(hi) + fs * 0.5}" y="${y}" dominant-baseline="middle" font-size="${fs * 0.88}">${esc(p.label)}</text>`;
+    });
+  });
+  s += '</svg>'; el.innerHTML = s;
+}
+
+/* =====================================================================
+   SLIDE-SPECIFIC RENDERERS
+   ===================================================================== */
+const R = {};   // id -> render fn
+
+R.chOverall = el => drawScatter(el, { rows: DATA, x: 'sleep', y: 'gpa', groups: GROUPINGS.none.groups, lines: 'groups',
+  aria: `Scatterplot of GPA against hours of sleep for 80 students; upward trend, r = ${S.r_all}` });
+
+R.chPartial = el => {
+  const c = k => DATA.map(r => r[k]);
+  drawDumbbell(el, [
+    { label: 'Later bedtime', raw: Stat.pearson(c('bed'), c('gpa')), part: Stat.partial(DATA, 'bed', 'gpa', ['sleep']) },
+    { label: 'More caffeine', raw: Stat.pearson(c('caf'), c('gpa')), part: Stat.partial(DATA, 'caf', 'gpa', ['sleep']) },
+    { label: 'More job hours', raw: Stat.pearson(c('work'), c('gpa')), part: Stat.partial(DATA, 'work', 'gpa', ['sleep']) },
+  ]);
+};
+
+R.chWhom = el => drawScatter(el, { rows: DATA, x: 'sleep', y: 'gpa', groups: GROUPINGS.work.groups, lines: 'groups',
+  aria: `GPA against sleep, colored by job hours. Slope ${S.b_light} for 15 h or less, ${S.b_heavy} for 16 h or more.` });
+(function legendWhom() {
+  document.getElementById('lgWhom').innerHTML =
+    `<span><span class="sw" style="background:${COL.light}"></span>Works ≤15 h/week · n=${S.n_light} · <b class="light-t">${S.b_light}</b> GPA/h · r = ${rf(Stat.pearson(DATA.filter(r => !isHeavy(r)).map(r => r.sleep), DATA.filter(r => !isHeavy(r)).map(r => r.gpa)).r)}</span>` +
+    `<span><span class="sw" style="background:${COL.heavy}"></span>Works 16+ h/week · n=${S.n_heavy} · <b class="heavy-t">${S.b_heavy}</b> GPA/h · r = ${rf(Stat.pearson(DATA.filter(isHeavy).map(r => r.sleep), DATA.filter(isHeavy).map(r => r.gpa)).r)}</span>`;
+  const c = S.cells, shade = g => { const t = Math.max(0, Math.min(1, (3.3 - g) / 0.55)); return `rgba(213,94,0,${(0.06 + 0.42 * t).toFixed(2)})`; };
+  const td = x => `<td style="background:${shade(x.m)}" class="num">${x.m.toFixed(2)}<small>n = ${x.n}</small></td>`;
+  document.getElementById('tbl2x2').innerHTML =
+    `<thead><tr><th></th><th>Sleeps &lt;7 h</th><th>Sleeps 7+ h</th></tr></thead>
+     <tbody><tr><th>Job ≤15 h</th>${td(c.sl)}${td(c.el)}</tr><tr><th>Job 16+ h</th>${td(c.sh)}${td(c.eh)}</tr></tbody>`;
+})();
+
+const slider = document.getElementById('workSlider');
+R.chDose = el => drawDose(el, +slider.value);
+slider.addEventListener('input', () => { updateDoseReadout(+slider.value); render('chDose'); });
+updateDoseReadout(+slider.value);
+
+let drop38 = false;
+R.chGroups = el => {
+  const rows = drop38 ? DATA.filter(r => r.id !== 'S038') : DATA;
+  const overall = fit(rows, 'sleep', 'gpa');
+  const mk = (key, v, i) => { const sub = rows.filter(r => r[key] === v), f = fit(sub, 'sleep', 'gpa');
+    return { label: v, sub: `n = ${sub.length}`, points: [{ est: f.slope, lo: f.slo, hi: f.shi, color: COL.q[i] }] }; };
+  drawForest(el, { dom: [-0.2, 0.5], ticks: [-0.1, 0, 0.1, 0.2, 0.3, 0.4], xLabel: 'GPA per extra hour of sleep',
+    ref: overall.slope, refLabel: `everyone ${sgn(overall.slope)}`,
+    rows: [{ header: true, label: 'Class year' }, ...YEARS.map((v, i) => mk('year', v, i)), { header: true, label: 'Major area' }, ...MAJORS.map((v, i) => mk('major', v, i))],
+    aria: 'Sleep–GPA slope by class year and by major with 95% confidence intervals' });
+  const fy = groupF(rows, 'year', YEARS), fm = groupF(rows, 'major', MAJORS);
+  document.getElementById('pYear').textContent = pf(fy.p);
+  document.getElementById('pMajor').textContent = pf(fm.p);
+};
+document.getElementById('drop38').addEventListener('click', e => {
+  drop38 = !drop38; e.currentTarget.setAttribute('aria-pressed', drop38);
+  e.currentTarget.textContent = drop38 ? 'S038 left out · put back' : 'Leave out S038';
+  render('chGroups');
+});
+
+R.chRobust = el => {
+  const sc = [['All 80 students', []], ['Without S038', ['S038']], ['Without S037 & S038', ['S037', 'S038']]];
+  const rows = sc.map(([label, drop]) => {
+    const d = DATA.filter(r => !drop.includes(r.id)), fl = fit(d.filter(r => !isHeavy(r)), 'sleep', 'gpa'), fh = fit(d.filter(isHeavy), 'sleep', 'gpa');
+    return { label, sub: `n = ${d.length}`, right: 'differ: ' + pf(dummyInt(d).p[3]),
+      points: [{ est: fl.slope, lo: fl.slo, hi: fl.shi, color: COL.light, label: sgn(fl.slope) }, { est: fh.slope, lo: fh.slo, hi: fh.shi, color: COL.heavy, label: sgn(fh.slope) }] };
+  });
+  drawForest(el, { dom: [-0.1, 0.6], ticks: [0, 0.2, 0.4, 0.6], xLabel: 'GPA per extra hour of sleep', rows,
+    aria: 'Slopes for light and heavy workers stay apart after removing influential students' });
+};
+
+/* =====================================================================
+   EXPLORER
+   ===================================================================== */
+const JOBS = [{ key: 'none', label: 'No job', test: r => r.work === 0 }, { key: 'some', label: '1–15 h', test: r => r.work > 0 && r.work <= 15 }, { key: 'heavy', label: '16+ h', test: isHeavy }];
+const EX0 = () => ({ x: 'sleep', y: 'gpa', c: 'work', l: 'groups', years: new Set(YEARS), majors: new Set(MAJORS), jobs: new Set(JOBS.map(j => j.key)), drop: false });
+let EX = EX0();
+const $ = id => document.getElementById(id);
+function fillSelect(sel, opts, val) { sel.innerHTML = opts.map(([v, l]) => `<option value="${v}"${v === val ? ' selected' : ''}>${esc(l)}</option>`).join(''); }
+function togs(box, items, set) {
+  box.innerHTML = items.map(([k, l]) => `<button type="button" data-k="${esc(k)}" aria-pressed="${set.has(k)}">${esc(l)}</button>`).join('');
+}
+function syncControls() {
+  const vopts = Object.entries(VARS).map(([k, v]) => [k, v.label]);
+  fillSelect($('exX'), vopts, EX.x); fillSelect($('exY'), vopts, EX.y);
+  fillSelect($('exC'), Object.entries(GROUPINGS).map(([k, g]) => [k, g.label]), EX.c);
+  $('exL').value = EX.l;
+  togs($('fYear'), YEARS.map(v => [v, v]), EX.years);
+  togs($('fMajor'), MAJORS.map(v => [v, v]), EX.majors);
+  togs($('fJob'), JOBS.map(j => [j.key, j.label]), EX.jobs);
+  $('fDrop').checked = EX.drop;
+}
+function exRows() {
+  return DATA.filter(r => EX.years.has(r.year) && EX.majors.has(r.major) && JOBS.some(j => EX.jobs.has(j.key) && j.test(r)) && !(EX.drop && (r.id === 'S037' || r.id === 'S038')));
+}
+R.chEx = el => {
+  const rows = exRows(), G = GROUPINGS[EX.c], X = VARS[EX.x], Y = VARS[EX.y];
+  if (!rows.length) { el.innerHTML = `<p style="padding:40px;color:var(--muted)">No students match these filters.</p>`; el._pts = []; }
+  else drawScatter(el, { rows, x: EX.x, y: EX.y, groups: G.groups, lines: EX.l, aria: `${Y.short} against ${X.short}, ${rows.length} students` });
+  renderExStats(rows);
+};
+function slopeTxt(f, X, Y) { return `${sgn(f.slope * X.per, Y.dp)} ${Y.unit} ${X.perTxt}`; }
+function renderExStats(rows) {
+  const X = VARS[EX.x], Y = VARS[EX.y], G = GROUPINGS[EX.c];
+  // legend
+  $('exLegend').innerHTML = G.groups.map(g => { const n = rows.filter(g.test).length; return `<span><span class="sw" style="background:${g.color}"></span>${esc(g.label)} · n=${n}</span>`; }).join('');
+  const box = $('exStats');
+  if (EX.x === EX.y) { box.innerHTML = `<p class="exsentence">Pick two different variables for the axes.</p>`; return; }
+  const c = Stat.pearson(rows.map(r => r[EX.x]), rows.map(r => r[EX.y])), f = fit(rows, EX.x, EX.y);
+  if (!c || !f) { box.innerHTML = `<div class="kpis"><div class="kpi"><div class="kl">Students</div><div class="kv">${rows.length}</div></div></div><p class="exsentence">${rows.length < 4 ? 'Too few students match these filters' : `Everyone shown has the same ${esc(X.short.toLowerCase())}, so there is no relationship`} to estimate.</p>`; return; }
+  const more = { sleep: 'more sleep', bed: 'a later bedtime', caf: 'more caffeine', work: 'more job hours', gpa: 'a higher GPA' }[EX.x];
+  const ywords = { sleep: ['more sleep', 'less sleep'], bed: ['a later bedtime', 'an earlier bedtime'], caf: ['more caffeine', 'less caffeine'], work: ['more job hours', 'fewer job hours'], gpa: ['a higher GPA', 'a lower GPA'] }[EX.y];
+  const yphrase = c.r > 0 ? ywords[0] : ywords[1];
+  const sentence = c.p < 0.05
+    ? `Among these ${rows.length} students, ${more} goes with ${yphrase}: a <b>${sizeWord(c.r)}</b> correlation that is unlikely to be chance alone (${pf(c.p)}).`
+    : `Among these ${rows.length} students there is <b>no reliable link</b> between ${X.short.toLowerCase()} and ${Y.short.toLowerCase()} (${pf(c.p)}): the 95% CI for r includes zero.`;
+  let h = `<div class="kpis">
+    <div class="kpi"><div class="kl">Students</div><div class="kv num">${rows.length}</div></div>
+    <div class="kpi"><div class="kl">Correlation r</div><div class="kv num">${rf(c.r)}</div><div class="ks num">${ci(c.lo, c.hi, rf)} · ${pf(c.p)}</div></div>
+    <div class="kpi"><div class="kl">R²</div><div class="kv num">${Math.round(f.r2 * 100)}%</div><div class="ks">of ${esc(Y.short)} variation</div></div>
+    <div class="kpi" style="flex:1;min-width:200px"><div class="kl">Slope</div><div class="kv num" style="font-size:17px">${slopeTxt(f, X, Y)}</div><div class="ks num">95% CI ${sgn(f.slo * X.per, Y.dp)} to ${sgn(f.shi * X.per, Y.dp)}</div></div>
+  </div><p class="exsentence">${sentence}</p>`;
+  if (G.groups.length > 1) {
+    h += `<div class="tablewrap"><table class="gt"><thead><tr><th>Group</th><th>n</th><th>r</th><th>Slope (${esc(X.perTxt.replace('per ', 'per '))})</th><th>95% CI</th></tr></thead><tbody>`;
+    for (const g of G.groups) {
+      const sub = rows.filter(g.test), cc = Stat.pearson(sub.map(r => r[EX.x]), sub.map(r => r[EX.y])), ff = fit(sub, EX.x, EX.y);
+      h += `<tr><td><span class="sw" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${g.color};margin-right:6px"></span>${esc(g.label)}</td><td class="num">${sub.length}</td>`;
+      h += cc && ff ? `<td class="num">${rf(cc.r)}</td><td class="num">${sgn(ff.slope * X.per, Y.dp)}</td><td class="num">${sgn(ff.slo * X.per, Y.dp)} to ${sgn(ff.shi * X.per, Y.dp)}</td>` : `<td colspan="3" style="color:var(--muted)">too few / no variation</td>`;
+      h += `</tr>`;
+    }
+    h += `</tbody></table></div>`;
+    if (rows.length < 30) h += `<p class="source" style="margin:0">Small groups give wide confidence intervals. Treat subgroup differences here as hints, not findings.</p>`;
+  }
+  box.innerHTML = h;
+}
+function exUpdate() { syncControls(); render('chEx'); }
+$('exX').addEventListener('change', e => { EX.x = e.target.value; exUpdate(); });
+$('exY').addEventListener('change', e => { EX.y = e.target.value; exUpdate(); });
+$('exC').addEventListener('change', e => { EX.c = e.target.value; exUpdate(); });
+$('exL').addEventListener('change', e => { EX.l = e.target.value; exUpdate(); });
+$('fDrop').addEventListener('change', e => { EX.drop = e.target.checked; exUpdate(); });
+for (const [id, key] of [['fYear', 'years'], ['fMajor', 'majors'], ['fJob', 'jobs']])
+  $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k, set = EX[key];
+    set.has(k) ? set.delete(k) : set.add(k); exUpdate(); $(id).querySelector(`[data-k="${CSS.escape(k)}"]`)?.focus(); });
+document.querySelectorAll('.presets button').forEach(b => b.addEventListener('click', () => {
+  const [x, y, c] = b.dataset.p.split(','); Object.assign(EX, { x, y, c, l: c === 'none' ? 'overall' : 'groups' }); exUpdate(); }));
+$('exReset').addEventListener('click', () => { EX = EX0(); exUpdate(); });
+syncControls();
+
+/* =====================================================================
+   METHODS TABLES + DATA TABLE
+   ===================================================================== */
+(function methods() {
+  const y = DATA.map(r => r.gpa), sdY = Stat.sd(y);
+  const names = [['sleep', 'Sleep (h)'], ['bed', 'Bedtime (h after midnight)'], ['caf', 'Caffeine (mg)'], ['work', 'Job hours/week']];
+  const A = Stat.ols(DATA.map(r => names.map(([k]) => r[k])), y);
+  const dp = v => Math.abs(v) < 0.01 ? 4 : 3;
+  let h = `<thead><tr><th>Predictor</th><th>b</th><th>95% CI</th><th>β</th><th>p</th></tr></thead><tbody>`;
+  names.forEach(([k, l], i) => { const j = i + 1, s = Stat.sd(DATA.map(r => r[k])) / sdY;
+    h += `<tr><td>${l}</td><td class="num">${num(A.b[j], dp(A.b[j]))}</td><td class="num">${num(A.lo[j], dp(A.b[j]))} to ${num(A.hi[j], dp(A.b[j]))}</td><td class="num">${num(A.b[j] * s)}</td><td class="num">${pv(A.p[j])}</td></tr>`; });
+  $('tblA').innerHTML = h + '</tbody>';
+  $('fitA').textContent = `n = ${A.n}, R² = ${num(A.r2)}. Bedtime and sleep are strongly correlated (r = ${S.bed_sleep_r}), which widens both CIs.`;
+  const B = CONT, bn = [['Sleep (at avg. job hours)'], ['Job hours (at avg. sleep)'], ['Sleep × job hours']];
+  h = `<thead><tr><th>Term</th><th>b</th><th>95% CI</th><th>p</th></tr></thead><tbody>`;
+  bn.forEach(([l], i) => { const j = i + 1; h += `<tr><td>${l}</td><td class="num">${num(B.b[j], dp(B.b[j]))}</td><td class="num">${num(B.lo[j], dp(B.b[j]))} to ${num(B.hi[j], dp(B.b[j]))}</td><td class="num">${pv(B.p[j])}</td></tr>`; });
+  $('tblB').innerHTML = h + '</tbody>';
+  $('fitB').textContent = `n = ${B.n}, R² = ${num(B.r2)}. Centred at ${num(B.ms)} h sleep and ${num(B.mw, 2)} job h/week. Positive interaction: the sleep slope grows by ${num(B.b[3], 4)} per extra job hour.`;
+  const cols = ['ID', 'Year', 'Major', 'Sleep h', 'Bedtime', 'Caffeine mg', 'Job h/wk', 'GPA'];
+  $('dataTable').innerHTML = `<table><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${DATA.map(r =>
+    `<tr><td>${r.id}</td><td>${r.year}</td><td>${r.major}</td><td>${r.sleep.toFixed(1)}</td><td>${clock(r.bed)}</td><td>${r.caf}</td><td>${r.work}</td><td>${r.gpa.toFixed(2)}</td></tr>`).join('')}</tbody></table>`;
+  $('dlcsv').href = URL.createObjectURL(new Blob([CSV + '\n'], { type: 'text/csv' }));
+})();
+
+/* =====================================================================
+   RENDER LOOP (resize-aware)
+   ===================================================================== */
+const pending = new Set(); let raf = 0;
+function render(id) { pending.add(id); if (!raf) raf = requestAnimationFrame(flush); }
+function flush() { raf = 0; for (const id of pending) { const el = $(id); if (el && el.clientWidth) R[id](el); } pending.clear(); }
+const lastSize = new Map();
+const ro = new ResizeObserver(entries => { for (const e of entries) { const id = e.target.id, k = `${Math.round(e.contentRect.width)}x${Math.round(e.contentRect.height)}`;
+  if (lastSize.get(id) !== k) { lastSize.set(id, k); render(id); } } });
+for (const id of Object.keys(R)) { const el = $(id); ro.observe(el); if (/^ch(Overall|Whom|Ex)$/.test(id)) bindPoints(el); }
+document.fonts?.ready?.then(() => Object.keys(R).forEach(render));
+
+/* =====================================================================
+   PRESENT MODE
+   ===================================================================== */
+const slides = [...document.querySelectorAll('.slide')];
+let cur = 0;
+function nearestSlide() { let best = 0, bd = Infinity; slides.forEach((s, i) => { const d = Math.abs(s.getBoundingClientRect().top - 60); if (d < bd) { bd = d; best = i; } }); return best; }
+function go(i) {
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, j) => s.classList.toggle('active', j === cur));
+  slides[cur].scrollTop = 0;
+  $('pcount').textContent = `${cur + 1} / ${slides.length}`;
+  $('pbar').style.width = `${(cur + 1) / slides.length * 100}%`;
+  hideTip();
+  history.replaceState(null, '', `#present-${cur + 1}`);
+}
+function enterPresent(i) { document.body.classList.add('present'); go(i ?? nearestSlide()); }
+function exitPresent() {
+  document.body.classList.remove('present'); slides.forEach(s => s.classList.remove('active'));
+  if (document.fullscreenElement) document.exitFullscreen?.();
+  history.replaceState(null, '', '#' + slides[cur].id);
+  slides[cur].scrollIntoView({ behavior: 'instant', block: 'start' });
+}
+function toggleFull() { if (document.fullscreenElement) document.exitFullscreen?.(); else document.documentElement.requestFullscreen?.().catch(() => {}); }
+$('presentBtn').addEventListener('click', () => enterPresent());
+$('pPrev').addEventListener('click', e => { e.stopPropagation(); go(cur - 1); });
+$('pNext').addEventListener('click', e => { e.stopPropagation(); go(cur + 1); });
+$('pExit').addEventListener('click', e => { e.stopPropagation(); exitPresent(); });
+$('pFull').addEventListener('click', e => { e.stopPropagation(); toggleFull(); });
+document.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const t = e.target, tag = t.tagName, field = tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA';
+  const presenting = document.body.classList.contains('present');
+  if (!presenting) { if ((e.key === 'p' || e.key === 'P') && !field) { e.preventDefault(); enterPresent(); } return; }
+  if (e.key === 'Escape') { exitPresent(); return; }
+  if (field && tag !== 'INPUT' || (field && t.type === 'range' && e.key.startsWith('Arrow')) || (tag === 'SELECT')) return;
+  if ((e.key === ' ' || e.key === 'Enter') && (tag === 'BUTTON' || field)) return;
+  const next = ['ArrowRight', 'ArrowDown', 'PageDown', ' '], prev = ['ArrowLeft', 'ArrowUp', 'PageUp'];
+  if (next.includes(e.key)) { e.preventDefault(); go(cur + 1); }
+  else if (prev.includes(e.key)) { e.preventDefault(); go(cur - 1); }
+  else if (e.key === 'Home') { e.preventDefault(); go(0); }
+  else if (e.key === 'End') { e.preventDefault(); go(slides.length - 1); }
+  else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFull(); }
+});
+let tx = null, ty = null;
+document.addEventListener('touchstart', e => { if (!document.body.classList.contains('present') || e.target.closest('input,select,.chart')) { tx = null; return; } tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+document.addEventListener('touchend', e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1)); tx = null; }, { passive: true });
+const m0 = location.hash.match(/^#present-(\d+)$/); if (m0) enterPresent(+m0[1] - 1);
+</script>
+</body>
+</html>

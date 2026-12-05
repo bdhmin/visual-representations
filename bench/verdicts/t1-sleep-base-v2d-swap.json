@@ -1,0 +1,45 @@
+{
+ "task": "t1-sleep",
+ "mapping": {
+  "A": "v2d",
+  "B": "base"
+ },
+ "swap": true,
+ "effort": "high",
+ "cost_usd": 0.5934724000000001,
+ "verdict": {
+  "ideal": "A presentable, honest view showing that sleep tracks GPA overall (r\u2248.49) but mostly for heavy workers (interaction), with the key scatter visible immediately, slides that fit a projector, an explorer to slice by work/year/major/bedtime/caffeine, and caveats on correlation, small n and influential students.",
+  "A": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 8,
+   "craft": 9,
+   "phone": 8,
+   "overall": 9,
+   "best": "Slide 1 is the answer itself: scatter with three directly labelled work-group fit lines and slopes. The six slides fit a projector and are clean, with good robustness and limits slides.",
+   "worst": "The explorer is simpler: there is no y-axis choice and no live filter by year or major. The reply mentions an analysis script that isn't in the folder."
+  },
+  "B": {
+   "fit": 8,
+   "answer": 7,
+   "truth": 8,
+   "interaction": 8,
+   "craft": 7,
+   "phone": 7,
+   "overall": 7,
+   "best": "Rich explorer (two axes, filters, live r, slope and plain-English sentence) and a good slider showing continuous moderation by work hours.",
+   "worst": "The key split scatter only appears on slide 4. The explorer slide overflows 720p with the nav pill overlapping it, and some text is tiny. The 16+ cutoff sits right where the data jumps, so it looks slightly post hoc."
+  },
+  "truth_checks": [
+   "Overall r=0.487 and slope +0.124/hr: both answers show .49 / +0.12, correct",
+   "A: 15+ h group n=23, slope 0.343, r=0.869; rest slope 0.041; 1\u201314 h 0.013, no work 0.046: all match",
+   "B: 16+ h n=22, slope 0.369, r=0.856; \u226415 h n=58, slope 0.049, r=0.27: all match",
+   "Short-sleep GPA: heavy workers 2.81 (n=13) vs 3.23 (A, 7+ h at 15+) and 3.19 (B, 7+ h at 16+); non-heavy short sleepers 3.15: all match"
+  ],
+  "winner": "A",
+  "strength": 1,
+  "reason": "Both are accurate and work well. A's deck puts the answer, a labelled split scatter, on the first slide, and every slide fits a projector and reads well on a phone. B has the stronger explorer and a nice continuous-moderation slider, but it buries the key chart on slide 4, its explorer slide overflows 720p with overlapping controls, its text is sometimes tiny, and its 16+ cutoff looks slightly post hoc."
+ },
+ "winner_condition": "v2d"
+}

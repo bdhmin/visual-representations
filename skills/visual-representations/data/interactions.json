@@ -1,0 +1,1215 @@
+{
+ "version": "1.0.0",
+ "about": "Single source of truth for viz-interaction. Facets (intents, targets, values, frequency, risk), methods (ways to perform a function), patterns (reusable interaction designs), clutter tactics and the rules that assign methods to functions. scripts/plan_ui.py applies the rules to a list of functions, and scripts/build_references.py generates references/interaction/{vocabulary,methods,patterns,clutter}.md from it; `prose` holds the hand-written paragraphs of those pages. Edit the data, then run scripts/build_references.py.",
+ "intents": [
+  {
+   "key": "inspect",
+   "name": "Inspect",
+   "question": "What exactly is this?",
+   "examples": "Read a value, a date, a full label"
+  },
+  {
+   "key": "select",
+   "name": "Select",
+   "question": "Mark this as the thing I am working on",
+   "examples": "Pick a mark"
+  },
+  {
+   "key": "navigate",
+   "name": "Navigate",
+   "question": "Show me a different part",
+   "examples": "Zoom, pan, scroll a timeline"
+  },
+  {
+   "key": "filter",
+   "name": "Filter",
+   "question": "Show only what matters",
+   "examples": "Hide series, limit dates, search"
+  },
+  {
+   "key": "reconfigure",
+   "name": "Reconfigure",
+   "question": "Arrange it differently",
+   "examples": "Sort, change layout, swap axes"
+  },
+  {
+   "key": "encode",
+   "name": "Encode",
+   "question": "Show it another way",
+   "examples": "Switch absolute and percent, change color-by"
+  },
+  {
+   "key": "elaborate",
+   "name": "Elaborate or abstract",
+   "question": "Show more or less detail",
+   "examples": "Expand a group, change detail level"
+  },
+  {
+   "key": "connect",
+   "name": "Connect",
+   "question": "What is related to this?",
+   "examples": "Highlight a node's links, a series across views"
+  },
+  {
+   "key": "create",
+   "name": "Create",
+   "question": "Add a new element",
+   "examples": "Add an element"
+  },
+  {
+   "key": "delete",
+   "name": "Delete",
+   "question": "Remove an element",
+   "examples": "Remove an element"
+  },
+  {
+   "key": "modify",
+   "name": "Modify",
+   "question": "Change a value or attribute",
+   "examples": "Edit a number, switch a mode, rename"
+  },
+  {
+   "key": "reorder",
+   "name": "Reorder",
+   "question": "Change the sequence",
+   "examples": "Move an element earlier or later"
+  },
+  {
+   "key": "annotate",
+   "name": "Annotate",
+   "question": "Add my words to it",
+   "examples": "Notes, callouts, comments"
+  },
+  {
+   "key": "history",
+   "name": "Undo or redo",
+   "question": "Take that back",
+   "examples": "Undo a delete, redo a change"
+  },
+  {
+   "key": "learn",
+   "name": "Learn",
+   "question": "How do I use this?",
+   "examples": "Shortcuts, hints, empty-state guidance"
+  }
+ ],
+ "targets": [
+  {
+   "key": "mark",
+   "name": "A mark",
+   "examples": "A bar, point, node or cell"
+  },
+  {
+   "key": "relation",
+   "name": "A relation",
+   "examples": "A link or edge"
+  },
+  {
+   "key": "group",
+   "name": "A group or series",
+   "examples": "A line, a category, a cluster"
+  },
+  {
+   "key": "scale",
+   "name": "An axis or scale",
+   "examples": "A time range, a value axis"
+  },
+  {
+   "key": "view",
+   "name": "The whole view",
+   "examples": "Detail level, layout, theme"
+  },
+  {
+   "key": "parameter",
+   "name": "A parameter",
+   "examples": "A single number or date that drives the view"
+  }
+ ],
+ "values": [
+  {
+   "key": "none",
+   "name": "No value",
+   "examples": "Select, delete, undo"
+  },
+  {
+   "key": "toggle",
+   "name": "Two states",
+   "examples": "On or off"
+  },
+  {
+   "key": "few",
+   "name": "A few choices (3 to 5)",
+   "examples": "Detail level, chart mode"
+  },
+  {
+   "key": "many",
+   "name": "Many choices",
+   "examples": "One item from a long list"
+  },
+  {
+   "key": "count",
+   "name": "A small count",
+   "examples": "A small whole number"
+  },
+  {
+   "key": "continuous",
+   "name": "A continuous number",
+   "examples": "A threshold, a weight, a percentage"
+  },
+  {
+   "key": "date",
+   "name": "A date or time",
+   "examples": "A date"
+  },
+  {
+   "key": "text",
+   "name": "Free text",
+   "examples": "A note, a title, a label"
+  },
+  {
+   "key": "position",
+   "name": "A position or order",
+   "examples": "Where in the sequence, where on the canvas"
+  }
+ ],
+ "frequency": [
+  "high",
+  "medium",
+  "low"
+ ],
+ "risk": [
+  "safe",
+  "reversible",
+  "destructive"
+ ],
+ "methods": [
+  {
+   "key": "hover",
+   "name": "Hover reveal",
+   "role": "direct",
+   "discover": 2,
+   "speed": 3,
+   "a11y": 1,
+   "devices": [
+    "mouse"
+   ],
+   "clutter": 0,
+   "how": "Pointer over a mark shows its tooltip or detail.",
+   "caveat": "Not available on touch or keyboard: always pair with focus or tap."
+  },
+  {
+   "key": "click-select",
+   "name": "Click to select",
+   "role": "direct",
+   "discover": 3,
+   "speed": 3,
+   "a11y": 2,
+   "devices": [
+    "mouse",
+    "touch"
+   ],
+   "clutter": 0,
+   "how": "Click or tap a mark to select it; selection shows its actions.",
+   "caveat": "Give the selected state a visible ring or outline."
+  },
+  {
+   "key": "on-mark-control",
+   "name": "On-mark control",
+   "role": "direct",
+   "discover": 3,
+   "speed": 3,
+   "a11y": 2,
+   "devices": [
+    "mouse",
+    "touch"
+   ],
+   "clutter": 1,
+   "how": "The mark itself is the control: click a link to switch it, a repeated mark to add one, a header to sort.",
+   "caveat": "Show a hover or focus state so the mark reads as clickable."
+  },
+  {
+   "key": "ghost-target",
+   "name": "Ghost target",
+   "role": "direct",
+   "discover": 3,
+   "speed": 3,
+   "a11y": 2,
+   "devices": [
+    "mouse",
+    "touch"
+   ],
+   "clutter": 1,
+   "how": "Faint placeholders show where something could be added (a faint dot, a + between items, an empty slot).",
+   "caveat": "Keep ghosts quieter than real marks; reveal more on hover."
+  },
+  {
+   "key": "inline-edit",
+   "name": "Inline edit",
+   "role": "direct",
+   "discover": 2,
+   "speed": 3,
+   "a11y": 2,
+   "devices": [
+    "mouse",
+    "touch",
+    "keyboard"
+   ],
+   "clutter": 0,
+   "how": "Double-click or press Enter on a label to edit it in place.",
+   "caveat": "Commit on Enter or blur, cancel on Escape."
+  },
+  {
+   "key": "drag-mark",
+   "name": "Drag the mark",
+   "role": "fast",
+   "discover": 2,
+   "speed": 3,
+   "a11y": 1,
+   "devices": [
+    "mouse",
+    "touch"
+   ],
+   "clutter": 0,
+   "how": "Drag a mark to move or reorder it; show where it will land.",
+   "caveat": "Always pair with a keyboard way to do the same."
+  },
+  {
+   "key": "drag-handle",
+   "name": "Drag a handle",
+   "role": "fast",
+   "discover": 2,
+   "speed": 3,
+   "a11y": 1,
+   "devices": [
+    "mouse",
+    "touch"
+   ],
+   "clutter": 1,
+   "how": "A small handle on the selected mark drags a value: a bar end, an interval edge, a radius.",
+   "caveat": "Show the value while dragging; snap to sensible steps."
+  },
+  {
+   "key": "scrub",
+   "name": "Scrub a number",
+   "role": "fast",
+   "discover": 1,
+   "speed": 3,
+   "a11y": 2,
+   "devices": [
+    "mouse",
+    "keyboard"
+   ],
+   "clutter": 0,
+   "how": "Drag left or right on a number (or press arrow keys while focused) to change it.",
+   "caveat": "Pair with direct typing for exact values."
+  },
+  {
+   "key": "brush",
+   "name": "Brush or lasso",
+   "role": "fast",
+   "discover": 1,
+   "speed": 3,
+   "a11y": 1,
+   "devices": [
+    "mouse",
+    "touch"
+   ],
+   "clutter": 0,
+   "how": "Drag across empty space to select a range or region.",
+   "caveat": "Reserve drag-on-empty-space for this or for panning, not both."
+  },
+  {
+   "key": "zoom-pan",
+   "name": "Zoom and pan",
+   "role": "fast",
+   "discover": 2,
+   "speed": 3,
+   "a11y": 1,
+   "devices": [
+    "mouse",
+    "touch"
+   ],
+   "clutter": 0,
+   "how": "Scroll or pinch to zoom, drag to pan, double-click to zoom in.",
+   "caveat": "Offer a reset; do not hijack page scroll without a modifier."
+  },
+  {
+   "key": "popover",
+   "name": "Selection popover",
+   "role": "direct",
+   "discover": 3,
+   "speed": 2,
+   "a11y": 3,
+   "devices": [
+    "mouse",
+    "touch",
+    "keyboard"
+   ],
+   "clutter": 1,
+   "how": "A small panel next to the selected mark holds its actions and fields; it closes on Escape or outside click.",
+   "caveat": "Place it beside the mark, never over it; one popover at a time."
+  },
+  {
+   "key": "context-menu",
+   "name": "Context menu",
+   "role": "fast",
+   "discover": 1,
+   "speed": 2,
+   "a11y": 2,
+   "devices": [
+    "mouse"
+   ],
+   "clutter": 0,
+   "how": "Right-click or long-press a mark for its full action list.",
+   "caveat": "Never the only way to reach an action."
+  },
+  {
+   "key": "shortcut",
+   "name": "Keyboard shortcut",
+   "role": "fast",
+   "discover": 1,
+   "speed": 3,
+   "a11y": 3,
+   "devices": [
+    "keyboard"
+   ],
+   "clutter": 0,
+   "how": "A single key or chord acts on the selection: for example Delete or +.",
+   "caveat": "List shortcuts in the help sheet and in control tooltips."
+  },
+  {
+   "key": "roving-focus",
+   "name": "Keyboard focus on marks",
+   "role": "fallback",
+   "discover": 2,
+   "speed": 2,
+   "a11y": 3,
+   "devices": [
+    "keyboard"
+   ],
+   "clutter": 0,
+   "how": "Tab into the graphic, arrow keys move between marks in reading order, Enter selects.",
+   "caveat": "Visible focus ring; announce the mark's label and value."
+  },
+  {
+   "key": "command-bar",
+   "name": "Command bar",
+   "role": "fast",
+   "discover": 2,
+   "speed": 3,
+   "a11y": 3,
+   "devices": [
+    "keyboard"
+   ],
+   "clutter": 1,
+   "how": "Press / to type an action or a name, in plain words. Autocomplete shows matches.",
+   "caveat": "Show what it understood before applying; accept plain names."
+  },
+  {
+   "key": "control-zone",
+   "name": "Persistent control",
+   "role": "fallback",
+   "discover": 3,
+   "speed": 2,
+   "a11y": 3,
+   "devices": [
+    "mouse",
+    "touch",
+    "keyboard"
+   ],
+   "clutter": 2,
+   "how": "A control in one fixed place in the frame (a cartouche or a slim toolbar): detail level, date range, global toggles.",
+   "caveat": "Only for view-wide settings; per-mark actions belong on the mark."
+  },
+  {
+   "key": "list-mirror",
+   "name": "List mirror",
+   "role": "fallback",
+   "discover": 2,
+   "speed": 1,
+   "a11y": 3,
+   "devices": [
+    "keyboard",
+    "mouse",
+    "touch"
+   ],
+   "clutter": 2,
+   "how": "An accessible list or table of the same elements with the same actions, collapsed by default.",
+   "caveat": "Keep it collapsed so it does not become a second panel."
+  },
+  {
+   "key": "natural-language",
+   "name": "Ask in words",
+   "role": "fast",
+   "discover": 2,
+   "speed": 2,
+   "a11y": 3,
+   "devices": [
+    "keyboard"
+   ],
+   "clutter": 1,
+   "how": "A text box where a model turns a request into actions: a plain-language change.",
+   "caveat": "Preview the change and let the user confirm or undo."
+  }
+ ],
+ "patterns": [
+  {
+   "key": "selection-popover",
+   "name": "Selection-scoped actions",
+   "intents": [
+    "modify",
+    "delete",
+    "reorder",
+    "annotate"
+   ],
+   "targets": [
+    "mark",
+    "relation"
+   ],
+   "methods": [
+    "click-select",
+    "popover",
+    "shortcut"
+   ],
+   "what": "Nothing editable is visible until a mark is selected; then its actions appear beside it.",
+   "when": "Several actions apply to one mark.",
+   "avoid": "When there is only one action: make the mark itself the control.",
+   "build": "Keep one `selected` id in state; render the popover anchored to the mark's screen position; close on Escape and outside click."
+  },
+  {
+   "key": "ghost-insert",
+   "name": "Ghost insertion points",
+   "intents": [
+    "create"
+   ],
+   "targets": [
+    "mark",
+    "relation"
+   ],
+   "methods": [
+    "ghost-target",
+    "click-select"
+   ],
+   "what": "Faint + targets show every valid place a new element can go: gray candidate marks, + between items, an empty slot at the end.",
+   "when": "The set of valid places is small enough to show.",
+   "avoid": "Hundreds of candidates: use type-to-add instead.",
+   "build": "Draw candidates as low-opacity marks with a larger transparent hit area; reveal their label on hover or focus."
+  },
+  {
+   "key": "type-to-add",
+   "name": "Type to add",
+   "intents": [
+    "create",
+    "select",
+    "filter"
+   ],
+   "targets": [
+    "mark"
+   ],
+   "methods": [
+    "command-bar"
+   ],
+   "what": "Press / and type a name; matching items appear; Enter adds or jumps to it.",
+   "when": "Many possible items, or the user knows the name.",
+   "avoid": "When the user must see positions to choose.",
+   "build": "A single input with fuzzy match over a known list; show the top 5 matches; parse a few verbs (add, remove, set)."
+  },
+  {
+   "key": "insert-after",
+   "name": "Insert after this",
+   "intents": [
+    "create",
+    "reorder"
+   ],
+   "targets": [
+    "mark"
+   ],
+   "methods": [
+    "popover"
+   ],
+   "what": "The selected element's actions include 'add after', so new items land in the right place, not at the end.",
+   "when": "Order matters.",
+   "avoid": "Unordered sets.",
+   "build": "Remember the insertion index; the next create uses it."
+  },
+  {
+   "key": "undo-toast",
+   "name": "Undo instead of confirm",
+   "intents": [
+    "delete",
+    "history"
+   ],
+   "targets": [
+    "mark",
+    "relation",
+    "group",
+    "view"
+   ],
+   "methods": [
+    "shortcut",
+    "popover"
+   ],
+   "what": "Delete acts at once and shows 'Removed X · Undo' for a few seconds; Ctrl+Z also undoes.",
+   "when": "Any removal or bulk change.",
+   "avoid": "Irreversible external actions (sending, paying): those need a real confirmation step.",
+   "build": "Keep a history stack of state snapshots; the toast's Undo pops it."
+  },
+  {
+   "key": "drag-off-delete",
+   "name": "Drag off to remove",
+   "intents": [
+    "delete"
+   ],
+   "targets": [
+    "mark"
+   ],
+   "methods": [
+    "drag-mark"
+   ],
+   "what": "Dragging a mark outside the frame or onto a bin removes it, with undo.",
+   "when": "Elements are already draggable.",
+   "avoid": "As the only way to delete.",
+   "build": "Track drag end position; animate the mark out; push history."
+  },
+  {
+   "key": "drag-reorder",
+   "name": "Drag along the spine",
+   "intents": [
+    "reorder"
+   ],
+   "targets": [
+    "mark"
+   ],
+   "methods": [
+    "drag-mark",
+    "shortcut",
+    "popover"
+   ],
+   "what": "Drag an element along the sequence; a marker shows where it will land. [ and ] move the selection earlier or later.",
+   "when": "Ordered sequences.",
+   "avoid": "When position is measured data (do not let users drag data values by accident).",
+   "build": "Compute the nearest slot during drag; commit on drop; keyboard moves swap neighbors."
+  },
+  {
+   "key": "count-beads",
+   "name": "Count by marks",
+   "intents": [
+    "modify"
+   ],
+   "targets": [
+    "mark"
+   ],
+   "methods": [
+    "on-mark-control",
+    "shortcut",
+    "popover"
+   ],
+   "what": "A count shown as repeated marks is changed by clicking a ghost bead to add one and the last bead to remove one; + and - do the same.",
+   "when": "Small integer counts that the graphic already shows as marks.",
+   "avoid": "Counts above about 15.",
+   "build": "Render n beads plus one ghost; clicks change n; clamp to a min and max."
+  },
+  {
+   "key": "toggle-on-connection",
+   "name": "Toggle on the connection",
+   "intents": [
+    "modify",
+    "encode"
+   ],
+   "targets": [
+    "relation"
+   ],
+   "methods": [
+    "on-mark-control",
+    "shortcut"
+   ],
+   "what": "A two-state attribute of a link (mode, status, direction) switches when the link or its label is clicked.",
+   "when": "Binary attributes of relations.",
+   "avoid": "More than two states: use a popover.",
+   "build": "Make the link label a button; restyle the link (dash, color) immediately."
+  },
+  {
+   "key": "inline-label-edit",
+   "name": "Edit the label in place",
+   "intents": [
+    "modify",
+    "annotate"
+   ],
+   "targets": [
+    "mark",
+    "group",
+    "view"
+   ],
+   "methods": [
+    "inline-edit",
+    "popover"
+   ],
+   "what": "Titles, names and notes are edited where they are shown.",
+   "when": "Text that is already on the graphic.",
+   "avoid": "Long text: open a field in the popover.",
+   "build": "Swap the text for an input of the same size; keep position stable; commit on Enter or blur."
+  },
+  {
+   "key": "scrub-value",
+   "name": "Scrubbable values",
+   "intents": [
+    "modify"
+   ],
+   "targets": [
+    "parameter",
+    "mark"
+   ],
+   "methods": [
+    "scrub",
+    "drag-handle",
+    "inline-edit"
+   ],
+   "what": "Numbers shown on the graphic can be dragged to change them, and clicked to type an exact value.",
+   "when": "Continuous parameters and what-if exploration.",
+   "avoid": "Values that are measured data, not choices.",
+   "build": "Pointer capture on the number; map horizontal movement to steps; arrow keys for fine steps."
+  },
+  {
+   "key": "semantic-zoom",
+   "name": "Detail levels",
+   "intents": [
+    "elaborate",
+    "navigate"
+   ],
+   "targets": [
+    "view"
+   ],
+   "methods": [
+    "control-zone",
+    "shortcut",
+    "zoom-pan"
+   ],
+   "what": "One control (or zoom level) moves the whole graphic between Overview, Standard and Full detail, adding labels and notes as space allows.",
+   "when": "The graphic has more text than fits at once.",
+   "avoid": "When every label is essential.",
+   "build": "Give every text element a priority; each level shows priorities up to its cutoff; 1, 2, 3 as shortcuts."
+  },
+  {
+   "key": "label-culling",
+   "name": "Label priority culling",
+   "intents": [
+    "elaborate"
+   ],
+   "targets": [
+    "mark"
+   ],
+   "methods": [],
+   "what": "When labels collide, keep higher-priority labels, shorten or hide lower ones, and reveal hidden ones on hover or select.",
+   "when": "Dense marks.",
+   "avoid": "Hiding labels the reader needs to identify the spine.",
+   "build": "Place labels in priority order with collision boxes; try alternate positions, then a shorter form, then hide."
+  },
+  {
+   "key": "focus-highlight",
+   "name": "Highlight what connects",
+   "intents": [
+    "connect",
+    "inspect"
+   ],
+   "targets": [
+    "mark",
+    "group"
+   ],
+   "methods": [
+    "hover",
+    "click-select",
+    "roving-focus"
+   ],
+   "what": "Hovering or selecting an element dims everything unrelated and emphasizes its links, series or group.",
+   "when": "Networks, multi-series charts, routes.",
+   "avoid": "Flicker: debounce hover.",
+   "build": "Compute the related set; set opacity on others; restore on leave."
+  },
+  {
+   "key": "legend-filter",
+   "name": "Labels as filters",
+   "intents": [
+    "filter",
+    "connect"
+   ],
+   "targets": [
+    "group"
+   ],
+   "methods": [
+    "on-mark-control",
+    "shortcut"
+   ],
+   "what": "Direct labels or legend items toggle their series; Alt-click isolates one.",
+   "when": "Several series or categories.",
+   "avoid": "When hiding a series would change the frame's meaning (part-to-whole).",
+   "build": "Visibility set in state; keep color assignments fixed when series hide."
+  },
+  {
+   "key": "brush-range",
+   "name": "Brush to filter a range",
+   "intents": [
+    "filter",
+    "navigate"
+   ],
+   "targets": [
+    "scale"
+   ],
+   "methods": [
+    "brush",
+    "drag-handle",
+    "control-zone"
+   ],
+   "what": "Drag across an axis to limit the range; handles adjust it; a clear button resets.",
+   "when": "Long time ranges, dense scatterplots.",
+   "avoid": "Small data that fits at once.",
+   "build": "d3-brush or pointer events on the axis; keep the selection as [start, end] in state."
+  },
+  {
+   "key": "zoom-to-fit",
+   "name": "Zoom to fit and reset",
+   "intents": [
+    "navigate"
+   ],
+   "targets": [
+    "view"
+   ],
+   "methods": [
+    "zoom-pan",
+    "shortcut",
+    "control-zone"
+   ],
+   "what": "Zoom and pan freely; one key or button fits everything back in view.",
+   "when": "Maps, large networks, long timelines.",
+   "avoid": "Small graphics that fit at once.",
+   "build": "Store a transform; compute the fit transform from the data bounds; 0 or F to reset."
+  },
+  {
+   "key": "keyboard-map",
+   "name": "Keyboard path through the graphic",
+   "intents": [
+    "select",
+    "inspect",
+    "navigate"
+   ],
+   "targets": [
+    "mark"
+   ],
+   "methods": [
+    "roving-focus",
+    "shortcut"
+   ],
+   "what": "Every mark is reachable by keyboard in reading order, and every action has a key.",
+   "when": "Always.",
+   "avoid": "Trapping focus inside the graphic: Tab leaves it.",
+   "build": "One tabindex=0 entry; arrow keys move a focused index; aria-label with name and value."
+  },
+  {
+   "key": "list-mirror",
+   "name": "Collapsed list mirror",
+   "intents": [
+    "select",
+    "modify",
+    "delete",
+    "reorder"
+   ],
+   "targets": [
+    "mark"
+   ],
+   "methods": [
+    "list-mirror"
+   ],
+   "what": "A collapsed 'All items' disclosure lists every element with the same actions, for screen readers and precise edits.",
+   "when": "Editable graphics.",
+   "avoid": "Leaving it expanded as a second panel.",
+   "build": "A details/summary element rendered from the same state; actions call the same functions."
+  },
+  {
+   "key": "command-palette",
+   "name": "Command palette",
+   "intents": [
+    "create",
+    "delete",
+    "modify",
+    "filter",
+    "learn"
+   ],
+   "targets": [
+    "mark",
+    "view",
+    "parameter"
+   ],
+   "methods": [
+    "command-bar"
+   ],
+   "what": "One input accepts actions in words and lists the available commands as you type.",
+   "when": "More than about 6 actions, or keyboard-heavy users.",
+   "avoid": "As the only way to do something.",
+   "build": "A small grammar: verb + target + value; show the parsed action before Enter."
+  },
+  {
+   "key": "help-sheet",
+   "name": "Shortcut sheet",
+   "intents": [
+    "learn"
+   ],
+   "targets": [
+    "view"
+   ],
+   "methods": [
+    "shortcut",
+    "control-zone"
+   ],
+   "what": "? opens a short list of what can be clicked, dragged and typed.",
+   "when": "Any graphic with more than three actions.",
+   "avoid": "A permanent instructions block.",
+   "build": "A dialog generated from the same action table the code uses."
+  },
+  {
+   "key": "first-run-hint",
+   "name": "Hints that leave",
+   "intents": [
+    "learn"
+   ],
+   "targets": [
+    "view"
+   ],
+   "methods": [
+    "ghost-target"
+   ],
+   "what": "One short hint points at the main affordance and disappears after the first successful use.",
+   "when": "Non-obvious direct manipulation.",
+   "avoid": "Several hints at once.",
+   "build": "Track which actions were used in memory; hide the hint after the first."
+  },
+  {
+   "key": "empty-state",
+   "name": "Empty state that invites",
+   "intents": [
+    "create",
+    "learn"
+   ],
+   "targets": [
+    "view"
+   ],
+   "methods": [
+    "ghost-target",
+    "command-bar"
+   ],
+   "what": "An empty graphic shows where to click or what to type to add the first element.",
+   "when": "Editors that can be emptied.",
+   "avoid": "A blank frame.",
+   "build": "Render ghosts and one sentence when the element list is empty."
+  },
+  {
+   "key": "animated-change",
+   "name": "Animate add and remove",
+   "intents": [
+    "create",
+    "delete",
+    "reorder",
+    "reconfigure"
+   ],
+   "targets": [
+    "mark",
+    "group"
+   ],
+   "methods": [],
+   "what": "New elements grow in, removed ones shrink out, moved ones travel, so the reader sees what changed.",
+   "when": "Any edit or re-layout.",
+   "avoid": "Long animations; honor reduced motion.",
+   "build": "Key marks by id; transition 150 to 250 ms; skip when prefers-reduced-motion."
+  },
+  {
+   "key": "preview-commit",
+   "name": "Preview before commit",
+   "intents": [
+    "modify",
+    "reconfigure",
+    "encode"
+   ],
+   "targets": [
+    "view",
+    "parameter"
+   ],
+   "methods": [
+    "hover",
+    "scrub"
+   ],
+   "what": "Hovering an option or dragging a value previews the result; release or Enter commits; Escape reverts.",
+   "when": "Changes with large visual effects.",
+   "avoid": "Slow renders.",
+   "build": "Render from a draft state; copy to the real state on commit."
+  },
+  {
+   "key": "sort-by-axis",
+   "name": "Sort from the axis",
+   "intents": [
+    "reconfigure"
+   ],
+   "targets": [
+    "scale",
+    "group"
+   ],
+   "methods": [
+    "on-mark-control",
+    "shortcut"
+   ],
+   "what": "Clicking an axis title or column header cycles the sort.",
+   "when": "Bar charts, tables, heatmaps.",
+   "avoid": "Time axes (never sort time by value).",
+   "build": "Sort key in state; animate bars to new positions."
+  }
+ ],
+ "clutter": {
+  "rule": "Every word and control must earn its place in the frame. Give each text and control a priority, show only what the current detail level and selection need, and reveal the rest on demand inside the same frame.",
+  "tiers": [
+   {
+    "key": "P0",
+    "name": "Always",
+    "what": "Identity of spine elements: names of the elements the reader follows.",
+    "shown": "Every detail level."
+   },
+   {
+    "key": "P1",
+    "name": "Standard",
+    "what": "The values that answer the main question: dates, totals, key numbers.",
+    "shown": "Standard and Full."
+   },
+   {
+    "key": "P2",
+    "name": "Full",
+    "what": "Secondary detail: notes, secondary values, descriptions.",
+    "shown": "Full, or when zoomed in."
+   },
+   {
+    "key": "P3",
+    "name": "On demand",
+    "what": "Exact values, long text, metadata.",
+    "shown": "Hover, focus or selection only."
+   },
+   {
+    "key": "C0",
+    "name": "Selection controls",
+    "what": "Actions for one element.",
+    "shown": "Only while it is selected."
+   },
+   {
+    "key": "C1",
+    "name": "View controls",
+    "what": "Detail level, range, view-wide toggles.",
+    "shown": "One fixed control zone, compact."
+   }
+  ],
+  "budget": "At default detail, aim for no more than one persistent label per 80 x 40 px of frame, no more lines than marks, no line through a mark, and no more than one persistent control zone. Hints count as text.",
+  "tactics": [
+   {
+    "key": "direct-labels",
+    "name": "Label the marks, drop the legend",
+    "how": "Put names next to their marks; keep a legend only as a compact key for encodings that cannot be labeled."
+   },
+   {
+    "key": "progressive",
+    "name": "Progressive disclosure",
+    "how": "Show P0 and P1 by default; P2 at higher detail; P3 on hover or select."
+   },
+   {
+    "key": "collision",
+    "name": "Resolve collisions in order",
+    "how": "Try another position, then a shorter form (abbreviation, first line), then a leader line, then hide the lower priority label."
+   },
+   {
+    "key": "truncate",
+    "name": "Truncate with recovery",
+    "how": "Cut long text at a word boundary with an ellipsis; the full text is one hover or tap away."
+   },
+   {
+    "key": "aggregate",
+    "name": "Aggregate labels",
+    "how": "Replace many small labels with one group label (a cluster name, a range) at overview levels."
+   },
+   {
+    "key": "selection-scoped",
+    "name": "Controls follow selection",
+    "how": "No per-element buttons in the resting view; actions appear when an element is selected."
+   },
+   {
+    "key": "one-zone",
+    "name": "One control zone",
+    "how": "View-wide controls live together in one compact place, usually a corner of the frame."
+   },
+   {
+    "key": "transient-hints",
+    "name": "Hints leave",
+    "how": "Show one hint at a time and remove it after the action is used once."
+   },
+   {
+    "key": "quiet-ghosts",
+    "name": "Quiet affordances",
+    "how": "Ghost targets are faint until hovered or focused; they never compete with data."
+   },
+   {
+    "key": "numbers-short",
+    "name": "Short numbers",
+    "how": "Round to what matters (~5h, 2.4k); exact values go to hover."
+   },
+   {
+    "key": "no-repeat",
+    "name": "Say it once",
+    "how": "Do not repeat a value in a label, a tooltip and a panel; pick the one place it lives at each level."
+   },
+   {
+    "key": "consistent-place",
+    "name": "Same thing, same place",
+    "how": "Each kind of label sits in the same position relative to its mark everywhere."
+   },
+   {
+    "key": "connections-on-demand",
+    "name": "Connections on demand",
+    "how": "When marks are already ordered by what links them, the position says enough. Draw no links at rest, or only a few that matter now, and reveal one element's links when it is selected."
+   },
+   {
+    "key": "reduce-links",
+    "name": "Reduce before drawing",
+    "how": "Remove links implied by others, merge parallel links into one bundle, and show a count instead of many lines. If about 1.5 links per mark would remain, use a matrix, an indented outline or a table."
+   },
+   {
+    "key": "route-around",
+    "name": "Route around marks",
+    "how": "A line never passes through or behind a mark it does not connect. Run lines in the gaps between rows and columns, turn with rounded corners, and order rows so linked marks sit close together."
+   },
+   {
+    "key": "line-budget",
+    "name": "Line budget",
+    "how": "Never show more lines than marks. Keep crossings under one for every two lines. If a state goes over, change what that state shows; do not make the lines thinner and hope."
+   },
+   {
+    "key": "fullest-state",
+    "name": "Design the fullest state",
+    "how": "Clutter appears as content accumulates. Design and check the state with everything completed, selected, expanded or added, not only the opening view."
+   },
+   {
+    "key": "progress-quiet",
+    "name": "Progress gets quieter",
+    "how": "Finished work should recede, because the reader's attention belongs on what remains. Completed items lighten; they do not gain ink, color or lines."
+   },
+   {
+    "key": "visual-calm",
+    "name": "Visual calm",
+    "how": "Use one strong accent, generous even spacing, one alignment grid and a small type scale. Whitespace separates better than boxes and lines, and every element that repeats must earn its ink."
+   }
+  ]
+ },
+ "rules": [
+  {
+   "id": "R1",
+   "if": "every function",
+   "then": "Give it three ways: a direct way on the graphic, a fast way (keyboard, drag or command), and an accessible fallback (keyboard focus, popover field or list mirror)."
+  },
+  {
+   "id": "R2",
+   "if": "target is a mark or relation",
+   "then": "Direct way is on the mark: on-mark control when it is the only action, selection popover when there are several."
+  },
+  {
+   "id": "R3",
+   "if": "target is the view or a parameter",
+   "then": "Direct way is the one control zone; fast way is a shortcut."
+  },
+  {
+   "id": "R4",
+   "if": "intent is create",
+   "then": "Ghost targets where the set of valid places is small; type-to-add when it is large; 'insert after' when order matters."
+  },
+  {
+   "id": "R5",
+   "if": "risk is destructive or reversible",
+   "then": "Act immediately and offer undo (toast + Ctrl+Z). No confirmation dialogs inside the graphic."
+  },
+  {
+   "id": "R6",
+   "if": "value is a toggle",
+   "then": "Click the element (or its label) to switch; show the new state at once."
+  },
+  {
+   "id": "R7",
+   "if": "value is a few choices",
+   "then": "Segmented control in the popover or control zone; number keys as shortcuts."
+  },
+  {
+   "id": "R8",
+   "if": "value is many choices",
+   "then": "Searchable list or command bar; never a long dropdown."
+  },
+  {
+   "id": "R9",
+   "if": "value is a count",
+   "then": "Count-by-marks when the graphic shows the count as marks; otherwise a stepper; + and - keys."
+  },
+  {
+   "id": "R10",
+   "if": "value is continuous",
+   "then": "Drag handle or scrub for exploration, plus a typed field for exact values."
+  },
+  {
+   "id": "R11",
+   "if": "value is text",
+   "then": "Inline edit where the text is shown; a field in the popover for longer text."
+  },
+  {
+   "id": "R12",
+   "if": "value is a position or order",
+   "then": "Drag along the spine plus [ and ] keys plus Earlier/Later in the popover."
+  },
+  {
+   "id": "R13",
+   "if": "frequency is high",
+   "then": "The direct way must take one click or one key; no menus."
+  },
+  {
+   "id": "R14",
+   "if": "frequency is low",
+   "then": "It may live in the popover, the command bar or the context menu; keep it out of the resting view."
+  },
+  {
+   "id": "R15",
+   "if": "touch is a target device",
+   "then": "No hover-only information; hit areas at least 44 px; long-press replaces right-click."
+  },
+  {
+   "id": "R16",
+   "if": "any edit is possible",
+   "then": "Undo history, an empty state, and a ? shortcut sheet."
+  },
+  {
+   "id": "R17",
+   "if": "the graphic has connections or content that accumulates",
+   "then": "Show links on demand, route them around marks, keep to the line budget, and check the fullest state as well as the resting view."
+  }
+ ],
+ "prose": {
+  "vocabulary": {
+   "intro": "Classify every function with these facets before choosing methods.",
+   "risk": "`reversible` and `destructive` changes get undo, not a confirmation dialog, unless they leave the page (send, pay, delete for everyone)."
+  },
+  "methods": {
+   "intro": "Every function gets three methods: a **direct** way on the graphic, a **fast** way for repeat use, and an accessible **fallback**. Ratings run from ○○○ (poor) to ●●● (strong).",
+   "clutter_levels": [
+    "none",
+    "transient",
+    "persistent"
+   ]
+  },
+  "patterns": {
+   "intro": "Each says which intents and targets it serves and which methods it combines."
+  },
+  "clutter": {
+   "crowded_label": [
+    "Move it to another free position around its mark.",
+    "Use its short form (abbreviation, first line, rounded number).",
+    "Pull it out with a leader line.",
+    "Hide it if its tier is lower than the label it collides with; it stays available on hover and selection.",
+    "If many labels still collide, aggregate them into one group label at this detail level."
+   ]
+  }
+ }
+}

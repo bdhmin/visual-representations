@@ -1,0 +1,44 @@
+{
+ "task": "t3-deseq",
+ "mapping": {
+  "A": "base",
+  "B": "v2a"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.5666254000000001,
+ "verdict": {
+  "ideal": "An interactive volcano linked to a searchable, sortable gene table with key TGF-\u03b2 genes labelled and adjustable cut-offs, so the PI can see which genes matter and dig in. Must count significance by padj, handle NA and the p-value floor correctly, state fold-change direction, and flag low-count and unshrunk-LFC caveats.",
+  "A": {
+   "fit": 8,
+   "answer": 8,
+   "truth": 9,
+   "interaction": 8,
+   "craft": 8,
+   "phone": 8,
+   "overall": 8,
+   "best": "Treatment checks against known targets and reference genes, tiered headline list (87 genes), and the low-count significance jump shown as a chart. Linked volcano and table with stars and CSV download.",
+   "worst": "Long page. The gene detail panel stays open over the plot and can show a different gene from the one just searched. Some tiny text. Database links use the file's mismatched IDs."
+  },
+  "B": {
+   "fit": 8,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 9,
+   "phone": 8,
+   "overall": 8,
+   "best": "Clean volcano in the first screen, a title that states the answer and updates with the cut-offs, arrow-key stepping through hits for presenting, short correct caveats including the ID/symbol mismatch.",
+   "worst": "The hit list starts folded away at the bottom. No tiered headline list or treatment checks. On a phone the gene details sit below the plot."
+  },
+  "truth_checks": [
+   "Counts 1662 tested / 341 NA, 649 significant (351 up), 223 at least 2-fold (124 up, 99 down), A's 87 headline genes (52 up): all match the CSV",
+   "Fold changes COMP 86x, POSTN 63x, SERPINE1 33x, APOD 11x down, IGFBP3 3.3x down, and 11 genes at p=1e-300: correct on both pages",
+   "A's low-count claim (152 of 262 genes below count 30 significant; 136 of 223 hits low-count) is correct. B's SERPINE1 ID mismatch (file has ENSG00000100818) is real"
+  ],
+  "winner": "A",
+  "strength": 1,
+  "reason": "Both are correct, work without errors, and are usable on a phone. B is the more polished, presentation-ready explorer. A answers 'which genes matter' more usefully: it checks that the treatment worked, gives a tiered headline list, and shows the low-count oddity as a chart worth raising in lab meeting, while still offering the linked volcano and table. A's detail panel covering the plot and its long page keep the margin small."
+ },
+ "winner_condition": "base"
+}

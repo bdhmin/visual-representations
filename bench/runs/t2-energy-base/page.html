@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's driving our electricity bills</title>
+<style>
+  :root {
+    --ink: #1d232b;
+    --muted: #5d6773;
+    --line: #e3e6ea;
+    --bg: #ffffff;
+    --panel: #f6f7f9;
+    --ev: #d9622b;
+    --rate: #8a5cc2;
+    --weather: #3a7bbf;
+    --water: #2a9d8f;
+    --rest: #9aa5b1;
+    --fixed: #cfd5dc;
+    --good: #2f8a4e;
+    --warn-bg: #fff6e5;
+    --warn-line: #e8b44c;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 8px; letter-spacing: -0.01em; }
+  h2 { font-size: 1.25rem; margin: 44px 0 6px; line-height: 1.3; }
+  h3 { font-size: 1rem; margin: 0 0 4px; }
+  p { margin: 0 0 12px; }
+  .sub { color: var(--muted); margin-bottom: 22px; }
+  .lede { font-size: 1.08rem; }
+  .num { font-variant-numeric: tabular-nums; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 22px 0 8px; }
+  .kpi { background: var(--panel); border-radius: 10px; padding: 14px 14px 12px; }
+  .kpi .v { font-size: 1.6rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .kpi .l { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+  .kpi.ev .v { color: var(--ev); }
+  .kpi.rate .v { color: var(--rate); }
+  .kpi.rest .v { color: var(--good); }
+  figure { margin: 14px 0 6px; }
+  .chart { width: 100%; }
+  .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  figcaption, .note { color: var(--muted); font-size: 0.88rem; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 6px 0 4px; font-size: 0.88rem; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+  .callout { background: var(--warn-bg); border-left: 4px solid var(--warn-line); border-radius: 6px; padding: 14px 16px; margin: 16px 0; }
+  .callout p:last-child { margin-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; }
+  td.r, th.r { text-align: right; white-space: nowrap; }
+  .actions { counter-reset: a; list-style: none; padding: 0; margin: 14px 0 0; }
+  .actions li { position: relative; padding: 14px 0 14px 44px; border-bottom: 1px solid var(--line); }
+  .actions li::before {
+    counter-increment: a; content: counter(a);
+    position: absolute; left: 0; top: 14px; width: 30px; height: 30px; border-radius: 50%;
+    background: var(--ink); color: #fff; font-weight: 700; font-size: 0.9rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .actions .head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .actions .save { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .actions .meta { color: var(--muted); font-size: 0.86rem; margin: 2px 0 6px; }
+  .actions p { margin: 0; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 0.92rem; }
+  .assume { font-size: 0.92rem; color: #36404b; }
+  .assume li { margin-bottom: 6px; }
+  .tip {
+    position: fixed; pointer-events: none; background: #1d232b; color: #fff; font-size: 0.82rem;
+    padding: 8px 10px; border-radius: 6px; line-height: 1.4; max-width: 240px; z-index: 10;
+    opacity: 0; transition: opacity .1s; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  }
+  .tip b { font-variant-numeric: tabular-nums; }
+  svg text { font-family: inherit; }
+  @media (max-width: 600px) {
+    main { padding: 20px 14px 48px; }
+    h1 { font-size: 1.42rem; }
+    .kpis { grid-template-columns: 1fr; gap: 8px; }
+    .kpi { display: flex; align-items: baseline; gap: 12px; padding: 10px 12px; }
+    .kpi .v { font-size: 1.35rem; min-width: 92px; }
+    .kpi .l { margin: 0; }
+    .actions .save { white-space: normal; }
+    th, td { padding: 8px 5px; }
+    table { font-size: 0.88rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Our electricity bills: what's driving them, and where to cut</h1>
+<p class="sub">Monthly data for January 2023 to December 2024: use by appliance, bills, rates and outdoor temperature. The EV arrived in March 2024.</p>
+
+<p class="lede">Bills went from <b class="num">$2,013</b> in 2023 to <b class="num">$3,293</b> in 2024, an increase of <b class="num">$1,280 (+64%)</b>. Charging the EV accounts for about three-quarters of that. Higher electricity prices account for the other quarter. The rest of the house used slightly <em>less</em> power than in 2023.</p>
+
+<div class="kpis">
+  <div class="kpi ev"><div class="v">+$981</div><div class="l">EV charging (3,383 kWh, Mar–Dec)</div></div>
+  <div class="kpi rate"><div class="v">+$337</div><div class="l">Higher price per kWh on the rest of the house</div></div>
+  <div class="kpi rest"><div class="v">−$38</div><div class="l">Rest of the house used 2% less</div></div>
+</div>
+
+<h2>From 2023 to 2024: where the extra $1,280 came from</h2>
+<figure>
+  <div class="chart" id="waterfall"></div>
+  <figcaption>The EV bar is what the charging actually cost at the price charged each month. The price bar is the rate increase applied to everything except the EV. The three bars add up exactly to the difference.</figcaption>
+</figure>
+
+<h2>Month by month</h2>
+<p>Two things raised the bills in 2024: the EV from March, and two price increases. The price went from $0.24 to $0.26 per kWh in January 2024, then to $0.31 in July. That's 29% higher than 2023, on every kWh. December 2024 was the most expensive month ($381) because a cold month's heating, a full month of EV charging and the highest price all landed together.</p>
+<div class="legend" id="monthly-legend"></div>
+<figure>
+  <div class="chart" id="monthly"></div>
+  <figcaption>Each bar is that month's bill, split by what used the power and priced at that month's rate. "Rest of house" covers the refrigerator, laundry and other plug loads. Every bill includes a fixed $12.50 charge.</figcaption>
+</figure>
+
+<h2>What didn't change</h2>
+<p>Apart from the EV, the household used about the same amount of power in both years: <span class="num">7,763 kWh</span> in 2023 and <span class="num">7,605 kWh</span> in 2024. Heating was almost identical (1,313 vs 1,312 kWh) and the winters were similar. 2024 averaged 52.8°F against 51.9°F for 2023. Water heating, the refrigerator and other loads were all within about 3% of 2023. Cooling was up 28 kWh after a slightly warmer summer, and laundry was down 77 kWh. Without the EV, 2024 would still have cost about $300 more, and the price increases are the whole reason.</p>
+
+<h2>The time-of-use problem</h2>
+<div class="callout">
+  <p><b>These bills don't behave like time-of-use bills.</b> Every bill equals total kWh × that month's single listed rate + $12.50, to the cent, in all 24 months. When you charge makes no difference. In March 2024, 79% of EV charging was at peak. In September it was 62%. Both bills follow the same flat formula.</p>
+  <p>So one of these is true: (a) the account is actually on a flat-rate plan, or (b) the bill figures in this file came from a single average rate and don't show the real peak/off-peak split. Check one recent bill from the utility. A time-of-use bill lists peak and off-peak kWh separately, at different prices.</p>
+</div>
+<p>About <b>70% of EV charging happens at peak</b> (2,368 of 3,383 kWh). That's typical of plugging in on arrival home in the evening.</p>
+<div class="legend">
+  <span><i style="background:var(--ev)"></i>Peak</span>
+  <span><i style="background:#f2b896"></i>Off-peak</span>
+</div>
+<figure>
+  <div class="chart" id="evpeak"></div>
+  <figcaption>EV charging per month, split into peak and off-peak hours, using the "share charged at peak" column.</figcaption>
+</figure>
+<p><b>If your plan works the way you described</b>, with off-peak at half the peak price and peak at $0.31, every kWh moved to off-peak saves about $0.155. Moving charging from 70% peak to 10% peak would have saved <b>about $294</b> over March–December 2024. Over a full year at today's price it would save <b>about $380</b>. If $0.31 is really an average of peak and off-peak prices, the actual peak price is higher and the savings would be somewhat larger.</p>
+
+<h2>Where the money goes now</h2>
+<p>A typical year at the current $0.31/kWh would cost about <b class="num">$3,770</b>. This assumes 2024 usage, with EV charging at its average of 338 kWh/month for all 12 months.</p>
+<figure>
+  <div class="chart" id="annual"></div>
+  <figcaption>Estimated yearly cost by category at $0.31/kWh. EV charging is the largest single item. "Other" (lighting, electronics, cooking and always-on devices) is the second largest, at about 230 kWh/month, roughly 315 watts running around the clock.</figcaption>
+</figure>
+
+<h2>Where to cut, in order</h2>
+<ol class="actions">
+  <li>
+    <div class="head"><h3>Check which plan you're actually on</h3><span class="save">free, 10 min</span></div>
+    <div class="meta">Decides whether step 2 is worth anything</div>
+    <p>Look at a recent bill for separate peak and off-peak lines and prices, and note the peak hours. If you're on a flat plan, ask the utility whether it offers a time-of-use or EV rate. One caution: switching the whole house to time-of-use also makes evening cooking, laundry and heating more expensive. Without hourly data, I can't tell whether you'd come out ahead overall.</p>
+  </li>
+  <li>
+    <div class="head"><h3>Schedule EV charging for off-peak hours</h3><span class="save">≈ $380/yr</span></div>
+    <div class="meta">Free · set once in the car or charger app · only pays off on a time-of-use plan</div>
+    <p>Set the car or charger to start after peak ends, for example overnight. Plugging in on arrival is fine as long as charging is scheduled to start later. This is the biggest saving available without spending money, and it doesn't require driving less.</p>
+  </li>
+  <li>
+    <div class="head"><h3>Water heater: lower the setpoint now, consider a heat pump model later</h3><span class="save">$30–60/yr now · ≈ $400/yr with heat pump</span></div>
+    <div class="meta">Third-largest category at ≈ $630/yr, more than heating</div>
+    <p>Setting it to 120°F and fitting low-flow showerheads costs little. If it's a standard electric tank, a heat pump water heater typically uses about a third of the energy, saving roughly 1,350 kWh a year. It costs money upfront, so it makes most sense when the current tank needs replacing. On a time-of-use plan, a timer that heats water off-peak also helps.</p>
+  </li>
+  <li>
+    <div class="head"><h3>Find always-on loads in "other"</h3><span class="save">≈ $50–100/yr</span></div>
+    <div class="meta">Low cost · a plug-in power meter or smart plugs</div>
+    <p>"Other" costs about $860 a year and stays between roughly 200 and 280 kWh every month, which points to steady background use rather than anything seasonal. Old electronics, a second fridge or freezer, game consoles in standby, or a dehumidifier are common culprits. Cutting 10% is a reasonable target.</p>
+  </li>
+  <li>
+    <div class="head"><h3>Heating, cooling, laundry, refrigerator: small levers</h3><span class="save">≈ $20–60/yr</span></div>
+    <div class="meta">Low priority: these didn't change and aren't behind the increase</div>
+    <p>Heating follows outdoor temperature closely and was the same in both years. A thermostat setback overnight might trim around 5%. Washing in cold water and running laundry off-peak (if on time-of-use) help a little.</p>
+  </li>
+</ol>
+
+<p class="note" style="margin-top:16px">For perspective: 4,060 kWh a year of EV charging is roughly 12,000 miles of driving (assuming ~3 miles per kWh). If the EV replaced a 30 mpg car, that would have been about 400 gallons of gas, or roughly $1,400 at $3.50/gal. Part of the bigger electric bill replaces money that used to go on gas. All of these figures are assumptions; substitute your own.</p>
+
+<h2>How I worked this out</h2>
+<details open>
+  <summary>Method and assumptions</summary>
+  <ul class="assume">
+    <li><b>Bill formula.</b> In every month, bill = (sum of all appliance kWh) × listed rate + $12.50. I assumed $12.50 is a fixed monthly service charge.</li>
+    <li><b>Splitting the $1,280 increase.</b> EV = 2024 EV kWh × each month's rate. Price effect = 2024 non-EV kWh × (that month's rate − $0.24). Usage effect = change in non-EV kWh × $0.24. The three add up exactly to the change. Pricing all EV charging at the old $0.24 and counting the difference as "price" would move about $170 from the EV bar to the price bar (EV ≈ $812, price ≈ $506), because the EV was also charged at the higher prices. Either way, the EV is the larger driver.</li>
+    <li><b>Off-peak savings</b> assume your description of the plan: off-peak is half the peak price, and peak is the listed rate ($0.31 now). The target is 10% of charging at peak, allowing for some daytime top-ups. The bills in the file don't show time-of-use pricing (see above), so treat this as "what it's worth if the plan is as described."</li>
+    <li><b>"Typical year now"</b> uses 2024 non-EV usage and 338 kWh/month of EV charging (the March–December average) for 12 months, at $0.31/kWh. The data ends December 2024. If the price has changed since, scale the figures accordingly.</li>
+    <li><b>Water heater and other savings</b> are rough estimates based on typical equipment performance, not on your data. Your actual savings depend on the type and age of your equipment, which the file doesn't say.</li>
+    <li>Weather: average outdoor temperature was 51.9°F in 2023 and 52.8°F in 2024. Heating kWh tracks temperature consistently across both winters, so I made no weather adjustment.</li>
+  </ul>
+</details>
+
+</main>
+<div class="tip" id="tip"></div>
+
+<script>
+// ---- Data (from home-energy.csv) ----
+const RAW = `2023-01,342,0,203,54,51,0,0,282,27.5,0.24,236.18
+2023-02,307,0,199,53,57,0,0,205,33.4,0.24,209.54
+2023-03,138,0,190,50,53,0,0,273,40.2,0.24,181.46
+2023-04,36,0,165,49,44,0,0,242,52.0,0.24,141.14
+2023-05,0,0,156,51,53,0,0,239,63.1,0.24,132.26
+2023-06,0,71,145,48,56,0,0,239,70.8,0.24,146.66
+2023-07,0,106,148,47,57,0,0,236,72.1,0.24,155.06
+2023-08,0,108,143,47,53,0,0,230,72.8,0.24,151.94
+2023-09,0,0,159,52,52,0,0,222,62.4,0.24,128.9
+2023-10,0,0,166,54,56,0,0,222,51.9,0.24,132.02
+2023-11,230,0,180,54,58,0,0,230,40.8,0.24,192.98
+2023-12,260,0,191,51,48,0,0,252,35.4,0.24,204.98
+2024-01,269,0,185,53,41,0,0,239,34.8,0.26,217.12
+2024-02,287,0,195,47,52,0,0,199,34.1,0.26,215.3
+2024-03,204,0,181,54,48,349,0.79,222,39.6,0.26,287.58
+2024-04,49,0,179,52,40,407,0.61,279,52.0,0.26,274.06
+2024-05,0,0,159,54,52,293,0.72,224,62.9,0.26,215.82
+2024-06,0,95,136,51,36,314,0.73,224,73.1,0.26,235.06
+2024-07,0,87,141,51,44,356,0.77,230,72.6,0.31,294.29
+2024-08,0,131,139,44,59,328,0.74,215,74.5,0.31,296.46
+2024-09,0,0,163,51,37,371,0.62,235,60.3,0.31,278.17
+2024-10,23,0,171,53,55,360,0.69,225,53.6,0.31,287.47
+2024-11,158,0,180,57,50,289,0.67,226,42.5,0.31,310.1
+2024-12,322,0,195,53,47,316,0.68,257,33.3,0.31,381.4`;
+const rows = RAW.trim().split("\n").map(l => {
+  const v = l.split(",");
+  const n = v.slice(1).map(Number);
+  return { month: v[0], heat: n[0], cool: n[1], water: n[2], fridge: n[3], laundry: n[4],
+    ev: n[5], peak: n[6], other: n[7], temp: n[8], rate: n[9], bill: n[10] };
+});
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const label = m => MON[+m.slice(5) - 1] + " " + m.slice(0, 4);
+const money = v => (v < 0 ? "−" : "") + "$" + Math.abs(Math.round(v)).toLocaleString("en-US");
+const money2 = v => "$" + v.toFixed(2);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function txt(parent, x, y, s, attrs = {}) {
+  const t = el("text", Object.assign({ x, y, fill: css("--muted"), "font-size": 12 }, attrs), parent);
+  t.textContent = s; return t;
+}
+const tip = document.getElementById("tip");
+function showTip(html, evt) {
+  tip.innerHTML = html; tip.style.opacity = 1;
+  const p = evt.touches ? evt.touches[0] : evt;
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = p.clientX + 14, y = p.clientY - h - 10;
+  if (x + w > window.innerWidth - 8) x = p.clientX - w - 14;
+  if (x < 8) x = 8;
+  if (y < 8) y = p.clientY + 16;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+function hideTip() { tip.style.opacity = 0; }
+document.addEventListener("touchstart", e => { if (!e.target.closest("[data-tip]")) hideTip(); }, { passive: true });
+function bindTip(node, html) {
+  node.setAttribute("data-tip", "1");
+  node.style.cursor = "default";
+  node.addEventListener("mousemove", e => showTip(html, e));
+  node.addEventListener("mouseleave", hideTip);
+  node.addEventListener("touchstart", e => showTip(html, e), { passive: true });
+}
+function niceMax(v, step) { return Math.ceil(v / step) * step; }
+function narrow(id) { return document.getElementById(id).clientWidth < 560; }
+
+// ---- Waterfall ----
+function drawWaterfall() {
+  const host = document.getElementById("waterfall"); host.innerHTML = "";
+  const y23 = rows.slice(0, 12), y24 = rows.slice(12);
+  const nonEV = r => r.heat + r.cool + r.water + r.fridge + r.laundry + r.other;
+  const b23 = y23.reduce((s, r) => s + r.bill, 0), b24 = y24.reduce((s, r) => s + r.bill, 0);
+  const evC = y24.reduce((s, r) => s + r.ev * r.rate, 0);
+  const rateC = y24.reduce((s, r) => s + nonEV(r) * (r.rate - 0.24), 0);
+  const useC = y24.reduce((s, r, i) => s + (nonEV(r) - nonEV(y23[i])) * 0.24, 0);
+  const sm = narrow("waterfall");
+  const steps = [
+    { name: sm ? ["2023", "total"] : ["2023 total"], v: b23, base: 0, color: css("--fixed"), total: true, tip: `<b>${money2(b23)}</b> total bills in 2023` },
+    { name: sm ? ["EV", "charging"] : ["EV charging"], v: evC, base: b23, color: css("--ev"), tip: `<b>+${money2(evC)}</b><br>3,383 kWh of EV charging, Mar–Dec 2024, at $0.26–0.31/kWh` },
+    { name: sm ? ["Higher", "prices"] : ["Higher prices"], v: rateC, base: b23 + evC, color: css("--rate"), tip: `<b>+${money2(rateC)}</b><br>Rate went $0.24 → $0.26 (Jan) → $0.31 (Jul) on the rest of the house's 7,605 kWh` },
+    { name: sm ? ["Rest of", "house"] : ["Rest of house use"], v: useC, base: b23 + evC + rateC, color: css("--good"), tip: `<b>${money2(useC)}</b><br>Non-EV use fell 158 kWh (−2%) vs 2023, valued at $0.24` },
+    { name: sm ? ["2024", "total"] : ["2024 total"], v: b24, base: 0, color: css("--ink"), total: true, tip: `<b>${money2(b24)}</b> total bills in 2024 (+64%)` },
+  ];
+  const W = Math.max(host.clientWidth, 300), H = sm ? 270 : 300;
+  const m = { t: 26, r: 8, b: sm ? 44 : 32, l: sm ? 44 : 52 };
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Waterfall from 2023 total $2,013 to 2024 total $3,293" }, host);
+  const ymax = 3500, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const y = v => m.t + ih - (v / ymax) * ih;
+  for (let g = 0; g <= ymax; g += 500) {
+    el("line", { x1: m.l, x2: W - m.r, y1: y(g), y2: y(g), stroke: css("--line") }, svg);
+    txt(svg, m.l - 6, y(g) + 4, money(g), { "text-anchor": "end", "font-size": 11 });
+  }
+  const bw = iw / steps.length, pad = bw * (sm ? 0.18 : 0.24);
+  steps.forEach((s, i) => {
+    const x = m.l + i * bw + pad, w = bw - 2 * pad;
+    const top = s.total ? s.v : Math.max(s.base, s.base + s.v);
+    const bot = s.total ? 0 : Math.min(s.base, s.base + s.v);
+    const hgt = Math.max(y(bot) - y(top), 2);
+    const r = el("rect", { x, y: y(top), width: w, height: hgt, fill: s.color, rx: 2 }, svg);
+    bindTip(r, s.tip);
+    if (i < steps.length - 1) {
+      const end = s.total ? s.v : s.base + s.v;
+      el("line", { x1: x + w, x2: x + bw, y1: y(end), y2: y(end), stroke: css("--muted"), "stroke-dasharray": "3 3" }, svg);
+    }
+    const lab = s.total ? money(s.v) : (s.v >= 0 ? "+" : "") + money(s.v);
+    txt(svg, x + w / 2, y(top) - 7, lab, { "text-anchor": "middle", fill: css("--ink"), "font-weight": 700, "font-size": sm ? 12 : 13 });
+    s.name.forEach((ln, j) => txt(svg, x + w / 2, H - m.b + 17 + j * 14, ln, { "text-anchor": "middle", fill: css("--ink"), "font-size": sm ? 11.5 : 12.5 }));
+  });
+}
+
+// ---- Monthly stacked ----
+const SERIES = [
+  { key: "fixed", name: "Fixed charge", color: "--fixed", f: r => 12.5 },
+  { key: "rest", name: "Rest of house", color: "--rest", f: r => (r.fridge + r.laundry + r.other) * r.rate, kwh: r => r.fridge + r.laundry + r.other },
+  { key: "water", name: "Water heater", color: "--water", f: r => r.water * r.rate, kwh: r => r.water },
+  { key: "weather", name: "Heating & cooling", color: "--weather", f: r => (r.heat + r.cool) * r.rate, kwh: r => r.heat + r.cool },
+  { key: "ev", name: "EV charging", color: "--ev", f: r => r.ev * r.rate, kwh: r => r.ev },
+];
+function drawLegend() {
+  const lg = document.getElementById("monthly-legend");
+  lg.innerHTML = SERIES.slice().reverse().map(s => `<span><i style="background:var(${s.color})"></i>${s.name}</span>`).join("");
+}
+function drawMonthly() {
+  const host = document.getElementById("monthly"); host.innerHTML = "";
+  const sm = narrow("monthly");
+  const W = Math.max(host.clientWidth, 300), H = sm ? 300 : 340;
+  const m = { t: 30, r: 6, b: 40, l: sm ? 40 : 48 };
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Monthly bill by category, Jan 2023 to Dec 2024" }, host);
+  const ymax = 400, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const y = v => m.t + ih - (v / ymax) * ih;
+  const bw = iw / rows.length, gap = Math.max(1, bw * 0.18);
+  // rate bands
+  const bands = [[0, 12, "$0.24/kWh"], [12, 18, "$0.26"], [18, 24, "$0.31/kWh"]];
+  bands.forEach(([a, b, l], i) => {
+    const x1 = m.l + a * bw, x2 = m.l + b * bw;
+    if (i % 2 === 1) el("rect", { x: x1, y: m.t - 22, width: x2 - x1, height: ih + 22, fill: "#f3eefa" }, svg);
+    el("line", { x1: x1 + 2, x2: x2 - 2, y1: m.t - 8, y2: m.t - 8, stroke: css("--rate"), "stroke-width": 2 }, svg);
+    txt(svg, (x1 + x2) / 2, m.t - 13, l, { "text-anchor": "middle", fill: css("--rate"), "font-size": 11, "font-weight": 600 });
+  });
+  for (let g = 0; g <= ymax; g += 100) {
+    el("line", { x1: m.l, x2: W - m.r, y1: y(g), y2: y(g), stroke: css("--line") }, svg);
+    txt(svg, m.l - 5, y(g) + 4, "$" + g, { "text-anchor": "end", "font-size": 11 });
+  }
+  rows.forEach((r, i) => {
+    const x = m.l + i * bw + gap / 2, w = bw - gap;
+    let acc = 0;
+    const g = el("g", {}, svg);
+    SERIES.forEach(s => {
+      const v = s.f(r);
+      if (v <= 0) return;
+      el("rect", { x, y: y(acc + v), width: w, height: y(acc) - y(acc + v), fill: css(s.color) }, g);
+      acc += v;
+    });
+    const parts = SERIES.slice().reverse().map(s => {
+      const v = s.f(r); if (v <= 0) return "";
+      return `<span style="color:${css(s.color)}">■</span> ${s.name}: ${money2(v)}${s.kwh ? ` (${s.kwh(r)} kWh)` : ""}<br>`;
+    }).join("");
+    const extra = r.ev ? `<br>${Math.round(r.peak * 100)}% of EV charging at peak` : "";
+    const hit = el("rect", { x: m.l + i * bw, y: m.t, width: bw, height: ih, fill: "transparent" }, svg);
+    bindTip(hit, `<b>${label(r.month)}: ${money2(r.bill)}</b><br>$${r.rate.toFixed(2)}/kWh · ${r.temp}°F avg<br>${parts}${extra}`);
+    const mo = +r.month.slice(5);
+    const show = sm ? (mo === 1 || mo === 7) : (mo % 3 === 1);
+    if (show) txt(svg, x + w / 2, H - m.b + 15, MON[mo - 1], { "text-anchor": "middle", "font-size": 11 });
+    if (mo === 1) txt(svg, m.l + i * bw + 2, H - m.b + 31, r.month.slice(0, 4), { "font-size": 11.5, fill: css("--ink"), "font-weight": 600 });
+  });
+  // EV arrival marker
+  const xe = m.l + 14 * bw;
+  el("line", { x1: xe, x2: xe, y1: y(330), y2: y(0), stroke: css("--ev"), "stroke-dasharray": "3 3" }, svg);
+  txt(svg, xe - 4, y(345), "EV arrives", { "text-anchor": "end", fill: css("--ev"), "font-size": 11.5, "font-weight": 600 });
+}
+
+// ---- EV peak/off-peak ----
+function drawEV() {
+  const host = document.getElementById("evpeak"); host.innerHTML = "";
+  const sm = narrow("evpeak");
+  const ev = rows.filter(r => r.ev > 0);
+  const W = Math.max(host.clientWidth, 300), H = sm ? 220 : 240;
+  const m = { t: 22, r: 6, b: 28, l: sm ? 44 : 52 };
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "EV charging kWh per month split into peak and off-peak" }, host);
+  const ymax = 450, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const y = v => m.t + ih - (v / ymax) * ih;
+  for (let g = 0; g <= ymax; g += 150) {
+    el("line", { x1: m.l, x2: W - m.r, y1: y(g), y2: y(g), stroke: css("--line") }, svg);
+    txt(svg, m.l - 5, y(g) + 4, g + (g === ymax ? " kWh" : ""), { "text-anchor": "end", "font-size": 11 });
+  }
+  const bw = iw / ev.length, gap = bw * 0.28;
+  ev.forEach((r, i) => {
+    const x = m.l + i * bw + gap / 2, w = bw - gap;
+    const pk = r.ev * r.peak, off = r.ev - pk;
+    el("rect", { x, y: y(pk), width: w, height: y(0) - y(pk), fill: css("--ev") }, svg);
+    el("rect", { x, y: y(r.ev), width: w, height: y(pk) - y(r.ev), fill: "#f2b896" }, svg);
+    txt(svg, x + w / 2, y(r.ev) - 5, Math.round(r.peak * 100) + "%", { "text-anchor": "middle", fill: css("--ink"), "font-size": sm ? 10.5 : 12, "font-weight": 600 });
+    txt(svg, x + w / 2, H - m.b + 16, MON[+r.month.slice(5) - 1].slice(0, sm ? 1 : 3), { "text-anchor": "middle", "font-size": 11 });
+    const hit = el("rect", { x: m.l + i * bw, y: m.t, width: bw, height: ih, fill: "transparent" }, svg);
+    bindTip(hit, `<b>${label(r.month)}</b><br>${r.ev} kWh charged<br>Peak: ${Math.round(pk)} kWh (${Math.round(r.peak * 100)}%)<br>Off-peak: ${Math.round(off)} kWh<br>Billed at ${money2(r.rate)}/kWh regardless`);
+  });
+  txt(svg, m.l, m.t - 8, "% labels = share charged at peak", { "font-size": 11 });
+}
+
+// ---- Annual at current price ----
+function drawAnnual() {
+  const host = document.getElementById("annual"); host.innerHTML = "";
+  const sm = narrow("annual");
+  const y24 = rows.slice(12), P = 0.31;
+  const sum = f => y24.reduce((s, r) => s + f(r), 0);
+  const evYr = rows.filter(r => r.ev > 0).reduce((s, r) => s + r.ev, 0) / 10 * 12;
+  const items = [
+    { n: "EV charging", kwh: evYr, c: "--ev" },
+    { n: "Other (lights, electronics, cooking…)", s: "Other plug loads", kwh: sum(r => r.other), c: "--rest" },
+    { n: "Water heater", kwh: sum(r => r.water), c: "--water" },
+    { n: "Heating", kwh: sum(r => r.heat), c: "--weather" },
+    { n: "Refrigerator", kwh: sum(r => r.fridge), c: "--rest" },
+    { n: "Laundry", kwh: sum(r => r.laundry), c: "--rest" },
+    { n: "Fixed charge", kwh: null, usd: 150, c: "--fixed" },
+    { n: "Cooling", kwh: sum(r => r.cool), c: "--weather" },
+  ].map(d => Object.assign(d, { usd: d.usd != null ? d.usd : d.kwh * P }));
+  const total = items.reduce((s, d) => s + d.usd, 0);
+  const rowH = sm ? 40 : 30, labW = sm ? 0 : 250;
+  const W = Math.max(host.clientWidth, 300), H = items.length * rowH + 8;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Estimated yearly cost by category at $0.31 per kWh" }, host);
+  const x0 = labW, valW = 96, iw = W - x0 - valW;
+  const max = 1300;
+  items.forEach((d, i) => {
+    const yy = i * rowH + (sm ? 16 : 4);
+    const bh = sm ? 14 : 20;
+    if (sm) txt(svg, 0, yy - 4, d.s || d.n, { fill: css("--ink"), "font-size": 12.5 });
+    else txt(svg, labW - 10, yy + bh / 2 + 4, d.n, { "text-anchor": "end", fill: css("--ink"), "font-size": 13 });
+    const w = Math.max(2, (d.usd / max) * iw);
+    const r = el("rect", { x: x0, y: yy, width: w, height: bh, fill: css(d.c), rx: 2 }, svg);
+    const pct = Math.round(d.usd / total * 100);
+    txt(svg, x0 + w + 6, yy + bh / 2 + 4, `${money(d.usd)}  ·  ${pct}%`, { fill: css("--ink"), "font-size": 12.5, "font-weight": 600 });
+    bindTip(r, `<b>${d.n}</b><br>${money(d.usd)} per year${d.kwh ? `<br>${Math.round(d.kwh).toLocaleString()} kWh × $0.31` : "<br>$12.50 × 12 months"}`);
+  });
+}
+
+function drawAll() { drawLegend(); drawWaterfall(); drawMonthly(); drawEV(); drawAnnual(); }
+drawAll();
+let rt; let lastW = window.innerWidth;
+window.addEventListener("resize", () => {
+  if (window.innerWidth === lastW) return; lastW = window.innerWidth;
+  clearTimeout(rt); rt = setTimeout(drawAll, 120);
+});
+</script>
+</body>
+</html>

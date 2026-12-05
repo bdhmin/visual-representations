@@ -1,0 +1,67 @@
+{
+ "run": "t8-budget-v2e",
+ "page": "out/index.html",
+ "cost_usd": 2.246401599999999,
+ "minutes": 10.6,
+ "turns": 40,
+ "finished": "success",
+ "files": [
+  "index.html"
+ ],
+ "page_kb": 41.5,
+ "desk": {
+  "texts": 207,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 44,
+  "small_targets": 0,
+  "overflow_px": 0,
+  "page_height": 1862,
+  "svg": 1,
+  "canvas": 0,
+  "title": "Operating budget FY2025: up $100M, over a third of it to the School of Medicine",
+  "h1": "Budget up $100M to $1.81B, and over a third of the increase went to the School of Medicine",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "desk_dark": {
+  "tiny": 0,
+  "overlaps": 0,
+  "errors": []
+ },
+ "phone": {
+  "texts": 177,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 44,
+  "small_targets": 0,
+  "overflow_px": 0,
+  "page_height": 3117,
+  "svg": 1,
+  "canvas": 0,
+  "title": "Operating budget FY2025: up $100M, over a third of it to the School of Medicine",
+  "h1": "Budget up $100M to $1.81B, and over a third of the increase went to the School of Medicine",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "controls": {
+  "1280x800": {
+   "checked": 14,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  },
+  "390x844": {
+   "checked": 14,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  }
+ }
+}

@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thesis year plan</title>
+<style>
+:root{--bg:#f4f3ef;--panel:#fff;--ink:#1c1e22;--ink2:#555b65;--ink3:#8b919a;--rule:#e3e2dd;--rule2:#efeee9;--bar:#8596ad;--crit:#c4470f;--load:#cdd2d9;--sel:#f1efe8;--focus:#2a6fd6;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--panel:#1a1d21;--ink:#eceef1;--ink2:#b2b8c1;--ink3:#7c838d;--rule:#30343b;--rule2:#25282d;--bar:#71839d;--crit:#f2783f;--load:#3f454e;--sel:#24272c;--focus:#5b9cf0;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+[hidden]{display:none!important}
+.frame{max-width:1440px;margin:0 auto;background:var(--panel);border:1px solid var(--rule);border-radius:12px}
+.zone{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--rule)}
+.zone h1{font-size:16px;margin:0 auto 0 0;font-weight:650;letter-spacing:-.01em}
+.btn{min-height:30px;border:1px solid var(--rule);background:transparent;border-radius:7px;padding:3px 10px;white-space:nowrap}
+.btn:hover:not(:disabled){border-color:var(--ink3)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.seg{display:inline-flex}.seg .btn{border-radius:0}.seg .btn+.btn{margin-left:-1px}
+.seg .btn:first-child{border-radius:7px 0 0 7px}.seg .btn:last-child{border-radius:0 7px 7px 0}
+.fld{display:inline-flex;align-items:center;gap:6px;color:var(--ink2);font-size:13px}
+.fld input,.fld select,.panel input,.panel select,.panel textarea,.menu input{min-height:30px;border:1px solid var(--rule);border-radius:7px;background:var(--panel);padding:2px 6px}
+.menuwrap{position:relative}
+.menu{position:absolute;right:0;top:calc(100% + 6px);z-index:8;background:var(--panel);border:1px solid var(--rule);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.14);padding:8px;display:flex;flex-direction:column;gap:6px;width:250px}
+.menu .btn{text-align:left}
+.menu label{font-size:13px;color:var(--ink2);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:2px 2px}
+.lede{margin:0;padding:12px 14px 4px;font-size:15px;line-height:1.5;max-width:88ch}
+.lede b{font-weight:650}.lede .late{color:var(--crit)}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;padding:2px 14px 10px;font-size:12px;color:var(--ink2);align-items:center}
+.sw{display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.sw.crit{background:var(--crit)}.sw.bar{background:var(--bar)}
+.sw.thin{height:3px;background:var(--ink3)}
+.sw.off{background:repeating-linear-gradient(45deg,var(--rule) 0 2px,transparent 2px 5px);height:10px;border:1px solid var(--rule)}
+.sw.tgt{width:2px;height:12px;background:var(--ink);margin:0 6px 0 4px}
+.hint{color:var(--ink3)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 330px;border-top:1px solid var(--rule)}
+.chart{overflow-x:auto;overflow-y:hidden;min-width:0;overscroll-behavior-x:contain}
+.inner{display:flex;width:max-content}
+.labels{position:sticky;left:0;z-index:2;background:var(--panel);flex:none;border-right:1px solid var(--rule2)}
+.hd{display:flex;align-items:flex-end;padding:0 8px 6px 14px;font-size:11.5px;color:var(--ink3)}
+.stl{display:flex;align-items:center;padding:0 8px 0 14px;font-size:12px;color:var(--ink2)}
+.lab{display:flex;align-items:center;gap:6px;width:100%;border:0;background:transparent;text-align:left;padding:0 8px 0 14px;font-size:12.5px;line-height:13.5px;color:var(--ink);border-radius:0}
+.lab .nm{flex:1;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.lab .st{flex:none;width:12px;color:var(--ink3);font-size:11px;text-align:center}
+.lab[aria-pressed="true"]{background:var(--sel);font-weight:600}
+.lab.done .nm{color:var(--ink3)}
+.lab.fade .nm{color:var(--ink3)}
+.lab .fl{flex:none;font-size:11px;color:var(--crit);font-weight:650}
+.lab.add{color:var(--ink3)}.lab.add:hover{color:var(--ink)}
+svg.g{display:block;font-family:inherit}
+.task{cursor:grab}.task.sel{touch-action:none}
+.grip{cursor:ew-resize;touch-action:none}
+.c-crit{fill:var(--crit)}.c-bar{fill:var(--bar)}.c-load{fill:var(--load)}.c-ink{fill:var(--ink)}.c-ink2{fill:var(--ink2)}.c-ink3{fill:var(--ink3)}.c-rule{fill:var(--rule)}.c-rule2{fill:var(--rule2)}.c-sel{fill:var(--sel)}
+.mo{font-size:11px;fill:var(--ink2)}.mo.yr{font-weight:700;fill:var(--ink)}
+.ann{font-size:11px;fill:var(--ink2)}
+.dlab{font-size:12px;font-weight:650;fill:var(--ink)}.dlab.late{fill:var(--crit)}.dlab.sm{font-size:11px}
+.dlab,.glab,.ann,.elab,.mo{paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
+.glab{font-size:10.5px;fill:var(--ink2)}
+.elab{font-size:10.5px;fill:var(--ink3)}
+.wk{cursor:pointer}
+.conn{fill:none;stroke:var(--ink2);stroke-width:1.3;pointer-events:none}
+.deco,.glab,.elab,.ghost,.ann,.mo{pointer-events:none}
+.ghost{fill:none;stroke:var(--ink3);stroke-width:1.3;stroke-dasharray:2 2}
+.wsel{fill:none;stroke:var(--ink);stroke-width:1.2}
+.panel{border-left:1px solid var(--rule);padding:14px 16px 18px;align-self:start;position:sticky;top:0;max-height:100vh;overflow:auto;font-size:13.5px}
+.panel h2{font-size:15px;margin:0 0 8px;font-weight:650}
+.panel h3{font-size:12.5px;margin:14px 0 6px;font-weight:650;color:var(--ink2)}
+.panel p{margin:6px 0}
+.ph{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.ph .id{font-size:12px;color:var(--ink3)}.ph .sp{flex:1}
+.x{min-width:30px;padding:0}
+.pname{width:100%;font-weight:650;font-size:15px}
+.when{color:var(--ink)}.why{color:var(--ink2)}
+.verdict{border-left:3px solid var(--bar);padding:2px 0 2px 9px;color:var(--ink2)}
+.verdict.crit{border-color:var(--crit);color:var(--ink)}
+.fgrid{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;margin-top:10px}
+.fgrid>label{color:var(--ink2);font-size:12.5px}
+.rowf{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.est{width:64px}
+.chk{display:flex;gap:6px;align-items:flex-start;font-size:12.5px;color:var(--ink2)}
+.chk input{min-height:auto;margin:0;width:24px;height:24px;flex:none;accent-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;border:1px solid var(--rule);border-radius:999px;font-size:12.5px;max-width:100%}
+.chip .cn{padding:3px 4px 3px 10px;border:0;background:transparent;text-align:left;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:28px}
+.chip .cx{border:0;background:transparent;padding:0 9px 0 4px;color:var(--ink3);min-height:28px;min-width:26px}
+.notes{white-space:pre-wrap;color:var(--ink);margin:0 0 6px}.notes.empty{color:var(--ink3)}
+.panel textarea{width:100%;min-height:76px;resize:vertical;line-height:1.4}
+.link{border:0;background:transparent;padding:4px 0;color:inherit;text-decoration:underline;text-decoration-color:var(--ink3);text-underline-offset:2px;cursor:pointer;text-align:left}
+.watch{margin:0;padding:0 0 0 18px}.watch li{margin:0 0 10px}
+.watch b{font-weight:650}
+.chain{display:block;margin-top:4px;line-height:1.9}
+.chain .link{white-space:nowrap}
+.tips{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tip{display:block;width:100%;text-align:left;border:1px solid var(--rule);border-radius:8px;background:transparent;padding:7px 10px;font-size:13px;line-height:1.4}
+.tip:hover{border-color:var(--ink3)}
+.wlist{list-style:none;margin:6px 0;padding:0}.wlist li{margin:2px 0}
+.wlist .btn{width:100%;text-align:left;display:flex;justify-content:space-between;gap:8px;white-space:normal}
+.fine{font-size:12px;color:var(--ink3);line-height:1.45;margin-top:14px!important}
+.danger{color:var(--crit)}
+.mirror{max-width:1440px;margin:10px auto 0;font-size:13px;color:var(--ink2)}
+.mirror summary{cursor:pointer;padding:6px 2px;min-height:28px}
+.mirror table{border-collapse:collapse;width:100%;background:var(--panel);border:1px solid var(--rule)}
+.mirror td,.mirror th{padding:4px 8px;border-top:1px solid var(--rule);text-align:left;vertical-align:top}
+.mirror .tw{overflow-x:auto}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;background:var(--ink);color:var(--panel);border-radius:9px;padding:6px 8px 6px 14px;display:flex;gap:12px;align-items:center;max-width:92vw;font-size:13px}
+.toast .btn{color:inherit;border-color:rgba(127,127,127,.5)}
+dialog{border:1px solid var(--rule);border-radius:12px;background:var(--panel);color:var(--ink);max-width:min(620px,94vw);padding:16px 18px}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+dialog table{border-collapse:collapse;font-size:13px;width:100%}
+dialog td{padding:3px 8px;border-top:1px solid var(--rule)}
+dialog kbd{font:12px ui-monospace,monospace;border:1px solid var(--rule);border-radius:4px;padding:0 4px}
+dialog p{font-size:13px;color:var(--ink2)}
+@media (max-width:899px){
+ body{padding:8px}
+ .zone{padding:8px 10px;gap:6px 8px}.zone h1{order:-2}.zone .helpbtn{order:-1}.zone .btn{padding:3px 8px}
+ .lede{padding:10px 10px 4px;font-size:14px}
+ .key{padding:2px 10px 8px}
+ .main{grid-template-columns:1fr}
+ .panel{border-left:0;border-top:1px solid var(--rule);position:static;max-height:none}
+ .panel.sheet{position:fixed;left:0;right:0;bottom:0;top:auto;max-height:44vh;z-index:6;background:var(--panel);border:1px solid var(--ink3);border-bottom:0;border-radius:14px 14px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.18)}
+ body.sheet-open{padding-bottom:46vh}
+ .hd,.stl,.lab{padding-left:10px}
+ .wide{display:none}
+}
+</style></head><body>
+<div class="frame">
+ <div class="zone" role="toolbar" aria-label="Plan controls">
+  <h1>Thesis year plan</h1>
+  <div class="seg" role="group" aria-label="Schedule">
+   <button class="btn" data-action="mode" data-arg="fit" title="Each week only gets as much work as you have time for">Fit to my time</button>
+   <button class="btn" data-action="mode" data-arg="asap" title="Every task starts the moment its inputs are ready">Dependencies only</button>
+  </div>
+  <label class="fld">Target <input type="date" id="target" data-change="setTarget" aria-label="Target defense date"></label>
+  <label class="fld">My time <select id="cap" data-change="setCap" aria-label="Your weekly capacity">
+   <option value="80">80%</option><option value="100">100%</option><option value="120">120%</option></select></label>
+  <button class="btn" id="detail" data-action="detail" title="Show end dates and how far each task can slip">Slack &amp; dates</button>
+  <button class="btn" id="undo" data-action="undo" aria-label="Undo">Undo</button>
+  <button class="btn" id="redo" data-action="redo" aria-label="Redo">Redo</button>
+  <div class="menuwrap">
+   <button class="btn" id="morebtn" data-action="menu" aria-haspopup="true">More</button>
+   <div class="menu" id="menu" hidden>
+    <button class="btn" data-action="exportCsv" data-effect="external">Download plan as CSV</button>
+    <button class="btn" data-action="importCsv" data-effect="external">Load a CSV…</button>
+    <label>Plan starts <input type="date" id="startd" data-change="setStart" aria-label="Plan start date"></label>
+    <button class="btn" id="resetbtn" data-action="reset">Back to my original file</button>
+   </div>
+  </div>
+  <button class="btn x helpbtn" data-action="help" data-effect="external" aria-label="Help and shortcuts">?</button>
+ </div>
+ <p class="lede" id="lede" aria-live="polite"></p>
+ <div class="key" id="key"></div>
+ <div class="main">
+  <div class="chart" id="chart"><div class="inner"><div class="labels" id="labels"></div><svg class="g" id="svg" role="group" aria-label="Schedule. Use the task list buttons or arrow keys to move between tasks."></svg></div></div>
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+ </div>
+</div>
+<details class="mirror" id="mirror"><summary>The plan as a table</summary><div class="tw" id="mirrortable"></div></details>
+<div class="toast" id="toast" hidden role="status"><span id="toastmsg"></span><button class="btn" data-action="undo">Undo</button></div>
+<input type="file" id="file" accept=".csv,text/csv" hidden>
+<dialog id="helpdlg" aria-label="Help">
+ <h2 style="margin:0 0 6px;font-size:16px">How this plan is worked out</h2>
+ <p>Each estimate is weeks of work at the <b>share of your time</b> shown on the task. Tasks that <b>take as long as they take</b> (IRB review, recruiting, reading periods, events) run on the calendar whatever else you do. In <b>Fit to my time</b>, each week your time goes first to dated and waiting tasks, then to whatever has the least room to slip, finishing what you started before opening new work. <b>Dependencies only</b> shows the same plan as if you could do everything at once. A task is coloured when one more week on it would move your defense.</p>
+ <table id="helptable"></table>
+ <p style="margin-top:12px"><button class="btn" data-action="closehelp" data-effect="external">Close</button></p>
+</dialog>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY=864e5,WEEK=7*DAY;
+const pd=s=>{const p=String(s).split('-').map(Number);return Date.UTC(p[0],(p[1]||1)-1,p[2]||1)};
+const isoOf=t=>new Date(t).toISOString().slice(0,10);
+const okDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s||''))&&!isNaN(pd(s));
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt=(t,yr)=>{const d=new Date(t);return MON[d.getUTCMonth()]+' '+d.getUTCDate()+(yr?', '+d.getUTCFullYear():'')};
+const mondayOf=t=>t-((new Date(t).getUTCDay()+6)%7)*DAY;
+const plural=(n,w)=>n+' '+w+(Math.abs(n)===1?'':'s');
+const wkTxt=n=>{const r=Math.round(n*2)/2;return plural(r,'week')};
+const shortName=n=>{let s=String(n).replace(/\s*\([^)]*\)/g,'').trim();return s.length>30?s.slice(0,28).replace(/[\s,:;]+\S*$/,'')+'…':s};
+
+/* ---------- The data you gave me, plus my assumptions (all editable on the page) ---------- */
+const CSV=`id,task,depends_on,estimate_weeks,status
+T01,Ch.2 literature review: revise after committee comments,,3,in progress
+T02,Study 2 analysis: mixed models,,4,in progress
+T03,"Ch.3 write-up (Study 1, published paper → chapter)",,3,not started
+T04,Ch.4 write-up (Study 2),T02,5,not started
+T05,IRB amendment for Study 3,,6,not started
+T06,Study 3: build experiment software,,4,not started
+T07,Study 3: pilot with 8 participants,T05;T06,2,not started
+T08,Study 3: main data collection (n=60),T07,10,not started
+T09,Study 3 analysis,T08,4,not started
+T10,Ch.5 write-up (Study 3),T09,5,not started
+T11,Ch.1 introduction,T03;T04,3,not started
+T12,Ch.6 general discussion,T10;T11,3,not started
+T13,"Assemble full draft, formatting, references",T01;T12,2,not started
+T14,Advisor read of full draft + revisions,T13,4,not started
+T15,Send to committee (4 weeks before defense required),T14,4,not started
+T16,Job market: applications (Sept–Dec),,8,not started
+T17,Conference talk: CogSci (late July),T09,2,not started
+T18,Defense,T15,1,not started
+`;
+const ASSUME={
+ T01:{load:50,notes:"Estimate read as weeks left, since it's already in progress. Only needed when the full draft is assembled."},
+ T02:{load:50,notes:"Estimate read as weeks left. Ch.4 can't start until this is done."},
+ T03:{load:100,notes:"Turning a published paper into a chapter: mostly reframing and linking text. Good work for weeks when data collection is running."},
+ T04:{load:100,notes:""},
+ T05:{load:15,fixed:true,notes:"Mostly waiting on the board. Submit in the first week; review can stall over the winter break. Ask whether an amendment qualifies for expedited review.",tip:"Submit the IRB amendment in the first week and ask whether it qualifies for expedited review."},
+ T06:{load:100,notes:"Has a little room: it only has to be ready when the IRB approval comes back."},
+ T07:{load:75,notes:"Needs both the IRB approval and the software."},
+ T08:{load:40,fixed:true,notes:"60 participants in 10 weeks is 6 a week. Recruitment is the least predictable part of the plan; check participant-pool availability around exams and over the summer.",tip:"Add sessions, or have an RA run some, so the 60 participants take 6–7 weeks instead of 10."},
+ T09:{load:100,notes:"Writing and testing the analysis code on pilot data (and preregistering it) can shrink this to 1–2 weeks.",tip:"Write the analysis code on pilot data, so the Study 3 analysis takes 1–2 weeks."},
+ T10:{load:100,notes:"The methods and introduction don't need results. Write them during data collection and only results and discussion wait for the analysis.",tip:"Split Ch.5: write its methods while data collection runs (add a task for it), so less waits for the analysis."},
+ T11:{load:100,notes:""},
+ T12:{load:100,notes:""},
+ T13:{load:100,notes:"",tip:"Set up the thesis template and reference manager now, so assembling the draft takes days, not 2 weeks."},
+ T14:{load:50,fixed:true,notes:"Read as calendar time for your advisor plus your revisions. Sending chapters as they're finished usually makes this shorter.",tip:"Send each chapter to your advisor as it's finished, so the full-draft read takes 2 weeks instead of 4."},
+ T15:{load:25,fixed:true,notes:"Your program requires 4 weeks with the committee, so this can't shrink. The 25% is defense preparation."},
+ T16:{load:50,fixed:true,pin:"2027-09-06",due:"2027-12-17",notes:"Assumed: starts Sep 6, 2027 and takes half your time for 8 weeks. If the defense slips past August, this lands on top of the last thesis tasks."},
+ T17:{load:75,fixed:true,pin:"2027-07-19",due:"2027-07-30",notes:"Assumed: preparation from Jul 19 and the conference in the week of Jul 26. CogSci paper deadlines are usually around the start of February, months before Study 3 has data. Check what this talk will present; if it's Study 2, remove its link to the Study 3 analysis."},
+ T18:{load:100,fixed:true,goal:true,notes:"Takes the defense week itself. Your target date is set in the toolbar."}
+};
+const RISKS=[["T05","board timing over the winter break"],["T08","recruiting 6 people a week"],["T17","the submission deadline probably comes before Study 3 has data"]];
+
+function parseCSV(txt){const rows=[];let row=[],f='',q=false;txt=String(txt).replace(/^﻿/,'');
+ for(let i=0;i<txt.length;i++){const c=txt[i];
+  if(q){if(c==='"'){if(txt[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c==='"')q=true;else if(c===','){row.push(f);f=''}
+  else if(c==='\n'||c==='\r'){if(c==='\r'&&txt[i+1]==='\n')i++;row.push(f);f='';if(row.some(x=>x.trim()))rows.push(row);row=[]}
+  else f+=c}
+ row.push(f);if(row.some(x=>x.trim()))rows.push(row);return rows}
+const normStatus=s=>{s=String(s||'').toLowerCase().trim();return /done|complete|finish/.test(s)?'done':/progress|started|ongoing|doing/.test(s)&&!/not/.test(s)?'in progress':'not started'};
+function tasksFromCSV(txt){
+ const rows=parseCSV(txt);if(rows.length<2)throw new Error('No rows found');
+ const h=rows[0].map(x=>x.trim().toLowerCase());const col=n=>h.indexOf(n);
+ const need=['id','task','depends_on','estimate_weeks'];if(need.some(n=>col(n)<0))throw new Error('Needs columns id, task, depends_on, estimate_weeks');
+ const get=(r,n)=>col(n)>=0?(r[col(n)]||'').trim():'';
+ const has=n=>col(n)>=0;
+ const tasks=rows.slice(1).filter(r=>get(r,'id')).map(r=>{const id=get(r,'id'),A=ASSUME[id]||{};
+  const load=has('share_of_time')&&get(r,'share_of_time')?parseFloat(get(r,'share_of_time')):(A.load||100);
+  return{id,name:get(r,'task')||id,deps:get(r,'depends_on').split(/[;|\s]+/).filter(Boolean),
+   est:Math.max(.5,Math.round((parseFloat(get(r,'estimate_weeks'))||1)*2)/2),status:normStatus(get(r,'status')),
+   load:Math.max(5,Math.min(100,load||100)),
+   fixed:has('fixed_length')&&get(r,'fixed_length')!==''?/^(1|y|yes|true)$/i.test(get(r,'fixed_length')):!!A.fixed,
+   pin:has('start_no_earlier')?(okDate(get(r,'start_no_earlier'))?get(r,'start_no_earlier'):null):(A.pin||null),
+   due:has('finish_by')?(okDate(get(r,'finish_by'))?get(r,'finish_by'):null):(A.due||null),
+   notes:has('notes')?get(r,'notes'):(A.notes||''),goal:!!A.goal}});
+ if(!tasks.some(t=>t.goal)){const g=tasks.find(t=>/defen[cs]e/i.test(t.name))||tasks[tasks.length-1];if(g)g.goal=true}
+ const ids=new Set(tasks.map(t=>t.id));tasks.forEach(t=>t.deps=t.deps.filter(d=>ids.has(d)&&d!==t.id));
+ return tasks}
+const nextIdOf=tasks=>tasks.reduce((m,t)=>Math.max(m,parseInt(String(t.id).replace(/\D/g,''))||0),0)+1;
+function defaultData(){const tasks=tasksFromCSV(CSV);return{start:'2026-12-07',target:'2027-08-13',cap:100,breaks:['2026-12-21','2026-12-28'],tasks,next:nextIdOf(tasks)}}
+
+/* ---------- Scheduler ---------- */
+function model(D){
+ const W0=pd(D.start),wk=s=>Math.floor((pd(s)-W0)/WEEK);
+ const brk=new Set(D.breaks.map(wk).filter(w=>w>=0));
+ const T=D.tasks,byId={},idx={};T.forEach((t,i)=>{byId[t.id]=t;idx[t.id]=i});
+ const deps=t=>t.deps.filter(d=>byId[d]&&d!==t.id);
+ const succ={};T.forEach(t=>succ[t.id]=[]);T.forEach(t=>deps(t).forEach(d=>succ[d].push(t.id)));
+ const indeg={};T.forEach(t=>indeg[t.id]=deps(t).length);
+ const q=T.filter(t=>!indeg[t.id]).map(t=>t.id),order=[];
+ while(q.length){const id=q.shift();order.push(id);for(const s of succ[id])if(--indeg[s]===0)q.push(s)}
+ T.forEach(t=>{if(!order.includes(t.id))order.push(t.id)});
+ const HMAX=260,Wc=[0];for(let i=0;i<=HMAX+2;i++)Wc.push(Wc[i]+(brk.has(i)?0:1));
+ const Wof=c=>Wc[Math.max(0,Math.min(c,HMAX+2))];
+ const goal=T.find(t=>t.goal);
+ const pinW={},dueW={};T.forEach(t=>{pinW[t.id]=t.pin?Math.max(0,wk(t.pin)):null;dueW[t.id]=t.due?wk(t.due):null});
+ function sim(cap,prio,over){
+  const st={};let left=0;
+  for(const t of T){const done=t.status==='done',est=over&&over[t.id]!=null?over[t.id]:t.est;
+   st[t.id]={rem:done?0:Math.max(.01,est),s:null,e:done?0:null,alloc:{},started:t.status==='in progress'};if(!done)left++}
+  const load=[];
+  for(let w=0;w<HMAX&&left>0;w++){
+   if(brk.has(w)){load[w]=0;continue}
+   const ready=[];
+   for(const t of T){const x=st[t.id];if(x.e!==null)continue;if(pinW[t.id]!=null&&w<pinW[t.id])continue;
+    let ok=true;for(const d of deps(t)){const e=st[d].e;if(e===null||e>w){ok=false;break}}if(ok)ready.push(t)}
+   const top=t=>t.fixed||pinW[t.id]!=null,grp=t=>top(t)?0:t.status==='in progress'?1:2,key=t=>(prio[t.id]||0)-(st[t.id].started?6:0);
+   ready.sort((a,b)=>(grp(a)-grp(b))||(key(a)-key(b))||(idx[a.id]-idx[b.id]));
+   let c=cap,sum=0;
+   for(const t of ready){const x=st[t.id],L=t.load/100,need=x.rem*L,tp=top(t);
+    let a=tp?Math.min(L,need):Math.min(L,Math.max(0,c),need);
+    if(!tp){if(x.s===null&&a<Math.min(L*.5,need)-1e-9)continue;if(a<Math.min(.1,need)-1e-9)continue}
+    if(a<=1e-9)continue;
+    if(x.s===null)x.s=w;x.alloc[w]=a;x.rem-=a/L;c-=a;sum+=a;x.started=true;
+    if(x.rem<=1e-6){x.rem=0;x.e=w+1;left--}}
+   load[w]=sum}
+  return{st,load}}
+ const endOf=r=>{if(goal){if(goal.status==='done')return 0;const e=r.st[goal.id].e;return e===null?HMAX:e}
+  let m=0;for(const t of T){const e=r.st[t.id].e;m=Math.max(m,e===null?HMAX:e)}return m};
+ function lsOf(r){const pe=endOf(r),LS={};
+  for(const id of order.slice().reverse()){const t=byId[id],x=r.st[id];if(t.status==='done'){LS[id]=-1e6;continue}
+   let lf=Wof(pe);for(const s of succ[id])if(byId[s].status!=='done')lf=Math.min(lf,LS[s]);
+   if(dueW[id]!=null)lf=Math.min(lf,Wof(dueW[id]+1));
+   LS[id]=lf-((x.e===null?Wof(HMAX):Wof(x.e))-Wof(x.s==null?0:x.s))}
+  return LS}
+ return{W0,wk,brk,T,byId,idx,deps,succ,order,sim,endOf,lsOf,goal,pinW,dueW,Wof,HMAX}}
+
+function computePlan(D,mode,full,prev){
+ const M=model(D),zero={};M.T.forEach(t=>zero[t.id]=0);
+ const asap=M.sim(Infinity,zero),prio=M.lsOf(asap),fit=M.sim(D.cap/100,prio);
+ const cur=mode==='fit'?fit:asap,alt=mode==='fit'?asap:fit,capUse=mode==='fit'?D.cap/100:Infinity;
+ const base=M.endOf(cur),asapEnd=M.endOf(asap);let crit=prev?prev.crit:new Set(),chain=prev?prev.chain:new Set();
+ if(full){const sens=(cap,end)=>{const r=new Set();for(const t of M.T){if(t.status==='done')continue;
+   if(M.endOf(M.sim(cap,prio,{[t.id]:t.est+1}))>end)r.add(t.id)}return r};
+  crit=sens(capUse,base);chain=mode==='asap'?crit:sens(Infinity,asapEnd)}
+ return{M,asap,fit,cur,alt,prio,capUse,base,asapEnd,altEnd:M.endOf(alt),crit,chain,slack:{}}}
+function slackOf(P,id){if(id in P.slack)return P.slack[id];const t=P.M.byId[id];if(!t||t.status==='done')return null;
+ const moves=k=>P.M.endOf(P.M.sim(P.capUse,P.prio,{[id]:t.est+k}))>P.base;let r;
+ if(P.crit.has(id)||moves(1))r=0;else if(!moves(26))r=26;
+ else{let lo=1,hi=26;while(hi-lo>1){const m=(lo+hi)>>1;if(moves(m))hi=m;else lo=m}r=lo}
+ const dw=P.M.dueW[id],e=P.cur.st[id].e;if(dw!=null&&e!=null&&!t.goal)r=Math.min(r,Math.max(0,dw+1-e));
+ return P.slack[id]=r}
+
+/* ---------- State, history, storage ---------- */
+const KEY='thesis-plan-2027-v1';
+const persist=!navigator.webdriver||/persist/.test(location.hash);
+let state={data:defaultData(),view:{mode:'fit',sel:null,week:null,detail:false,menu:false,hinted:false,editNotes:false}};
+if(persist){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.data&&Array.isArray(s.data.tasks)){state.data=s.data;if(s.view)Object.assign(state.view,{mode:s.view.mode==='asap'?'asap':'fit',detail:!!s.view.detail,hinted:!!s.view.hinted})}}catch(e){}}
+let past=[],future=[],planCache=null,planKey='',drag=null,moved=false,toastTimer=null;
+const DEFAULT_JSON=JSON.stringify(defaultData());
+function save(){if(!persist)return;try{localStorage.setItem(KEY,JSON.stringify({data:state.data,view:{mode:state.view.mode,detail:state.view.detail,hinted:state.view.hinted}}))}catch(e){}}
+function edit(fn,msg){const snap=JSON.stringify(state.data);fn();if(JSON.stringify(state.data)===snap){render();return}
+ past.push(snap);if(past.length>200)past.shift();future=[];planCache=null;render();save();if(msg)toast(msg);else hideToast()}
+function toast(m){$('#toastmsg').textContent=m;$('#toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(hideToast,7000)}
+function hideToast(){$('#toast').hidden=true}
+function getPlan(){const k=JSON.stringify(state.data)+state.view.mode;
+ if(drag&&drag.live)return computePlan(state.data,state.view.mode,false,planCache);
+ if(!planCache||planKey!==k){planCache=computePlan(state.data,state.view.mode,true);planKey=k}return planCache}
+const task=id=>state.data.tasks.find(t=>t.id===id);
+const selTask=()=>state.view.sel?task(state.view.sel):null;
+const W0=()=>pd(state.data.start);
+const weekDate=w=>W0()+w*WEEK;
+function wouldCycle(id,dep){const T=state.data.tasks,by={};T.forEach(t=>by[t.id]=t);const seen=new Set(),st=[dep];
+ while(st.length){const x=st.pop();if(x===id)return true;if(seen.has(x))continue;seen.add(x);const t=by[x];if(t)st.push(...t.deps)}return false}
+
+/* ---------- The one action table ---------- */
+const ACTIONS={
+ select:{label:"Select a task",run(id){if(!task(id))return;if(state.view.sel!==id)state.view.editNotes=false;state.view.sel=id;state.view.week=null;state.view.menu=false;state.view.hinted=true;render();revealSel()}},
+ next:{label:"Next task",keys:["ArrowDown","j"],run(){const T=state.data.tasks;if(!T.length)return;const i=T.findIndex(t=>t.id===state.view.sel);ACTIONS.select.run(T[(i+1)%T.length].id);focusSel()}},
+ prev:{label:"Previous task",keys:["ArrowUp","k"],run(){const T=state.data.tasks;if(!T.length)return;const i=T.findIndex(t=>t.id===state.view.sel);ACTIONS.select.run(T[(i<=0?T.length:i)-1].id);focusSel()}},
+ deselect:{label:"Close the panel",keys:["Escape"],setup:[["select","T03"]],when:()=>state.view.sel||state.view.week!=null||state.view.menu,run(){state.view.sel=null;state.view.week=null;state.view.menu=false;render()}},
+ selectWeek:{label:"Look at one week",run(w){w=+w;if(!(w>=0))return;state.view.week=w;state.view.sel=null;state.view.menu=false;render();revealSel()}},
+ toggleOff:{label:"Make the selected week time off, or a working week again",keys:["o"],setup:[["selectWeek","12"]],when:()=>state.view.week!=null,
+  run(){const w=state.view.week,d=isoOf(weekDate(w));edit(()=>{const b=state.data.breaks,i=b.indexOf(d);if(i>=0)b.splice(i,1);else{b.push(d);b.sort()}})}},
+ moveEarlier:{label:"Move the selected task a week earlier",keys:["ArrowLeft"],setup:[["select","T16"]],when:()=>!!selTask()&&canEarlier(selTask(),getPlan()),run(){shiftStart(-1)}},
+ moveLater:{label:"Move the selected task a week later",keys:["ArrowRight"],setup:[["select","T03"]],when:()=>!!selTask()&&selTask().status!=='done',run(){shiftStart(1)}},
+ clearPin:{label:"Let the selected task start as soon as it can",keys:["u"],setup:[["select","T16"]],when:()=>!!(selTask()&&selTask().pin),run(){edit(()=>{selTask().pin=null},'Start date released')}},
+ setPin:{label:"Set a start-no-earlier date",run(v){const t=selTask();if(!t)return;edit(()=>{t.pin=okDate(v)?isoOf(mondayOf(pd(v))):null})}},
+ setDue:{label:"Set a finish-by date",run(v){const t=selTask();if(!t)return;edit(()=>{t.due=okDate(v)?v:null})}},
+ clearDue:{label:"Remove the finish-by date",when:()=>!!(selTask()&&selTask().due),run(){edit(()=>{selTask().due=null})}},
+ estMore:{label:"One more week of work",keys:["+","="],setup:[["select","T03"]],when:()=>!!selTask(),run(){const t=selTask();edit(()=>{t.est=Math.min(60,t.est+1)})}},
+ estLess:{label:"One less week of work",keys:["-"],setup:[["select","T03"]],when:()=>!!selTask()&&selTask().est>.5,run(){const t=selTask();edit(()=>{t.est=Math.max(.5,t.est-1)})}},
+ setEst:{label:"Type an estimate",run(v){const t=selTask(),n=parseFloat(v);if(!t||!(n>0))return render();edit(()=>{t.est=Math.min(60,Math.max(.5,Math.round(n*2)/2))})}},
+ setLoad:{label:"Share of your time",run(v){const t=selTask(),n=+v;if(!t||!(n>0))return;edit(()=>{t.load=n})}},
+ setFixed:{label:"Takes as long as it takes (waiting, recruiting, events)",run(v){const t=selTask();if(!t)return;edit(()=>{t.fixed=v===true||v==='true'})}},
+ setStatus:{label:"Set status",run(v){const t=selTask();if(!t||!['not started','in progress','done'].includes(v))return;edit(()=>{t.status=v})}},
+ toggleDone:{label:"Mark the selected task done, or not done",keys:["x"],setup:[["select","T03"]],run(id){const t=id?task(id):selTask();if(!t)return;edit(()=>{t.status=t.status==='done'?'not started':'done'})}},
+ rename:{label:"Rename the task",run(v){const t=selTask();v=String(v||'').trim();if(!t||!v)return render();edit(()=>{t.name=v})}},
+ setNotes:{label:"Save notes",run(v){const t=selTask();if(!t)return;state.view.editNotes=false;edit(()=>{t.notes=String(v||'')})}},
+ editNotes:{label:"Edit the notes",when:()=>!!selTask(),run(){state.view.editNotes=true;render();const n=$('#notes');if(n)n.focus()}},
+ addDep:{label:"Add something this task waits for",run(v){const t=selTask();if(!t||!v||!task(v)||t.deps.includes(v))return render();
+  if(wouldCycle(t.id,v)){toast('That would make a loop');return render()}edit(()=>{t.deps.push(v)})}},
+ removeDep:{label:"Stop waiting for a task",run(d){const t=selTask();if(!t||!t.deps.includes(d))return;const n=task(d);edit(()=>{t.deps=t.deps.filter(x=>x!==d)},'No longer waits for '+shortName(n?n.name:d))}},
+ add:{label:"Add a task",keys:["n"],run(){let id;edit(()=>{const D=state.data;id='T'+String(D.next++).padStart(2,'0');while(task(id))id='T'+String(D.next++).padStart(2,'0');
+  const nt={id,name:'New task',deps:[],est:2,status:'not started',load:100,fixed:false,pin:null,due:null,notes:'',goal:false};
+  const i=D.tasks.findIndex(t=>t.id===state.view.sel);if(i>=0)D.tasks.splice(i+1,0,nt);else{const g=D.tasks.findIndex(t=>t.goal);D.tasks.splice(g>=0?g:D.tasks.length,0,nt)}});
+  state.view.sel=id;state.view.week=null;render();revealSel();const n=$('#pname');if(n&&!drag){n.focus();n.select()}}},
+ remove:{label:"Delete the selected task",keys:["Delete","Backspace"],setup:[["select","T03"]],when:()=>!!selTask(),run(){const t=selTask();
+  edit(()=>{state.data.tasks=state.data.tasks.filter(x=>x.id!==t.id);state.data.tasks.forEach(x=>x.deps=x.deps.filter(d=>d!==t.id));state.view.sel=null},'Deleted '+shortName(t.name))}},
+ mode:{label:"Fit to my time, or dependencies only",keys:["m"],run(v){state.view.mode=v==='asap'||v==='fit'?v:(state.view.mode==='fit'?'asap':'fit');planCache=null;render();save()}},
+ setTarget:{label:"Target defense date",run(v){if(!okDate(v))return render();edit(()=>{state.data.target=v})}},
+ setCap:{label:"How much of a working week you have",run(v){const n=+v;if(!(n>0))return;edit(()=>{state.data.cap=n})}},
+ setStart:{label:"Plan start date",run(v){if(!okDate(v))return render();edit(()=>{state.data.start=isoOf(mondayOf(pd(v)))})}},
+ detail:{label:"Show slack and end dates",keys:["d"],run(){state.view.detail=!state.view.detail;render();save()}},
+ menu:{label:"More options",run(){state.view.menu=!state.view.menu;render()}},
+ exportCsv:{label:"Download the plan as CSV",effect:"external",run(){exportCSV();state.view.menu=false;render()}},
+ importCsv:{label:"Load a plan from CSV",effect:"external",run(){$('#file').click()}},
+ reset:{label:"Go back to the original file",when:()=>JSON.stringify(state.data)!==DEFAULT_JSON,run(){edit(()=>{state.data=defaultData();state.view.sel=null;state.view.week=null;state.view.menu=false},'Back to your original file')}},
+ undo:{label:"Undo",keys:["Control+z"],setup:[["select","T03"],["estMore"]],when:()=>past.length>0,run(){future.push(JSON.stringify(state.data));state.data=JSON.parse(past.pop());fixSel();planCache=null;hideToast();render();save()}},
+ redo:{label:"Redo",keys:["Control+Shift+z","Control+y"],setup:[["select","T03"],["estMore"],["undo"]],when:()=>future.length>0,run(){past.push(JSON.stringify(state.data));state.data=JSON.parse(future.pop());fixSel();planCache=null;render();save()}},
+ help:{label:"Show help and every shortcut",keys:["?"],effect:"external",run(){
+  $('#helptable').innerHTML=Object.values(ACTIONS).filter(a=>a.keys).map(a=>`<tr><td>${esc(a.label)}</td><td>${a.keys.map(k=>`<kbd>${esc(k===' '?'Space':k)}</kbd>`).join(' ')}</td></tr>`).join('')+
+   `<tr><td>Move a task</td><td>Drag its bar</td></tr><tr><td>Change an estimate</td><td>Select a task, then drag the handle at its end</td></tr><tr><td>Mark a week as time off</td><td>Click the week in the load strip</td></tr>`;
+  $('#helpdlg').showModal()}},
+ closehelp:{label:"Close help",effect:"external",run(){$('#helpdlg').close()}}
+};
+function act(name,arg,key){const a=ACTIONS[name];if(!a)throw new Error('Unknown action '+name);if(a.when&&!a.when())return;a.run(arg,key)}
+function fixSel(){if(state.view.sel&&!task(state.view.sel))state.view.sel=null}
+function canEarlier(t,P){if(t.status==='done')return false;const x=P.cur.st[t.id];if(x.s==null)return false;let depEnd=0;
+ P.M.deps(t).forEach(id=>{const e=P.cur.st[id].e;depEnd=Math.max(depEnd,e==null?0:e)});const cur=t.pin?Math.max(P.M.pinW[t.id],x.s):x.s;return cur-1>=depEnd&&cur>0}
+function shiftStart(d){const t=selTask(),P=getPlan(),x=P.cur.st[t.id];if(x.s==null)return;
+ const M=P.M;let depEnd=0;M.deps(t).forEach(id=>{const e=P.cur.st[id].e;depEnd=Math.max(depEnd,e==null?0:e)});
+ let w=(t.pin?Math.max(M.pinW[t.id],x.s):x.s)+d;
+ if(d<0&&w<depEnd){toast(depEnd>0?'It can’t start before what it waits for is done':'It’s already at the start of the plan');return}
+ w=Math.max(0,w);edit(()=>{t.pin=isoOf(weekDate(w))})}
+
+/* ---------- Render ---------- */
+const HD=44,ST=34,RH=30,PADL=8;
+let geo=null;
+function render(){
+ const D=state.data,V=state.view,P=getPlan(),M=P.M,T=D.tasks,cur=P.cur;
+ const narrow=innerWidth<900,lw=innerWidth<430?122:narrow?170:220;
+ const targetW=Math.floor((pd(D.target)-M.W0)/WEEK);
+ const today=Date.now(),todayW=(today-M.W0)/WEEK;
+ let maxW=Math.max(targetW+1,P.base,P.altEnd);
+ T.forEach(t=>{const x=cur.st[t.id];if(t.status==='done')return;const e=x.e==null?(Math.max(-1,...Object.keys(x.alloc).map(Number))+1):x.e;maxW=Math.max(maxW,e);if(M.dueW[t.id]!=null)maxW=Math.max(maxW,M.dueW[t.id]+1)});
+ if(todayW>0&&todayW<M.HMAX)maxW=Math.max(maxW,Math.ceil(todayW));
+ const N=Math.min(M.HMAX,maxW+3);
+ const chartW=$('#chart').clientWidth||900;
+ const goalOn=M.goal&&M.goal.status!=='done',ghostOn=goalOn&&P.altEnd!==P.base,realRight=!ghostOn||P.base>=P.altEnd;
+ const realTxt=`Week of ${fmt(weekDate(P.base-1),true)}`,ghostTxt=V.mode==='fit'?`${fmt(weekDate(P.altEnd-1))} with unlimited time`:`${fmt(weekDate(P.altEnd-1),true)} fitted to your time`;
+ const PADR=Math.max(48,(realRight?realTxt.length*7.4:ghostTxt.length*6.3)+16-3*8);
+ let pxw=(chartW-lw-PADL-PADR)/N;pxw=Math.max(narrow?6:7,Math.min(26,pxw));
+ const X=w=>PADL+w*pxw,W=Math.ceil(PADL+N*pxw+PADR),Hh=HD+ST+RH*(T.length+1);
+ geo={pxw,X,lw};
+ const sel=selTask(),rel=new Set();
+ if(sel){M.deps(sel).forEach(d=>rel.add(d));(M.succ[sel.id]||[]).forEach(s=>rel.add(s))}
+ const late=P.base-1-targetW;
+ /* toolbar state */
+ document.querySelectorAll('[data-action="mode"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.arg===V.mode)));
+ $('#detail').setAttribute('aria-pressed',String(V.detail));
+ $('#undo').disabled=!past.length;$('#redo').disabled=!future.length;
+ $('#target').value=D.target;$('#cap').value=String(D.cap);$('#startd').value=D.start;
+ if(![...$('#cap').options].some(o=>o.value===String(D.cap))){const o=document.createElement('option');o.value=o.textContent=String(D.cap);$('#cap').appendChild(o);$('#cap').value=String(D.cap)}
+ $('#menu').hidden=!V.menu;$('#morebtn').setAttribute('aria-expanded',String(V.menu));
+ $('#resetbtn').disabled=JSON.stringify(D)===DEFAULT_JSON;
+ /* headline */
+ const defTxt=w=>'week of '+fmt(weekDate(w),true);
+ const lateTxt=late>0?`<b class="late">${plural(late,'week')} after</b> your ${fmt(pd(D.target))} target`:late===0?`<b>in the week of</b> your ${fmt(pd(D.target))} target`:`<b>${plural(-late,'week')} before</b> your ${fmt(pd(D.target))} target`;
+ const goal=M.goal;let lede;
+ if(!goal||goal.status==='done')lede=goal?'The defense is marked done. Congratulations.':'No task is marked as the defense, so the plan ends with its last task.';
+ else if(V.mode==='fit')lede=`Fitted to your time, your defense lands in the <b>${defTxt(P.base-1)}</b>, ${lateTxt}. `+(P.altEnd!==P.base?`Even if you could work on everything at once, the dependencies alone put it in the week of ${fmt(weekDate(P.altEnd-1))}.`:'');
+ else{const peak=Math.max(0,...cur.load.filter(x=>x>0));lede=`If every task started the moment its inputs were ready, your defense would land in the <b>${defTxt(P.base-1)}</b>, ${lateTxt}`+(peak>D.cap/100+1e-6?`, but some weeks would need ${Math.round(peak*100)}% of your time. Fitted to your time it’s the week of ${fmt(weekDate(P.altEnd-1),true)}.`:'.')}
+ $('#lede').innerHTML=lede;
+ $('#key').innerHTML=`<span><i class="sw crit"></i>longest chain of dependencies</span><span><i class="sw bar"></i>other work</span><span><i class="sw thin"></i>thinner bar = less of your time</span><span><i class="sw off"></i>time off</span><span><i class="sw tgt"></i>target</span>`+(V.detail?`<span>dotted tail = how far it can slip</span>`:'')+(V.hinted?'':`<span class="hint">Drag a bar to move it, or click one to change it.</span>`);
+ /* labels */
+ const lab=$('#labels');lab.style.width=lw+'px';
+ let L=`<div class="hd" style="height:${HD}px">From ${fmt(M.W0,true)}</div><div class="stl" style="height:${ST}px">Your load<span class="wide" style="color:var(--ink3);margin-left:4px">(line = ${D.cap}%)</span></div>`;
+ T.forEach(t=>{const x=cur.st[t.id],isLate=t.status!=='done'&&((t.goal&&late>0)||(M.dueW[t.id]!=null&&(x.e==null||x.e>M.dueW[t.id]+1)));
+  const fade=sel&&sel.id!==t.id&&!rel.has(t.id);
+  L+=`<button class="lab${t.status==='done'?' done':''}${fade?' fade':''}" style="height:${RH}px" data-action="select" data-arg="${esc(t.id)}" aria-pressed="${sel&&sel.id===t.id}" title="${esc(t.name)}"><span class="st" aria-label="${t.status}">${t.status==='done'?'✓':t.status==='in progress'?'◐':''}</span><span class="nm">${esc(t.name)}</span>${isLate?'<span class="fl">late</span>':''}</button>`});
+ L+=`<button class="lab add" style="height:${RH}px" data-action="add"><span class="st">+</span><span class="nm">Add a task</span></button>`;
+ lab.innerHTML=L;
+ /* svg */
+ let s=`<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="5" class="c-rule"/></pattern><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L8,4L0,8z" class="c-ink2"/></marker></defs>`;
+ // breaks
+ for(let w=0;w<N;w++)if(M.brk.has(w))s+=`<rect x="${X(w)}" y="${HD}" width="${pxw}" height="${Hh-HD}" fill="url(#hatch)"><title>Time off: week of ${fmt(weekDate(w))}</title></rect>`;
+ // months
+ let lastEnd=-99;const d0=new Date(M.W0);let m=d0.getUTCMonth(),y=d0.getUTCFullYear();
+ for(let i=0;i<40;i++){const t=Date.UTC(y,m,1),w=(t-M.W0)/WEEK;if(w>N)break;
+  if(w>=0||i===0){const xx=Math.max(PADL,X(Math.max(0,w)));
+   if(w>0)s+=`<rect x="${xx}" y="${HD-10}" width="1" height="${Hh-HD+10}" class="c-rule2"/>`;
+   const yr=m===0||i===0,tiny=pxw*4.35<30,txt=m===0?(tiny?"'"+String(y).slice(2):String(y)):(i===0?(tiny?MON[m]:MON[m]+' '+y):(tiny?MON[m][0]:MON[m])),tw=txt.length*6.3;
+   if(xx+3>lastEnd+6&&xx+3+tw<W){s+=`<text class="mo${yr?' yr':''}" x="${xx+3}" y="15">${txt}</text>`;lastEnd=xx+3+tw}}
+  m++;if(m>11){m=0;y++}}
+ // target + today
+ const xT=X(targetW+1);
+ s+=`<rect x="${xT-1}" y="${HD-8}" width="2" height="${Hh-HD+8}" class="c-ink"><title>Target: ${fmt(pd(D.target),true)}</title></rect>`;
+ const tl=`Target ${fmt(pd(D.target))}`,tlw=tl.length*6.2;
+ const tLeft=xT-6-tlw>PADL;s+=`<text class="ann" x="${tLeft?xT-6:xT+6}" y="33" text-anchor="${tLeft?'end':'start'}">${tl}</text>`;
+ if(todayW>0&&todayW<N){const xd=X(todayW);s+=`<rect x="${xd-1}" y="${HD-8}" width="2" height="${Hh-HD+8}" class="c-ink3"/>`;
+  const tLo=tLeft?xT-6-tlw:xT+6,tHi=tLeft?xT-6:xT+6+tlw;if(xd+44<tLo-6||xd+4>tHi+6)s+=`<text class="ann" x="${xd+4}" y="33">Today</text>`}
+ // load strip
+ const yb=HD+ST-5,u=11,cap=D.cap/100;
+ s+=`<rect x="${X(0)}" y="${yb-cap*u-.5}" width="${N*pxw}" height="1" class="c-ink3" opacity=".7"/>`;
+ for(let w=0;w<N;w++){if(M.brk.has(w))continue;const l=cur.load[w]||0;
+  if(l>.001){const h=Math.min(l,2.3)*u;s+=`<rect x="${X(w)+.5}" y="${yb-h}" width="${Math.max(1,pxw-1.5)}" height="${h}" class="${l>cap+1e-6?'c-crit':'c-load'}"/>`}}
+ for(let w=0;w<N;w++){const l=cur.load[w]||0;
+  s+=`<rect class="wk" data-action="selectWeek" data-arg="${w}" aria-pressed="${V.week===w}" x="${X(w)}" y="${HD}" width="${pxw}" height="${ST}" fill="transparent"><title>Week of ${fmt(weekDate(w),true)}: ${M.brk.has(w)?'time off':Math.round(l*100)+'% of your time'}</title></rect>`}
+ if(V.week!=null&&V.week<N)s+=`<rect class="wsel" x="${X(V.week)+.5}" y="${HD+1}" width="${pxw-1}" height="${ST-2}" rx="2"/>`;
+ // rows
+ const spans={};
+ T.forEach((t,i)=>{const x=cur.st[t.id];if(t.status==='done'||x.s==null){spans[t.id]=null;return}
+  const e=x.e==null?N:x.e;spans[t.id]=[x.s,e,i]});
+ T.forEach((t,i)=>{const y0=HD+ST+i*RH,cy=y0+RH/2,isSel=sel&&sel.id===t.id;
+  if(isSel)s+=`<rect x="0" y="${y0}" width="${W}" height="${RH}" class="c-sel"/>`;
+  const sp=spans[t.id];if(!sp)return;
+  const x=cur.st[t.id],[s0,e0]=sp,cls=P.chain.has(t.id)?'c-crit':'c-bar',fade=sel&&!isSel&&!rel.has(t.id);
+  const endFri=weekDate(e0-1)+4*DAY;
+  let g=`<g class="task${isSel?' sel':''}" data-action="select" data-arg="${esc(t.id)}" aria-pressed="${!!isSel}"${fade?' opacity=".4"':''}>`;
+  g+=`<title>${esc(t.name)}\n${fmt(weekDate(s0))} → ${fmt(endFri,true)} · ${t.load}% of your time${P.chain.has(t.id)?'\nOn the longest chain':''}${P.crit.has(t.id)?'\nA slip here moves the defense':''}</title>`;
+  const hx=X(s0),hw=Math.max(X(e0)-X(s0),24);
+  g+=`<rect x="${hx-(hw>X(e0)-X(s0)?(hw-(X(e0)-X(s0)))/2:0)}" y="${y0+1}" width="${hw}" height="${RH-2}" fill="transparent"/>`;
+  if(t.goal){const cx=(X(e0-1)+X(e0))/2;
+   g+=`<rect x="${cx-6}" y="${cy-6}" width="12" height="12" class="c-crit" transform="rotate(45 ${cx} ${cy})"/>`;
+   g+=realRight?`<text class="dlab${late>0?' late':''}" x="${cx+12}" y="${cy+4}">${realTxt}</text>`:`<text class="dlab sm${late>0?' late':''}" x="${cx}" y="${cy-12}" text-anchor="middle">${realTxt}</text>`;
+  }else{
+   const ws=Object.keys(x.alloc).map(Number).sort((a,b)=>a-b);let r0=null,ra=0,rn=0;
+   const flush=()=>{if(r0==null)return;const h=3+15*ra;g+=`<rect x="${X(r0)+.5}" y="${cy-h/2}" width="${Math.max(1.5,rn*pxw-1)}" height="${h}" rx="1.5" class="${cls}"/>`;r0=null};
+   ws.forEach(w=>{const a=Math.max(.25,Math.ceil(x.alloc[w]*4-1e-6)/4);if(r0!=null&&w===r0+rn&&a===ra)rn++;else{flush();r0=w;ra=a;rn=1}});flush();
+   for(let w=s0;w<e0;w++)if(!(w in x.alloc)&&!M.brk.has(w))g+=`<rect x="${X(w)}" y="${cy-.75}" width="${pxw}" height="1.5" class="${cls}" opacity=".55"/>`;
+  }
+  g+='</g>';s+=g;
+  // pin flag, due tick
+  let depEnd=0;M.deps(t).forEach(d=>{const e=cur.st[d].e;depEnd=Math.max(depEnd,e==null?0:e)});
+  if(M.pinW[t.id]!=null&&s0===M.pinW[t.id]&&M.pinW[t.id]>depEnd)s+=`<rect x="${X(s0)-2}" y="${cy-11}" width="2" height="22" class="c-ink2 deco"${fade?' opacity=".4"':''}><title>Held to start no earlier than ${fmt(weekDate(s0),true)}</title></rect>`;
+  if(M.dueW[t.id]!=null&&!t.goal){const lt=e0>M.dueW[t.id]+1;s+=`<rect x="${X(M.dueW[t.id]+1)-1}" y="${cy-10}" width="2" height="20" class="${lt?'c-crit':'c-ink3'} deco"><title>Finish by ${fmt(pd(t.due),true)}</title></rect>`}
+  if(isSel&&!t.goal)s+=`<g class="grip" data-grip="${esc(t.id)}"><rect x="${X(e0)-9}" y="${y0}" width="18" height="${RH}" fill="transparent"/><rect x="${X(e0)+1}" y="${cy-8}" width="3" height="16" rx="1.5" class="c-ink"/></g>`;
+  if(V.detail&&!t.goal){const sl=slackOf(P,t.id);let xe=X(e0)+(isSel?7:4);
+   if(sl){const xs=X(Math.min(N,e0+sl));for(let xx=X(e0)+2;xx<xs;xx+=4)s+=`<rect x="${xx}" y="${cy-.5}" width="2" height="1" class="c-ink3"/>`}
+   s+=`<text class="elab" x="${xe}" y="${cy-4}">${fmt(endFri)}${sl===0?'':sl==null?'':sl>=26?' · 6 mo+ spare':' · '+sl+' wk spare'}</text>`}
+ });
+ // ghost of the other schedule
+ if(goal&&goal.status!=='done'&&P.altEnd!==P.base){const gi=T.indexOf(goal),cy=HD+ST+gi*RH+RH/2,cx=(X(P.altEnd-1)+X(P.altEnd))/2;
+  s+=`<rect class="ghost" x="${cx-5}" y="${cy-5}" width="10" height="10" transform="rotate(45 ${cx} ${cy})"><title>${ghostTxt}</title></rect>`;
+  s+=realRight?`<text class="glab" x="${cx}" y="${cy-11}" text-anchor="middle">${ghostTxt}</text>`:`<text class="glab" x="${cx+11}" y="${cy+4}">${ghostTxt}</text>`}
+ // connectors for the selection
+ if(sel&&spans[sel.id]){const pairs=[];M.deps(sel).forEach(d=>{if(spans[d])pairs.push([d,sel.id])});(M.succ[sel.id]||[]).forEach(sc=>{if(spans[sc])pairs.push([sel.id,sc])});
+  pairs.forEach(([a,b])=>{const A=spans[a],B=spans[b],ea=A[1],sb=B[0],ia=A[2],ib=B[2];if(sb<ea)return;
+   const lo=Math.min(ia,ib),hi=Math.max(ia,ib),cyA=HD+ST+ia*RH+RH/2,cyB=HD+ST+ib*RH+RH/2;
+   const free=c=>T.every((t,k)=>{if(k<=lo||k>=hi)return true;const p=spans[t.id];return !p||!(p[0]<c&&c<p[1])});
+   let c=null;for(let k=sb-1;k>=ea;k--)if(free(k)){c=k;break}if(c==null&&free(sb))c=sb;if(c==null)return;
+   const d=c<sb?`M${X(ea)},${cyA}H${X(c)}V${cyB}H${X(sb)}`:`M${X(ea)},${cyA}H${X(sb)}V${cyB}`;
+   s+=`<path class="conn" d="${d}" marker-end="url(#arr)"/>`})}
+ const svg=$('#svg');svg.setAttribute('width',W);svg.setAttribute('height',Hh);svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);svg.innerHTML=s;
+ renderPanel(P,late,targetW);
+ renderMirror(P);
+}
+
+function chainHtml(P){const M=P.M;const ids=M.order.filter(id=>P.chain.has(id));
+ return ids.map(id=>`<button class="link" data-action="select" data-from="chain" data-arg="${esc(id)}">${esc(shortName(M.byId[id].name))}</button>`).join(' → ')}
+function renderPanel(P,late,targetW){
+ const D=state.data,V=state.view,M=P.M,cur=P.cur,el=$('#panel'),t=selTask();
+ const sheet=innerWidth<900&&(!!t||V.week!=null);el.classList.toggle('sheet',sheet);document.body.classList.toggle('sheet-open',sheet);
+ if(t){renderTask(el,P,t);return}
+ el.dataset.for='';
+ if(V.week!=null){const w=V.week,off=M.brk.has(w),l=cur.load[w]||0;
+  const items=D.tasks.filter(x=>cur.st[x.id].alloc[w]>0).sort((a,b)=>cur.st[b.id].alloc[w]-cur.st[a.id].alloc[w]);
+  el.innerHTML=`<div class="ph"><h2 style="margin:0">Week of ${fmt(weekDate(w),true)}</h2><span class="sp"></span><button class="btn x" data-action="deselect" aria-label="Close">×</button></div>`+
+   (off?`<p>Time off. Nothing is scheduled.</p>`:`<p>${Math.round(l*100)}% of your time is booked this week${l>D.cap/100+1e-6?`, more than the ${D.cap}% you have`:''}.</p>`)+
+   (items.length?`<ul class="wlist">${items.map(x=>`<li><button class="btn" data-action="select" data-from="week" data-arg="${esc(x.id)}"><span>${esc(shortName(x.name))}</span><span>${Math.round(cur.st[x.id].alloc[w]*100)}%</span></button></li>`).join('')}</ul>`:'')+
+   `<p><button class="btn" data-action="toggleOff">${off?'Make it a working week':'Make this week time off'}</button></p>`;return}
+ // resting view: what to worry about
+ const goal=M.goal,items=[];
+ if(goal&&goal.status!=='done'){
+  const anc=new Set(),stk=[goal.id];while(stk.length){const id=stk.pop();if(anc.has(id))continue;anc.add(id);M.deps(M.byId[id]).forEach(d=>stk.push(d))}
+  let work=0;D.tasks.forEach(x=>{if(x.status==='done')return;if(anc.has(x.id)||(M.pinW[x.id]!=null&&M.pinW[x.id]<=targetW))work+=x.est*x.load/100});
+  const avail=(M.Wof(targetW+1))*D.cap/100;
+  const act=D.tasks.filter(x=>x.status!=='done').length,nc=[...P.crit].filter(id=>id!==goal.id).length;
+  const full=V.mode==='fit'&&nc>=Math.max(4,(act-1)*.5)?` Your weeks are full: in this plan ${nc} of ${act-1} remaining tasks would push the defense back if they took one more week.`:'';
+  if(work>avail+.5)items.push(`<b>More work than weeks.</b> About ${plural(Math.round(work),'week')} of your time go into tasks that must happen before the defense, and you have ${Math.round(avail)} working weeks until ${fmt(pd(D.target))}.${full} Reshuffling can’t fix this; only shorter estimates, less of your time per task, or dropping work will.`);
+  else items.push(`<b>The work fits.</b> About ${plural(Math.round(work),'week')} of your time before the defense, against ${Math.round(avail)} working weeks until ${fmt(pd(D.target))}.${full}`);
+  const al=P.asapEnd-1-targetW;
+  if(P.chain.size>1)items.push(`<b>The longest chain sets the earliest possible date.</b> Even with unlimited time it ends in the week of ${fmt(weekDate(P.asapEnd-1))}${al>0?`, ${plural(al,'week')} after your target, so at least ${plural(al,'week')} must come out of it to defend by ${fmt(pd(D.target))}`:al<0?`, ${plural(-al,'week')} before your target`:''}:<span class="chain">${chainHtml(P)}</span>`);
+  const over=P.asap.load.map((l,w)=>[l,w]).filter(([l])=>l>D.cap/100+1e-6);
+  if(over.length&&V.mode==='asap'){const pk=over.reduce((a,b)=>b[0]>a[0]?b:a);items.push(`<b>Starting everything at once isn’t possible either.</b> If each task began as soon as its inputs were ready, ${plural(over.length,'week')} would need more than ${D.cap}% of your time, up to ${Math.round(pk[0]*100)}% in the <button class="link" data-action="selectWeek" data-arg="${pk[1]}">week of ${fmt(weekDate(pk[1]))}</button>.`)}
+  D.tasks.forEach(x=>{if(x.status==='done'||x.goal||M.dueW[x.id]==null)return;const e=cur.st[x.id].e;if(e==null||e>M.dueW[x.id]+1)items.push(`<b><button class="link" data-action="select" data-from="late" data-arg="${esc(x.id)}">${esc(shortName(x.name))}</button> misses its date.</b> It’s due ${fmt(pd(x.due))} but can’t finish before ${e==null?'the end of the plan':fmt(weekDate(e-1)+4*DAY)}.`)});
+  D.tasks.forEach(x=>{if(x.status==='done'||x.goal||anc.has(x.id)||M.pinW[x.id]==null)return;const xs=cur.st[x.id];if(xs.s==null)return;
+   const hit=[...P.crit].filter(id=>id!==x.id&&id!==goal.id&&Object.keys(cur.st[id].alloc).some(w=>xs.alloc[w]>0));
+   if(hit.length)items.push(`<b><button class="link" data-action="select" data-from="side" data-arg="${esc(x.id)}">${esc(shortName(x.name))}</button> lands on the critical work.</b> It takes ${x.load}% of your time from ${fmt(weekDate(xs.s))} while ${hit.slice(0,2).map(id=>esc(shortName(M.byId[id].name))).join(' and ')} ${hit.length>1?'are':'is'} still open.`)});
+  const rk=RISKS.filter(([id])=>task(id)&&task(id).status!=='done');
+  if(rk.length)items.push(`<b>Biggest unknowns:</b> `+rk.map(([id,why])=>`<button class="link" data-action="select" data-from="risk" data-arg="${id}">${esc(shortName(task(id).name))}</button> (${why})`).join('; ')+'.');
+ }
+ const tips=D.tasks.filter(x=>x.status!=='done'&&(P.chain.has(x.id)||P.crit.has(x.id))&&ASSUME[x.id]&&ASSUME[x.id].tip).slice(0,5);
+ el.innerHTML=`<h2>What to watch</h2><ol class="watch">${items.map(i=>`<li>${i}</li>`).join('')}</ol>`+
+  (tips.length?`<h3>Ways to win back time</h3><ul class="tips">${tips.map(x=>`<li><button class="tip" data-action="select" data-from="tip" data-arg="${esc(x.id)}">${esc(ASSUME[x.id].tip)}</button></li>`).join('')}</ul>`:'')+
+  `<p class="fine">How it’s worked out: estimates are weeks of work at the share of your time shown on each task (my guesses, e.g. writing 100%, IRB 15%, data collection 40%). Waiting tasks run on the calendar. ${D.breaks.length?'Weeks marked as time off: '+D.breaks.map(b=>fmt(pd(b))).join(', ')+'.':''} Click a task to change any of this; your edits are saved in this browser.</p>`;
+}
+function renderTask(el,P,t){
+ const D=state.data,M=P.M,x=P.cur.st[t.id],done=t.status==='done';
+ const deps=M.deps(t),succ=M.succ[t.id]||[];
+ let when='';
+ if(done)when='Done.';
+ else if(x.s==null)when='Can’t be scheduled: something it waits for never finishes.';
+ else{const e=x.e==null?null:x.e;const endFri=e==null?null:weekDate(e-1)+4*DAY;
+  when=`${t.status==='in progress'?'In progress: ':''}Planned <b>${fmt(weekDate(x.s))} → ${endFri?fmt(endFri,true):'beyond the plan'}</b> · ${wkTxt(t.est)} of work${t.status==='in progress'?' left':''}`}
+ let why='';
+ if(!done&&x.s!=null){let depEnd=0,driver=null;deps.forEach(d=>{const e=P.cur.st[d].e;if(e!=null&&e>=depEnd){depEnd=e;driver=d}});
+  const pw=M.pinW[t.id];
+  if(pw!=null&&x.s===pw&&pw>depEnd)why=`Held to start no earlier than ${fmt(weekDate(pw))}.`;
+  else if(x.s>depEnd&&![...Array(x.s-depEnd).keys()].every(k=>M.brk.has(depEnd+k)))why=driver?`Its inputs are ready by ${fmt(weekDate(depEnd))}, but it waits for your time: more urgent work comes first.`:`Waits for your time until ${fmt(weekDate(x.s))}: more urgent work comes first.`;
+  else if(driver)why=`Starts when <button class="link" data-action="select" data-from="why" data-arg="${esc(driver)}">${esc(shortName(M.byId[driver].name))}</button> is done.`;
+  else why='Can start right away.';
+  const gaps=[];for(let w=x.s;w<(x.e||x.s);w++)if(!(w in x.alloc)&&!M.brk.has(w))gaps.push(w);
+  if(gaps.length)why+=` Paused for ${plural(gaps.length,'week')} while more urgent work runs.`}
+ let verdict='';
+ if(!done&&!t.goal){const sl=slackOf(P,t.id);
+  const ch=P.chain.has(t.id)?' It’s on the longest chain of dependencies.':'';
+  const dueTight=t.due&&!P.crit.has(t.id);
+  verdict=sl===0?`<p class="verdict crit">${dueTight?'No room left before its finish-by date.':'A slip here moves your defense: each extra week on it is a week later.'}${ch}</p>`:
+   sl==null?'':`<p class="verdict">It could take about ${sl>=26?'6 months':plural(sl,'week')} longer before ${t.due?'it misses its date or ':''}the defense moves.${ch}</p>`}
+ if(t.goal&&!done){const late=P.base-1-Math.floor((pd(D.target)-M.W0)/WEEK);verdict=`<p class="verdict${late>0?' crit':''}">${late>0?plural(late,'week')+' after':late<0?plural(-late,'week')+' before':'In the week of'} your target (${fmt(pd(D.target),true)}).</p>`}
+ const opts=D.tasks.filter(o=>o.id!==t.id&&!t.deps.includes(o.id)&&!wouldCycle(t.id,o.id));
+ const loads=[5,10,15,25,40,50,75,100];if(!loads.includes(t.load))loads.push(t.load);loads.sort((a,b)=>a-b);
+ const statusHtml=['not started','in progress','done'].map(v=>`<button class="btn" data-action="setStatus" data-arg="${v}" aria-pressed="${t.status===v}">${v==='not started'?'Not started':v==='in progress'?'In progress':'Done'}</button>`).join('');
+ const depsHtml=deps.map(d=>`<span class="chip"><button class="cn" data-action="select" data-from="dep" data-arg="${esc(d)}" title="${esc(M.byId[d].name)}">${esc(shortName(M.byId[d].name))}</button><button class="cx" data-action="removeDep" data-arg="${esc(d)}" aria-label="Stop waiting for ${esc(M.byId[d].name)}">×</button></span>`).join('');
+ const succHtml=succ.length?`<h3>Needed by</h3><div class="chips">${succ.map(d=>`<span class="chip"><button class="cn" data-action="select" data-from="succ" data-arg="${esc(d)}" title="${esc(M.byId[d].name)}" style="padding-right:10px">${esc(shortName(M.byId[d].name))}</button></span>`).join('')}</div>`:'';
+ if(el.dataset.for!==t.id){el.dataset.for=t.id;
+  el.innerHTML=`<div class="ph"><span class="id" id="p-id"></span><span class="sp"></span><button class="btn x" data-action="prev" aria-label="Previous task">‹</button><button class="btn x" data-action="next" aria-label="Next task">›</button><button class="btn x" data-action="deselect" aria-label="Close">×</button></div>
+ <input class="pname" id="pname" data-change="rename" aria-label="Task name">
+ <p class="when" id="p-when"></p><p class="why" id="p-why"></p><div id="p-verdict"></div>
+ <div class="fgrid">
+  <label for="est">Estimate</label><div class="rowf"><button class="btn x" id="p-less" data-action="estLess" aria-label="One less week">−</button><input class="est" id="est" type="number" min="0.5" max="60" step="0.5" data-change="setEst" aria-label="Estimate in weeks"><span>weeks</span><button class="btn x" data-action="estMore" aria-label="One more week">+</button></div>
+  <label for="load">Share of your time</label><div><select id="load" data-change="setLoad"></select> <span id="p-load" style="color:var(--ink3);font-size:12px"></span></div>
+  <span></span><label class="chk"><input type="checkbox" id="fixed" data-change="setFixed"> Takes this long however busy you are (waiting, recruiting, events)</label>
+  <label>Status</label><div class="seg" id="p-status"></div>
+  <label for="pin">Start no earlier than</label><div class="rowf"><input type="date" id="pin" data-change="setPin"><span id="p-pinclr"></span></div>
+  <label>Move</label><div class="rowf"><button class="btn" id="p-earlier" data-action="moveEarlier" aria-label="A week earlier">← week</button><button class="btn" id="p-later" data-action="moveLater" aria-label="A week later">week →</button></div>
+  <label for="due">Finish by</label><div class="rowf"><input type="date" id="due" data-change="setDue"><span id="p-dueclr"></span></div>
+ </div>
+ <h3 id="p-depsh"></h3><div class="chips"><span id="p-deps" class="chips"></span><select id="adddep" data-change="addDep" aria-label="Add something it waits for"></select></div>
+ <div id="p-succ"></div>
+ <h3>Notes</h3><div id="p-notes"></div>
+ <p style="margin-top:12px"><button class="btn danger" data-action="remove">Delete task</button></p>`}
+ const q=id=>el.querySelector('#'+id),idle=n=>n&&document.activeElement!==n;
+ q('p-id').textContent=t.id+(t.goal?' · the defense':'');
+ if(idle(q('pname')))q('pname').value=t.name;
+ q('p-when').innerHTML=when;q('p-why').innerHTML=why;q('p-why').hidden=!why;q('p-verdict').innerHTML=verdict;
+ q('p-less').disabled=t.est<=.5;if(idle(q('est')))q('est').value=t.est;
+ if(idle(q('load')))q('load').innerHTML=loads.map(v=>`<option value="${v}" ${v===t.load?'selected':''}>${v}%</option>`).join('');
+ q('p-load').textContent=t.load+'% of your time';
+ q('fixed').checked=!!t.fixed;q('p-status').innerHTML=statusHtml;
+ if(idle(q('pin')))q('pin').value=t.pin||'';q('p-pinclr').innerHTML=t.pin?'<button class="btn" data-action="clearPin">Clear</button>':'';
+ if(idle(q('due')))q('due').value=t.due||'';q('p-dueclr').innerHTML=t.due?'<button class="btn" data-action="clearDue">Clear</button>':'';
+ q('p-depsh').textContent=`Waits for (${deps.length})`;q('p-deps').innerHTML=depsHtml;
+ if(idle(q('adddep')))q('adddep').innerHTML=`<option value="">+ add…</option>${opts.map(o=>`<option value="${esc(o.id)}">${esc(shortName(o.name))}</option>`).join('')}`;
+ q('p-succ').innerHTML=succHtml;
+ const pe=q('p-earlier'),pl=q('p-later');pe.disabled=!canEarlier(t,P);pl.disabled=done;
+ const pn=q('p-notes');
+ if(state.view.editNotes){if(!pn.querySelector('textarea')){pn.innerHTML=`<textarea id="notes" data-change="setNotes" aria-label="Notes"></textarea>`;pn.firstChild.value=t.notes||''}}
+ else pn.innerHTML=`<p class="notes${t.notes?'':' empty'}">${t.notes?esc(t.notes):'No notes yet.'}</p><button class="btn" data-action="editNotes">${t.notes?'Edit notes':'Add a note'}</button>`;
+}
+function renderMirror(P){const M=P.M;
+ $('#mirrortable').innerHTML=`<table><thead><tr><th>Task</th><th>Planned</th><th>Work</th><th>Your time</th><th>Waits for</th><th>Status</th></tr></thead><tbody>${state.data.tasks.map(t=>{const x=P.cur.st[t.id];
+  const pl=t.status==='done'?'done':x.s==null?'—':`${fmt(weekDate(x.s))} – ${x.e?fmt(weekDate(x.e-1)+4*DAY,true):'?'}${P.chain.has(t.id)?' (longest chain)':''}`;
+  return`<tr><td>${esc(t.name)}</td><td>${pl}</td><td>${wkTxt(t.est)}</td><td>${t.load}%</td><td>${esc(M.deps(t).map(d=>shortName(M.byId[d].name)).join('; '))}</td><td>${t.status}</td></tr>`}).join('')}</tbody></table>`}
+function revealSel(){if(innerWidth>=900)return;const id=state.view.sel;if(!id)return;const b=document.querySelector(`.lab[data-arg="${CSS.escape(id)}"]`);if(!b)return;
+ const r=b.getBoundingClientRect(),lim=innerHeight*.5;if(r.bottom>lim)scrollBy(0,r.bottom-lim+8);else if(r.top<0)scrollBy(0,r.top-8)}
+function focusSel(){const b=document.querySelector(`.lab[data-arg="${CSS.escape(state.view.sel||'')}"]`);if(b)b.focus({preventScroll:true})}
+
+/* ---------- CSV out ---------- */
+function exportCSV(){const P=getPlan(),q=v=>{v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ const rows=[['id','task','depends_on','estimate_weeks','status','share_of_time','fixed_length','start_no_earlier','finish_by','notes','planned_start','planned_end','on_longest_chain','slip_moves_defense']];
+ state.data.tasks.forEach(t=>{const x=P.cur.st[t.id];rows.push([t.id,t.name,t.deps.join(';'),t.est,t.status,t.load,t.fixed?'yes':'no',t.pin||'',t.due||'',t.notes,
+  x.s!=null&&t.status!=='done'?isoOf(weekDate(x.s)):'',x.e?isoOf(weekDate(x.e-1)+4*DAY):'',P.chain.has(t.id)?'yes':'no',P.crit.has(t.id)?'yes':'no'])});
+ const blob=new Blob([rows.map(r=>r.map(q).join(',')).join('\n')+'\n'],{type:'text/csv'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download='thesis-plan.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+$('#file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{const tasks=tasksFromCSV(r.result);edit(()=>{state.data.tasks=tasks;state.data.next=nextIdOf(tasks);state.view.sel=null;state.view.week=null},'Loaded '+plural(tasks.length,'task')+' from '+f.name)}catch(err){toast('Couldn’t read that file: '+err.message)}e.target.value=''};r.readAsText(f)});
+
+/* ---------- One dispatcher each for clicks, fields and keys ---------- */
+document.addEventListener('click',e=>{if(moved){moved=false;return}
+ const t=e.target.closest('[data-action]');
+ if(state.view.menu&&!e.target.closest('.menuwrap')){state.view.menu=false;if(!t){render();return}}
+ if(t&&!t.disabled)act(t.dataset.action,t.dataset.arg)});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.change)act(t.dataset.change,t.type==='checkbox'?t.checked:t.value)});
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||$('#helpdlg').open)return;
+ if(e.altKey)return;
+ const k=(e.ctrlKey||e.metaKey?'Control+':'')+(e.shiftKey&&e.key.length===1&&/[a-z]/i.test(e.key)?'Shift+':'')+(e.key.length===1?e.key.toLowerCase():e.key);
+ for(const[name,a]of Object.entries(ACTIONS)){if((a.keys||[]).includes(k)){e.preventDefault();act(name,undefined,e.key);return}}});
+
+/* ---------- Drag a bar to move it; drag the handle at its end to change the estimate ---------- */
+const svgEl=$('#svg');
+svgEl.addEventListener('pointerdown',e=>{if(e.button!==0)return;const grip=e.target.closest('.grip'),g=e.target.closest('.task');
+ const id=grip?grip.dataset.grip:g?g.dataset.arg:null;if(!id)return;const t=task(id);if(!t||t.status==='done')return;
+ if(e.pointerType==='touch'&&state.view.sel!==id)return;
+ const P=getPlan(),x=P.cur.st[id];if(x.s==null)return;
+ drag={id,kind:grip?'est':'move',x0:e.clientX,s0:t.pin?Math.max(P.M.pinW[id],x.s):x.s,est0:t.est,pin0:t.pin,snap:JSON.stringify(state.data),live:false,last:0};
+ if(e.pointerType!=='mouse')e.preventDefault()});
+addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x0;if(!drag.live&&Math.abs(dx)<5)return;
+ drag.live=true;const d=Math.round(dx/geo.pxw);if(d===drag.last&&drag.applied)return;drag.last=d;drag.applied=true;
+ const t=task(drag.id);if(!t)return;
+ if(drag.kind==='move')t.pin=isoOf(weekDate(Math.max(0,drag.s0+d)));else t.est=Math.max(.5,Math.min(60,drag.est0+d));
+ render()});
+function endDrag(){if(!drag)return;const d=drag;drag=null;if(!d.live){return}
+ moved=true;setTimeout(()=>{moved=false},0);
+ const t=task(d.id);
+ if(JSON.stringify(state.data)!==d.snap){past.push(d.snap);future=[];planCache=null;state.view.hinted=true;
+  if(d.kind==='move'&&t){const P=getPlan(),x=P.cur.st[t.id];let depEnd=0;P.M.deps(t).forEach(id=>{const e=P.cur.st[id].e;depEnd=Math.max(depEnd,e==null?0:e)});
+   if(P.M.pinW[t.id]<depEnd)toast('It can’t start before what it waits for is done, so it starts '+fmt(weekDate(x.s)))}
+  save()}
+ render()}
+addEventListener('pointerup',endDrag);addEventListener('pointercancel',()=>{if(drag){state.data=JSON.parse(drag.snap);drag=null;planCache=null;render()}});
+let rz=null;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(render,80)});
+
+/* ---------- The contract the checker reads ---------- */
+window.__viz={actions:ACTIONS,act,
+ state:()=>{const P=getPlan();return{data:state.data,view:state.view,undo:past.length,redo:future.length,
+  defenseWeek:P.base?isoOf(weekDate(P.base-1)):null,otherScheduleWeek:P.altEnd?isoOf(weekDate(P.altEnd-1)):null,slipMovesDefense:[...P.crit],longestChain:[...P.chain]}},
+ reveal:[
+  {field:"task",at:"rest",expect:"Study 3: main data collection (n=60)"},
+  {field:"id",at:"select",setup:[["select","T08"]],expect:"T08"},
+  {field:"depends_on",at:"select",setup:[["select","T07"]],expect:"Waits for (2)"},
+  {field:"estimate_weeks",at:"select",setup:[["select","T08"]],expect:"10 weeks of work"},
+  {field:"status",at:"select",setup:[["select","T01"]],expect:"In progress:"},
+  {field:"share of time (assumed)",at:"select",setup:[["select","T08"]],expect:"40% of your time"},
+  {field:"notes (assumed)",at:"select",setup:[["select","T05"]],expect:"review can stall over the winter break"},
+  {field:"planned dates",at:"select",setup:[["select","T09"]],expect:"Planned "},
+  {field:"slack",at:"detail",setup:[["mode","asap"],["detail"]],expect:"wk spare"},
+  {field:"weekly load",at:"selectWeek",setup:[["selectWeek","12"]],expect:"of your time is booked this week"}
+ ],
+ stress:[
+  {name:"everything done but the defense",setup:["T01","T02","T03","T04","T05","T06","T07","T08","T09","T10","T11","T12","T13","T14","T15","T16","T17"].map(id=>["toggleDone",id])},
+  {name:"eight tasks added",setup:[["add"],["add"],["add"],["add"],["add"],["add"],["add"],["add"],["deselect"]]},
+  {name:"most connected task selected",setup:[["select","T13"]]},
+  {name:"analysis selected with slack and dates",setup:[["detail"],["select","T09"]]},
+  {name:"dependencies only with slack",setup:[["mode","asap"],["detail"]]},
+  {name:"overloaded week selected",setup:[["mode","asap"],["selectWeek","0"]]}
+ ],
+ gestures:[
+  {name:"drag a bar to move it",steps:[{type:"drag",from:'g.task[data-arg="T03"]',dx:60,dy:0}]},
+  {name:"drag the end handle to change the estimate",setup:[["select","T04"]],steps:[{type:"drag",from:'.grip',dx:40,dy:0}]}
+ ]};
+render();
+})();
+</script></body></html>

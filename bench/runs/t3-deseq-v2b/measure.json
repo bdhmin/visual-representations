@@ -1,0 +1,72 @@
+{
+ "run": "t3-deseq-v2b",
+ "page": "out/index.html",
+ "cost_usd": 5.031107199999998,
+ "minutes": 27.5,
+ "turns": 54,
+ "finished": "success",
+ "files": [
+  "index.html"
+ ],
+ "page_kb": 190.0,
+ "desk": {
+  "texts": 124,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 4,
+  "overlap_examples": [
+   "12 / Right = higher with TGF-\u03b2; up = more sig",
+   "PI16 / Right = higher with TGF-\u03b2; up = more sig",
+   "+4.61 / Next: what the hits do \u2192",
+   "2.4e\u2212183 / Next: what the hits do \u2192"
+  ],
+  "controls": 44,
+  "small_targets": 0,
+  "overflow_px": 0,
+  "page_height": 985,
+  "svg": 5,
+  "canvas": 0,
+  "title": "TGF-\u03b2 vs control, dermal fibroblasts: which genes matter",
+  "h1": "TGF-\u03b2's biggest effects are on matrix genes and classic SMAD targets: COMP rose 86\u00d7, POSTN 63\u00d7, SERPINE1 33\u00d7",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "desk_dark": {
+  "tiny": 0,
+  "overlaps": 4,
+  "errors": []
+ },
+ "phone": {
+  "texts": 124,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 44,
+  "small_targets": 0,
+  "overflow_px": 0,
+  "page_height": 2439,
+  "svg": 5,
+  "canvas": 0,
+  "title": "TGF-\u03b2 vs control, dermal fibroblasts: which genes matter",
+  "h1": "TGF-\u03b2's biggest effects are on matrix genes and classic SMAD targets: COMP rose 86\u00d7, POSTN 63\u00d7, SERPINE1 33\u00d7",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "controls": {
+  "1280x800": {
+   "checked": 62,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  },
+  "390x844": {
+   "checked": 62,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  }
+ }
+}

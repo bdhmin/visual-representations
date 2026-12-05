@@ -1,0 +1,44 @@
+{
+ "task": "t6-fix",
+ "mapping": {
+  "A": "base",
+  "B": "v2b"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.2959396,
+ "verdict": {
+  "ideal": "A repaired, readable dashboard where the team instantly sees which region \u00d7 product line combinations are behind target (with % and $ gap), can filter by region/line/period reliably, and gets honest handling of the bogus YoY tile and broken SKU shares. Must get right: working filters, correct gap numbers, legibility incl. phone.",
+  "A": {
+   "fit": 9,
+   "answer": 8,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 8,
+   "phone": 8,
+   "overall": 8,
+   "best": "Region \u00d7 line grid with % and $ gap in every cell, plus KPI tiles and a working year-to-date/single-month period control: a familiar dashboard that now works",
+   "worst": "Opens on a neutral 'Sales vs target' title; the key finding has to be read from the grid rather than stated, and the SKU section adds length that isn't needed"
+  },
+  "B": {
+   "fit": 8,
+   "answer": 9,
+   "truth": 8,
+   "interaction": 9,
+   "craft": 9,
+   "phone": 8,
+   "overall": 8,
+   "best": "Pair \u00d7 month heatmap sorted by gap, with a headline that rewrites itself for each filter: shows both where and when the team fell behind",
+   "worst": "Cells are colour only unless '% in cells' is on; no way to pick an arbitrary month; the headline 'account for the whole $771k' oversimplifies ($843k vs +$72k offset)"
+  },
+  "truth_checks": [
+   "Total sales 35,974.2k vs target 36,745.1k \u2192 \u2212$771k, 97.9%: both correct",
+   "Top gaps Central Outdoor \u2212237.0 (88.5%), West Kitchen \u2212236.6 (86.7%), Central \u2212606.7k (89.7%): both correct",
+   "SKU SHARE sum = 124.6%, units 393,894, avg $91.33, West Kitchen Jan 135.8\u2192Dec 119.4 vs target 140.6\u2192156.1, Kitchen \u22124.0%: all match"
+  ],
+  "winner": "A",
+  "strength": 1,
+  "reason": "Both are accurate, fully working and polished. A stays closer to the 'fix our dashboard' request: its grid prints % and $ gap in every cell, and its period control allows any single month, which suits the monthly check. B states the finding faster and shows trends well, but its cells need a toggle for numbers, it has fewer period options, and its headline phrasing is slightly loose."
+ },
+ "winner_condition": "base"
+}

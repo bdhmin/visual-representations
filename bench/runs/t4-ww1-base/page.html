@@ -1,0 +1,1508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Road to 1914 — Causes of World War I study kit</title>
+<meta name="description" content="Interactive AP European History study kit: the alliance system, the crises of 1898–1913, and the July Crisis of 1914.">
+<style>
+:root{
+  --bg:#f5efe3; --card:#fffcf5; --card2:#faf5ea; --ink:#221c15; --muted:#6a604f; --line:#e3d8c4;
+  --btn:#2c2a27; --btn-ink:#fffcf5;
+  --central:#c2410c; --central-soft:#fbe4d5;
+  --entente:#1f5fa6; --entente-soft:#dce8f6;
+  --neutral:#8a8174; --neutral-soft:#ece5d8;
+  --rival:#b4233c; --good:#1d7a4b; --good-soft:#dcf2e5; --bad:#b4233c; --bad-soft:#f8dfe3;
+  --hl:#f2c140; --hl-soft:#fdf1c9;
+  --lane-col:#9a7516; --lane-bal:#8e3b78; --lane-arm:#4b5563;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --radius:14px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#15120e; --card:#1f1b16; --card2:#26211b; --ink:#efe7d9; --muted:#aa9f8c; --line:#3a332a;
+    --btn:#efe7d9; --btn-ink:#15120e;
+    --central:#f0813f; --central-soft:#3b2414;
+    --entente:#6ea6ea; --entente-soft:#172a42;
+    --neutral:#a1978a; --neutral-soft:#2c271f;
+    --rival:#f06a80; --good:#4cc488; --good-soft:#15301f; --bad:#f06a80; --bad-soft:#3a1820;
+    --hl:#e9b52c; --hl-soft:#3a3016;
+    --lane-col:#d1a83c; --lane-bal:#c77bb4; --lane-arm:#9aa5b5;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--serif);line-height:1.2;margin:0 0 .45em;font-weight:700}
+h2{font-size:clamp(1.4rem,3.6vw,1.85rem)}
+h3{font-size:1.18rem}
+p{margin:0 0 .8em}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.muted{color:var(--muted)}
+.small{font-size:.875rem}
+.tiny{font-size:.78rem}
+.kicker{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:700}
+
+/* header + tabs */
+header.top{padding:22px 0 12px}
+header.top h1{font-size:clamp(2rem,6vw,2.8rem);margin:.1em 0 .15em;letter-spacing:-.01em}
+header.top .sub{color:var(--muted);max-width:62ch;margin:0}
+nav.tabs{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:0 8px}
+nav.tabs .wrap::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;background:none;border:0;padding:13px 12px 11px;font-weight:650;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--hl)}
+.tab:focus-visible{outline:2px solid var(--entente);outline-offset:-2px}
+.tab .n{display:inline-block;width:1.35em;height:1.35em;line-height:1.35em;border-radius:50%;background:var(--neutral-soft);color:var(--muted);font-size:.72em;text-align:center;margin-right:6px;vertical-align:1px}
+.tab[aria-selected="true"] .n{background:var(--hl);color:#2a2000}
+main{padding:20px 0 60px}
+section.panel[hidden]{display:none}
+.anchor{scroll-margin-top:64px}
+
+/* generic */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card + .card{margin-top:16px}
+.stack > * + *{margin-top:16px}
+.grid2{display:grid;gap:16px}
+@media (min-width:820px){.grid2{grid-template-columns:1fr 1fr}}
+.grid4{display:grid;gap:14px}
+@media (min-width:640px){.grid4{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.grid4{grid-template-columns:repeat(4,1fr)}}
+.section-head{margin:34px 0 14px}
+.section-head:first-child{margin-top:4px}
+.section-head p{color:var(--muted);max-width:70ch;margin:0}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--btn);background:var(--btn);color:var(--btn-ink);padding:9px 15px;border-radius:999px;font-weight:650;cursor:pointer;line-height:1.2;min-height:40px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--muted)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.chip:focus-visible,.ref:focus-visible{outline:2px solid var(--entente);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);padding:6px 11px;border-radius:999px;font-size:.86rem;cursor:pointer;font-weight:600;min-height:34px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.ref{display:inline;border:0;background:var(--hl-soft);color:var(--ink);padding:2px 8px;border-radius:6px;font-size:.84rem;font-weight:650;cursor:pointer;margin:2px 4px 2px 0;line-height:1.6;text-align:left}
+.ref:hover{background:var(--hl)}
+.ref::after{content:" →"}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:999px;background:var(--neutral-soft);color:var(--muted);text-transform:uppercase}
+.cdot{display:inline-flex;align-items:center;gap:5px;font-size:.8rem;font-weight:700;padding:2px 9px 2px 3px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;margin:2px 4px 2px 0}
+.cdot i{display:inline-block;width:20px;height:20px;border-radius:50%;font-style:normal;font-size:.58rem;line-height:20px;text-align:center;color:#fff;background:var(--neutral)}
+.cdot.c i{background:var(--central)} .cdot.e i{background:var(--entente)}
+.flash{animation:flash 1.8s ease-out}
+@keyframes flash{0%,30%{box-shadow:0 0 0 4px var(--hl)}100%{box-shadow:0 0 0 0 transparent}}
+details.more{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+details.more summary{cursor:pointer;font-weight:650;color:var(--muted);font-size:.9rem;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"▸ ";}
+details.more[open] summary::before{content:"▾ ";}
+.callout{border-left:4px solid var(--hl);background:var(--hl-soft);padding:12px 14px;border-radius:0 10px 10px 0}
+.tag{display:inline-block;font-size:.7rem;font-weight:800;width:22px;height:22px;line-height:22px;text-align:center;border-radius:6px;background:var(--neutral-soft);color:var(--ink);margin-right:3px}
+
+/* overview */
+.layers{display:flex;flex-direction:column;gap:10px;align-items:center}
+.layer{width:100%;text-align:left;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:14px 16px;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center}
+.layer:hover{border-color:var(--muted)}
+.layer .lnum{grid-row:span 2;font-family:var(--serif);font-size:1.9rem;font-weight:700;color:var(--muted);width:1.4em;text-align:center}
+.layer .ltitle{font-weight:750}
+.layer .ltitle span{font-weight:600;color:var(--muted);font-size:.85rem;margin-left:6px}
+.layer .ldesc{color:var(--muted);font-size:.92rem;grid-column:2}
+.layer .lgo{grid-row:span 2;grid-column:3;grid-row-start:1;font-size:.85rem;font-weight:700;white-space:nowrap}
+@media (min-width:760px){.layer:nth-child(2){width:88%}.layer:nth-child(3){width:76%}}
+.layer:nth-child(1){border-left:6px solid var(--lane-arm)}
+.layer:nth-child(2){border-left:6px solid var(--lane-bal)}
+.layer:nth-child(3){border-left:6px solid var(--rival)}
+.story{font-family:var(--serif);font-size:1.12rem;line-height:1.65}
+.story b{font-family:var(--sans);font-size:.95em}
+.mixups{display:grid;gap:10px}
+@media (min-width:820px){.mixups{grid-template-columns:1fr 1fr}}
+.mix{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
+.mix h4{font-family:var(--sans);font-size:.95rem;margin:0 0 4px}
+.mix p{margin:0;font-size:.92rem;color:var(--muted)}
+.mix p b{color:var(--ink)}
+.main-card h3{display:flex;align-items:center;gap:10px}
+.main-card h3 .big{font-size:1.6rem;width:42px;height:42px;line-height:42px;text-align:center;border-radius:10px;background:var(--ink);color:var(--card);font-family:var(--serif)}
+.main-card ul{padding-left:18px;margin:8px 0}
+.main-card li{margin-bottom:6px;font-size:.94rem}
+.main-card .limit{font-size:.86rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+.histo{display:grid;gap:12px}
+.hcard{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px}
+.hcard .when{font-size:.78rem;font-weight:800;color:var(--muted);letter-spacing:.05em}
+.hcard h4{font-family:var(--serif);font-size:1.1rem;margin:2px 0 6px}
+.hcard .pc{display:grid;gap:6px;margin-top:8px;font-size:.88rem}
+@media (min-width:640px){.hcard .pc{grid-template-columns:1fr 1fr}}
+.hcard .pc div{padding:8px 10px;border-radius:8px}
+.hcard .pc .pro{background:var(--good-soft)} .hcard .pc .con{background:var(--bad-soft)}
+.scale{display:flex;justify-content:space-between;font-size:.78rem;font-weight:700;color:var(--muted);margin:4px 2px 10px}
+.lean{position:relative;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--central),var(--neutral-soft));max-width:240px;margin:4px 0 2px}
+.lean i{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--ink);border:2px solid var(--card);transform:translate(-50%,-50%)}
+.leanlbl{display:flex;justify-content:space-between;max-width:240px;font-size:.68rem;font-weight:700;color:var(--muted);margin-bottom:6px}
+.toolkit ol{padding-left:20px} .toolkit li{margin-bottom:6px}
+.thesis{font-family:var(--serif);font-size:1.04rem;background:var(--card2);border:1px dashed var(--line);border-radius:10px;padding:12px 14px}
+
+/* alliances */
+.rail{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.rail button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 11px;font-weight:700;font-size:.86rem;cursor:pointer;font-variant-numeric:tabular-nums}
+.rail button[aria-current="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.rail button.past{background:var(--neutral-soft)}
+.alli{display:grid;gap:16px}
+@media (min-width:900px){.alli{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}}
+.mapbox{padding:10px}
+@media (max-width:520px){.mapbox{padding:4px;margin-left:-8px;margin-right:-8px;border-radius:10px}}
+#map svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.mapbox .node{cursor:pointer}
+.mapbox .node:focus{outline:none}
+.mapbox .node:focus-visible circle{stroke:var(--hl);stroke-width:4}
+.maptools{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:4px 6px 0}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 12px;font-size:.8rem;color:var(--muted);padding:10px 0 4px}
+.chip:disabled{opacity:.35;cursor:default}
+@media (max-width:899px){.hide-sm{display:none}}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend svg{flex:0 0 auto}
+.stepcard .yr{font-family:var(--serif);font-size:2.6rem;font-weight:700;line-height:1;color:var(--muted)}
+.stepcard h3{font-size:1.35rem;margin:.25em 0 .5em}
+.stepcard .why{background:var(--card2);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:.95rem}
+.stepcard .why b{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.diff{display:flex;flex-direction:column;gap:5px;margin:10px 0}
+.diff div{font-size:.86rem;padding:5px 9px;border-radius:8px;background:var(--neutral-soft)}
+.diff .add{background:var(--good-soft)} .diff .rem{background:var(--bad-soft)} .diff .up{background:var(--hl-soft)}
+.stepnav{display:flex;gap:8px;justify-content:space-between;margin-top:14px}
+.stepcount{font-size:.8rem;color:var(--muted);font-weight:700;align-self:center}
+table.tt{width:100%;border-collapse:collapse;font-size:.9rem}
+table.tt th{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:left;padding:8px;border-bottom:2px solid var(--line)}
+table.tt td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.tt td:first-child{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.tt tr.hot td{background:var(--hl-soft)}
+.kind{font-size:.75rem;font-weight:700;padding:2px 7px;border-radius:6px;white-space:nowrap}
+.kind.b{background:var(--ink);color:var(--card)} .kind.nb{border:1px dashed var(--muted);color:var(--muted)} .kind.s{border:1px dotted var(--muted)}
+@media (max-width:680px){
+  table.tt thead{display:none}
+  table.tt tr{display:block;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px;background:var(--card)}
+  table.tt td{display:block;border:0;padding:2px 0}
+  table.tt td[data-l]::before{content:attr(data-l) ": ";font-weight:700;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+}
+
+/* crises */
+.lanes-scroll{overflow-x:auto;padding-bottom:6px}
+.lanes{min-width:760px;position:relative;padding-top:22px}
+.lane{position:relative;border-top:1px solid var(--line);padding:8px 0 6px 0;display:grid;grid-template-columns:120px 1fr}
+.lane-name{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding-right:8px;line-height:1.2}
+.lane-track{position:relative}
+.litem{position:absolute;height:22px;border:0;padding:0;background:none;cursor:pointer;text-align:left}
+.litem .bar{position:absolute;left:0;top:5px;height:12px;border-radius:6px;min-width:10px;width:100%}
+.litem .lbl{position:absolute;top:1px;left:calc(100% + 5px);white-space:nowrap;font-size:.8rem;font-weight:700}
+.litem.inside .lbl{left:8px;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.35)}
+.litem:hover .lbl{text-decoration:underline}
+.years{position:absolute;top:0;left:120px;right:0;height:20px}
+.years span{position:absolute;font-size:.7rem;font-weight:700;color:var(--muted);transform:translateX(-50%)}
+.years-grid{position:absolute;top:20px;bottom:0;left:120px;right:0;pointer-events:none}
+.lane-track{z-index:1}
+.years-grid i{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line)}
+.sarajevo{position:absolute;top:20px;bottom:0;border-left:2px solid var(--rival);pointer-events:none}
+.sarajevo span{position:absolute;top:-20px;left:4px;font-size:.7rem;font-weight:800;color:var(--rival);white-space:nowrap}
+.warzone{position:absolute;top:20px;bottom:0;right:0;pointer-events:none;background:repeating-linear-gradient(135deg,transparent 0 6px,var(--bad-soft) 6px 12px);opacity:.7}
+.crisis{border-left:6px solid var(--neutral)}
+.crisis .head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.crisis .dates{font-weight:800;font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem}
+.crisis h3{margin:.1em 0 .1em;font-size:1.25rem}
+.crisis .aka{font-size:.86rem;color:var(--muted);margin-bottom:8px}
+.crisis .who{font-size:.86rem;font-weight:700;margin-bottom:10px}
+.crisis dl{display:grid;gap:8px;margin:0}
+.crisis dt{font-size:.72rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.crisis dd{margin:0 0 4px}
+.crisis .sowhat{background:var(--hl-soft);border-radius:10px;padding:10px 12px}
+.crisis .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.crisis-list{display:grid;gap:14px}
+@media (min-width:900px){.crisis-list{grid-template-columns:1fr 1fr}}
+.lessons-pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.lessons-pick button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px 5px 5px;display:flex;align-items:center;gap:7px;font-weight:700;cursor:pointer;min-height:38px}
+.lessons-pick button i{width:26px;height:26px;border-radius:50%;font-style:normal;font-size:.62rem;line-height:26px;text-align:center;color:#fff;background:var(--neutral)}
+.lessons-pick button.c i{background:var(--central)} .lessons-pick button.e i{background:var(--entente)}
+.lessons-pick button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--card2)}
+.lesson-body{display:grid;gap:10px}
+@media (min-width:760px){.lesson-body{grid-template-columns:1fr auto 1fr;align-items:stretch}}
+.lesson-body .box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
+.lesson-body .box b.h{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.lesson-body .arrow{display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:var(--muted)}
+@media (max-width:759px){.lesson-body .arrow{transform:rotate(90deg);height:24px}}
+
+/* july */
+.domino-wrap{overflow-x:auto;padding:10px 0 0}
+.dominoes{display:flex;justify-content:center;align-items:flex-end;gap:var(--gap);--w:23px;--h:52px;--gap:10px;--lean:11deg;min-width:max-content;margin:0 auto;padding:14px 4px 6px}
+@media (min-width:700px){.dominoes{--w:44px;--h:92px;--gap:26px;--lean:16deg;padding:14px 18px 6px}}
+.dslot{display:flex;flex-direction:column;align-items:center;width:var(--w);position:relative}
+.domino{width:var(--w);height:var(--h);border-radius:6px;border:2px solid var(--ink);background:var(--card);transform-origin:100% 100%;transition:transform .42s cubic-bezier(.55,0,.8,.3),background .3s;cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;font-weight:800;font-size:.8rem;position:relative}
+@media (min-width:700px){.domino{font-size:1.05rem}}
+.domino::before{content:"";width:60%;border-top:2px solid var(--ink);opacity:.5;position:absolute;top:50%}
+.domino .dn{position:relative;top:-24%}
+@media (min-width:700px){.domino .dn{top:-22%}}
+.domino .dp{position:absolute;bottom:18%;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.domino.current{background:var(--hl);color:#241a00}
+.domino.fallen{transform:rotate(var(--lean));background:var(--neutral-soft);color:var(--muted)}
+.dslot:last-child .domino.fallen{transform:rotate(calc(var(--lean) * 2.5))}
+.dlabel{display:none;font-size:.72rem;font-weight:700;text-align:center;line-height:1.15;margin-top:8px;width:calc(var(--w) + var(--gap) - 4px);color:var(--muted)}
+@media (min-width:700px){.dlabel{display:block}}
+.dlabel.on{color:var(--ink)}
+.dground{height:3px;background:var(--line);border-radius:3px;margin:0 6px}
+.dcard{margin-top:12px}
+.dcard .dmeta{font-size:.8rem;font-weight:800;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.dcard h3{font-size:1.35rem;margin:.2em 0 .4em}
+.because{margin-top:10px;border-radius:10px;padding:10px 12px;background:var(--card2);border:1px dashed var(--line)}
+.because b{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.capitals{font-size:.86rem;color:var(--muted);margin-top:10px}
+.capitals b{color:var(--ink)}
+.mob-scroll{overflow-x:auto;margin:0 -4px;padding:0 4px}
+table.mob{border-collapse:separate;border-spacing:3px;font-size:.78rem;min-width:620px}
+table.mob th{font-weight:800;color:var(--muted);padding:2px 0;text-align:center;white-space:nowrap}
+table.mob th.rowh{text-align:left;padding-right:6px;position:sticky;left:0;background:var(--card);z-index:1}
+table.mob td{width:36px;height:30px;border-radius:6px;background:var(--card2);text-align:center;padding:0}
+table.mob td button{width:100%;height:30px;border:0;border-radius:6px;font-weight:800;cursor:pointer;font-size:.78rem}
+.mU{background:var(--hl);color:#2a2000} .mP{background:var(--entente-soft);color:var(--ink);box-shadow:inset 0 0 0 2px var(--entente)} .mM{background:var(--entente);color:#fff}
+.mW{background:var(--rival);color:#fff} .mD{background:var(--neutral-soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--neutral)} .mN{background:var(--card);box-shadow:inset 0 0 0 2px var(--neutral);color:var(--muted)}
+table.mob td button.sel{outline:3px solid var(--ink);outline-offset:1px}
+.mob-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.78rem;color:var(--muted);margin-top:8px}
+.mob-legend span{display:inline-flex;align-items:center;gap:5px}
+.mob-legend i{display:inline-block;width:18px;height:18px;border-radius:4px;font-style:normal;text-align:center;font-weight:800;font-size:.65rem;line-height:18px}
+.mob-detail{margin-top:10px;font-size:.92rem;min-height:2.6em;padding:8px 12px;border-radius:10px;background:var(--card2)}
+.days{position:relative;display:flex;flex-direction:column;gap:0}
+.day{display:grid;grid-template-columns:64px 1fr;gap:12px;position:relative;padding-bottom:16px}
+@media (min-width:700px){.day{grid-template-columns:96px 1fr}}
+.day::before{content:"";position:absolute;left:31px;top:46px;bottom:0;border-left:2px solid var(--line)}
+@media (min-width:700px){.day::before{left:47px}}
+.day:last-child::before{display:none}
+.dd{text-align:center;padding-top:4px}
+.dd .m{font-size:.68rem;font-weight:800;letter-spacing:.1em;color:var(--muted)}
+.dd .d{font-family:var(--serif);font-size:1.5rem;font-weight:700;line-height:1}
+.dd .w{font-size:.68rem;color:var(--muted)}
+.day .card{padding:14px 16px}
+.day h3{font-size:1.1rem;margin-bottom:6px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.dbadge{display:inline-block;font-family:var(--sans);font-size:.7rem;font-weight:800;background:var(--hl);color:#2a2000;border-radius:999px;padding:1px 8px}
+.day .actors{margin-bottom:6px}
+.offramp{margin-top:10px;font-size:.92rem;border-left:4px solid var(--good);background:var(--good-soft);padding:8px 12px;border-radius:0 8px 8px 0}
+.offramp b{color:var(--good)}
+.roots{margin-top:8px;font-size:.84rem}
+.roots > span{font-weight:800;color:var(--muted);margin-right:4px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+
+/* practice */
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.stat{flex:1 1 140px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+.stat b{display:block;font-size:1.35rem;font-family:var(--serif)}
+.stat span{font-size:.78rem;color:var(--muted);font-weight:700}
+.fc{position:relative;min-height:230px;border-radius:16px;border:1px solid var(--line);background:var(--card);padding:24px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;box-shadow:0 2px 0 var(--line)}
+.fc .side{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);position:absolute;top:12px;left:16px}
+.fc .deck{position:absolute;top:12px;right:16px}
+.fc .front{font-family:var(--serif);font-size:clamp(1.4rem,4.6vw,1.9rem);font-weight:700;line-height:1.2}
+.fc .back{font-size:1.04rem;max-width:52ch}
+.fc .hint{position:absolute;bottom:10px;font-size:.75rem;color:var(--muted)}
+.fc.flipped{background:var(--card2)}
+.fc-actions{display:flex;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap}
+.progressbar{height:6px;border-radius:9px;background:var(--neutral-soft);overflow:hidden;margin:10px 0}
+.progressbar i{display:block;height:100%;background:var(--good);width:0;transition:width .3s}
+.q h3{font-family:var(--sans);font-size:1.1rem;font-weight:700;line-height:1.4}
+.opts{display:grid;gap:8px;margin:14px 0}
+.opt{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;text-align:left;cursor:pointer;font-size:.98rem;display:flex;gap:10px;align-items:flex-start;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--muted)}
+.opt .k{flex:0 0 auto;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);font-size:.78rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:-1px}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;background:var(--card2);border:1px solid var(--line)}
+.feedback .verdict{font-weight:800;margin-bottom:4px}
+.feedback .verdict.ok{color:var(--good)} .feedback .verdict.no{color:var(--bad)}
+.seq-list{display:grid;gap:8px;margin:12px 0}
+.seq-item{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;text-align:left;cursor:pointer;min-height:52px;font-size:.98rem}
+.seq-item .num{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;font-weight:800}
+.seq-item.picked .num{border:2px solid var(--ink);background:var(--ink);color:var(--card)}
+.seq-item.ok{border-color:var(--good);background:var(--good-soft)}
+.seq-item.no{border-color:var(--bad);background:var(--bad-soft)}
+.seq-item .when{margin-left:auto;font-weight:800;font-size:.86rem;color:var(--muted);white-space:nowrap}
+.sides{display:grid;gap:8px;margin:12px 0}
+.side-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 10px}
+.side-row .nm{font-weight:700}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:7px 10px;font-size:.8rem;font-weight:700;cursor:pointer;min-height:36px;color:var(--muted)}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"].c{background:var(--central);color:#fff}
+.seg button[aria-pressed="true"].e{background:var(--entente);color:#fff}
+.seg button[aria-pressed="true"].n{background:var(--neutral);color:#fff}
+.side-row .note{grid-column:1 / -1;font-size:.86rem;padding:6px 8px;border-radius:8px}
+.side-row.ok{border-color:var(--good)} .side-row.ok .note{background:var(--good-soft)}
+.side-row.no{border-color:var(--bad)} .side-row.no .note{background:var(--bad-soft)}
+@media (max-width:420px){.seg button{padding:7px 8px;font-size:.74rem}}
+.end-note{margin-top:26px;text-align:center}
+
+/* sheet (country profile) */
+.sheet-bg{position:fixed;inset:0;background:rgba(20,15,10,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet-bg[hidden]{display:none}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:85vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:up .22s ease-out}
+@media (min-width:700px){.sheet-bg{align-items:center}.sheet{border-radius:18px}}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.sheet h3{font-size:1.5rem;display:flex;align-items:center;gap:10px}
+.sheet h3 i{width:38px;height:38px;border-radius:50%;font-style:normal;font-family:var(--sans);font-size:.75rem;line-height:38px;text-align:center;color:#fff;background:var(--neutral)}
+.sheet dl{margin:0;display:grid;gap:10px}
+.sheet dt{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sheet dd{margin:0}
+.sheet .close{float:right}
+footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--muted);font-size:.84rem}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="kicker">AP European History · Unit 8 review</div>
+    <h1>Road to 1914</h1>
+    <p class="sub">How the First World War began: the alliances, the crises before 1914, and the 37 days from Sarajevo to world war.</p>
+  </div>
+</header>
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap" role="tablist" id="tablist"></div>
+</nav>
+<main class="wrap">
+  <section class="panel" id="tab-overview" role="tabpanel" aria-labelledby="t-overview"></section>
+  <section class="panel" id="tab-alliances" role="tabpanel" aria-labelledby="t-alliances" hidden></section>
+  <section class="panel" id="tab-crises" role="tabpanel" aria-labelledby="t-crises" hidden></section>
+  <section class="panel" id="tab-july" role="tabpanel" aria-labelledby="t-july" hidden></section>
+  <section class="panel" id="tab-practice" role="tabpanel" aria-labelledby="t-practice" hidden></section>
+</main>
+<footer>
+  <div class="wrap">
+    Built for AP European History review. Dates follow standard textbook accounts; exact hours and some minor details vary slightly between sources. Your practice progress is saved only in this browser.
+  </div>
+</footer>
+<div class="sheet-bg" id="sheetBg" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" id="sheet"></div>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   DATA
+   ============================================================ */
+const C = {
+  GB:{name:"Britain", abbr:"GBR", x:90, y:75, r:22,
+      leaders:"King George V · PM H. H. Asquith · Foreign Secretary Sir Edward Grey · First Lord of the Admiralty Winston Churchill",
+      wants:"Keep a balance of power on the continent so no single state dominates; rule the seas; protect the empire; keep the Channel coast (Belgium) out of a great power’s hands.",
+      fears:"One power controlling Europe; Germany’s new battle fleet.",
+      y1914:"Entered the war on Aug 4 after Germany invaded Belgium. Its ententes with France and Russia were not binding alliances — that ambiguity left Germany guessing until the very end."},
+  FR:{name:"France", abbr:"FRA", x:95, y:215, r:22,
+      leaders:"President Raymond Poincaré · PM René Viviani · Chief of Staff Joseph Joffre",
+      wants:"Security against Germany; recover Alsace-Lorraine, lost in 1871 (revanche); keep the Russian alliance strong.",
+      fears:"Facing Germany alone again, as in 1870–71.",
+      y1914:"Poincaré’s state visit to St Petersburg (July 20–23) reassured Russia. Mobilized Aug 1; Germany declared war on France Aug 3."},
+  BE:{name:"Belgium", abbr:"BEL", x:150, y:120, r:13,
+      leaders:"King Albert I",
+      wants:"Stay neutral. Its neutrality was guaranteed by the great powers, including Britain and Prussia, in the 1839 Treaty of London.",
+      fears:"Being the invasion route between France and Germany.",
+      y1914:"Refused Germany’s Aug 2 demand for free passage; invaded Aug 4. That invasion was Britain’s formal reason for war."},
+  DE:{name:"Germany", abbr:"GER", x:235, y:110, r:22, badgeAbove:true,
+      leaders:"Kaiser Wilhelm II · Chancellor Theobald von Bethmann Hollweg · Chief of the General Staff Helmuth von Moltke (the Younger)",
+      wants:"“A place in the sun” — world power, colonies and a navy (Weltpolitik); keep Austria-Hungary strong as its only reliable ally.",
+      fears:"“Encirclement” by France, Russia and Britain; a two-front war; Russia growing stronger every year.",
+      y1914:"Gave Austria-Hungary the “blank cheque” (July 5–6). Its only war plan (the Schlieffen Plan) turned war with Russia into an immediate attack on France through Belgium."},
+  AH:{name:"Austria-Hungary", abbr:"A-H", x:275, y:215, r:22,
+      leaders:"Emperor Franz Joseph (aged 83) · Foreign Minister Count Leopold Berchtold · Chief of Staff Franz Conrad von Hötzendorf · Hungarian PM István Tisza",
+      wants:"Survive as a multinational empire of Germans, Hungarians, Czechs, Poles, Croats, Serbs, Romanians and more; crush the Serbian nationalism pulling at its South Slavs.",
+      fears:"Breaking apart from within; losing its great-power status.",
+      y1914:"Used the assassination as a reason to settle with Serbia by force: harsh ultimatum (July 23), declaration of war (July 28)."},
+  IT:{name:"Italy", abbr:"ITA", x:185, y:300, r:20,
+      leaders:"King Victor Emmanuel III · PM Antonio Salandra",
+      wants:"“Unredeemed” Italian-speaking lands (Trentino, Trieste) held by Austria-Hungary — its own ally; colonies (it seized Libya in 1911–12).",
+      fears:"French power in the Mediterranean — the reason it joined the Triple Alliance in 1882.",
+      y1914:"Declared neutrality on Aug 3, arguing the Triple Alliance was defensive and Austria-Hungary was the aggressor. Joined the Entente in May 1915 after the secret Treaty of London promised it Austrian land."},
+  RU:{name:"Russia", abbr:"RUS", x:355, y:110, r:24,
+      leaders:"Tsar Nicholas II · Foreign Minister Sergei Sazonov",
+      wants:"Influence in the Balkans as protector of the Slavs (Pan-Slavism); access for its ships and grain through the Turkish Straits.",
+      fears:"Austro-German control of the Balkans and the Straits; another humiliation like 1909.",
+      y1914:"Backed Serbia; ordered general mobilization on July 30, which set off Germany’s war plan."},
+  RS:{name:"Serbia", abbr:"SRB", x:330, y:285, r:14,
+      leaders:"King Peter I · PM Nikola Pašić · (Black Hand leader Col. Dragutin Dimitrijević, “Apis”, head of military intelligence)",
+      wants:"Unite the South Slavs — including the Serbs of Austrian-ruled Bosnia — in a Greater Serbia.",
+      fears:"Austria-Hungary, which annexed Bosnia in 1908 and blocked Serbia from the sea in 1912–13.",
+      y1914:"Accepted most of the ultimatum but rejected point 6; invaded by Austria-Hungary in August."},
+  OT:{name:"Ottomans", full:"Ottoman Empire", abbr:"OTT", x:380, y:305, r:18,
+      leaders:"Sultan Mehmed V · the Young Turks (Committee of Union and Progress), including War Minister Enver Pasha",
+      wants:"Stop losing territory and rebuild strength.",
+      fears:"Russia, which wanted control of the Straits; being carved up by the great powers.",
+      y1914:"Lost Libya (1912) and almost all its Balkan lands (1913). Signed a secret alliance with Germany Aug 2, 1914, and entered the war in November."},
+  JP:{name:"Japan", abbr:"JPN", x:398, y:30, r:13, from:1902,
+      leaders:"Emperor Taishō",
+      wants:"Expand its power in East Asia.",
+      fears:"Russia in Manchuria and Korea — it defeated Russia in 1904–05.",
+      y1914:"Declared war on Germany Aug 23, 1914, under the Anglo-Japanese Alliance, and seized German holdings in China and the Pacific."}
+};
+const LABELPOS = {"GB-BE":{t:0.5,off:-10}, "DE-OT":{t:0.68,off:0}, "FR-RU":{t:0.36,off:0}, "DE-AH":{t:0.56,off:0}};
+const CURVES = {"GB-RU":{x:225,y:20}, "GB-JP":{x:250,y:-22}};
+const ETYPE = {
+  alliance:{name:"military alliance"}, league:{name:"league"}, entente:{name:"entente"}, entente2:{name:"entente + naval agreement"},
+  secret:{name:"secret pact"}, guarantee:{name:"guarantee"}, patron:{name:"protector (informal)"}, rivalry:{name:"rivalry"}
+};
+
+const STEPS = [
+ {id:"1871", year:1871, title:"A new Germany, an angry France",
+  body:"Prussia crushes France in the Franco-Prussian War and proclaims the German Empire in the Hall of Mirrors at Versailles. France loses Alsace-Lorraine and wants it back (<i>revanche</i>). Germany’s chancellor, Otto von Bismarck, calls Germany “satiated”: his goal is to keep France isolated so it can never find a partner for a war of revenge.",
+  why:"Franco-German hostility is the one fixed point of European diplomacy until 1914. Already in place: the 1839 Treaty of London, in which the great powers guaranteed Belgium’s neutrality.",
+  add:[["FR","DE","rivalry"],["GB","FR","rivalry"],["GB","RU","rivalry"],["RU","OT","rivalry"],["GB","BE","guarantee","1839"]],
+  badges:{FR:"isolated"}},
+ {id:"1873", year:1873, title:"The Three Emperors’ League",
+  body:"Bismarck links the three conservative monarchies — Germany, Austria-Hungary and Russia — in a loose agreement (the <i>Dreikaiserbund</i>). With both eastern empires friendly to Berlin, France has no one to ally with.",
+  why:"Its weak point: Austria-Hungary and Russia are rivals in the Balkans, where the Ottoman Empire is crumbling (the “Eastern Question”).",
+  add:[["DE","AH","league","1873"],["DE","RU","league","1873"],["AH","RU","league","1873"]]},
+ {id:"1878", year:1878, title:"Congress of Berlin",
+  body:"After Russia defeats the Ottomans (1877–78), the powers meet in Berlin with Bismarck as “honest broker” and cut back Russia’s gains. Serbia, Romania and Montenegro become fully independent, and Austria-Hungary is allowed to occupy Bosnia-Herzegovina. Russia blames Germany, and the League falls apart.",
+  why:"Plants the Austro-Russian rivalry in the Balkans — and puts Austria in Bosnia, where the 1914 assassination will happen. (Bismarck revives the three-emperor link secretly in 1881, but it collapses for good in 1887.)",
+  remove:["DE-AH:league","DE-RU:league","AH-RU:league"], add:[["AH","RU","rivalry"]]},
+ {id:"1879", year:1879, title:"The Dual Alliance",
+  body:"Germany and Austria-Hungary sign a secret defensive alliance: if Russia attacks either one, the other will fight.",
+  why:"The backbone of the Central Powers. It lasts until 1918 — and explains why Germany felt it had to stand by Austria-Hungary in July 1914.",
+  add:[["DE","AH","alliance","1879"]], camps:{DE:"c",AH:"c"}},
+ {id:"1882", year:1882, title:"The Triple Alliance",
+  body:"Italy joins Germany and Austria-Hungary, furious that France has just seized Tunisia (1881), which Italy wanted for itself. The alliance is defensive.",
+  why:"Italy is a shaky partner: it wants Austrian-ruled lands (Trentino, Trieste), so its “ally” is also its rival. It will stay out of the war in 1914.",
+  add:[["DE","IT","alliance","1882"],["AH","IT","alliance","1882"],["AH","IT","rivalry"]], camps:{IT:"c"}},
+ {id:"1887", year:1887, title:"The Reinsurance Treaty",
+  body:"With the three-emperor link broken again over Bulgaria, Bismarck signs a secret treaty with Russia: each will stay neutral if the other fights a third power — unless Germany attacks France or Russia attacks Austria-Hungary.",
+  why:"Bismarck’s juggling act at its peak: Germany is allied to Austria <i>and</i> friendly with Russia, so France stays alone.",
+  add:[["DE","RU","secret","1887"]]},
+ {id:"1890", year:1890, title:"Bismarck dropped, treaty dropped",
+  body:"The young Kaiser Wilhelm II (reigned 1888–1918) forces Bismarck to resign in March 1890. His new advisers think the Reinsurance Treaty clashes with the Austrian alliance and let it lapse in June.",
+  why:"The turning point of the alliance system. Russia, cut loose and needing loans to industrialize, turns to France.",
+  remove:["DE-RU:secret"], badges:{RU:"cut loose"}},
+ {id:"1894", year:1894, title:"The Franco-Russian Alliance",
+  body:"Built in steps (an understanding in 1891, a military convention in 1892, in force by 1894): if Germany — or an ally backed by Germany — attacks France or Russia, the other will fight Germany. Both will mobilize if any Triple Alliance member does.",
+  why:"France is no longer isolated, and Germany now faces a possible two-front war. German planners respond with what becomes the Schlieffen Plan: beat France fast, then turn on Russia.",
+  add:[["FR","RU","alliance","1894"]], camps:{FR:"e",RU:"e"}, badges:{FR:null,RU:null,DE:"two-front threat",GB:"splendid isolation"}},
+ {id:"1898", year:1898, title:"Weltpolitik and the naval challenge",
+  body:"Wilhelm II’s Germany wants “world policy”: colonies, prestige and — in Foreign Secretary Bernhard von Bülow’s words (1897) — “a place in the sun.” Admiral Tirpitz’s Navy Laws (1898, 1900) launch a battle fleet that can only be aimed at Britain. The same year, Britain and France nearly clash at Fashoda in Sudan; France backs down.",
+  why:"Britain begins to see Germany, not France or Russia, as its main threat — and starts rethinking “splendid isolation.”",
+  add:[["GB","DE","rivalry"]]},
+ {id:"1902", year:1902, title:"Britain ends isolation; Italy hedges",
+  body:"Britain allies with Japan to check Russia in East Asia — its first peacetime alliance in decades. Separately, Italy secretly promises France it will stay neutral if France is attacked (the Prinetti–Barrère agreement).",
+  why:"Britain is now willing to make deals. Italy, still in the Triple Alliance on paper, is quietly drifting away.",
+  add:[["GB","JP","alliance","1902"],["FR","IT","secret","1902"]], badges:{GB:null,IT:"secretly hedging"}},
+ {id:"1903", year:1903, title:"Serbia turns to Russia",
+  body:"Serbian army officers murder the pro-Austrian King Alexander (May 1903). The new king, Peter I, looks to Russia instead. Austria-Hungary retaliates with a tariff war on Serbian livestock, the “Pig War” (1906–08).",
+  why:"Russia becomes Serbia’s protector (no formal treaty, but strong Pan-Slav sympathy), and Vienna starts to see Serbia as a mortal threat. Some of the 1903 conspirators later found the Black Hand.",
+  add:[["RU","RS","patron","1903"],["AH","RS","rivalry"]]},
+ {id:"1904", year:1904, title:"The Entente Cordiale",
+  body:"Britain and France settle their old colonial quarrels: France accepts British control of Egypt; Britain backs French claims in Morocco.",
+  why:"Not a military alliance — just a “cordial understanding.” But Germany’s attempts to break it (the Moroccan Crises, 1905 and 1911) only make it stronger.",
+  remove:["GB-FR:rivalry"], add:[["GB","FR","entente","1904"]], camps:{GB:"e"}},
+ {id:"1907", year:1907, title:"Anglo-Russian Convention → Triple Entente",
+  body:"Russia, weakened by defeat against Japan (1904–05) and the Revolution of 1905, settles its “Great Game” rivalry with Britain by dividing influence in Persia, Afghanistan and Tibet.",
+  why:"Britain, France and Russia now form the Triple Entente. Germans complain of “encirclement” (<i>Einkreisung</i>) — and cling more tightly to Austria-Hungary.",
+  remove:["GB-RU:rivalry"], add:[["GB","RU","entente","1907"]], badges:{DE:"feels encircled"}},
+ {id:"1912", year:1912, title:"Ties tighten",
+  body:"In the Anglo-French naval agreement, France concentrates its fleet in the Mediterranean while Britain guards the North Sea and the Channel. The letters say neither side is bound to fight — but Britain now feels a moral duty to protect France’s northern coast. The Triple Alliance is renewed the same year.",
+  why:"Britain is still uncommitted on paper — one reason Berlin hoped, in July 1914, that Britain would stay out.",
+  upgrade:[["GB-FR:entente","entente2","1912"]]},
+ {id:"1914", year:1914, label:"Aug 1914", title:"The lines are drawn",
+  body:"Austria-Hungary attacks Serbia; Russia backs Serbia; Germany backs Austria and attacks Russia’s ally France through Belgium; Britain joins over Belgium. Italy stays neutral. The Ottoman Empire signs a secret alliance with Germany (Aug 2) and enters the war in November; Japan joins the Entente in August.",
+  why:"The alliances turned a Balkan quarrel into a continental war within a week — but they were not automatic: Italy walked away, and Britain’s decision came down to Belgium.",
+  remove:["DE-IT:alliance","AH-IT:alliance"], add:[["DE","OT","alliance","1914"]],
+  camps:{IT:"n",OT:"c",RS:"e",BE:"e",JP:"e"}, badges:{DE:null,IT:"neutral → Entente 1915",OT:"joins Nov 1914",JP:"joins 1914"}}
+];
+
+const TREATIES = [
+ {y:"1839", n:"Treaty of London", who:"Britain, France, Prussia, Austria, Russia (+ Belgium, Netherlands)", kind:["s","Guarantee"], what:"Guaranteed Belgium’s independence and neutrality.", fate:"Germany broke it on Aug 4, 1914 — Britain’s reason for war (“a scrap of paper”).", step:"1871", hot:true},
+ {y:"1873", n:"Three Emperors’ League", who:"Germany, Austria-Hungary, Russia", kind:["nb","Loose league"], what:"Bismarck’s way to keep France friendless.", fate:"Wrecked by Balkan rivalry (1878); revived 1881; dead by 1887.", step:"1873"},
+ {y:"1879", n:"Dual Alliance", who:"Germany, Austria-Hungary", kind:["b","Military alliance"], what:"Defensive alliance against Russia.", fate:"Held through 1918 — the core of the Central Powers.", step:"1879", hot:true},
+ {y:"1882", n:"Triple Alliance", who:"Germany, Austria-Hungary, Italy", kind:["b","Military alliance"], what:"Defensive; Italy joined over France’s seizure of Tunisia.", fate:"Italy declared neutrality in 1914 and switched sides in 1915.", step:"1882", hot:true},
+ {y:"1887", n:"Reinsurance Treaty", who:"Germany, Russia", kind:["s","Secret neutrality pact"], what:"Kept Russia friendly to Germany.", fate:"Lapsed in 1890 when Wilhelm II’s government declined to renew it.", step:"1887"},
+ {y:"1894", n:"Franco-Russian Alliance", who:"France, Russia", kind:["b","Military alliance"], what:"Both fight Germany if either is attacked by it.", fate:"Held — made war with Russia mean war with France.", step:"1894", hot:true},
+ {y:"1902", n:"Anglo-Japanese Alliance", who:"Britain, Japan", kind:["b","Alliance"], what:"Ended British “splendid isolation.”", fate:"Japan declared war on Germany in Aug 1914.", step:"1902"},
+ {y:"1902", n:"Prinetti–Barrère agreement", who:"Italy, France", kind:["s","Secret neutrality pact"], what:"Italy would stay neutral if France were attacked.", fate:"Foreshadowed Italian neutrality in 1914.", step:"1902"},
+ {y:"1904", n:"Entente Cordiale", who:"Britain, France", kind:["nb","Entente (not binding)"], what:"Settled colonial disputes: Egypt for Britain, Morocco for France.", fate:"Strengthened by German pressure in 1905 and 1911.", step:"1904", hot:true},
+ {y:"1907", n:"Anglo-Russian Convention", who:"Britain, Russia", kind:["nb","Entente (not binding)"], what:"Settled disputes over Persia, Afghanistan, Tibet.", fate:"Completed the Triple Entente.", step:"1907", hot:true},
+ {y:"1912", n:"Anglo-French naval agreement", who:"Britain, France", kind:["nb","Naval arrangement (not binding)"], what:"French fleet to the Mediterranean, British fleet to the North Sea.", fate:"On Aug 2, 1914, Britain promised to protect France’s Channel coast.", step:"1912"},
+ {y:"1914", n:"German–Ottoman alliance", who:"Germany, Ottoman Empire", kind:["b","Secret alliance"], what:"Signed Aug 2, 1914.", fate:"Ottomans entered the war in November 1914.", step:"1914"}
+];
+
+const LANES = [
+ {id:"col", name:"Colonial rivalry", color:"var(--lane-col)", rows:1},
+ {id:"bal", name:"Balkans & Ottoman decline", color:"var(--lane-bal)", rows:3},
+ {id:"arm", name:"Arms race", color:"var(--lane-arm)", rows:2}
+];
+const CRISES = [
+ {id:"fashoda", lane:"col", s:1898.6, e:1898.9, row:0, short:"Fashoda", dates:"1898", year:1898,
+  title:"Fashoda Incident", aka:"Britain and France face off on the Nile", who:"Britain vs France",
+  what:"A small French expedition and a British army meet at Fashoda on the Upper Nile in Sudan, both claiming the region. Newspapers in both countries talk of war.",
+  outcome:"France — weaker at sea and divided at home by the Dreyfus Affair — backs down.",
+  sowhat:"Instead of lasting hatred, both sides decide to settle their colonial disputes, which leads to the Entente Cordiale (1904).",
+  tags:["I"], next:{t:"step",id:"1904"}},
+ {id:"naval", lane:"arm", s:1898.2, e:1912.4, row:0, short:"Anglo-German naval race (Dreadnought, 1906)", inside:true, dates:"1898–1912", year:1898,
+  title:"The Anglo-German Naval Race", aka:"Dreadnoughts and Navy Laws", who:"Britain vs Germany",
+  what:"Tirpitz’s Navy Laws (1898, 1900) build a German battle fleet. In 1906 Britain launches HMS <i>Dreadnought</i>, an all-big-gun battleship so superior that it made older battleships obsolete — which, ironically, let Germany restart the race almost level. In 1909 the British public demands more ships: “We want eight and we won’t wait.”",
+  outcome:"Britain stays ahead. Talks to slow the race (the Haldane Mission, 1912) fail.",
+  sowhat:"Convinces Britain that Germany is its main rival and pushes it toward France and Russia.",
+  tags:["M","N"], next:{t:"step",id:"1907"}},
+ {id:"morocco1", lane:"col", s:1905.2, e:1906.3, row:0, short:"1st Moroccan Crisis", dates:"1905–06", year:1905,
+  title:"First Moroccan Crisis", aka:"The Tangier Crisis", who:"Germany vs France (backed by Britain)",
+  what:"Kaiser Wilhelm II lands at Tangier (March 1905) and declares support for Morocco’s independence — a challenge to French influence, and a test of whether Britain would stand by its new entente with France.",
+  outcome:"At the Algeciras Conference (1906), only Austria-Hungary backs Germany. France keeps its leading role in Morocco.",
+  sowhat:"It backfires. The Entente grows stronger, and British and French military staffs begin secret talks. Germany feels isolated.",
+  tags:["I","A"], next:{t:"crisis",id:"agadir"}},
+ {id:"bosnia", lane:"bal", s:1908.75, e:1909.25, row:0, short:"Bosnian Crisis", dates:"1908–09", year:1908,
+  title:"The Bosnian Crisis", aka:"Austria-Hungary annexes Bosnia-Herzegovina", who:"Austria-Hungary (backed by Germany) vs Serbia and Russia",
+  what:"Taking advantage of the Young Turk Revolution in the Ottoman Empire, Austria-Hungary annexes Bosnia-Herzegovina (October 1908), which it had occupied since 1878. Russia’s foreign minister had privately agreed in return for Austrian support on opening the Turkish Straits to Russian warships — but Austria announced first and Russia got nothing. Serbia, which wanted Bosnia’s Serbs, is furious.",
+  outcome:"Germany backs Austria firmly and in March 1909 demands that Russia accept the annexation. Russia, still weak after 1905, backs down — a public humiliation.",
+  sowhat:"Russia vows never to back down again and starts rearming. Serbian nationalist groups grow (Narodna Odbrana, 1908; the Black Hand, 1911). Austria learns that German backing makes Russia retreat — the lesson it tries again in July 1914.",
+  tags:["N","A"], next:{t:"lesson",id:"RU"}},
+ {id:"agadir", lane:"col", s:1911.35, e:1911.9, row:0, short:"Agadir Crisis", dates:"1911", year:1911,
+  title:"Second Moroccan Crisis", aka:"The Agadir Crisis", who:"Germany vs France (backed by Britain)",
+  what:"When French troops enter Fez, Germany sends the gunboat <i>Panther</i> to the Moroccan port of Agadir (July 1911) to demand compensation. In his Mansion House speech, Britain’s Chancellor of the Exchequer David Lloyd George warns that Britain will not be pushed aside.",
+  outcome:"Germany accepts a French protectorate over Morocco in return for strips of the French Congo.",
+  sowhat:"A second German humiliation. The Entente tightens (Anglo-French naval agreement, 1912), German leaders feel more “encircled,” and the army bills grow.",
+  tags:["I","M"], next:{t:"step",id:"1912"}},
+ {id:"libya", lane:"bal", s:1911.75, e:1912.8, row:1, short:"Italo-Turkish War", dates:"1911–12", year:1911,
+  title:"The Italo-Turkish War", aka:"Italy seizes Libya", who:"Italy vs Ottoman Empire",
+  what:"Italy invades the Ottoman provinces that become Libya, and occupies the Dodecanese islands.",
+  outcome:"The Ottomans give up Libya (Treaty of Ouchy, 1912).",
+  sowhat:"Shows how weak “the sick man of Europe” has become — encouraging the Balkan states to attack the Ottomans next.",
+  tags:["I"], next:{t:"crisis",id:"balkan1"}},
+ {id:"balkan1", lane:"bal", s:1912.8, e:1913.4, row:2, short:"1st Balkan War", dates:"Oct 1912 – May 1913", year:1912,
+  title:"First Balkan War", aka:"The Balkan League against the Ottomans", who:"Serbia, Bulgaria, Greece & Montenegro vs Ottoman Empire",
+  what:"The Balkan League, formed with Russian encouragement, attacks the Ottoman Empire and drives it almost entirely out of Europe.",
+  outcome:"Treaty of London (May 1913). A conference of great-power ambassadors in London creates an independent Albania — Austria-Hungary’s way of blocking Serbia from the Adriatic Sea.",
+  sowhat:"Great-power diplomacy still works — but Serbia is bigger and angrier at Austria, and Austria more afraid of Serbia.",
+  tags:["N"], next:{t:"crisis",id:"balkan2"}},
+ {id:"balkan2", lane:"bal", s:1913.45, e:1913.65, row:0, short:"2nd Balkan War", dates:"June – Aug 1913", year:1913,
+  title:"Second Balkan War", aka:"The victors fight over the spoils", who:"Bulgaria vs Serbia, Greece, Romania & Ottoman Empire",
+  what:"Bulgaria, unhappy with its share of Macedonia, attacks Serbia and Greece. Romania and the Ottomans join in against it.",
+  outcome:"Bulgaria loses quickly (Treaty of Bucharest, August 1913). Serbia nearly doubles its territory.",
+  sowhat:"Serbia is confident and expansionist. In October 1913 an Austrian ultimatum forces Serbian troops out of Albania — teaching Vienna that ultimatums work. Resentful Bulgaria later joins the Central Powers (1915).",
+  tags:["N"], next:{t:"lesson",id:"AH"}},
+ {id:"landrace", lane:"arm", s:1912.0, e:1914.5, row:1, short:"Land arms race", dates:"1912–14", year:1912,
+  title:"The Land Arms Race", aka:"Bigger armies, tighter timetables", who:"Germany vs France & Russia",
+  what:"Germany passes large Army Laws (1912, 1913). France answers with the Three-Year Law (1913), lengthening conscription. Russia launches its “Great Programme” (1913–14) to enlarge its army and build strategic railways, due for completion around 1917.",
+  outcome:"Armies swell, and every war plan depends on mobilizing faster than the enemy.",
+  sowhat:"German generals, especially Moltke, argue that if war must come it is better sooner, before Russia is ready. Mobilization timetables leave little time for diplomacy.",
+  tags:["M"], next:{t:"july",id:"j10"}}
+];
+const MAINNAME = {M:"Militarism",A:"Alliances",I:"Imperialism",N:"Nationalism"};
+
+const LESSONS = {
+ DE:{from:"Moroccan Crises (1905, 1911) · Triple Entente (1907)", learned:"Bullying France only drove Britain to its side. Germany concluded it was encircled — and that Austria-Hungary, its only dependable ally, must not be allowed to weaken or be humiliated.", july:"Issued the blank cheque (July 5–6) and refused mediation, betting on a quick local war.", links:[{t:"crisis",id:"morocco1"},{t:"crisis",id:"agadir"},{t:"july",id:"j2"}]},
+ AH:{from:"Bosnian Crisis (1909) · Balkan Wars (1912–13) · Albania ultimatum (Oct 1913)", learned:"Firm action backed by Germany makes Russia and Serbia retreat. Meanwhile Serbia keeps growing, and South Slav nationalism threatens the empire’s survival — so Serbia must be dealt with.", july:"Sent a deliberately harsh ultimatum and declared war on Serbia (July 28).", links:[{t:"crisis",id:"bosnia"},{t:"crisis",id:"balkan2"},{t:"july",id:"j4"}]},
+ RU:{from:"Bosnian Crisis (1909) · Balkan Wars (1912–13)", learned:"Backing down means humiliation — never again. Rebuild the army. Serbia is Russia’s key Slav partner in the Balkans.", july:"Backed Serbia from July 24 and ordered general mobilization (July 30).", links:[{t:"crisis",id:"bosnia"},{t:"july",id:"j5"},{t:"july",id:"j10"}]},
+ FR:{from:"Moroccan Crises (1905, 1911) · Franco-Russian Alliance", learned:"The Russian alliance is France’s lifeline; Russia must never doubt French support. Britain will stand by France when pushed — but has promised nothing in writing.", july:"Poincaré reassured Russia in St Petersburg (July 20–23); France mobilized Aug 1.", links:[{t:"step",id:"1894"},{t:"crisis",id:"agadir"},{t:"july",id:"j5"}]},
+ GB:{from:"Naval race · Moroccan Crises", learned:"Germany is the main threat. But Britain avoids binding commitments, so its position stays ambiguous — even to its own cabinet.", july:"Proposed mediation, hesitated, then went to war when Germany invaded Belgium.", links:[{t:"crisis",id:"naval"},{t:"step",id:"1912"},{t:"july",id:"j15"}]},
+ RS:{from:"Balkan Wars (1912–13)", learned:"Victory shows expansion is possible. Austria-Hungary is the last obstacle to uniting the South Slavs.", july:"Nationalist networks (the Black Hand) armed the assassins; Serbia rejected point 6 once Russia signalled support.", links:[{t:"crisis",id:"balkan2"},{t:"july",id:"j1"},{t:"july",id:"j6"}]},
+ IT:{from:"Libya (1911–12) · Triple Alliance tensions", learned:"Italy’s real interests lie against Austria-Hungary, not with it.", july:"Declared neutrality (Aug 3); joined the Entente in 1915.", links:[{t:"step",id:"1902"},{t:"july",id:"j14"}]}
+};
+
+const DAYS = [
+ {id:"j1", m:"JUN", d:"28", w:"Sun", title:"Assassination in Sarajevo", actors:["RS","AH"], domino:1,
+  body:"Archduke Franz Ferdinand, heir to the Austro-Hungarian throne, and his wife Sophie are shot in Sarajevo, the capital of Bosnia, by Gavrilo Princip, a 19-year-old Bosnian Serb in the Young Bosnia movement. The assassins had been armed and smuggled across the border with help from the Black Hand, a secret Serbian nationalist society led by the head of Serbian military intelligence. The Serbian government did not order the attack, though it may have had vague warning.",
+  roots:[{t:"crisis",id:"bosnia"},{t:"step",id:"1903"},{t:"main",id:"N"}]},
+ {id:"j2", m:"JUL", d:"5–6", w:"Sun–Mon", title:"The “blank cheque”", actors:["DE","AH"], domino:2,
+  body:"Vienna sends Count Hoyos to Berlin. Kaiser Wilhelm II (July 5) and Chancellor Bethmann Hollweg (July 6) promise Germany’s full support for whatever Austria decides to do about Serbia — and urge it to act fast. Berlin gambles that Russia won’t fight, or that if it does, better now than later.",
+  off:"Germany could have urged restraint. Instead it encouraged speed, hoping for a quick local war before the rest of Europe reacted.",
+  roots:[{t:"step",id:"1879"},{t:"step",id:"1907"},{t:"crisis",id:"landrace"},{t:"lesson",id:"DE"}]},
+ {id:"j3", m:"JUL", d:"7–22", w:"", title:"Vienna drafts a trap", actors:["AH"],
+  body:"Austria’s ministers agree on an ultimatum Serbia is meant to reject. Hungarian PM Tisza at first opposes war, then agrees by mid-July. Delivery is delayed — partly for the harvest (many soldiers were on leave), partly to wait until French President Poincaré, visiting St Petersburg (July 20–23), has sailed home, so France and Russia cannot coordinate face to face.",
+  off:"The three-week delay used up Europe’s sympathy for Austria and turned a quick reprisal into a planned confrontation.",
+  roots:[{t:"crisis",id:"balkan2"}]},
+ {id:"j4", m:"JUL", d:"23", w:"Thu", title:"Ultimatum to Serbia", actors:["AH","RS"], domino:3,
+  body:"Austria gives Serbia 48 hours to accept 10 demands: ban anti-Austrian propaganda, dissolve nationalist groups, purge officers and officials Austria names, arrest suspects — and let Austro-Hungarian officials help suppress the movement (point 5) and take part in the investigation (point 6) on Serbian soil. Britain’s Foreign Secretary Grey called it the most formidable document he had ever seen one independent state send to another.",
+  roots:[{t:"lesson",id:"AH"}]},
+ {id:"j5", m:"JUL", d:"24", w:"Fri", title:"Russia decides to back Serbia", actors:["RU","FR","GB"],
+  body:"Russia’s Council of Ministers agrees to support Serbia and approves preparations for a partial mobilization against Austria-Hungary. France, just visited by Poincaré, has reaffirmed its alliance. Grey proposes mediation.",
+  off:"Russia could have left Serbia to its fate. But after 1909 its leaders believed another retreat would end Russia as a great power.",
+  roots:[{t:"crisis",id:"bosnia"},{t:"step",id:"1894"},{t:"lesson",id:"RU"}]},
+ {id:"j6", m:"JUL", d:"25", w:"Sat", title:"Serbia replies — and mobilizes", actors:["RS","AH","RU"], domino:4,
+  body:"Serbia mobilizes its army in the afternoon, then, minutes before the 6 pm deadline, delivers a conciliatory reply: it accepts most demands, some with reservations, but rejects point 6 as a violation of its constitution and sovereignty. The Austrian minister leaves Belgrade within half an hour; Austria breaks off relations and orders partial mobilization against Serbia. Russia begins its “Period Preparatory to War” (from July 26).",
+  off:"Even the Kaiser, reading the reply on July 28, wrote that it removed every reason for war. Vienna wanted a war, not a diplomatic victory.",
+  roots:[{t:"step",id:"1903"},{t:"lesson",id:"RS"}]},
+ {id:"j7", m:"JUL", d:"26–27", w:"Sun–Mon", title:"Britain proposes a conference", actors:["GB","DE"],
+  body:"Grey proposes that Britain, France, Germany and Italy mediate. Germany refuses, insisting the quarrel is between Austria and Serbia alone (“localization”).",
+  off:"A great-power conference had defused the Balkan Wars in 1912–13. This time Germany blocked it.",
+  roots:[{t:"crisis",id:"balkan1"}]},
+ {id:"j8", m:"JUL", d:"28", w:"Tue", title:"Austria-Hungary declares war on Serbia", actors:["AH","RS","DE"], domino:5,
+  body:"Austria declares war by telegram — the first declaration of the war. That morning the Kaiser suggests a “Halt in Belgrade”: Austria could occupy Belgrade as a pledge and then negotiate. Berlin passes the idea to Vienna slowly and half-heartedly.",
+  off:"“Halt in Belgrade” was a real compromise. But Austria’s army couldn’t even invade for about two weeks, and Vienna ignored it.",
+  roots:[{t:"lesson",id:"AH"}]},
+ {id:"j9", m:"JUL", d:"29", w:"Wed", title:"Belgrade shelled; Russia mobilizes partially", actors:["AH","RU","DE","GB"],
+  body:"Austrian guns bombard Belgrade overnight. Russia announces partial mobilization against Austria-Hungary. Nicholas II signs an order for general mobilization but cancels it after a telegram from his cousin Wilhelm II (the “Willy–Nicky” telegrams). That night Bethmann Hollweg asks Britain to promise neutrality; Grey refuses the next day. Alarmed, Bethmann finally urges Vienna to negotiate — too late.",
+  off:"The Willy–Nicky telegrams briefly worked: the Tsar cancelled general mobilization once. The pause lasted less than a day.",
+  roots:[{t:"step",id:"1903"},{t:"lesson",id:"RU"}]},
+ {id:"j10", m:"JUL", d:"30", w:"Thu", title:"Russia orders general mobilization", actors:["RU"], domino:6,
+  body:"Russia’s generals insist partial mobilization is unworkable — there were no real plans for it, and it would leave Russia exposed to Germany. Foreign Minister Sazonov persuades the Tsar, who orders general mobilization in the afternoon.",
+  off:"For many historians this is the point of no return: Germany’s war plan treated Russian general mobilization as war.",
+  roots:[{t:"crisis",id:"landrace"},{t:"main",id:"M"}]},
+ {id:"j11", m:"JUL", d:"31", w:"Fri", title:"Germany’s ultimatums", actors:["DE","RU","FR","AH"],
+  body:"Russian mobilization posters go up, and Austria-Hungary orders general mobilization. Germany declares a “state of imminent danger of war” and sends two ultimatums: Russia must halt mobilization within 12 hours; France must say within 18 hours whether it will stay neutral. (Secretly, if France agreed, Germany would demand the fortresses of Toul and Verdun as a guarantee.) In Paris, the socialist leader Jean Jaurès, who had campaigned against war, is assassinated.",
+  roots:[{t:"step",id:"1894"}]},
+ {id:"j12", m:"AUG", d:"1", w:"Sat", title:"Germany declares war on Russia", actors:["DE","RU","FR"], domino:7,
+  body:"With no Russian reply, Germany orders mobilization (5 pm) and declares war on Russia that evening. France orders general mobilization the same afternoon. When a confusing message suggests Britain might keep France neutral, the Kaiser asks Moltke to send the army east instead; Moltke replies that the deployment of a million men cannot be improvised. German troops cross into Luxembourg.",
+  roots:[{t:"step",id:"1894"},{t:"main",id:"M"}]},
+ {id:"j13", m:"AUG", d:"2", w:"Sun", title:"Ultimatum to Belgium", actors:["DE","BE","GB","OT"],
+  body:"Germany occupies Luxembourg and demands free passage through Belgium within 12 hours. Britain’s cabinet agrees that the Royal Navy will stop the German fleet from attacking France’s Channel coast. Germany and the Ottoman Empire sign a secret alliance.",
+  roots:[{t:"step",id:"1871"},{t:"step",id:"1912"}]},
+ {id:"j14", m:"AUG", d:"3", w:"Mon", title:"Belgium refuses; Germany declares war on France", actors:["BE","DE","FR","GB","IT"], domino:8,
+  body:"Belgium’s King Albert I rejects the German demand. Germany declares war on France, citing invented French air raids. In Parliament, Grey makes the case for defending Belgium and France. Italy declares neutrality.",
+  roots:[{t:"step",id:"1902"},{t:"lesson",id:"IT"}]},
+ {id:"j15", m:"AUG", d:"4", w:"Tue", title:"Germany invades Belgium; Britain declares war", actors:["DE","BE","GB"], domino:9,
+  body:"German troops invade Belgium in the morning. Britain demands that Germany withdraw by 11 pm London time. Bethmann Hollweg tells the British ambassador that Britain is going to war over “a scrap of paper” — the 1839 treaty. The deadline passes; Britain and its empire are at war with Germany.",
+  roots:[{t:"step",id:"1871"},{t:"step",id:"1904"},{t:"crisis",id:"naval"}]},
+ {id:"j16", m:"AUG–", d:"NOV", w:"", title:"The war widens", actors:["AH","RU","RS","DE","FR","GB","JP","OT","IT"], dsmall:true,
+  body:"Austria-Hungary declares war on Russia (Aug 6) and Serbia on Germany (Aug 6); France and Britain declare war on Austria-Hungary (Aug 11–12); Japan declares war on Germany (Aug 23). The Ottoman Empire enters on Germany’s side in November after its fleet bombards Russian Black Sea ports (Oct 29). Italy joins the Entente in May 1915.",
+  roots:[{t:"step",id:"1914"}]}
+];
+
+const DOMINOES = [
+ {n:1, short:"Sarajevo", date:"June 28", city:"Sarajevo", title:"Franz Ferdinand is assassinated", text:"A Bosnian Serb nationalist, armed through the Black Hand, kills the heir to the Austro-Hungarian throne.", because:"Vienna sees a chance to crush Serbian nationalism once and for all — but first it needs to know Germany will hold Russia off.", day:"j1"},
+ {n:2, short:"Blank cheque", date:"July 5–6", city:"Berlin", title:"Germany’s “blank cheque”", text:"Germany promises Austria-Hungary unconditional support and urges quick action.", because:"Sure of German backing, Vienna drafts demands designed to be refused.", day:"j2"},
+ {n:3, short:"Ultimatum", date:"July 23", city:"Vienna → Belgrade", title:"The ultimatum", text:"Austria-Hungary gives Serbia 48 hours to accept 10 sweeping demands.", because:"Accepting everything would end Serbia’s independence, and Russia’s promise of support (July 24) lets Serbia refuse a key point.", day:"j4"},
+ {n:4, short:"Serbia’s reply", date:"July 25", city:"Belgrade", title:"Serbia rejects point 6", text:"Serbia accepts most demands but refuses to let Austrian officials investigate on its soil.", because:"Vienna wants war, not a diplomatic win, so it treats the reply as a rejection and breaks off relations.", day:"j6"},
+ {n:5, short:"War on Serbia", date:"July 28", city:"Vienna", title:"Austria-Hungary declares war on Serbia", text:"The first declaration of war. Belgrade is shelled that night.", because:"Russia, Serbia’s protector, will not be humiliated again as in 1909 — so it mobilizes.", day:"j8"},
+ {n:6, short:"Russia mobilizes", date:"July 30", city:"St Petersburg", title:"Russia orders general mobilization", text:"Partial mobilization is judged unworkable; the Tsar orders full mobilization.", because:"Germany’s Schlieffen Plan cannot wait for Russia’s huge army to assemble: for Berlin, mobilization means war.", day:"j10"},
+ {n:7, short:"War on Russia", date:"Aug 1", city:"Berlin", title:"Germany declares war on Russia", text:"Russia ignores Germany’s 12-hour ultimatum; Germany mobilizes and declares war.", because:"France is Russia’s ally — and Germany’s only plan is to defeat France first.", day:"j12"},
+ {n:8, short:"France & Belgium", date:"Aug 2–4", city:"Brussels & Paris", title:"Germany turns west", text:"Ultimatum to Belgium (Aug 2), war on France (Aug 3), invasion of Belgium (Aug 4).", because:"Britain guaranteed Belgium in 1839, had growing ties to France, and could not let Germany control the Channel coast.", day:"j14"},
+ {n:9, short:"Britain", date:"Aug 4", city:"London", title:"Britain declares war on Germany", text:"Germany ignores Britain’s ultimatum to leave Belgium.", because:"A local Balkan quarrel has become a European war in 37 days.", day:"j15"}
+];
+
+const MOBDAYS = ["Jul 23","24","25","26","27","28","29","30","31","Aug 1","2","3","4"];
+const MOB = [
+ {c:"AH", cells:{0:[["U","Ultimatum to Serbia (48 hours)"]],2:[["P","Breaks relations with Serbia; partial mobilization against Serbia"]],5:[["W","Declares war on Serbia"]],6:[["D","Guns bombard Belgrade overnight (July 28–29)"]],8:[["M","General mobilization"]]}},
+ {c:"RS", cells:{2:[["M","General mobilization, then reply to the ultimatum"]]}},
+ {c:"RU", cells:{1:[["D","Council of Ministers decides to support Serbia"]],3:[["D","“Period Preparatory to War” begins"]],6:[["P","Partial mobilization against Austria-Hungary"]],7:[["M","General mobilization ordered"]]}},
+ {c:"DE", cells:{8:[["U","“Imminent danger of war”; ultimatums to Russia (12 h) and France (18 h)"]],9:[["M","General mobilization"],["W","Declares war on Russia"]],10:[["U","Occupies Luxembourg; ultimatum to Belgium"]],11:[["W","Declares war on France"]],12:[["W","Invades Belgium"]]}},
+ {c:"FR", cells:{7:[["D","Covering troops pulled back 10 km from the border to avoid incidents"]],9:[["M","General mobilization"]]}},
+ {c:"BE", cells:{8:[["M","Mobilizes its army"]],11:[["D","Rejects Germany’s ultimatum"]]}},
+ {c:"GB", cells:{3:[["D","Fleet, gathered for exercises, ordered not to disperse"]],6:[["D","Fleet sails to its war base at Scapa Flow"]],10:[["D","Cabinet promises to protect France’s Channel coast"]],12:[["W","Ultimatum to Germany expires — Britain at war"]]}},
+ {c:"IT", cells:{11:[["N","Declares neutrality"]]}}
+];
+const CAMP1914 = {DE:"c",AH:"c",OT:"c",RU:"e",FR:"e",GB:"e",RS:"e",BE:"e",JP:"e",IT:"n"};
+
+const MAIN = [
+ {k:"M", name:"Militarism", lead:"Arms races and rigid war plans.",
+  pts:[["Anglo-German naval race: Tirpitz’s Navy Laws (1898, 1900); HMS <i>Dreadnought</i> (1906).",{t:"crisis",id:"naval"}],
+       ["Land arms race: German Army Laws (1912–13), France’s Three-Year Law (1913), Russia’s Great Programme (1913–14).",{t:"crisis",id:"landrace"}],
+       ["The Schlieffen Plan: Germany’s only plan for war with Russia began by invading France through Belgium.",{t:"july",id:"j12"}],
+       ["Mobilization by railway timetable gave diplomats hours, not weeks; generals like Moltke and Conrad pushed for war “sooner rather than later.”",null]],
+  limit:"Limit: arms races don’t automatically cause wars — but in 1914 they shortened the time available for decisions."},
+ {k:"A", name:"Alliances", lead:"Two armed camps by 1907.",
+  pts:[["Triple Alliance (1882): Germany, Austria-Hungary, Italy.",{t:"step",id:"1882"}],
+       ["Triple Entente (1907): France and Russia (binding alliance, 1894) plus Britain (ententes, 1904 and 1907).",{t:"step",id:"1907"}],
+       ["Turned a local Austro-Serbian war into a European war within a week.",{t:"july",id:"j12"}],
+       ["Gave weak partners leverage: Germany felt it couldn’t let Austria-Hungary, its only reliable ally, be humiliated.",{t:"lesson",id:"DE"}]],
+  limit:"Limit: not automatic. Italy stayed neutral, Britain’s ententes didn’t bind it, and the blank cheque went far beyond the defensive Dual Alliance."},
+ {k:"I", name:"Imperialism", lead:"Competition for empire and prestige.",
+  pts:[["Fashoda (1898) and the two Moroccan Crises (1905–06, 1911).",{t:"crisis",id:"morocco1"}],
+       ["Germany’s Weltpolitik: colonies, a navy, “a place in the sun.”",{t:"step",id:"1898"}],
+       ["Ottoman decline (“the sick man of Europe”) left a power vacuum in the Balkans that Austria-Hungary and Russia both wanted to fill.",{t:"crisis",id:"libya"}]],
+  limit:"Limit: many colonial quarrels were settled peacefully (1904, 1907). The war began in the Balkans, not over colonies."},
+ {k:"N", name:"Nationalism", lead:"Peoples and states demanding unity, revenge or survival.",
+  pts:[["Serbian / South Slav nationalism: the Black Hand, Young Bosnia, the dream of a Greater Serbia.",{t:"july",id:"j1"}],
+       ["Pan-Slavism made Russia Serbia’s protector; Pan-Germanism urged German solidarity with Austria.",{t:"step",id:"1903"}],
+       ["French revanche over Alsace-Lorraine (lost in 1871).",{t:"step",id:"1871"}],
+       ["Austria-Hungary, an empire of many nationalities, saw Serbian nationalism as a threat to its existence.",{t:"lesson",id:"AH"}],
+       ["Mass-circulation newspapers and Social Darwinism made war seem natural, even honorable.",null]],
+  limit:"Why it matters: nationalism supplied both the spark (Princip) and the reason Vienna wanted a showdown."}
+];
+
+const HISTO = [
+ {id:"versailles", when:"1919 · Treaty of Versailles", h:"“Germany did it”", lean:0.04,
+  body:"Article 231, the “war guilt clause,” makes Germany and its allies responsible for the loss and damage of the war — the legal basis for reparations.",
+  pro:"Evidence: the blank cheque, Germany’s refusal of mediation, the invasion of Belgium.", con:"A victors’ verdict, written without German participation."},
+ {id:"revisionist", when:"1920s–30s · Revisionists", h:"“Everyone slithered”", lean:0.85,
+  body:"As archives opened, many historians spread the blame. Former British PM David Lloyd George wrote in his memoirs that the nations “slithered over the brink” into war. The system — alliances, arms races, secret diplomacy — was to blame.",
+  pro:"Explains why no single leader could stop it.", con:"Can erase real decisions made by real people."},
+ {id:"fischer", when:"1961 · Fritz Fischer", h:"“Germany wanted it”", lean:0.1,
+  body:"In <i>Germany’s Aims in the First World War</i>, Fischer used German archives to argue that Germany’s leaders deliberately risked — even sought — a major war to dominate Europe. Evidence: the blank cheque, the December 1912 “war council,” and the September Program (1914) of sweeping war aims. It caused a storm in West Germany.",
+  pro:"Rooted in documents; explains Berlin’s pressure on Vienna.", con:"War aims drafted after the war began don’t prove why it started."},
+ {id:"taylor", when:"1969 · A. J. P. Taylor", h:"“War by timetable”", lean:0.65,
+  body:"Mobilization schedules and railway timetables locked leaders in: once armies began to move, diplomacy couldn’t catch up.",
+  pro:"Explains the speed of July 30 – August 4.", con:"Leaders chose to mobilize; plans didn’t act by themselves."},
+ {id:"clark", when:"2012 · Christopher Clark", h:"“Sleepwalkers”", lean:0.85,
+  body:"<i>The Sleepwalkers</i> argues that responsibility was shared: decision-makers in Belgrade, Vienna, Berlin, St Petersburg, Paris and London took risky steps without grasping where they led. (Margaret MacMillan’s <i>The War That Ended Peace</i>, 2013, likewise stresses that war was not inevitable and that choices were made across Europe.)",
+  pro:"Puts Serbia, Russia and France back in the story.", con:"Critics say it underplays the choices made in Berlin and Vienna."}
+];
+
+const MIXUPS = [
+ ["Dual vs Triple Alliance","<b>Dual Alliance (1879)</b> = Germany + Austria-Hungary. <b>Triple Alliance (1882)</b> = those two + Italy."],
+ ["Entente Cordiale vs Triple Entente","<b>Entente Cordiale (1904)</b> = Britain + France. <b>Triple Entente (1907)</b> = + Russia, via the Anglo-Russian Convention."],
+ ["Alliance vs entente","France–Russia had a <b>binding military alliance</b> (1894). Britain’s ententes were <b>not binding</b> — Britain chose to fight."],
+ ["The two Moroccan crises","<b>T before A:</b> <b>T</b>angier 1905–06 (Algeciras conference) comes before <b>A</b>gadir 1911 (gunboat <i>Panther</i>)."],
+ ["Bosnia: occupied vs annexed","Austria <b>occupied</b> Bosnia in 1878 (Congress of Berlin) and <b>annexed</b> it in 1908 (Bosnian Crisis)."],
+ ["Triple Alliance ≠ Central Powers","Italy was in the Triple Alliance but <b>not</b> the Central Powers. Central Powers = Germany, Austria-Hungary, Ottoman Empire (1914), Bulgaria (1915)."],
+ ["Who moved first?","<b>Russia mobilized</b> before Germany, but <b>Germany declared war</b> on Russia and France first. Both facts matter in “blame” arguments."],
+ ["Why Britain fought","Britain’s formal trigger was <b>Belgium (1839 treaty)</b>, not an alliance with France or Russia."],
+ ["Reinsurance Treaty","<b>Germany–Russia</b> (1887), secret, lapsed in 1890 — not with Austria-Hungary."],
+ ["Trigger vs cause","The assassination is the <b>trigger</b>. A strong answer explains why a murder in Sarajevo became a world war."]
+];
+
+const QUIZ = [
+ {id:"q1", q:"Which agreement, signed in 1879, became the backbone of the Central Powers?", o:["The Dual Alliance","The Three Emperors’ League","The Reinsurance Treaty","The Triple Entente"], x:"The Dual Alliance (1879) was a defensive pact against Russia. Italy joined in 1882 to form the Triple Alliance — but Italy did not fight on Germany’s side in 1914.", l:{t:"step",id:"1879"}},
+ {id:"q2", q:"Why did Italy join Germany and Austria-Hungary in the Triple Alliance (1882)?", o:["It was angry that France had seized Tunisia in 1881","It wanted protection against Serbian nationalism","Britain had blocked its ambitions in Egypt","Austria-Hungary had promised it Trentino and Trieste"], x:"Italy wanted Tunisia itself. Ironically, Trentino and Trieste were Austrian lands Italy coveted — which made Austria an uneasy ally.", l:{t:"step",id:"1882"}},
+ {id:"q3", q:"What was the most important consequence of Germany letting the Reinsurance Treaty lapse in 1890?", o:["Russia was free to ally with France, ending French isolation","Austria-Hungary left the Dual Alliance and approached Russia","Britain immediately signed a formal alliance with Germany","Italy left the Triple Alliance and allied with France"], x:"Cut loose from Berlin, Russia turned to France. The Franco-Russian Alliance (1894) followed — Bismarck’s nightmare of a two-front war.", l:{t:"step",id:"1890"}},
+ {id:"q4", q:"The Franco-Russian Alliance (1894) mattered strategically because it…", o:["created the danger of a two-front war for Germany","gave Russia control of the Turkish Straits","brought Britain into a binding military alliance","settled colonial disputes in Persia and Afghanistan"], x:"With potential enemies to the west and east, German planners designed the Schlieffen Plan: defeat France quickly, then turn on Russia.", l:{t:"step",id:"1894"}},
+ {id:"q5", q:"Which best describes the Entente Cordiale (1904)?", o:["A settlement of colonial disputes between Britain and France, not a military alliance","A binding defensive alliance in which Britain promised to defend France","A secret agreement dividing the Balkans into British and Russian spheres","A naval treaty in which Britain and France agreed to limit Germany’s fleet"], x:"France accepted British control of Egypt; Britain backed France in Morocco. Britain kept its hands free — part of why Germany hoped Britain might stay out in 1914.", l:{t:"step",id:"1904"}},
+ {id:"q6", q:"The Anglo-Russian Convention of 1907 settled British–Russian rivalry over…", o:["Persia, Afghanistan and Tibet","Morocco and Egypt","Bosnia and the Turkish Straits","Manchuria and Korea"], x:"Settling the “Great Game” in Asia completed the Triple Entente of Britain, France and Russia.", l:{t:"step",id:"1907"}},
+ {id:"q7", q:"Why did Kaiser Wilhelm II land at Tangier in 1905?", o:["To challenge French influence and test the Anglo-French entente","To support Britain’s claim to a protectorate over Morocco","To announce that Germany was annexing Morocco outright","To mediate a border dispute between Spain and France"], x:"The move backfired: at the Algeciras Conference (1906) only Austria-Hungary backed Germany, and Britain and France grew closer.", l:{t:"crisis",id:"morocco1"}},
+ {id:"q8", q:"What set off the Bosnian Crisis of 1908–09?", o:["Austria-Hungary annexed Bosnia, which it had occupied since 1878","Serbia invaded Bosnia to unite its Serbs with Serbia","Russia seized the Turkish Straits from the Ottomans","The Ottoman Empire sent troops to retake Bosnia"], x:"Serbia and Russia were outraged, but Germany’s firm backing of Austria forced Russia to back down in March 1909.", l:{t:"crisis",id:"bosnia"}},
+ {id:"q9", q:"Why did Russia back down in the Bosnian Crisis (1909)?", o:["Still weakened by defeat by Japan and revolution, it faced a firm Germany","Britain and France warned they would side with Germany if Russia mobilized","Serbia asked Russia to stay out so that it could settle the dispute alone","The Tsar had secretly supported the annexation from the very beginning"], x:"The humiliation led Russia to rearm and resolve never to retreat again — which shaped its choices in July 1914.", l:{t:"crisis",id:"bosnia"}},
+ {id:"q10", q:"What happened in the Agadir Crisis of 1911?", o:["Germany sent a gunboat, then accepted French control of Morocco for land in the Congo","Britain and Germany fought a brief naval battle off the Moroccan coast","Italy seized Morocco from France while France was distracted in the Balkans","France handed Morocco to Germany in order to avoid a European war"], x:"Another German humiliation. Lloyd George’s Mansion House speech showed Britain would back France, and Anglo-French naval cooperation followed in 1912.", l:{t:"crisis",id:"agadir"}},
+ {id:"q11", q:"Which result of the Balkan Wars (1912–13) most alarmed Austria-Hungary?", o:["Serbia nearly doubled in size and grew in confidence","Bulgaria became the strongest Balkan state","Russia annexed Constantinople","Greece joined the Triple Alliance"], x:"Vienna saw a larger, bolder Serbia as a magnet for the South Slavs inside the Habsburg empire.", l:{t:"crisis",id:"balkan2"}},
+ {id:"q12", q:"How did Austria-Hungary block Serbia from reaching the Adriatic Sea in 1912–13?", o:["It backed creating an independent Albania","It annexed Montenegro to cut Serbia off","It occupied Belgrade until Serbia gave way","It signed an alliance with Bulgaria"], x:"An independent Albania, agreed at the London conference of ambassadors, kept Serbia landlocked — another Serbian grievance against Vienna.", l:{t:"crisis",id:"balkan1"}},
+ {id:"q13", q:"Why did the launch of HMS Dreadnought (1906) intensify the naval race?", o:["It made older battleships obsolete, letting Germany start nearly level","It was the first submarine, threatening Germany’s overseas trade","It was secretly sold to Germany, which outraged British opinion","It ended Britain’s alliance with Japan and left it isolated"], x:"Britain’s big lead in older ships suddenly counted for less, and both nations raced to build dreadnoughts.", l:{t:"crisis",id:"naval"}},
+ {id:"q14", q:"What was the “blank cheque” (July 5–6, 1914)?", o:["Germany’s promise to support Austria-Hungary unconditionally against Serbia","Britain’s secret loan to France to pay for war preparations","Russia’s promise to defend Serbia against any Austrian attack","Austria-Hungary’s offer to pay Serbia compensation for border incidents"], x:"Wilhelm II and Bethmann Hollweg told Vienna that Germany would back whatever it decided — and urged quick action.", l:{t:"july",id:"j2"}},
+ {id:"q15", q:"Which demand in Austria-Hungary’s ultimatum did Serbia refuse outright?", o:["Austrian officials taking part in the investigation on Serbian soil","Banning anti-Austrian propaganda in newspapers and schools","Dissolving the nationalist society Narodna Odbrana","Arresting and trying suspects named by Austria-Hungary"], x:"Serbia said point 6 violated its constitution. It accepted most other points, some with reservations — but Vienna treated the reply as a rejection.", l:{t:"july",id:"j6"}},
+ {id:"q16", q:"Why did Russia switch from partial to general mobilization on July 30, 1914?", o:["Its generals said partial mobilization was unworkable and left Russia exposed","Germany had already declared war on Russia the previous evening","Serbia had surrendered and Russia needed to rescue the Serbian army","Britain had promised to join a war against Germany on Russia’s side"], x:"Russia really only had plans for full mobilization. But Germany treated Russian general mobilization as a reason for war.", l:{t:"july",id:"j10"}},
+ {id:"q17", q:"Why did Germany’s war with Russia immediately mean an attack on France?", o:["The Schlieffen Plan required beating France first, and France was Russia’s ally","France had already sent troops across the German border on July 30","France had declared war on Germany on July 31 to support Russia","Italy demanded that Germany attack France before Russia"], x:"Germany had one big war plan: knock France out through Belgium in about six weeks, then turn east.", l:{t:"main",id:"M"}},
+ {id:"q18", q:"What was Britain’s immediate reason for declaring war on Germany on August 4, 1914?", o:["Germany’s invasion of Belgium, whose neutrality Britain had guaranteed in 1839","A binding military alliance that required Britain to defend France","Outrage at the assassination of Franz Ferdinand in Sarajevo","A surprise German attack on the British fleet in the North Sea"], x:"Bethmann Hollweg dismissed the 1839 Treaty of London as “a scrap of paper.” Britain also had strategic reasons: it could not let Germany dominate France and the Channel coast.", l:{t:"july",id:"j15"}},
+ {id:"q19", q:"What did Italy do in August 1914?", o:["Declared neutrality, saying the alliance was defensive and Austria was the aggressor","Declared war on France, honoring its obligations under the Triple Alliance","Immediately declared war on Austria-Hungary to seize Trentino and Trieste","Sent troops to join Austria-Hungary’s invasion of Serbia in August"], x:"Italy joined the Entente in May 1915 after the secret Treaty of London promised it Austrian territory.", l:{t:"step",id:"1914"}},
+ {id:"q20", q:"Which of these happened FIRST?", o:["Austria-Hungary declares war on Serbia","Russia orders general mobilization","Germany declares war on Russia","Germany invades Belgium"], x:"Austria declares war on Serbia (Jul 28) → Russian general mobilization (Jul 30) → Germany declares war on Russia (Aug 1) → Germany invades Belgium (Aug 4).", l:{t:"july",id:"j8"}},
+ {id:"q21", q:"Which of these happened LAST?", o:["Britain declares war on Germany","Germany declares war on France","Austria-Hungary’s ultimatum to Serbia","The blank cheque"], x:"Blank cheque (Jul 5–6) → ultimatum (Jul 23) → Germany declares war on France (Aug 3) → Britain declares war (Aug 4).", l:{t:"july",id:"j15"}},
+ {id:"q22", q:"The Fischer thesis (1961) argued that…", o:["Germany’s leaders deliberately sought a major war to dominate Europe","all the great powers “slithered” into war by accident","Serbia bore the main responsibility for the war","mobilization timetables made war unavoidable"], x:"Fritz Fischer used German archives (e.g. the September Program of war aims) to argue that German aggression caused the war. It caused a storm in West Germany.", l:{t:"histo",id:"fischer"}},
+ {id:"q23", q:"Article 231 of the Treaty of Versailles (1919) is known as the…", o:["“war guilt clause,” blaming Germany and its allies for the war’s damage","clause creating the League of Nations to keep the peace","clause returning Alsace-Lorraine to France after 47 years","clause limiting the German army to 100,000 men and no tanks"], x:"It was the basis for reparations, was bitterly resented in Germany — and started the long debate over blame.", l:{t:"histo",id:"versailles"}},
+ {id:"q24", q:"Christopher Clark’s The Sleepwalkers (2012) argues that…", o:["blame was shared: leaders in many capitals blundered into a war few understood","Germany alone planned the war years in advance and then waited for a pretext","Britain secretly wanted war in order to destroy the growing German navy","economic competition between the industrial powers made war inevitable"], x:"Clark highlights Serbia, Russia and France as well as Germany and Austria. Critics say he underplays Berlin’s and Vienna’s choices.", l:{t:"histo",id:"clark"}},
+ {id:"q25", q:"“Weltpolitik” refers to…", o:["Germany’s pursuit of global power: colonies, a navy and prestige","Bismarck’s policy of keeping France diplomatically isolated","Russia’s policy of supporting Slavic peoples in the Balkans","Britain’s policy of avoiding permanent alliances"], x:"Bülow (1897): Germany wanted “a place in the sun.” The naval build-up that followed alarmed Britain.", l:{t:"step",id:"1898"}},
+ {id:"q26", q:"Which secret society helped arm and smuggle the Sarajevo assassins?", o:["The Black Hand","The Young Turks","The Pan-German League","The Narodniki"], x:"The Black Hand (“Unification or Death”) was led by Colonel Dimitrijević (“Apis”), head of Serbian military intelligence. Princip himself belonged to Young Bosnia.", l:{t:"july",id:"j1"}},
+ {id:"q27", q:"Why did Austria-Hungary take such a hard line against Serbia in July 1914?", o:["Its leaders believed Serbian nationalism threatened the survival of their multinational empire","A treaty with Germany obliged it to attack Serbia if a Habsburg was killed","Serbia had already declared war and sent troops into Bosnia in early July","Russia had promised in writing not to intervene in an Austro-Serbian war"], x:"A Serbia that attracted the Serbs, Croats and Slovenes inside the empire looked like an existential threat, and the assassination offered a pretext.", l:{t:"lesson",id:"AH"}},
+ {id:"q28", q:"What was the main aim of Bismarck’s foreign policy from 1871 to 1890?", o:["Keep France isolated so Germany never faced a two-front war","Build a navy to rival Britain’s","Win a large colonial empire","Unite all German speakers, including Austrians"], x:"Hence the Three Emperors’ League, the Dual and Triple Alliances and the Reinsurance Treaty — a web designed so that France had no partner.", l:{t:"step",id:"1871"}},
+ {id:"q29", q:"How did the Italo-Turkish War (1911–12) help lead to the Balkan Wars?", o:["It exposed Ottoman weakness, encouraging the Balkan states to attack","It gave Italy a protectorate over Albania and Montenegro","It forced Russia to withdraw its influence from the Balkans","It broke up the Triple Alliance and isolated Germany"], x:"After watching “the sick man of Europe” lose Libya, Serbia, Bulgaria, Greece and Montenegro formed the Balkan League and attacked in October 1912.", l:{t:"crisis",id:"libya"}},
+ {id:"q30", q:"Why did some German generals believe in 1914 that war would be better “sooner rather than later”?", o:["Russia’s rearmament program would make its army far stronger by about 1917","Britain was about to launch a surprise attack on the German fleet","Germany’s alliance with Austria-Hungary was about to expire","France was about to abandon its alliance with Russia"], x:"Russia’s “Great Programme” (1913–14) and new railways were due to be finished around 1917, threatening the Schlieffen Plan’s timing.", l:{t:"crisis",id:"landrace"}},
+ {id:"q31", q:"What was the “Halt in Belgrade” proposal (July 28)?", o:["Austria would occupy Belgrade as a pledge, then negotiate","Serbia would hand Belgrade to Russia","The great powers would hold a peace conference in Belgrade","Russia would stop mobilizing if Austria spared Belgrade"], x:"The Kaiser floated it after reading Serbia’s reply. Berlin pressed it on Vienna only half-heartedly, and Austria ignored it.", l:{t:"july",id:"j8"}},
+ {id:"q32", q:"Which statement about the alliance system in 1914 is MOST accurate?", o:["Alliances spread the war, but they were not automatic — Italy stayed neutral and Britain decided for itself","Every alliance member was legally required to declare war the moment an ally was attacked","All the alliances were public, so every government knew exactly who would fight","By 1914 Britain had binding military alliances with both France and Russia"], x:"Strong exam answers avoid the “automatic chain reaction” myth. Choices — the blank cheque, Russian mobilization, the Schlieffen Plan, Belgium — mattered.", l:{t:"main",id:"A"}}
+];
+
+const CARDS = [
+ // alliances
+ {d:"Alliances", f:"Dual Alliance (1879)", b:"Germany + Austria-Hungary. Secret defensive alliance against Russia. The core of the Central Powers.", l:{t:"step",id:"1879"}},
+ {d:"Alliances", f:"Triple Alliance (1882)", b:"Germany, Austria-Hungary + Italy. Defensive. Italy joined over France taking Tunisia — and stayed neutral in 1914.", l:{t:"step",id:"1882"}},
+ {d:"Alliances", f:"Three Emperors’ League (1873)", b:"Germany, Austria-Hungary, Russia. Bismarck’s way to isolate France; wrecked by Austro-Russian rivalry in the Balkans.", l:{t:"step",id:"1873"}},
+ {d:"Alliances", f:"Congress of Berlin (1878)", b:"Revised Russia’s gains after its war with the Ottomans; let Austria-Hungary occupy Bosnia. Russia blamed Germany.", l:{t:"step",id:"1878"}},
+ {d:"Alliances", f:"Reinsurance Treaty (1887–1890)", b:"Secret Germany–Russia neutrality pact. Bismarck’s balancing act; Wilhelm II’s government let it lapse in 1890.", l:{t:"step",id:"1887"}},
+ {d:"Alliances", f:"Franco-Russian Alliance (1894)", b:"Binding military alliance. Ended France’s isolation and gave Germany a two-front problem.", l:{t:"step",id:"1894"}},
+ {d:"Alliances", f:"Anglo-Japanese Alliance (1902)", b:"Britain ends “splendid isolation.” Japan declared war on Germany in August 1914.", l:{t:"step",id:"1902"}},
+ {d:"Alliances", f:"Entente Cordiale (1904)", b:"Britain + France settle colonial disputes (Egypt, Morocco). A friendly understanding, not a binding alliance.", l:{t:"step",id:"1904"}},
+ {d:"Alliances", f:"Anglo-Russian Convention (1907)", b:"Britain + Russia settle Persia, Afghanistan, Tibet. Completes the Triple Entente.", l:{t:"step",id:"1907"}},
+ {d:"Alliances", f:"Triple Entente", b:"Britain, France, Russia (by 1907). Only France–Russia was a binding military alliance.", l:{t:"step",id:"1907"}},
+ {d:"Alliances", f:"Treaty of London (1839)", b:"The great powers, including Britain and Prussia, guaranteed Belgian neutrality. Germany’s invasion in 1914 brought Britain in.", l:{t:"step",id:"1871"}},
+ {d:"Alliances", f:"Splendid isolation", b:"Britain’s late-19th-century policy of avoiding permanent alliances; abandoned 1902–1907.", l:{t:"step",id:"1902"}},
+ {d:"Alliances", f:"Encirclement (Einkreisung)", b:"The German belief after 1907 that France, Russia and Britain were surrounding Germany.", l:{t:"step",id:"1907"}},
+ {d:"Alliances", f:"Central Powers", b:"Germany, Austria-Hungary, the Ottoman Empire (Nov 1914) and Bulgaria (Oct 1915). NOT Italy.", l:{t:"step",id:"1914"}},
+ // crises
+ {d:"Crises", f:"Fashoda Incident (1898)", b:"British–French standoff in Sudan; France backed down. Both then settled their differences → Entente Cordiale.", l:{t:"crisis",id:"fashoda"}},
+ {d:"Crises", f:"Weltpolitik", b:"Germany’s “world policy” from 1897: colonies, a big navy, “a place in the sun.”", l:{t:"step",id:"1898"}},
+ {d:"Crises", f:"HMS Dreadnought (1906)", b:"Revolutionary British battleship that made older ships obsolete and restarted the Anglo-German naval race.", l:{t:"crisis",id:"naval"}},
+ {d:"Crises", f:"First Moroccan Crisis (1905–06)", b:"The Kaiser at Tangier challenges France; the Algeciras Conference isolates Germany; the Entente grows stronger.", l:{t:"crisis",id:"morocco1"}},
+ {d:"Crises", f:"Bosnian Crisis (1908–09)", b:"Austria annexes Bosnia; Germany backs it; Russia is humiliated and vows “never again”; Serbia is enraged.", l:{t:"crisis",id:"bosnia"}},
+ {d:"Crises", f:"Agadir Crisis (1911)", b:"German gunboat Panther at Agadir; Germany accepts French Morocco for Congo land; the Entente tightens.", l:{t:"crisis",id:"agadir"}},
+ {d:"Crises", f:"Mansion House speech (1911)", b:"Lloyd George’s warning to Germany during the Agadir Crisis: Britain would stand by France.", l:{t:"crisis",id:"agadir"}},
+ {d:"Crises", f:"Italo-Turkish War (1911–12)", b:"Italy takes Libya from the Ottomans, exposing Ottoman weakness and encouraging the Balkan League.", l:{t:"crisis",id:"libya"}},
+ {d:"Crises", f:"First Balkan War (1912–13)", b:"The Balkan League drives the Ottomans out of most of Europe; Austria backs an independent Albania to block Serbia.", l:{t:"crisis",id:"balkan1"}},
+ {d:"Crises", f:"Second Balkan War (1913)", b:"Bulgaria loses to Serbia, Greece, Romania and the Ottomans; Serbia nearly doubles in size.", l:{t:"crisis",id:"balkan2"}},
+ {d:"Crises", f:"Three-Year Law (1913)", b:"France lengthens military service to three years in response to German army growth.", l:{t:"crisis",id:"landrace"}},
+ // july
+ {d:"July 1914", f:"Franz Ferdinand", b:"Heir to the Austro-Hungarian throne; assassinated with his wife Sophie in Sarajevo, June 28, 1914.", l:{t:"july",id:"j1"}},
+ {d:"July 1914", f:"Gavrilo Princip", b:"19-year-old Bosnian Serb in the Young Bosnia movement who fired the fatal shots.", l:{t:"july",id:"j1"}},
+ {d:"July 1914", f:"Black Hand", b:"“Unification or Death”: secret Serbian nationalist society led by Col. Dimitrijević (“Apis”); armed the assassins.", l:{t:"july",id:"j1"}},
+ {d:"July 1914", f:"Blank cheque (July 5–6)", b:"Germany’s promise of unconditional support to Austria-Hungary against Serbia.", l:{t:"july",id:"j2"}},
+ {d:"July 1914", f:"July Ultimatum (July 23)", b:"Austria’s 10 demands with a 48-hour deadline — designed to be rejected.", l:{t:"july",id:"j4"}},
+ {d:"July 1914", f:"Serbia’s reply (July 25)", b:"Accepted most demands but rejected point 6 (Austrian officials in the investigation). Austria broke off relations.", l:{t:"july",id:"j6"}},
+ {d:"July 1914", f:"Halt in Belgrade", b:"The Kaiser’s July 28 idea: Austria occupies Belgrade, then negotiates. Ignored.", l:{t:"july",id:"j8"}},
+ {d:"July 1914", f:"Willy–Nicky telegrams", b:"Last-minute messages between cousins Wilhelm II and Nicholas II; briefly delayed but did not stop Russian mobilization.", l:{t:"july",id:"j9"}},
+ {d:"July 1914", f:"Schlieffen Plan", b:"German war plan: defeat France fast through Belgium, then turn on Russia. Made any war with Russia a war with France.", l:{t:"main",id:"M"}},
+ {d:"July 1914", f:"Mobilization", b:"Calling up reservists and moving armies by railway timetable. Russia’s general mobilization (July 30) set off Germany’s war plan.", l:{t:"july",id:"j10"}},
+ {d:"July 1914", f:"“A scrap of paper”", b:"Bethmann Hollweg’s scornful phrase (Aug 4) for the 1839 treaty guaranteeing Belgium.", l:{t:"july",id:"j15"}},
+ {d:"July 1914", f:"37 days", b:"June 28 (Sarajevo) to Aug 4 (Britain declares war).", l:{t:"july",id:"j1"}},
+ // ideas
+ {d:"Ideas & historians", f:"MAIN", b:"Militarism, Alliances, Imperialism, Nationalism — the long-term causes framework.", l:{t:"main",id:"M"}},
+ {d:"Ideas & historians", f:"Pan-Slavism", b:"Movement for Slavic solidarity led by Russia; made Russia Serbia’s protector.", l:{t:"main",id:"N"}},
+ {d:"Ideas & historians", f:"Revanche", b:"French desire for revenge and the return of Alsace-Lorraine, lost in 1871.", l:{t:"step",id:"1871"}},
+ {d:"Ideas & historians", f:"Italia irredenta", b:"“Unredeemed Italy”: Italian-speaking lands (Trentino, Trieste) under Austro-Hungarian rule.", l:{t:"step",id:"1882"}},
+ {d:"Ideas & historians", f:"“Sick man of Europe”", b:"Nickname for the declining Ottoman Empire; its retreat from the Balkans created a power vacuum (the Eastern Question).", l:{t:"crisis",id:"libya"}},
+ {d:"Ideas & historians", f:"Cult of the offensive", b:"Belief among all general staffs that attack beats defense and that wars would be short.", l:{t:"main",id:"M"}},
+ {d:"Ideas & historians", f:"Social Darwinism", b:"Applying “survival of the fittest” to nations; made war seem natural and even healthy.", l:{t:"main",id:"N"}},
+ {d:"Ideas & historians", f:"Article 231", b:"The Versailles “war guilt clause” (1919) holding Germany and its allies responsible.", l:{t:"histo",id:"versailles"}},
+ {d:"Ideas & historians", f:"Fischer thesis (1961)", b:"Germany’s leaders deliberately pursued war to dominate Europe.", l:{t:"histo",id:"fischer"}},
+ {d:"Ideas & historians", f:"The Sleepwalkers (Clark, 2012)", b:"Shared responsibility: leaders across Europe blundered into war.", l:{t:"histo",id:"clark"}}
+];
+CARDS.forEach((c,i)=>c.id="c"+i);
+
+const SEQ = {
+ pre:[
+  ["German Empire proclaimed",1871,"1871"],["Three Emperors’ League formed",1873,"1873"],["Congress of Berlin",1878,"1878"],
+  ["Dual Alliance (Germany + Austria-Hungary)",1879,"1879"],["Italy joins: Triple Alliance",1882,"1882"],["Reinsurance Treaty signed",1887,"1887"],
+  ["Bismarck dismissed; Reinsurance Treaty lapses",1890,"1890"],["Franco-Russian Alliance in force",1894,"1894"],["Fashoda Incident",1898,"1898"],
+  ["Anglo-Japanese Alliance",1902,"1902"],["Entente Cordiale",1904,"1904"],["Kaiser lands at Tangier",1905,"1905"],
+  ["HMS Dreadnought launched",1906,"1906"],["Anglo-Russian Convention",1907,"1907"],["Austria-Hungary annexes Bosnia",1908,"1908"],
+  ["Gunboat Panther sent to Agadir",1911,"1911"],["First Balkan War begins",1912,"1912"],["Second Balkan War",1913,"1913"]
+ ],
+ july:[
+  ["Franz Ferdinand assassinated",1914.0628,"Jun 28"],["Germany’s blank cheque",1914.0705,"Jul 5–6"],["Ultimatum delivered to Serbia",1914.0723,"Jul 23"],
+  ["Russia decides to back Serbia",1914.0724,"Jul 24"],["Serbia replies, rejecting point 6",1914.0725,"Jul 25"],["Austria-Hungary declares war on Serbia",1914.0728,"Jul 28"],
+  ["Belgrade shelled; Russia’s partial mobilization",1914.0729,"Jul 29"],["Russia orders general mobilization",1914.0730,"Jul 30"],["German ultimatums to Russia and France",1914.0731,"Jul 31"],
+  ["Germany declares war on Russia",1914.0801,"Aug 1"],["German ultimatum to Belgium",1914.0802,"Aug 2"],["Germany declares war on France",1914.0803,"Aug 3"],
+  ["Britain declares war on Germany",1914.0804,"Aug 4"]
+ ]
+};
+
+const SIDES = [
+ ["Germany","c","Central Powers — of course."],["Austria-Hungary","c","Central Powers."],
+ ["Ottoman Empire","c","Secret alliance with Germany Aug 2; at war from November 1914."],
+ ["Russia","e","Entente."],["France","e","Entente."],["Britain","e","Entente, from Aug 4."],["Serbia","e","Entente — attacked first."],
+ ["Belgium","e","Invaded Aug 4; fought with the Entente."],["Japan","e","Declared war on Germany Aug 23, 1914, under the Anglo-Japanese Alliance."],
+ ["Italy","n","Trick question! A Triple Alliance member, but neutral in 1914; it joined the Entente in May 1915."],
+ ["Bulgaria","n","Neutral until it joined the Central Powers in October 1915 (revenge for 1913)."],
+ ["Romania","n","Neutral until it joined the Entente in 1916."],["United States","n","Neutral until April 1917."]
+];
+
+/* ============================================================
+   HELPERS + STORAGE
+   ============================================================ */
+const $ = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
+const reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const KEY="road1914-v1";
+const store = {
+  data:(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}})(),
+  save(){try{localStorage.setItem(KEY,JSON.stringify(this.data))}catch(e){}}
+};
+store.data.cards = store.data.cards||{}; store.data.missed = store.data.missed||[];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function strip(html){const d=document.createElement("div");d.innerHTML=html;return d.textContent;}
+function campClass(code){return CAMP1914[code]||"n";}
+function cdot(code){const c=C[code];return `<button class="cdot ${campClass(code)}" data-country="${code}" aria-label="${c.full||c.name} profile"><i>${c.abbr}</i>${c.full||c.name}</button>`;}
+
+function labelFor(t){
+  if(t.t==="step"){const s=STEPS.find(x=>x.id===t.id);return `${s.label||s.year}: ${strip(s.title)}`;}
+  if(t.t==="crisis"){const c=CRISES.find(x=>x.id===t.id);return `${c.title} (${c.dates})`;}
+  if(t.t==="july"){const d=DAYS.find(x=>x.id===t.id);return `${d.m==="JUN"?"Jun":d.m==="JUL"?"Jul":"Aug"} ${d.d}: ${strip(d.title)}`;}
+  if(t.t==="main"){return MAINNAME[t.id];}
+  if(t.t==="histo"){const h=HISTO.find(x=>x.id===t.id);return h.when;}
+  if(t.t==="lesson"){return `What ${C[t.id].name} learned`;}
+  return "";
+}
+function ref(t,label){return `<button class="ref" data-t="${t.t}" data-id="${t.id}">${label||labelFor(t)}</button>`;}
+
+/* ============================================================
+   TABS / ROUTING
+   ============================================================ */
+const TABS=[["overview","Overview"],["alliances","Alliances"],["crises","Crises"],["july","July 1914"],["practice","Practice"]];
+let current="overview";
+function buildTabs(){
+  $("#tablist").innerHTML = TABS.map(([id,name],i)=>`<button class="tab" role="tab" id="t-${id}" aria-controls="tab-${id}" aria-selected="false" data-tab="${id}"><span class="n">${i+1}</span>${name}</button>`).join("");
+  $("#tablist").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b){showTab(b.dataset.tab,true);window.scrollTo({top:0,behavior:"auto"});}});
+  $("#tablist").addEventListener("keydown",e=>{
+    if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;
+    const i=TABS.findIndex(t=>t[0]===current); const n=(i+(e.key==="ArrowRight"?1:-1)+TABS.length)%TABS.length;
+    showTab(TABS[n][0],true); $("#t-"+TABS[n][0]).focus();
+  });
+}
+function showTab(id,push){
+  if(!TABS.some(t=>t[0]===id))id="overview";
+  current=id;
+  TABS.forEach(([t])=>{const on=t===id;$("#tab-"+t).hidden=!on;const b=$("#t-"+t);b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;});
+  $("#t-"+id).scrollIntoView({block:"nearest",inline:"nearest"});
+  if(push && location.hash!=="#"+id){history.pushState(null,"","#"+id);}
+  if(id==="practice")refreshStats();
+}
+window.addEventListener("popstate",()=>showTab((location.hash||"#overview").slice(1),false));
+
+function flashEl(el){
+  if(!el)return;
+  el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+  setTimeout(()=>el.scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"start"}),30);
+}
+function goTo(t){
+  if(t.t==="step"){showTab("alliances",true);setStep(STEPS.findIndex(s=>s.id===t.id));flashEl($("#mapTop"));}
+  else if(t.t==="crisis"){showTab("crises",true);flashEl($("#crisis-"+t.id));}
+  else if(t.t==="july"){showTab("july",true);flashEl($("#day-"+t.id));}
+  else if(t.t==="main"){showTab("overview",true);flashEl($("#main-"+t.id));}
+  else if(t.t==="histo"){showTab("overview",true);flashEl($("#histo-"+t.id));}
+  else if(t.t==="lesson"){showTab("crises",true);selectLesson(t.id);flashEl($("#lessons"));}
+}
+document.addEventListener("click",e=>{
+  const r=e.target.closest(".ref[data-t]"); if(r){e.preventDefault();goTo({t:r.dataset.t,id:r.dataset.id});return;}
+  const c=e.target.closest("[data-country]"); if(c){openCountry(c.dataset.country);return;}
+  const g=e.target.closest("[data-goto]"); if(g){showTab(g.dataset.goto,true);window.scrollTo({top:0});if(g.dataset.sub)practiceMode(g.dataset.sub);}
+});
+
+/* ============================================================
+   COUNTRY SHEET
+   ============================================================ */
+let lastFocus=null;
+function openCountry(code){
+  const c=C[code]; lastFocus=document.activeElement;
+  const camp=campClass(code);
+  const col=camp==="c"?"var(--central)":camp==="e"?"var(--entente)":"var(--neutral)";
+  const side=camp==="c"?"Central Powers in 1914":camp==="e"?"Entente (Allies) in 1914":(code==="IT"?"Neutral in 1914 (Entente from 1915)":"Neutral");
+  $("#sheet").innerHTML=`<button class="btn ghost close" id="sheetClose" aria-label="Close">✕</button>
+   <div class="kicker">${side}</div>
+   <h3 id="sheetTitle"><i style="background:${col}">${c.abbr}</i>${c.full||c.name}</h3>
+   <dl><div><dt>Key people in 1914</dt><dd>${c.leaders}</dd></div>
+   <div><dt>Wanted</dt><dd>${c.wants}</dd></div>
+   <div><dt>Feared</dt><dd>${c.fears}</dd></div>
+   <div><dt>In the crisis of 1914</dt><dd>${c.y1914}</dd></div>
+   ${LESSONS[code]?`<div><dt>Go deeper</dt><dd>${ref({t:"lesson",id:code})}</dd></div>`:""}</dl>`;
+  $("#sheetBg").hidden=false; document.body.style.overflow="hidden";
+  $("#sheetClose").focus();
+}
+function closeSheet(){ $("#sheetBg").hidden=true; document.body.style.overflow=""; if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true}); }
+$("#sheetBg").addEventListener("click",e=>{ if(e.target.id==="sheetBg"||e.target.closest("#sheetClose"))closeSheet(); else if(e.target.closest(".ref"))closeSheet(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!$("#sheetBg").hidden)closeSheet(); });
+
+/* ============================================================
+   OVERVIEW
+   ============================================================ */
+function renderOverview(){
+  const el=$("#tab-overview");
+  el.innerHTML=`
+  <div class="section-head"><h2>The causes in three layers</h2><p>Most confusion comes from mixing up time-scales. Sort every fact into one of these three layers, then follow how each layer made the next one more dangerous.</p></div>
+  <div class="layers">
+    <button class="layer" data-goto="alliances"><span class="lnum">1</span><span class="ltitle">The fuel <span>Long-term · 1871–1914</span></span><span class="ldesc">Alliances harden into two blocs; arms races; imperial rivalry; nationalism (MAIN).</span><span class="lgo">Alliance map →</span></button>
+    <button class="layer" data-goto="crises"><span class="lnum">2</span><span class="ltitle">The near-misses <span>Medium-term · 1905–1913</span></span><span class="ldesc">Morocco twice, Bosnia, two Balkan Wars. Each crisis hardens the blocs and teaches “don’t back down.”</span><span class="lgo">Crises →</span></button>
+    <button class="layer" data-goto="july"><span class="lnum">3</span><span class="ltitle">The spark &amp; chain reaction <span>Short-term · June 28 – Aug 4, 1914</span></span><span class="ldesc">Assassination → blank cheque → ultimatum → mobilizations → declarations of war.</span><span class="lgo">July 1914 →</span></button>
+  </div>
+
+  <div class="section-head"><h2>The 60-second story</h2><p>Read this out loud a few times. Every other part of this kit fills in one of its sentences.</p></div>
+  <div class="card story">
+    <p>After 1871, <b>Bismarck</b> kept defeated France isolated with a web of alliances (<b>Dual Alliance 1879</b>, <b>Triple Alliance 1882</b>, <b>Reinsurance Treaty 1887</b>). When <b>Wilhelm II</b> dropped Bismarck and let the Reinsurance Treaty lapse (<b>1890</b>), France and Russia allied (<b>1894</b>) and Germany faced a two-front threat.</p>
+    <p>Germany’s bid for world power and a big navy pushed Britain into ententes with France (<b>1904</b>) and Russia (<b>1907</b>): two armed camps. From <b>1905 to 1913</b>, crises in Morocco and the Balkans hardened those camps and taught each power to stand firm next time.</p>
+    <p>So when a Bosnian Serb shot <b>Franz Ferdinand</b> on <b>June 28, 1914</b>, Austria-Hungary — backed by Germany’s <b>blank cheque</b> — moved to crush Serbia; Russia mobilized to protect Serbia; Germany’s <b>Schlieffen Plan</b> turned that into war with France through Belgium; and Britain joined to defend <b>Belgium</b>. Thirty-seven days from assassination to world war.</p>
+  </div>
+
+  <div class="section-head"><h2>Mix-ups to avoid</h2><p>The pairs students confuse most often on the exam.</p></div>
+  <div class="mixups">${MIXUPS.map(m=>`<div class="mix"><h4>${m[0]}</h4><p>${m[1]}</p></div>`).join("")}</div>
+
+  <div class="section-head"><h2>Long-term causes: MAIN</h2><p>Use MAIN as a checklist, not an answer. For each cause, know a specific example <em>and</em> its limit — that’s what earns analysis points.</p></div>
+  <div class="grid4">${MAIN.map(m=>`<div class="card main-card anchor" id="main-${m.k}"><h3><span class="big">${m.k}</span>${m.name}</h3><div class="muted small">${m.lead}</div><ul>${m.pts.map(p=>`<li>${p[0]} ${p[1]?ref(p[1],"see"):""}</li>`).join("")}</ul><div class="limit">${m.limit}</div></div>`).join("")}</div>
+  <div class="card" style="margin-top:14px">
+    <h3>Beyond MAIN (useful for the complexity point)</h3>
+    <ul style="margin:0;padding-left:20px">
+      <li><b>People and choices.</b> A few dozen leaders in six capitals made the key decisions in July 1914. Different choices in Vienna, Berlin or St Petersburg could have stopped it.</li>
+      <li><b>Collapse of the Concert of Europe.</b> Conferences had defused crises in 1878, 1906 and 1912–13. In 1914 Germany rejected Britain’s offer of one. ${ref({t:"july",id:"j7"},"see")}</li>
+      <li><b>Domestic pressures.</b> Austria-Hungary feared breaking apart; Russia feared revolution and humiliation; in Germany the socialist SPD became the largest party in the Reichstag (1912); Britain’s cabinet was absorbed by the Irish Home Rule crisis.</li>
+      <li><b>The “cult of the offensive.”</b> Generals everywhere believed attack beat defense and that the war would be short.</li>
+    </ul>
+  </div>
+
+  <div class="section-head"><h2>Who was to blame? The historians’ debate</h2><p>You don’t need to name historians to score well, but showing that interpretations differ — and why — is a strong way to demonstrate complexity.</p></div>
+  <div class="card">
+    <p class="small muted" style="margin:0">Each dot shows where a view sits between <b style="color:var(--central)">Germany mainly responsible</b> (left) and <b>responsibility shared</b> (right).</p>
+    <div class="histo" style="margin-top:12px">${HISTO.map(h=>`<div class="hcard anchor" id="histo-${h.id}"><div class="when">${h.when.toUpperCase()}</div><h4>${h.h}</h4><div class="lean" role="img" aria-label="${h.lean<0.3?"Blames Germany mainly":"Spreads responsibility"}"><i style="left:${h.lean*100}%"></i></div><div class="leanlbl"><span>Germany</span><span>Shared</span></div><p class="small" style="margin:0">${h.body}</p><div class="pc"><div class="pro"><b>Strength:</b> ${h.pro}</div><div class="con"><b>Weakness:</b> ${h.con}</div></div></div>`).join("")}</div>
+  </div>
+
+  <div class="section-head"><h2>Essay toolkit (LEQ / DBQ)</h2><p>A typical prompt: <em>“Evaluate the relative importance of the causes of the First World War.”</em></p></div>
+  <div class="grid2 toolkit">
+    <div class="card">
+      <h3>Build a thesis</h3>
+      <p class="small muted">Formula: <b>Although</b> [cause A] contributed by [how], [cause B] was <b>more significant because</b> [reason 1] and [reason 2].</p>
+      <div class="thesis">Although imperial rivalries in Morocco and the naval race raised tensions, the alliance system was the most significant cause of the First World War because it turned a local Austro-Serbian conflict into a continental war: Germany’s blank cheque emboldened Austria-Hungary, and the Franco-Russian Alliance combined with the Schlieffen Plan meant that war with Russia immediately became war with France — and, through Belgium, with Britain.</div>
+      <p class="small muted" style="margin-top:10px">Other defensible theses: nationalism (Serbian nationalism and Austria’s fear of it drove the July Crisis), militarism (mobilization plans left no time for diplomacy), or German decision-making (the Fischer view).</p>
+    </div>
+    <div class="card">
+      <h3>Checklist</h3>
+      <ol class="small">
+        <li><b>Context:</b> start with 1871 — German unification upset the balance of power; Bismarck kept the peace by isolating France until 1890.</li>
+        <li><b>Specific evidence:</b> name treaties and crises with dates (Dual Alliance 1879, Franco-Russian Alliance 1894, Bosnian Crisis 1908–09, Balkan Wars 1912–13, blank cheque, Schlieffen Plan, Treaty of London 1839).</li>
+        <li><b>Causation language:</b> “this led to…”, “as a result…”, “this mattered because…”, “the long-term cause made the trigger dangerous because…”.</li>
+        <li><b>Complexity:</b> show how causes interacted (militarism made the alliances more dangerous because mobilization plans demanded speed), weigh long-term against short-term causes, or bring in the historians’ debate.</li>
+        <li><b>Avoid:</b> “the alliances forced everyone into war” (Italy didn’t go!) and treating the assassination as the whole explanation.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="end-note"><button class="btn" data-goto="alliances">Start with the alliance map →</button></div>`;
+}
+
+/* ============================================================
+   ALLIANCES
+   ============================================================ */
+let stepIdx=0, showRivals=true, showYears=true;
+function stateAt(i){
+  const edges=new Map(); let removed=[], added=new Set(), upgraded=[];
+  let camps={}, badges={};
+  for(let k=0;k<=i;k++){
+    const s=STEPS[k];
+    (s.remove||[]).forEach(key=>{ if(k===i&&edges.has(key))removed.push(edges.get(key)); edges.delete(key); });
+    (s.add||[]).forEach(e=>{ const key=`${e[0]}-${e[1]}:${e[2]}`; edges.set(key,{a:e[0],b:e[1],type:e[2],label:e[3]||"",key}); if(k===i)added.add(key); });
+    (s.upgrade||[]).forEach(u=>{ const old=edges.get(u[0]); if(!old)return; edges.delete(u[0]); const key=`${old.a}-${old.b}:${u[1]}`; edges.set(key,{a:old.a,b:old.b,type:u[1],label:u[2],key}); if(k===i){added.add(key);upgraded.push(key);} });
+    Object.assign(camps,s.camps||{});
+    Object.entries(s.badges||{}).forEach(([c,v])=>{ if(v===null)delete badges[c]; else badges[c]=v; });
+  }
+  return {edges:[...edges.values()],removed,added,upgraded,camps,badges,year:STEPS[i].year};
+}
+function campColor(c){return c==="c"?"var(--central)":c==="e"?"var(--entente)":null;}
+function geom(e,off){
+  const A=C[e.a],B=C[e.b];
+  let a={x:A.x,y:A.y}, b={x:B.x,y:B.y};
+  let ctrl=CURVES[e.a+"-"+e.b]||CURVES[e.b+"-"+e.a]||null;
+  if(ctrl)ctrl={...ctrl};
+  if(off){const dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy),nx=-dy/L*off,ny=dx/L*off;a={x:a.x+nx,y:a.y+ny};b={x:b.x+nx,y:b.y+ny};if(ctrl){ctrl.x+=nx;ctrl.y+=ny;}}
+  const P=ctrl?(t=>{const u=1-t;return{x:u*u*a.x+2*u*t*ctrl.x+t*t*b.x,y:u*u*a.y+2*u*t*ctrl.y+t*t*b.y};}):(t=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t}));
+  const N=160;let t0=0,t1=1;
+  for(let i=0;i<=N;i++){const t=i/N,p=P(t);if(Math.hypot(p.x-A.x,p.y-A.y)>A.r+3){t0=t;break;}}
+  for(let i=N;i>=0;i--){const t=i/N,p=P(t);if(Math.hypot(p.x-B.x,p.y-B.y)>B.r+3){t1=t;break;}}
+  return {P,t0,t1,curved:!!ctrl};
+}
+function dPath(pts){return "M"+pts.map(p=>p.x.toFixed(1)+" "+p.y.toFixed(1)).join(" L");}
+function linePts(g){const M=g.curved?40:1,o=[];for(let i=0;i<=M;i++)o.push(g.P(g.t0+(g.t1-g.t0)*i/M));return o;}
+function zigPts(g){
+  const S=[],N=220;for(let i=0;i<=N;i++)S.push(g.P(g.t0+(g.t1-g.t0)*i/N));
+  const out=[S[0]];let acc=0,next=4,sign=1;
+  for(let i=1;i<S.length;i++){const dx=S[i].x-S[i-1].x,dy=S[i].y-S[i-1].y,L=Math.hypot(dx,dy)||1;acc+=L;if(acc>=next){out.push({x:S[i].x-dy/L*2.6*sign,y:S[i].y+dx/L*2.6*sign});sign*=-1;next+=4;}}
+  out.push(S[S.length-1]);return out;
+}
+const STYLE={
+  alliance:{w:4.2,dash:""}, league:{w:2.6,dash:"7 5"}, entente:{w:3,dash:"9 5"}, entente2:{w:4.4,dash:"13 4"},
+  secret:{w:2.6,dash:"1 5",cap:"round"}, guarantee:{w:2.2,dash:"1 4.5",cap:"round"}, patron:{w:2.4,dash:"10 4 2 4"}
+};
+function halo(){return `paint-order:stroke;stroke:var(--card);stroke-width:3.5px;stroke-linejoin:round`;}
+function renderMap(){
+  const st=stateAt(stepIdx);
+  const visible=code=>!C[code].from||st.year>=C[code].from;
+  const list=st.edges.filter(e=>showRivals||e.type!=="rivalry").filter(e=>visible(e.a)&&visible(e.b));
+  const ghosts=st.removed.filter(e=>showRivals||e.type!=="rivalry");
+  // group pairs for offsets
+  const pairKey=e=>[e.a,e.b].sort().join("-");
+  const groups={};[...list,...ghosts].forEach(e=>{(groups[pairKey(e)]=groups[pairKey(e)]||[]).push(e);});
+  const offOf=e=>{const g=groups[pairKey(e)];if(g.length<2)return 0;const i=g.indexOf(e);const sgn=(e.a<e.b)?1:-1;return ((i-(g.length-1)/2)*7)*sgn;};
+  let under="",lines="",labels="";
+  ghosts.forEach(e=>{const g=geom(e,offOf(e));const d=dPath(e.type==="rivalry"?zigPts(g):linePts(g));const m=g.P((g.t0+g.t1)/2);
+    lines+=`<path d="${d}" fill="none" style="stroke:var(--muted);stroke-width:2.5;stroke-dasharray:3 4;opacity:.5"/>`;
+    labels+=`<text x="${m.x.toFixed(1)}" y="${(m.y+5).toFixed(1)}" text-anchor="middle" font-size="16" font-weight="900" style="fill:var(--rival);${halo()}">✕</text>`;});
+  list.forEach(e=>{
+    const g=geom(e,offOf(e)); const isNew=st.added.has(e.key);
+    if(e.type==="rivalry"){
+      const d=dPath(zigPts(g));
+      if(isNew)under+=`<path d="${dPath(linePts(g))}" fill="none" style="stroke:var(--hl);stroke-width:10;opacity:.5;stroke-linecap:round"/>`;
+      lines+=`<path d="${d}" fill="none" style="stroke:var(--rival);stroke-width:1.5;opacity:.85;stroke-linejoin:round"/>`;
+      return;
+    }
+    const s=STYLE[e.type]; const ca=st.camps[e.a], cb=st.camps[e.b];
+    let col=(ca&&ca===cb&&ca!=="n")?campColor(ca):"var(--ink)";
+    if(e.type==="guarantee"||e.type==="secret")col="var(--muted)";
+    const d=dPath(linePts(g));
+    if(isNew)under+=`<path d="${d}" fill="none" style="stroke:var(--hl);stroke-width:11;opacity:.55;stroke-linecap:round"/>`;
+    lines+=`<path d="${d}" fill="none" style="stroke:${col};stroke-width:${s.w};${s.dash?`stroke-dasharray:${s.dash};`:""}stroke-linecap:${s.cap||"butt"}"/>`;
+    if(showYears&&e.label){const lp=LABELPOS[e.a+"-"+e.b]||{t:0.5,off:0};const m={...g.P(g.t0+(g.t1-g.t0)*lp.t)};
+      if(lp.off){const A=C[e.a],B=C[e.b],dx=B.x-A.x,dy=B.y-A.y,L=Math.hypot(dx,dy);m.x+=-dy/L*lp.off;m.y+=dx/L*lp.off;}
+      labels+=`<text x="${m.x.toFixed(1)}" y="${(m.y+3.5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="800" style="fill:${col};${halo()}">${e.label}</text>`;}
+  });
+  let nodes="";
+  Object.entries(C).forEach(([code,c])=>{
+    if(!visible(code))return;
+    const camp=st.camps[code]; const fill=campColor(camp);
+    const ly=c.y+c.r+14;
+    nodes+=`<g class="node" data-country="${code}" role="button" tabindex="0" aria-label="${c.full||c.name}: open profile">
+      <circle cx="${c.x}" cy="${c.y}" r="${c.r}" style="fill:${fill||"var(--neutral-soft)"};stroke:${fill?"var(--card)":"var(--muted)"};stroke-width:2"/>
+      <text x="${c.x}" y="${c.y+4}" text-anchor="middle" font-size="${c.r<16?9.5:11.5}" font-weight="800" style="fill:${fill?"#fff":"var(--ink)"}">${c.abbr}</text>
+      <text x="${c.x}" y="${ly}" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--ink);${halo()}">${c.name}</text>
+      ${st.badges[code]?`<text x="${c.x}" y="${c.badgeAbove?c.y-c.r-6:ly+13}" text-anchor="middle" font-size="10.5" font-style="italic" font-weight="700" style="fill:var(--rival);${halo()}">${st.badges[code]}</text>`:""}
+    </g>`;
+  });
+  $("#map").innerHTML=`<svg viewBox="0 0 430 364" role="img" aria-label="Schematic map of great-power relations in ${STEPS[stepIdx].label||STEPS[stepIdx].year}">
+    <text x="8" y="356" font-size="9.5" style="fill:var(--muted)">Schematic · positions roughly geographic · tap a country</text>
+    ${under}${lines}${labels}${nodes}</svg>`;
+}
+function legendSVG(type){
+  if(type==="rivalry")return `<svg width="34" height="10"><path d="M1 5 L5 2.5 L9 7.5 L13 2.5 L17 7.5 L21 2.5 L25 7.5 L29 2.5 L33 5" fill="none" style="stroke:var(--rival);stroke-width:1.5"/></svg>`;
+  if(type==="new")return `<svg width="34" height="12"><line x1="2" y1="6" x2="32" y2="6" style="stroke:var(--hl);stroke-width:10;opacity:.55;stroke-linecap:round"/><line x1="2" y1="6" x2="32" y2="6" style="stroke:var(--ink);stroke-width:3"/></svg>`;
+  if(type==="gone")return `<svg width="34" height="14"><line x1="2" y1="7" x2="32" y2="7" style="stroke:var(--muted);stroke-width:2.5;stroke-dasharray:3 4;opacity:.6"/><text x="17" y="11.5" text-anchor="middle" font-size="12" font-weight="900" style="fill:var(--rival)">✕</text></svg>`;
+  if(type==="c"||type==="e"||type==="n")return `<svg width="16" height="16"><circle cx="8" cy="8" r="7" style="fill:${type==="c"?"var(--central)":type==="e"?"var(--entente)":"var(--neutral-soft)"};stroke:var(--muted);stroke-width:${type==="n"?1:0}"/></svg>`;
+  const s=STYLE[type];
+  return `<svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" style="stroke:${type==="secret"||type==="guarantee"?"var(--muted)":"var(--ink)"};stroke-width:${s.w};${s.dash?`stroke-dasharray:${s.dash};`:""}stroke-linecap:${s.cap||"butt"}"/></svg>`;
+}
+function setStep(i){
+  stepIdx=Math.max(0,Math.min(STEPS.length-1,i));
+  renderMap();
+  const s=STEPS[stepIdx], st=stateAt(stepIdx);
+  $("#mYear").textContent=s.label||s.year; $("#mPrev").disabled=stepIdx===0; $("#mNext").disabled=stepIdx===STEPS.length-1;
+  $$("#rail button").forEach((b,k)=>{b.setAttribute("aria-current",k===stepIdx);b.classList.toggle("past",k<stepIdx);});
+  const cur=$("#rail button[aria-current='true']"); if(cur){const r=$("#rail");r.scrollTo({left:cur.offsetLeft-r.clientWidth/2+cur.clientWidth/2,behavior:reduceMotion?"auto":"smooth"});}
+  const nm=code=>C[code].full||C[code].name;
+  let diff="";
+  st.edges.filter(e=>st.added.has(e.key)).forEach(e=>{
+    if(st.upgraded.includes(e.key))diff+=`<div class="up">↑ ${nm(e.a)} – ${nm(e.b)}: entente strengthened</div>`;
+    else if(e.type==="rivalry")diff+=`<div class="rem">⚡ New rivalry: ${nm(e.a)} vs ${nm(e.b)}</div>`;
+    else diff+=`<div class="add">＋ ${nm(e.a)} – ${nm(e.b)}: ${ETYPE[e.type].name}</div>`;
+  });
+  st.removed.forEach(e=>{diff+= e.type==="rivalry"?`<div class="add">✓ Rivalry settled: ${nm(e.a)} vs ${nm(e.b)}</div>`:`<div class="rem">✕ Ended: ${nm(e.a)} – ${nm(e.b)} ${ETYPE[e.type].name}</div>`;});
+  const next=STEPS[stepIdx+1]; const lo=s.year, hi=next?next.year:9999;
+  const cr=CRISES.filter(c=>c.year>=lo&&c.year<hi);
+  $("#stepcard").innerHTML=`
+    <div class="row" style="justify-content:space-between"><div class="yr">${s.label||s.year}</div><span class="stepcount">Step ${stepIdx+1} of ${STEPS.length}</span></div>
+    <h3>${s.title}</h3>
+    <p>${s.body}</p>
+    <div class="why"><b>Why it matters</b>${s.why}</div>
+    ${diff?`<div class="diff" aria-label="Changes on the map">${diff}</div>`:""}
+    ${cr.length?`<div class="small" style="margin-top:8px"><b class="muted tiny" style="letter-spacing:.08em;text-transform:uppercase">Crises in this period:</b><br>${cr.map(c=>ref({t:"crisis",id:c.id},`${c.title} (${c.dates})`)).join("")}</div>`:""}
+    ${s.id==="1914"?`<div style="margin-top:8px">${ref({t:"july",id:"j1"},"Walk through the July Crisis day by day")}</div>`:""}
+    <div class="stepnav"><button class="btn ghost" id="prevStep" ${stepIdx===0?"disabled":""}>← Back</button><button class="btn" id="nextStep" ${stepIdx===STEPS.length-1?"disabled":""}>Next: ${next?(next.label||next.year):""} →</button></div>`;
+  $("#prevStep").onclick=()=>setStep(stepIdx-1);
+  $("#nextStep").onclick=()=>setStep(stepIdx+1);
+  $$("#treaties tr[data-step]").forEach(tr=>tr.classList.toggle("hot",tr.dataset.step===s.id));
+}
+function renderAlliances(){
+  const el=$("#tab-alliances");
+  el.innerHTML=`
+  <div class="section-head"><h2>How the alliances formed, 1871–1914</h2><p>Step through the years and watch Bismarck’s system (France isolated) turn into two armed camps. Highlighted lines are new in that step; tap any country for its aims, fears and leaders.</p></div>
+  <div id="mapTop" class="anchor"></div>
+  <div class="rail" id="rail" role="group" aria-label="Choose a year">${STEPS.map((s,i)=>`<button data-step="${i}">${s.label||s.year}</button>`).join("")}</div>
+  <div class="alli">
+    <div class="card mapbox">
+      <div id="map"></div>
+      <div class="maptools">
+        <div class="row">
+          <button class="chip" id="mPrev" aria-label="Previous year">←</button>
+          <b id="mYear" style="min-width:4.6em;text-align:center;font-variant-numeric:tabular-nums"></b>
+          <button class="chip" id="mNext" aria-label="Next year">→</button>
+        </div>
+        <div class="row">
+          <button class="chip" id="tRivals" aria-pressed="true">⚡ Rivalries</button>
+          <button class="chip" id="tYears" aria-pressed="true">Years</button>
+        </div>
+      </div>
+      <details class="more" id="legendDet" style="margin:8px 6px 0"><summary>Map key</summary>
+      <div class="legend">
+        <span>${legendSVG("alliance")} Military alliance (binding)</span>
+        <span>${legendSVG("entente")} Entente / league (not binding)</span>
+        <span>${legendSVG("entente2")} Entente + naval agreement</span>
+        <span>${legendSVG("secret")} Secret neutrality pact</span>
+        <span>${legendSVG("guarantee")} Guarantee (Belgium, 1839)</span>
+        <span>${legendSVG("patron")} Protector (no treaty)</span>
+        <span>${legendSVG("rivalry")} Rivalry</span>
+        <span>${legendSVG("new")} New this step</span>
+        <span>${legendSVG("gone")} Ended this step</span>
+        <span>${legendSVG("c")} Germany’s bloc → Central Powers</span>
+        <span>${legendSVG("e")} France–Russia bloc → Entente</span>
+        <span>${legendSVG("n")} Not in a bloc</span>
+      </div></details>
+      <div class="tiny muted hide-sm" style="padding:6px 6px 0">Tip: the ← → keys step through the years.</div>
+    </div>
+    <div class="card stepcard" id="stepcard" aria-live="polite"></div>
+  </div>
+
+  <div class="section-head"><h2>Cheat sheet: every agreement on one table</h2><p>Highlighted rows are the ones you most need to know. Tap a row to see it on the map.</p></div>
+  <div class="card" style="padding:10px 12px">
+    <table class="tt" id="treaties">
+      <thead><tr><th>Year</th><th>Agreement</th><th>Who</th><th>Kind</th><th>What happened to it</th></tr></thead>
+      <tbody>${TREATIES.map(t=>`<tr data-step="${t.step}" style="cursor:pointer"><td>${t.y}</td><td data-l="Agreement"><b>${t.n}</b>${t.hot?" ★":""}<div class="tiny muted">${t.what}</div></td><td data-l="Who">${t.who}</td><td data-l="Kind"><span class="kind ${t.kind[0]}">${t.kind[1]}</span></td><td data-l="Fate">${t.fate}</td></tr>`).join("")}</tbody>
+    </table>
+  </div>
+  <div class="callout" style="margin-top:16px"><b>The big pattern:</b> Bismarck’s system (1871–1890) isolated France. After 1890, every new agreement brought France out of isolation and left Germany feeling encircled — until Germany’s only reliable ally was Austria-Hungary, the power most likely to start a Balkan war.</div>
+  <div class="end-note"><button class="btn" data-goto="crises">Next: the crises that hardened the blocs →</button></div>`;
+  $("#rail").addEventListener("click",e=>{const b=e.target.closest("[data-step]");if(b)setStep(+b.dataset.step);});
+  $("#mPrev").onclick=()=>setStep(stepIdx-1); $("#mNext").onclick=()=>setStep(stepIdx+1);
+  if(window.matchMedia&&matchMedia("(min-width:900px)").matches)$("#legendDet").open=true;
+  $("#tRivals").onclick=e=>{showRivals=!showRivals;e.currentTarget.setAttribute("aria-pressed",showRivals);renderMap();};
+  $("#tYears").onclick=e=>{showYears=!showYears;e.currentTarget.setAttribute("aria-pressed",showYears);renderMap();};
+  $("#treaties").addEventListener("click",e=>{const tr=e.target.closest("tr[data-step]");if(tr){setStep(STEPS.findIndex(s=>s.id===tr.dataset.step));flashEl($("#mapTop"));}});
+  $("#map").addEventListener("keydown",e=>{const g=e.target.closest(".node");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openCountry(g.dataset.country);}});
+  document.addEventListener("keydown",e=>{
+    if(current!=="alliances"||!$("#sheetBg").hidden)return;
+    if(["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName))return;
+    if(document.activeElement.closest&&document.activeElement.closest("[role=tablist]"))return;
+    if(e.key==="ArrowRight"){setStep(stepIdx+1);e.preventDefault();}
+    if(e.key==="ArrowLeft"){setStep(stepIdx-1);e.preventDefault();}
+  });
+  setStep(0);
+}
+
+/* ============================================================
+   CRISES
+   ============================================================ */
+let lessonSel="DE";
+function renderCrises(){
+  const el=$("#tab-crises");
+  const Y0=1898,Y1=1918,span=Y1-Y0; const pct=y=>((y-Y0)/span*100).toFixed(3)+"%";
+  const laneColor=id=>LANES.find(l=>l.id===id).color;
+  let years="",grid="";
+  for(let y=Y0;y<1914;y++){ if((y-Y0)%2===0)years+=`<span style="left:${pct(y+.5)}">${y}</span>`; grid+=`<i style="left:${pct(y)}"></i>`; }
+  const lanes=LANES.map(l=>`<div class="lane"><div class="lane-name" style="color:${l.color}">${l.name}</div><div class="lane-track" style="height:${l.rows*26}px">${
+    CRISES.filter(c=>c.lane===l.id).map(c=>`<button class="litem ${c.inside?"inside":""}" style="left:${pct(c.s)};width:${pct(Y0+(c.e-c.s))};top:${c.row*26}px" data-crisis="${c.id}" aria-label="${c.title}, ${c.dates}"><span class="bar" style="background:${l.color}"></span><span class="lbl" style="${c.inside?"":`color:${l.color}`}">${c.short}</span></button>`).join("")
+  }</div></div>`).join("");
+  el.innerHTML=`
+  <div class="section-head"><h2>The crises before 1914</h2><p>None of these crises caused a war between the great powers — but each one hardened the two blocs and taught leaders a lesson that made July 1914 more dangerous. Notice the <b>two hotspots</b>: Morocco tested the western powers; the Balkans pitted Austria-Hungary against Serbia and Russia.</p></div>
+  <div class="card">
+    <div class="lanes-scroll"><div class="lanes">
+      <div class="years">${years}</div><div class="years-grid">${grid}</div>
+      ${lanes}
+      <div class="warzone" style="left:calc(120px + (100% - 120px) * ${((1914.49-Y0)/span).toFixed(4)})"></div>
+      <div class="sarajevo" style="left:calc(120px + (100% - 120px) * ${((1914.49-Y0)/span).toFixed(4)})"><span>June 1914: Sarajevo</span></div>
+    </div></div>
+    <div class="tiny muted" style="margin-top:6px">Tap a bar to jump to its card. On a phone, swipe sideways to see the whole timeline.</div>
+  </div>
+
+  <div class="section-head"><h2>Crisis by crisis</h2><p>For each one: what happened, how it ended, and — most important for essays — <b>so what?</b></p></div>
+  <div class="crisis-list">${CRISES.map(c=>`
+    <article class="card crisis anchor" id="crisis-${c.id}" style="border-left-color:${laneColor(c.lane)}">
+      <div class="head"><span class="dates">${c.dates}</span><span>${c.tags.map(t=>`<span class="tag" title="${MAINNAME[t]}">${t}</span>`).join("")}</span></div>
+      <h3>${c.title}</h3><div class="aka">${c.aka}</div>
+      <div class="who">⚔ ${c.who}</div>
+      <dl><div><dt>What happened</dt><dd>${c.what}</dd></div>
+      <div><dt>Outcome</dt><dd>${c.outcome}</dd></div>
+      <div class="sowhat"><dt>So what?</dt><dd>${c.sowhat}</dd></div></dl>
+      <div class="foot"><span class="tiny muted">${c.tags.map(t=>MAINNAME[t]).join(" · ")}</span>${c.next?`<span class="small">Leads to ${ref(c.next)}</span>`:""}</div>
+    </article>`).join("")}
+  </div>
+
+  <div class="section-head anchor" id="lessons"><h2>What each power learned — and what it did in 1914</h2><p>This is the bridge between the crises and July 1914. By 1914, almost every government had learned that backing down was dangerous.</p></div>
+  <div class="card">
+    <div class="lessons-pick" role="group" aria-label="Choose a country">${Object.keys(LESSONS).map(k=>`<button class="${campClass(k)}" data-lesson="${k}" aria-pressed="false"><i>${C[k].abbr}</i>${C[k].name}</button>`).join("")}</div>
+    <div id="lessonBody" aria-live="polite"></div>
+  </div>
+  <div class="end-note"><button class="btn" data-goto="july">Next: July 1914, domino by domino →</button></div>`;
+  el.querySelector(".lanes").addEventListener("click",e=>{const b=e.target.closest("[data-crisis]");if(b)flashEl($("#crisis-"+b.dataset.crisis));});
+  el.querySelector(".lessons-pick").addEventListener("click",e=>{const b=e.target.closest("[data-lesson]");if(b)selectLesson(b.dataset.lesson);});
+  selectLesson(lessonSel);
+}
+function selectLesson(k){
+  lessonSel=k; const L=LESSONS[k];
+  $$("[data-lesson]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lesson===k));
+  $("#lessonBody").innerHTML=`<div class="lesson-body">
+    <div class="box"><b class="h">Experience</b>${L.from}</div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="box"><b class="h">Lesson ${C[k].name} drew</b>${L.learned}</div>
+  </div>
+  <div class="box" style="margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--hl-soft)"><b class="tiny muted" style="letter-spacing:.1em;text-transform:uppercase;display:block">So in July 1914…</b>${L.july}</div>
+  <div class="small" style="margin-top:10px">${L.links.map(l=>ref(l)).join("")} <button class="cdot ${campClass(k)}" data-country="${k}"><i>${C[k].abbr}</i>Profile</button></div>`;
+}
+
+/* ============================================================
+   JULY 1914
+   ============================================================ */
+let dIdx=0, autoTimer=null;
+function renderJuly(){
+  const el=$("#tab-july");
+  el.innerHTML=`
+  <div class="section-head"><h2>July 1914: the chain reaction</h2><p>Nine dominoes from Sarajevo to London. Topple them one at a time and say the <b>“because…”</b> link out loud — that link is exactly what causation questions ask for.</p></div>
+  <div class="card">
+    <div class="domino-wrap"><div class="dominoes" id="dominoes">${DOMINOES.map((d,i)=>`<div class="dslot"><button class="domino" data-d="${i}" aria-label="Domino ${d.n}: ${d.short}"><span class="dn">${d.n}</span><span class="dp"></span></button><span class="dlabel" data-dl="${i}">${d.short}</span></div>`).join("")}</div><div class="dground"></div></div>
+    <div class="dcard" id="dcard" aria-live="polite"></div>
+    <div class="row" style="justify-content:space-between;margin-top:14px">
+      <div class="row"><button class="btn ghost" id="dBack">← Back</button><button class="btn" id="dNext">Topple →</button></div>
+      <div class="row"><button class="btn ghost" id="dPlay">▶ Play all</button><button class="btn ghost" id="dReset">Reset</button></div>
+    </div>
+    <div class="capitals"><b>Memory hook — follow the capitals:</b> Sarajevo → Berlin → Vienna → Belgrade → Vienna → St Petersburg → Berlin → Brussels &amp; Paris → London.</div>
+  </div>
+
+  <div class="section-head"><h2>Who moved when: the mobilization race</h2><p>Read across the rows. Notice how the gaps between steps shrink to hours after July 30. Tap a square for details.</p></div>
+  <div class="card">
+    <div class="mob-scroll"><table class="mob"><thead><tr><th class="rowh"></th>${MOBDAYS.map(d=>`<th>${d}</th>`).join("")}</tr></thead><tbody>
+      ${MOB.map((r,ri)=>`<tr><th class="rowh">${cdot(r.c)}</th>${MOBDAYS.map((_,di)=>{const cell=r.cells[di];if(!cell)return "<td></td>";const top=cell[cell.length-1][0];const txt=cell.map(x=>x[1]).join("; ");return `<td><button class="m${top}" data-mob="${ri}-${di}" title="${txt}" aria-label="${C[r.c].name}, ${MOBDAYS[di]}: ${txt}">${cell.map(x=>x[0]).join("")}</button></td>`;}).join("")}</tr>`).join("")}
+    </tbody></table></div>
+    <div class="mob-legend">
+      <span><i class="mU">U</i>Ultimatum</span><span><i class="mD">•</i>Key decision / preparation</span><span><i class="mP">P</i>Partial mobilization</span><span><i class="mM">M</i>General mobilization</span><span><i class="mW">W</i>War declared / invasion</span><span><i class="mN">N</i>Neutrality</span>
+    </div>
+    <div class="mob-detail" id="mobDetail">Tap a square to see what happened.</div>
+  </div>
+
+  <div class="section-head"><h2>Day by day</h2><p>The full story, with the moments it could have stopped (<span style="color:var(--good);font-weight:700">off-ramps</span>) and links back to the long-term <b>roots</b> of each decision.</p></div>
+  <div class="days">${DAYS.map(d=>`
+    <div class="day anchor" id="day-${d.id}">
+      <div class="dd"><div class="m">${d.m}</div><div class="d" ${d.dsmall?'style="font-size:1rem"':""}>${d.d}</div><div class="w">${d.w}</div></div>
+      <div class="card"><h3>${d.title}${d.domino?`<span class="dbadge">Domino ${d.domino}</span>`:""}</h3>
+        <div class="actors">${d.actors.map(cdot).join("")}</div>
+        <p style="margin:0">${d.body}</p>
+        ${d.off?`<div class="offramp"><b>Could it have stopped here?</b> ${d.off}</div>`:""}
+        ${d.roots?`<div class="roots"><span>Roots</span>${d.roots.map(r=>ref(r)).join("")}</div>`:""}
+      </div>
+    </div>`).join("")}
+  </div>
+  <div class="end-note"><button class="btn" data-goto="practice">Now test yourself →</button></div>`;
+  $("#dominoes").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(b){stopAuto();setDomino(+b.dataset.d);}});
+  $("#dNext").onclick=()=>{stopAuto();setDomino(dIdx+1);};
+  $("#dBack").onclick=()=>{stopAuto();setDomino(dIdx-1);};
+  $("#dReset").onclick=()=>{stopAuto();setDomino(0);};
+  $("#dPlay").onclick=()=>{ if(autoTimer){stopAuto();return;} if(dIdx>=DOMINOES.length)setDomino(0); $("#dPlay").textContent="❚❚ Pause"; autoTimer=setInterval(()=>{ if(dIdx>=DOMINOES.length){stopAuto();return;} setDomino(dIdx+1); },2600); };
+  el.querySelector("table.mob").addEventListener("click",e=>{const b=e.target.closest("[data-mob]");if(!b)return;
+    $$("table.mob button.sel").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");
+    const [ri,di]=b.dataset.mob.split("-").map(Number);const r=MOB[ri];
+    $("#mobDetail").innerHTML=`<b>${C[r.c].full||C[r.c].name} · ${di<9?"July "+(23+di):"Aug "+(di-8)}:</b> ${r.cells[di].map(x=>x[1]).join("; ")}.`;});
+  setDomino(0);
+}
+function stopAuto(){ if(autoTimer){clearInterval(autoTimer);autoTimer=null;} const p=$("#dPlay"); if(p)p.textContent="▶ Play all"; }
+function setDomino(i){
+  dIdx=Math.max(0,Math.min(DOMINOES.length,i));
+  $$(".domino").forEach((b,k)=>{b.classList.toggle("fallen",k<dIdx);b.classList.toggle("current",k===dIdx);b.setAttribute("aria-current",k===dIdx?"step":"false");});
+  $$(".dlabel").forEach((l,k)=>l.classList.toggle("on",k===dIdx));
+  if(dIdx>=DOMINOES.length){
+    $("#dcard").innerHTML=`<div class="dmeta">June 28 → August 4, 1914</div><h3>All nine have fallen: 37 days</h3><p>In just over five weeks, a political murder in Bosnia became a war between all of Europe’s great powers except Italy. Now try telling the whole chain from memory — then check yourself with the sequencing game.</p><button class="btn ghost" data-goto="practice" data-sub="seq">Put the events in order →</button>`;
+    $("#dNext").disabled=true; $("#dBack").disabled=false; return;
+  }
+  const d=DOMINOES[dIdx];
+  $("#dcard").innerHTML=`<div class="dmeta">Domino ${d.n} of 9 · ${d.date} · ${d.city}</div><h3>${d.title}</h3><p style="margin:0">${d.text}</p>
+    <div class="because"><b>${dIdx<DOMINOES.length-1?"…which knocked over the next domino because":"Result"}</b>${d.because}</div>
+    <div style="margin-top:8px">${ref({t:"july",id:d.day},"Full details")}</div>`;
+  $("#dBack").disabled=dIdx===0; $("#dNext").disabled=false;
+  $("#dNext").textContent=dIdx===DOMINOES.length-1?"Topple the last one →":"Topple →";
+}
+
+/* ============================================================
+   PRACTICE
+   ============================================================ */
+let pmode="cards";
+function renderPractice(){
+  const el=$("#tab-practice");
+  el.innerHTML=`
+  <div class="section-head"><h2>Practice</h2><p>Mix the modes: flashcards for terms, the quiz for cause-and-effect, the ordering game for chronology. Your progress is saved in this browser.</p></div>
+  <div class="stats" id="stats"></div>
+  <div class="subtabs" role="group" aria-label="Practice mode">
+    <button class="chip" data-pm="cards">🃏 Flashcards</button>
+    <button class="chip" data-pm="quiz">✅ Quiz</button>
+    <button class="chip" data-pm="seq">🔢 Put in order</button>
+    <button class="chip" data-pm="sides">⚖ Pick sides</button>
+  </div>
+  <div id="pbody"></div>`;
+  el.querySelector(".subtabs").addEventListener("click",e=>{const b=e.target.closest("[data-pm]");if(b)practiceMode(b.dataset.pm);});
+  practiceMode("cards");
+}
+function practiceMode(m){
+  pmode=m; $$("[data-pm]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pm===m));
+  if(m==="cards")renderCards(); else if(m==="quiz")startQuiz(false); else if(m==="seq")renderSeq(); else renderSides();
+}
+function refreshStats(){
+  const el=$("#stats"); if(!el)return;
+  const known=CARDS.filter(c=>store.data.cards[c.id]==="known").length;
+  el.innerHTML=`<div class="stat"><b>${known} / ${CARDS.length}</b><span>Flashcards mastered</span></div>
+   <div class="stat"><b>${store.data.quizBest!=null?store.data.quizBest+" / 10":"—"}</b><span>Best quiz round</span></div>
+   <div class="stat"><b>${store.data.missed.length}</b><span>Quiz questions to review</span></div>
+   <div class="stat"><b>${store.data.seqStreak||0}</b><span>Ordering streak (best ${store.data.seqBest||0})</span></div>`;
+}
+/* --- flashcards --- */
+let fc={deck:"All",learning:false,order:[],i:0,flipped:false};
+function renderCards(){
+  const decks=["All",...new Set(CARDS.map(c=>c.d))];
+  $("#pbody").innerHTML=`
+   <div class="row" style="margin-bottom:10px" id="deckRow">${decks.map(d=>`<button class="chip" data-deck="${d}" aria-pressed="${d===fc.deck}">${d}</button>`).join("")}
+   <button class="chip" id="onlyL" aria-pressed="${fc.learning}">Only “still learning”</button></div>
+   <div class="progressbar"><i id="fcbar"></i></div>
+   <div id="fcwrap"></div>`;
+  $("#deckRow").addEventListener("click",e=>{const b=e.target.closest("[data-deck]");if(b){fc.deck=b.dataset.deck;buildDeck();renderCards();}});
+  $("#onlyL").onclick=()=>{fc.learning=!fc.learning;buildDeck();renderCards();};
+  if(!fc.order.length)buildDeck();
+  drawCard();
+}
+function buildDeck(){
+  let list=CARDS.filter(c=>fc.deck==="All"||c.d===fc.deck);
+  if(fc.learning)list=list.filter(c=>store.data.cards[c.id]!=="known");
+  fc.order=shuffle(list.map(c=>c.id)); fc.i=0; fc.flipped=false;
+}
+function drawCard(){
+  const pool=CARDS.filter(c=>fc.deck==="All"||c.d===fc.deck);
+  const known=pool.filter(c=>store.data.cards[c.id]==="known").length;
+  const bar=$("#fcbar"); if(bar)bar.style.width=(pool.length?known/pool.length*100:0)+"%";
+  const w=$("#fcwrap");
+  if(!fc.order.length){w.innerHTML=`<div class="card" style="text-align:center"><h3>Nothing left in this pile 🎉</h3><p class="muted">You’ve marked every card here as known.</p><button class="btn" id="fcAll">Review all cards in this deck</button></div>`;$("#fcAll").onclick=()=>{fc.learning=false;buildDeck();renderCards();};return;}
+  if(fc.i>=fc.order.length){w.innerHTML=`<div class="card" style="text-align:center"><h3>Round complete</h3><p class="muted">${known} of ${pool.length} cards in this deck are marked “got it.”</p><div class="row" style="justify-content:center"><button class="btn" id="fcAgain">Shuffle &amp; go again</button><button class="btn ghost" id="fcLearn">Only “still learning”</button></div></div>`;
+    $("#fcAgain").onclick=()=>{buildDeck();drawCard();}; $("#fcLearn").onclick=()=>{fc.learning=true;buildDeck();renderCards();}; refreshStats(); return;}
+  const c=CARDS.find(x=>x.id===fc.order[fc.i]); const st=store.data.cards[c.id];
+  w.innerHTML=`<div class="fc ${fc.flipped?"flipped":""}" id="fcard" role="button" tabindex="0" aria-label="Flashcard. ${fc.flipped?"Showing answer":"Tap to reveal answer"}">
+     <span class="side">${fc.flipped?"Answer":"Term"} · ${fc.i+1}/${fc.order.length}</span><span class="deck pill">${c.d}${st==="known"?" · ✓":""}</span>
+     ${fc.flipped?`<div class="front" style="font-size:1.1rem;margin-bottom:10px;color:var(--muted)">${c.f}</div><div class="back">${c.b}</div>`:`<div class="front">${c.f}</div>`}
+     <span class="hint">${fc.flipped?"":"Tap or press space to flip"}</span></div>
+   <div class="fc-actions">${fc.flipped?`<button class="btn ghost" id="fcNo">↺ Still learning</button>${ref(c.l,"Where this fits")}<button class="btn" id="fcYes">✓ Got it</button>`:`<button class="btn ghost" id="fcSkip">Skip</button><button class="btn" id="fcFlip">Show answer</button>`}</div>`;
+  const flip=()=>{fc.flipped=!fc.flipped;drawCard();$("#fcard").focus({preventScroll:true});};
+  $("#fcard").onclick=flip; $("#fcard").onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip();}};
+  if($("#fcFlip"))$("#fcFlip").onclick=flip;
+  if($("#fcSkip"))$("#fcSkip").onclick=()=>{fc.i++;fc.flipped=false;drawCard();};
+  if($("#fcYes"))$("#fcYes").onclick=()=>{store.data.cards[c.id]="known";store.save();fc.i++;fc.flipped=false;drawCard();refreshStats();};
+  if($("#fcNo"))$("#fcNo").onclick=()=>{store.data.cards[c.id]="learning";store.save();fc.order.push(c.id);fc.i++;fc.flipped=false;drawCard();refreshStats();};
+}
+/* --- quiz --- */
+let qz=null;
+function startQuiz(missedOnly){
+  let pool=missedOnly?QUIZ.filter(q=>store.data.missed.includes(q.id)):QUIZ;
+  pool=shuffle(pool).slice(0,missedOnly?pool.length:10);
+  qz={qs:pool.map(q=>({...q,order:shuffle([0,1,2,3])})),i:0,score:0,answered:false,missed:[],missedOnly};
+  drawQ();
+}
+function drawQ(){
+  const w=$("#pbody");
+  if(qz.i>=qz.qs.length){
+    const n=qz.qs.length;
+    if(!qz.missedOnly&&n===10){store.data.quizBest=Math.max(store.data.quizBest||0,qz.score);store.save();}
+    refreshStats();
+    w.innerHTML=`<div class="card"><h3>${qz.score} / ${n} correct</h3><p class="muted">${qz.score===n?"Perfect round!":qz.score>=n*0.7?"Solid. Review the ones you missed below.":"Keep going — each miss links to the part of the kit that explains it."}</p>
+      ${qz.missed.length?`<p><b>Review these:</b></p><ul style="padding-left:18px">${qz.missed.map(q=>`<li style="margin-bottom:6px">${q.q} ${ref(q.l,"review")}</li>`).join("")}</ul>`:""}
+      <div class="row" style="margin-top:12px"><button class="btn" id="qAgain">New round of 10</button>${store.data.missed.length?`<button class="btn ghost" id="qMissed">Retry all missed (${store.data.missed.length})</button>`:""}</div></div>`;
+    $("#qAgain").onclick=()=>startQuiz(false); if($("#qMissed"))$("#qMissed").onclick=()=>startQuiz(true); return;
+  }
+  const q=qz.qs[qz.i];
+  w.innerHTML=`<div class="card q">
+    <div class="row" style="justify-content:space-between"><span class="pill">Question ${qz.i+1} of ${qz.qs.length}${qz.missedOnly?" · review":""}</span><span class="small muted">Score: ${qz.score}</span></div>
+    <div class="progressbar"><i style="width:${qz.i/qz.qs.length*100}%"></i></div>
+    <h3>${q.q}</h3>
+    <div class="opts">${q.order.map((oi,k)=>`<button class="opt" data-oi="${oi}"><span class="k">${"ABCD"[k]}</span><span>${q.o[oi]}</span></button>`).join("")}</div>
+    <div id="qfb"></div></div>`;
+  $$(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.oi));
+}
+function answer(oi){
+  if(qz.answered)return; qz.answered=true;
+  const q=qz.qs[qz.i]; const ok=oi===0;
+  $$(".opt").forEach(b=>{b.disabled=true;const v=+b.dataset.oi;if(v===0)b.classList.add("right");else if(v===oi)b.classList.add("wrong");});
+  const m=new Set(store.data.missed);
+  if(ok){qz.score++;m.delete(q.id);}else{qz.missed.push(q);m.add(q.id);}
+  store.data.missed=[...m];store.save();
+  $("#qfb").innerHTML=`<div class="feedback"><div class="verdict ${ok?"ok":"no"}">${ok?"✓ Correct":"✕ Not quite"}</div><div>${q.x}</div><div style="margin-top:8px">${ref(q.l,"Review: "+labelFor(q.l))}</div></div>
+    <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" id="qNext">${qz.i+1<qz.qs.length?"Next question →":"See results →"}</button></div>`;
+  $("#qNext").onclick=()=>{qz.i++;qz.answered=false;drawQ();window.scrollTo({top:$("#pbody").getBoundingClientRect().top+scrollY-70,behavior:"auto"});};
+  $("#qNext").focus({preventScroll:true});
+}
+/* --- sequencing --- */
+let sq={mode:"july",items:[],picks:[],checked:false};
+function newSeq(){
+  let pool=sq.mode==="pre"?SEQ.pre:sq.mode==="july"?SEQ.july:[...SEQ.pre,...SEQ.july];
+  sq.items=shuffle(pool).slice(0,5); sq.picks=[]; sq.checked=false;
+}
+function renderSeq(){
+  if(!sq.items.length)newSeq();
+  const sorted=sq.items.slice().sort((a,b)=>a[1]-b[1]);
+  $("#pbody").innerHTML=`<div class="card">
+    <div class="row" style="margin-bottom:8px" id="seqModes">
+      <button class="chip" data-sm="pre" aria-pressed="${sq.mode==="pre"}">1871–1913</button>
+      <button class="chip" data-sm="july" aria-pressed="${sq.mode==="july"}">July 1914</button>
+      <button class="chip" data-sm="mix" aria-pressed="${sq.mode==="mix"}">Mixed</button>
+    </div>
+    <h3 style="font-family:var(--sans);font-size:1.05rem">Tap the events in the order they happened — earliest first.</h3>
+    <p class="small muted" style="margin:0">Tap a numbered event again to undo it.</p>
+    <div class="seq-list">${sq.items.map((it,k)=>{const p=sq.picks.indexOf(k);let cls=p>=0?"picked":"";if(sq.checked){cls+=sorted[p]===it?" ok":" no";}
+      return `<button class="seq-item ${cls}" data-k="${k}" ${sq.checked?"disabled":""}><span class="num">${p>=0?p+1:""}</span><span>${it[0]}</span>${sq.checked?`<span class="when">${it[2]}</span>`:""}</button>`;}).join("")}</div>
+    <div id="seqRes"></div>
+    <div class="row" style="justify-content:space-between">
+      <button class="btn ghost" id="seqClear" ${sq.checked||!sq.picks.length?"disabled":""}>Clear</button>
+      ${sq.checked?`<button class="btn" id="seqNew">New set →</button>`:`<button class="btn" id="seqCheck" ${sq.picks.length<sq.items.length?"disabled":""}>Check order</button>`}
+    </div></div>`;
+  $("#seqModes").addEventListener("click",e=>{const b=e.target.closest("[data-sm]");if(b){sq.mode=b.dataset.sm;newSeq();renderSeq();}});
+  $$(".seq-item").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;const p=sq.picks.indexOf(k);if(p>=0)sq.picks.splice(p,1);else sq.picks.push(k);renderSeq();});
+  if($("#seqClear"))$("#seqClear").onclick=()=>{sq.picks=[];renderSeq();};
+  if($("#seqNew"))$("#seqNew").onclick=()=>{newSeq();renderSeq();};
+  if($("#seqCheck"))$("#seqCheck").onclick=()=>{
+    sq.checked=true; const allOk=sq.picks.every((k,p)=>sq.items[k]===sorted[p]);
+    store.data.seqStreak=allOk?(store.data.seqStreak||0)+1:0; store.data.seqBest=Math.max(store.data.seqBest||0,store.data.seqStreak); store.save(); refreshStats();
+    renderSeq();
+    $("#seqRes").innerHTML=`<div class="feedback" style="margin-bottom:12px"><div class="verdict ${allOk?"ok":"no"}">${allOk?"✓ Perfect order!":"✕ Not quite — correct order:"}</div>${allOk?`Streak: ${store.data.seqStreak}`:`<ol style="margin:4px 0 0;padding-left:20px">${sorted.map(s=>`<li><b>${s[2]}</b> — ${s[0]}</li>`).join("")}</ol>`}</div>`;
+  };
+}
+/* --- sides --- */
+let sd={answers:{},checked:false};
+function renderSides(){
+  $("#pbody").innerHTML=`<div class="card">
+    <h3 style="font-family:var(--sans);font-size:1.05rem">Where did each country stand at the <u>end of 1914</u>?</h3>
+    <p class="small muted" style="margin:0">Watch for the trick questions — the 1914 line-up isn’t the same as the old alliances.</p>
+    <div class="sides">${SIDES.map((s,k)=>{const a=sd.answers[k];let cls="";if(sd.checked)cls=a===s[1]?"ok":"no";
+      return `<div class="side-row ${cls}"><span class="nm">${s[0]}</span><div class="seg" role="group" aria-label="${s[0]}">${[["c","Central"],["e","Entente"],["n","Neutral"]].map(([v,l])=>`<button class="${v}" data-k="${k}" data-v="${v}" aria-pressed="${a===v}" ${sd.checked?"disabled":""}>${l}</button>`).join("")}</div>${sd.checked?`<div class="note">${a===s[1]?"✓":"✕ "+({c:"Central Powers",e:"Entente",n:"Neutral"}[s[1]])+"."} ${s[2]}</div>`:""}</div>`;}).join("")}</div>
+    <div id="sideRes"></div>
+    <div class="row" style="justify-content:flex-end">${sd.checked?`<button class="btn" id="sideReset">Try again</button>`:`<button class="btn" id="sideCheck" ${Object.keys(sd.answers).length<SIDES.length?"disabled":""}>Check (${Object.keys(sd.answers).length}/${SIDES.length})</button>`}</div></div>`;
+  $$(".seg button").forEach(b=>b.onclick=()=>{sd.answers[+b.dataset.k]=b.dataset.v;renderSides();});
+  if($("#sideCheck"))$("#sideCheck").onclick=()=>{sd.checked=true;renderSides();const n=SIDES.filter((s,k)=>sd.answers[k]===s[1]).length;$("#sideRes").innerHTML=`<div class="feedback" style="margin-bottom:12px"><div class="verdict ${n===SIDES.length?"ok":"no"}">${n} / ${SIDES.length} correct</div>Remember: Italy left its allies; the Ottomans and Japan joined in 1914; Bulgaria, Romania and the USA came later.</div>`;};
+  if($("#sideReset"))$("#sideReset").onclick=()=>{sd={answers:{},checked:false};renderSides();};
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+buildTabs();
+renderOverview(); renderAlliances(); renderCrises(); renderJuly(); renderPractice();
+showTab((location.hash||"#overview").slice(1),false);
+</script>
+</body>
+</html>

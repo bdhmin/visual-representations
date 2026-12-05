@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "visual-representations",
+  "owner": {
+    "name": "Bryan Min",
+    "url": "https://github.com/bdhmin"
+  },
+  "description": "Install the visual-representations skill as a Claude plugin.",
+  "plugins": [
+    {
+      "name": "visual-representations",
+      "source": "./",
+      "description": "Choose, justify and build the visual representation that fits a question: finds the finding in the data, picks a form from 77 data forms, 31 domain specialists and 262 catalogued types, and builds one interactive page that leads with the answer, checked in a real browser at desktop and phone widths.",
+      "license": "MIT",
+      "keywords": [
+        "visualization",
+        "data-visualization",
+        "charts",
+        "diagrams",
+        "dataviz",
+        "skill"
+      ]
+    }
+  ]
+}

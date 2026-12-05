@@ -1,0 +1,16 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Broken on purpose</title>
+<style>body{margin:0;font:14px system-ui}#cover{position:absolute;inset:0;background:#eee}.mark{cursor:pointer}.wide{width:900px;height:10px;background:#ddd}</style></head>
+<body>
+<button id="works">Works</button>
+<button id="dead">Dead button</button>
+<button id="throws">Throws</button>
+<button id="never" disabled>Never enabled</button>
+<div style="position:relative;height:60px"><button id="covered" style="position:absolute;top:10px;left:10px" onclick="this.textContent='x'">Covered</button><div id="cover"></div></div>
+<svg width="200" height="40"><g class="mark" id="deadmark"><circle cx="20" cy="20" r="10"/></g></svg>
+<div class="wide"></div>
+<p id="out">0</p>
+<script>
+document.getElementById('works').onclick=()=>{document.getElementById('out').textContent++};
+document.getElementById('throws').onclick=()=>{undefinedFunction()};
+</script></body></html>

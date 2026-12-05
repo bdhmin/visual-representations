@@ -1,0 +1,67 @@
+{
+ "run": "t4-ww1-v2e",
+ "page": "out/index.html",
+ "cost_usd": 6.1497946,
+ "minutes": 36.8,
+ "turns": 40,
+ "finished": "success",
+ "files": [
+  "index.html"
+ ],
+ "page_kb": 108.3,
+ "desk": {
+  "texts": 176,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 49,
+  "small_targets": 0,
+  "overflow_px": 0,
+  "page_height": 2286,
+  "svg": 12,
+  "canvas": 0,
+  "title": "Causes of World War I: AP European History study kit",
+  "h1": "Two alliance camps, five crises in nine years, then 37 days: how World War I began",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "desk_dark": {
+  "tiny": 0,
+  "overlaps": 0,
+  "errors": []
+ },
+ "phone": {
+  "texts": 180,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 49,
+  "small_targets": 0,
+  "overflow_px": 0,
+  "page_height": 3859,
+  "svg": 12,
+  "canvas": 0,
+  "title": "Causes of World War I: AP European History study kit",
+  "h1": "Two alliance camps, five crises in nine years, then 37 days: how World War I began",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "controls": {
+  "1280x800": {
+   "checked": 137,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  },
+  "390x844": {
+   "checked": 137,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  }
+ }
+}

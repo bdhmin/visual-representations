@@ -1,0 +1,102 @@
+{
+ "run": "t1-sleep-base",
+ "page": "out/index.html",
+ "cost_usd": 5.089811199999999,
+ "minutes": 19.3,
+ "turns": 77,
+ "finished": "success",
+ "files": [
+  "index.html"
+ ],
+ "page_kb": 76.9,
+ "desk": {
+  "texts": 361,
+  "tiny": 12,
+  "tiny_examples": [
+   "everyone +0.12",
+   "n = 23",
+   "n = 19",
+   "n = 18",
+   "n = 20",
+   "n = 26"
+  ],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 29,
+  "small_targets": 5,
+  "overflow_px": 0,
+  "page_height": 7939,
+  "svg": 7,
+  "canvas": 0,
+  "title": "Does sleep matter for grades? \u00b7 Survey of 80 classmates",
+  "h1": "Does sleep matter for grades?",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "desk_dark": {
+  "tiny": 12,
+  "overlaps": 0,
+  "errors": []
+ },
+ "phone": {
+  "texts": 358,
+  "tiny": 17,
+  "tiny_examples": [
+   "n=33",
+   "n=14",
+   "n=11",
+   "n=11",
+   "n=11",
+   "everyone +0.12"
+  ],
+  "overlaps": 2,
+  "overlap_examples": [
+   "Sleep & grades \u00b7 80 classmates / Explore",
+   "Sleep & grades \u00b7 80 classmates / Methods"
+  ],
+  "controls": 29,
+  "small_targets": 5,
+  "overflow_px": 0,
+  "page_height": 11326,
+  "svg": 7,
+  "canvas": 0,
+  "title": "Does sleep matter for grades? \u00b7 Survey of 80 classmates",
+  "h1": "Does sleep matter for grades?",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "controls": {
+  "1280x800": {
+   "checked": 33,
+   "fails": 7,
+   "fail_kinds": [
+    "DEAD"
+   ],
+   "examples": [
+    "DEAD: Explore (clicking it changed nothing)",
+    "DEAD: Methods (clicking it changed nothing)",
+    "DEAD: explorer (clicking it changed nothing)",
+    "DEAD: Sleep \u00d7 job (clicking it changed nothing)",
+    "DEAD: Reset everything (clicking it changed nothing)",
+    "DEAD: Previous slide (clicking it changed nothing)"
+   ]
+  },
+  "390x844": {
+   "checked": 33,
+   "fails": 7,
+   "fail_kinds": [
+    "DEAD"
+   ],
+   "examples": [
+    "DEAD: Explore (clicking it changed nothing)",
+    "DEAD: Methods (clicking it changed nothing)",
+    "DEAD: explorer (clicking it changed nothing)",
+    "DEAD: Sleep \u00d7 job (clicking it changed nothing)",
+    "DEAD: Reset everything (clicking it changed nothing)",
+    "DEAD: Previous slide (clicking it changed nothing)"
+   ]
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "task": "t2-energy",
+ "mapping": {
+  "A": "base",
+  "B": "v2e"
+ },
+ "swap": true,
+ "effort": "high",
+ "cost_usd": 0.3720128000000001,
+ "verdict": {
+  "ideal": "One opening view that splits the 2023\u21922024 bill rise into EV, price rises and other use, shows peak vs off-peak EV charging, and ranks savings by size with the time-of-use assumption made clear. Must get right: EV vs price attribution, flagging that the bills in the file don't show time-of-use pricing, and savings worked out honestly from the half-price off-peak figure.",
+  "A": {
+   "fit": 8,
+   "answer": 8,
+   "truth": 9,
+   "interaction": 5,
+   "craft": 7,
+   "phone": 6,
+   "overall": 7,
+   "best": "A prominent 'time-of-use problem' section with a per-month peak/off-peak chart, plus a clear ranked list of where to cut with sensible caveats",
+   "worst": "Long, text-heavy static report; chart text gets very small on a phone and the only interaction is tooltips"
+  },
+  "B": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 8,
+   "interaction": 9,
+   "craft": 9,
+   "phone": 8,
+   "overall": 8,
+   "best": "Headline that states the answer; a bridge chart you can break down step by step; a savings chart with sliders that update the yearly saving live",
+   "worst": "The note that the bills show no off-peak discount sits at the bottom while the $440 saving leads the page"
+  },
+  "truth_checks": [
+   "Annual bills 2023 $2,013.12 and 2024 $3,292.83, so +$1,280 (64%): both correct",
+   "EV cost at the rate charged each month = $980.58, i.e. $981; 3,383 kWh with a 69.99% peak share: both correct",
+   "Every month's bill = kWh \u00d7 rate + $12.50 to the cent: both correct",
+   "Savings: 4,060 kWh a year \u00d7 70% at peak \u00d7 $0.155 = $440 (B); moving to 10% at peak = $378 (A ~$380): both consistent",
+   "Heating 1,313 vs 1,312 kWh; year-at-31\u00a2 figure ~$3,766\u20133,770: matches"
+  ],
+  "winner": "B",
+  "strength": 1,
+  "reason": "Both are accurate and find the same things. B puts the answer in the headline, is calmer to read and better on a phone, and its savings chart with sliders and step-by-step bridge chart directly answer 'where could we cut'. A deserves credit for giving the hidden time-of-use problem its own section and a peak/off-peak chart, but it is long, static and small on a phone. B's buried time-of-use caveat keeps its edge slight."
+ },
+ "winner_condition": "v2e"
+}

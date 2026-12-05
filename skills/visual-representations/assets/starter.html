@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bike trips: most cities grew, Harbor Point doubled</title>
+<style>
+/* Starter for a reading or exploring view. Keep the frame, the tokens, the helpers and the wiring;
+   replace DATA, the headline, the notes and draw(). Edit-heavy tools start from editor-starter.html. */
+:root{
+  --bg:#f6f6f3;--panel:#fff;--ink:#16181c;--ink2:#4a505a;--ink3:#646a75;--rule:#e2e3de;--grid:#ecece8;
+  --base:#9aa1ab;--accent:#1f6fd1;--accent-ink:#1659ad;--on-accent:#fff;--up:#1d7f4e;--down:#b4362d;--sel:#16181c;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--r:12px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#111315;--panel:#181b1e;--ink:#eceef1;--ink2:#b4bac3;--ink3:#959ca6;--rule:#2b2f34;--grid:#23272b;
+  --base:#5d646e;--accent:#5aa0f2;--accent-ink:#8cbcf6;--on-accent:#0d1114;--up:#4fbf85;--down:#f07b70;--sel:#eceef1;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--font);-webkit-text-size-adjust:100%}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 40px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--ink3);text-transform:uppercase}
+h1{margin:0;font-size:clamp(21px,3.2vw,28px);line-height:1.2;font-weight:700;text-wrap:balance}
+.dek{margin:6px 0 0;color:var(--ink2);max-width:68ch}
+.frame{margin-top:16px;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r)}
+.zone{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--rule)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-right:1px solid var(--rule);background:transparent;padding:0 12px;min-height:34px;font:inherit;font-size:14px;color:var(--ink2);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.zone label{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--ink2)}
+.search{min-height:34px;padding:0 10px;border:1px solid var(--rule);border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:14px;width:min(220px,100%)}
+.btn{min-height:34px;padding:0 12px;border:1px solid var(--rule);border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 280px}
+.chart{position:relative;min-width:0;margin:0;padding:8px 4px 12px 8px}
+.chart svg{display:block;overflow:visible}
+.panel{border-left:1px solid var(--rule);padding:14px 16px}
+.panel h2{margin:0 0 2px;font-size:17px}.panel .sub{margin:0 0 10px;color:var(--ink3);font-size:13px}
+.panel dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:14px}
+.panel dt{color:var(--ink3)}.panel dd{margin:0;font-variant-numeric:tabular-nums}
+.panel .empty{color:var(--ink2);font-size:14px;margin:0}
+.notes{margin:12px 2px 0;color:var(--ink3);font-size:13px;max-width:80ch}
+details.mirror{margin-top:12px;font-size:14px}details.mirror summary{cursor:pointer;color:var(--ink2);min-height:32px;display:flex;align-items:center}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:5px 8px;border-top:1px solid var(--rule)}td.n,th.n{text-align:right}
+/* Chart text and marks: real pixel sizes, never scaled. */
+.axis text,.ref text{font-size:12px;fill:var(--ink3)}.grid line{stroke:var(--grid)}.ref line{stroke:var(--ink3);stroke-dasharray:3 3}
+.name{font-size:13.5px;fill:var(--ink)}.val{font-size:13px;fill:var(--ink2);font-variant-numeric:tabular-nums}
+.mark{cursor:pointer;outline:none}.mark .bar{fill:var(--base)}.mark.hi .bar{fill:var(--accent)}
+.mark.sel .bar{fill:var(--accent);stroke:var(--sel);stroke-width:2}.mark:focus-visible .bar{stroke:var(--accent);stroke-width:3}
+.mark.dim .bar{opacity:.4}.note text{font-size:13px;fill:var(--accent-ink);font-weight:600}.note path{stroke:var(--accent-ink);fill:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:760px){
+  main{padding:14px 12px 32px}.stage{grid-template-columns:1fr}.panel{border-left:0;border-top:1px solid var(--rule)}
+  .seg button,.btn,.search{min-height:44px}}
+[hidden]{display:none!important}
+</style></head><body>
+<main>
+ <p class="kicker">Example data · 12 cities</p>
+ <h1 id="headline">Bike trips grew in 9 of 12 cities; Harbor Point doubled its share</h1>
+ <p class="dek">Share of all trips made by bike in 2025, with 2019 for comparison. Select a city, or search for one.</p>
+ <div class="frame">
+  <div class="zone" role="toolbar" aria-label="View">
+   <span class="seg" aria-label="Order"><button data-action="sort" data-arg="value">By share</button><button data-action="sort" data-arg="change">By change</button><button data-action="sort" data-arg="name">A–Z</button></span>
+   <span class="seg" aria-label="Labels"><button data-action="detail" data-arg="key">Key values</button><button data-action="detail" data-arg="all">All values</button></span>
+   <label>Find <input class="search" id="find" type="search" list="names" placeholder="City name" data-change="find" autocomplete="off"></label>
+   <datalist id="names"></datalist>
+  </div>
+  <div class="stage">
+   <figure class="chart" id="chart" aria-label="Bar chart of bike share by city. Tab to the chart, then use the arrow keys."></figure>
+   <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+ </div>
+ <p class="notes" id="notes">Example data, invented for this starter. Share = bike trips ÷ all trips in each city's travel survey. The dashed line is the median city.</p>
+ <details class="mirror"><summary>All cities as a table</summary><table id="table"></table></details>
+ <div class="sr" id="say" aria-live="polite"></div>
+</main>
+<script>
+(function(){
+/* ---------- Data: replace. Keep every field; the panel and the table show what the bars do not. ---------- */
+const DATA=[
+ {id:"hp",name:"Harbor Point",v:12.4,prev:6.1,region:"Coast",note:"Protected lanes on 3 main streets, 2021"},
+ {id:"mv",name:"Millvale",v:9.8,prev:8.9,region:"Valley",note:""},
+ {id:"ash",name:"Ashford",v:8.1,prev:7.0,region:"North",note:""},
+ {id:"bry",name:"Brayton",v:7.5,prev:7.9,region:"Valley",note:"Bridge closed most of 2025"},
+ {id:"cl",name:"Cedar Lake",v:6.9,prev:5.2,region:"North",note:""},
+ {id:"dun",name:"Dunmore",v:6.2,prev:4.8,region:"Coast",note:""},
+ {id:"el",name:"Elm Ridge",v:5.4,prev:4.4,region:"North",note:""},
+ {id:"fw",name:"Fairwater",v:4.9,prev:3.1,region:"Coast",note:"E-bike rebate since 2023"},
+ {id:"gl",name:"Glenhaven",v:4.1,prev:3.6,region:"Valley",note:""},
+ {id:"hol",name:"Holloway",v:3.3,prev:3.5,region:"North",note:""},
+ {id:"iv",name:"Ivybrook",v:2.8,prev:2.9,region:"Valley",note:""},
+ {id:"jp",name:"Juniper Flats",v:1.9,prev:1.3,region:"Coast",note:""}
+];
+DATA.forEach(d=>d.chg=+(d.v-d.prev).toFixed(1));
+const FIELDS=[["v","2025 share",x=>pct(x)],["prev","2019 share",x=>pct(x)],["chg","Change",x=>signed(x)+" pts"],["region","Region",x=>x],["note","Note",x=>x||"—"]];
+const KEY=new Set(["hp"]);          // the marks the headline is about: highlighted and labelled at rest
+
+/* ---------- Helpers ---------- */
+const $=s=>document.querySelector(s),NS="http://www.w3.org/2000/svg";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct=x=>x.toFixed(1)+"%",signed=x=>(x>0?"+":x<0?"−":"")+Math.abs(x).toFixed(1);
+function el(tag,attrs,parent,text){const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(text!=null)n.textContent=text;if(parent)parent.appendChild(n);return n}
+const linear=(d0,d1,r0,r1)=>x=>r0+(x-d0)/(d1-d0||1)*(r1-r0);
+function ticks(lo,hi,n){const step0=(hi-lo)/Math.max(1,n),p=Math.pow(10,Math.floor(Math.log10(step0))),e=step0/p,step=(e>=5?10:e>=2?5:e>=1?2:1)*p,out=[];for(let t=Math.ceil(lo/step)*step;t<=hi+1e-9;t+=step)out.push(+t.toFixed(10));return out}
+const cx2d=document.createElement("canvas").getContext("2d");
+function textW(s,px,weight){cx2d.font=`${weight||400} ${px}px ${getComputedStyle(document.body).fontFamily}`;return cx2d.measureText(s).width}
+const median=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+
+/* ---------- One state object; every view renders from it ---------- */
+let state={sort:"value",detail:"key",sel:null,find:""};
+const rows=()=>{const r=[...DATA];if(state.sort==="value")r.sort((a,b)=>b.v-a.v);else if(state.sort==="change")r.sort((a,b)=>b.chg-a.chg);else r.sort((a,b)=>a.name.localeCompare(b.name));return r};
+const byId=id=>DATA.find(d=>d.id===id);
+
+/* ---------- The action table: every control and key names one of these ---------- */
+const ACTIONS={
+ sort:{label:"Order the cities",run(k){state.sort=k||"value";render()}},
+ detail:{label:"Values on every bar, or only the key ones",keys:["d"],run(k){state.detail=k||(state.detail==="key"?"all":"key");render()}},
+ select:{label:"Select a city",run(id){state.sel=id===state.sel?null:id;render();if(state.sel)say(byId(state.sel).name+" selected")}},
+ next:{label:"Next city",keys:["ArrowDown","ArrowRight"],run(){step(1)}},
+ prev:{label:"Previous city",keys:["ArrowUp","ArrowLeft"],setup:[["select","mv"]],run(){step(-1)}},
+ clear:{label:"Clear the selection",keys:["Escape"],setup:[["select","hp"]],when:()=>state.sel!=null,run(){state.sel=null;render()}},
+ find:{label:"Find a city by name",run(q){state.find=q||"";const t=state.find.trim().toLowerCase();const m=t&&(DATA.find(d=>d.name.toLowerCase()===t)||DATA.find(d=>d.name.toLowerCase().startsWith(t)));if(m)state.sel=m.id;render()}}
+};
+function act(name,arg){const a=ACTIONS[name];if(!a)throw new Error("Unknown action "+name);if(a.when&&!a.when())return;a.run(arg)}
+function step(d){const r=rows(),i=r.findIndex(x=>x.id===state.sel);state.sel=r[i<0?(d>0?0:r.length-1):(i+d+r.length)%r.length].id;render(true);say(byId(state.sel).name)}
+function say(t){$("#say").textContent=t}
+
+/* ---------- Draw at the container's real width, so text keeps its CSS size on every screen ---------- */
+const host=$("#chart");let lastW=0;
+function draw(focus){
+ const W=Math.max(280,host.clientWidth-12),narrow=W<520,r=rows();
+ const rowH=narrow?34:30,top=28,nameW=Math.min(Math.max(...r.map(d=>textW(d.name,13.5)))+12,W*.38),valW=narrow?46:54;
+ const x0=nameW,x1=W-valW,H=top+r.length*rowH+22,max=Math.max(...DATA.map(d=>d.v))*1.04,x=linear(0,max,x0,x1);
+ const svg=el("svg",{width:W,height:H,role:"group","aria-label":"Bike share by city"});
+ const g=el("g",{class:"grid"},svg),ax=el("g",{class:"axis","aria-hidden":"true"},svg);
+ ticks(0,max,narrow?3:5).forEach(t=>{el("line",{x1:x(t),x2:x(t),y1:top-6,y2:H-18},g);el("text",{x:x(t),y:top-12,"text-anchor":"middle"},ax,t+"%")});
+ const md=median(DATA.map(d=>d.v)),ref=el("g",{class:"ref"},svg);
+ el("line",{x1:x(md),x2:x(md),y1:top-4,y2:H-18},ref);
+ el("text",{x:x(md),y:H-4,"text-anchor":"middle"},ref,"median "+pct(md));
+ r.forEach((d,i)=>{
+  const y=top+i*rowH,hi=KEY.has(d.id),sel=d.id===state.sel,showV=state.detail==="all"||hi||sel;
+  const m=el("g",{class:"mark"+(hi?" hi":"")+(sel?" sel":"")+(state.sel&&!sel&&!hi?" dim":""),"data-action":"select","data-arg":d.id,"aria-pressed":String(sel),
+   role:"button",tabindex:(sel||(!state.sel&&i===0))?"0":"-1","aria-label":`${d.name}, ${pct(d.v)}, ${signed(d.chg)} points since 2019`},svg);
+  el("rect",{x:0,y:y,width:W,height:rowH,fill:"transparent"},m);                     /* the whole row is the hit area */
+  el("text",{class:"name",x:x0-10,y:y+rowH/2+4.5,"text-anchor":"end"},m,d.name);
+  el("rect",{class:"bar",x:x0,y:y+6,width:Math.max(2,x(d.v)-x0),height:rowH-12,rx:3},m);
+  if(showV)el("text",{class:"val",x:x(d.v)+6,y:y+rowH/2+4.5},m,pct(d.v));
+  if(hi)annotate(svg,d,x,y,rowH,W);
+ });
+ host.replaceChildren(svg);
+ if(focus){const f=host.querySelector('.mark[tabindex="0"]');f&&f.focus()}
+ lastW=host.clientWidth;
+}
+
+/* Say the finding on the graphic, next to the mark it is about: beside the value if it fits, else inside the bar, else under it. */
+function annotate(svg,d,x,y,rowH,W){
+ const label=d.chg>=d.prev?"doubled since 2019":signed(d.chg)+" pts since 2019",lw=textW(label,13,600),vw=textW(pct(d.v),13)+14,n=el("g",{class:"note"},svg),cy=y+rowH/2+4.5;
+ if(x(d.v)+vw+lw+8<W)el("text",{x:x(d.v)+vw+4,y:cy},n,"· "+label);
+ else if(x(d.v)-x(0)>lw+20)el("text",{x:x(d.v)-8,y:cy,"text-anchor":"end",style:"fill:var(--on-accent)"},n,label);
+}
+
+function render(focus){
+ draw(focus);
+ document.querySelectorAll('[data-action="sort"]').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.arg===state.sort)));
+ document.querySelectorAll('[data-action="detail"]').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.arg===state.detail)));
+ const s=byId(state.sel),p=$("#panel"),rank=id=>[...DATA].sort((a,b)=>b.v-a.v).findIndex(d=>d.id===id)+1;
+ p.innerHTML=s?`<h2>${esc(s.name)}</h2><p class="sub">${esc(s.region)} · rank ${rank(s.id)} of ${DATA.length}</p><dl>${FIELDS.map(([k,l,f])=>`<dt>${l}</dt><dd>${esc(f(s[k]))}</dd>`).join("")}</dl><p style="margin:12px 0 0"><button class="btn" data-action="clear">Clear</button></p>`
+  :`<p class="empty">Select a city to see its 2019 share, change, region and notes. ${DATA.filter(d=>d.chg>0).length} of ${DATA.length} cities grew; the median city is at ${pct(median(DATA.map(d=>d.v)))}.</p>`;
+ if($("#find")!==document.activeElement)$("#find").value=state.find;
+ $("#table").innerHTML=`<thead><tr><th>City</th><th class="n">2025</th><th class="n">2019</th><th class="n">Change</th><th>Region</th></tr></thead><tbody>`+
+  [...DATA].sort((a,b)=>b.v-a.v).map(d=>`<tr><td>${esc(d.name)}</td><td class="n">${pct(d.v)}</td><td class="n">${pct(d.prev)}</td><td class="n">${signed(d.chg)}</td><td>${esc(d.region)}</td></tr>`).join("")+"</tbody>";
+}
+$("#names").innerHTML=DATA.map(d=>`<option value="${esc(d.name)}">`).join("");
+
+/* ---------- One dispatcher each for clicks, field changes and keys ---------- */
+document.addEventListener("click",e=>{const t=e.target.closest("[data-action]");if(t&&!t.disabled)act(t.dataset.action,t.dataset.arg)});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset.change)act(t.dataset.change,t.value)});
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset.change)act(t.dataset.change,t.value)});
+document.addEventListener("keydown",e=>{
+ if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+ if((e.key==="Enter"||e.key===" ")&&e.target.closest&&e.target.closest(".mark")){e.preventDefault();act("select",e.target.closest(".mark").dataset.arg);return}
+ for(const[name,a]of Object.entries(ACTIONS))if((a.keys||[]).includes(e.key)){e.preventDefault();act(name);return}});
+new ResizeObserver(()=>{if(Math.abs(host.clientWidth-lastW)>1)draw()}).observe(host);
+
+/* ---------- The contract scripts/verify_ui.py checks ---------- */
+window.__viz={actions:ACTIONS,act,state:()=>state,
+ reveal:[{field:"name",at:"rest",expect:"Millvale"},{field:"2025 share",at:"rest",expect:"12.4%"},{field:"2019 share",at:"select",setup:[["select","mv"]],expect:"8.9%"},
+  {field:"region",at:"select",setup:[["select","bry"]],expect:"Valley"},{field:"note",at:"select",setup:[["select","bry"]],expect:"Bridge closed"}],
+ stress:[{name:"all values shown, one selected",setup:[["detail","all"],["select","jp"]]},{name:"sorted by change",setup:[["sort","change"],["detail","all"]]}]};
+render();
+})();
+</script></body></html>

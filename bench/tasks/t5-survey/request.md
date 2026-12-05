@@ -1,0 +1,1 @@
+I ran an employee engagement survey: 1,200 people rated 8 statements on a 5-point scale from strongly disagree to strongly agree, and I know each person's department (6 departments). For the report to our leadership team, what's the best way to show the results? Don't build anything; just tell me what to make and why.

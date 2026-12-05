@@ -1,0 +1,47 @@
+{
+ "task": "t2-energy",
+ "mapping": {
+  "A": "v2e",
+  "B": "base"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.42916580000000004,
+ "verdict": {
+  "ideal": "Show how the 2023\u21922024 bill rise splits into EV, price rises and usage; show how much EV charging happens at peak and what moving it off-peak would save per year; rank where else to cut. Must get the cost attribution right, quantify the off-peak saving honestly, and notice that the billed figures don't actually reflect time-of-use pricing.",
+  "A": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 9,
+   "phone": 8,
+   "overall": 9,
+   "best": "Title states the finding; working sliders for EV peak share, water heater and off-peak price update the saving correctly; the month picker gives a full breakdown.",
+   "worst": "The finding that bills show no time-of-use discount is in the caveats, not prominent; the peak/off-peak split is only shown per month in the detail panel; $440 assumes all charging moves off-peak."
+  },
+  "B": {
+   "fit": 8,
+   "answer": 8,
+   "truth": 9,
+   "interaction": 6,
+   "craft": 8,
+   "phone": 7,
+   "overall": 8,
+   "best": "A dedicated 'time-of-use problem' section, a monthly peak/off-peak chart and a clear ranked list of cuts with realistic assumptions.",
+   "worst": "Static and long (4,400 px on desktop, 6,800 px on a phone); small chart axis text; the user can't test their own off-peak price or charging habits."
+  },
+  "truth_checks": [
+   "2023/2024 bill totals $2,013 / $3,293 (+$1,280): both correct",
+   "EV cost at the rate paid each month = $980.58 \u2192 +$981: both correct",
+   "Bill = kWh\u00d7rate+$12.50 in every month (max error $0.10): both correctly flag that the file shows no off-peak discount",
+   "Weighted peak share 70.0%; all charging off-peak at half price = $367 Mar\u2013Dec, $440 over a full year (A); B's $380 assumes 10% stays at peak: consistent",
+   "Yearly cost at 31\u00a2: EV $1,258, other $860, water heater $627: both match",
+   "A's sliders: EV at 50% gives $126 and water heater 100% off-peak adds $314: arithmetic verified"
+  ],
+  "winner": "A",
+  "strength": 1,
+  "reason": "Both are accurate and polished and reach the same findings. A puts the answer in its headline and adds working sliders that let the person test their own cuts, which directly serves 'where we could cut'. B foregrounds the time-of-use billing anomaly better and charts peak share by month, but it is static, longer, and has smaller chart text."
+ },
+ "winner_condition": "v2e"
+}

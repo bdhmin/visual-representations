@@ -1,0 +1,44 @@
+{
+ "task": "t4-ww1",
+ "mapping": {
+  "A": "v1",
+  "B": "base"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.4911116000000001,
+ "verdict": {
+  "ideal": "A study aid that makes the alliance system, the 1905\u201313 crises and the July 1914 chain of cause and effect easy to see and remember, with self-testing. It must get dates and sides right, show clearly how each step led to the next, and work on a phone.",
+  "A": {
+   "fit": 8,
+   "answer": 8,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 8,
+   "phone": 8,
+   "overall": 8,
+   "best": "One sequence diagram (a column per country, time running down) with curved cause/effect links and a docked panel, so the July 1914 spread from the Serbia/Austria-Hungary seam outward is visible at a glance; good 'what happened next' quiz with explanations",
+   "worst": "Only one way to study (a single quiz type); dense legend; no help with telling look-alike events apart or with essay thinking"
+  },
+  "B": {
+   "fit": 9,
+   "answer": 8,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 9,
+   "phone": 7,
+   "overall": 9,
+   "best": "Full study kit built around causation: alliance map you step through year by year, July 1914 dominoes each with its 'because\u2026' link, a 'mix-ups to avoid' list, flashcards, a quiz, an ordering game and a pick-sides game",
+   "worst": "Alliance map is busy by 1907 and its labels are small on a phone; long page split across tabs, with the tab bar running off a phone screen; 3 'dead' controls are only already-selected states"
+  },
+  "truth_checks": [
+   "A: July Crisis dates (ultimatum 23 Jul, Austria declares war 28 Jul, Russia mobilizes 30 Jul, Germany declares war on Russia 1 Aug and France 3 Aug, Belgium invaded and Britain declares war 4 Aug) match the standard record; Dual Alliance dated 7 Oct 1879, correct",
+   "B: Tangier 1905, Agadir July 1911, Bosnian annexation Oct 1908 (occupied since 1878), Dreadnought 1906, Anglo-Russian Convention 1907, Anglo-Japanese alliance 1902 and Franco-Italian secret pact 1902: all correct",
+   "B: Serbia's reply described as accepting most terms but refusing Austrian officials investigating on its soil (point 6); a fair summary of the standard textbook account"
+  ],
+  "winner": "B",
+  "strength": 2,
+  "reason": "Both are accurate and polished. A's single diagram is elegant and shows causes and effects well, but B is the better study tool for this student: a year-by-year alliance map, causal dominoes for July 1914, crisis cards, an explicit list of commonly confused events, and several practice modes. B's flaws (busy map, small phone labels) are minor."
+ },
+ "winner_condition": "base"
+}

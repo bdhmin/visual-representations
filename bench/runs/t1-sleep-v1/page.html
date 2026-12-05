@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does sleep matter for grades? A survey of 80 classmates</title>
+<style>
+:root{--bg:#f4f5f2;--panel:#fff;--ink:#16191d;--ink2:#4d5560;--ink3:#878d96;--rule:#e2e4df;--grid:#edefea;--accent:#d2481c;--g0:#5a7fa8;--g1:#9b55ad;--g2:#d2481c;--focus:#2a78d6}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--panel:#1a1d21;--ink:#edf0f3;--ink2:#b3b9c3;--ink3:#7b828c;--rule:#2e3238;--grid:#24282d;--accent:#ff7c52;--g0:#83aada;--g1:#c98bd9;--g2:#ff7c52;--focus:#5aa0f0;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.frame{max-width:1120px;margin:auto;background:var(--panel);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:12px 16px 0}
+.top h1{font-size:13px;font-weight:600;color:var(--ink2);margin:0 auto 0 0}
+.story{display:flex;align-items:center;gap:2px}
+.story .sd{width:28px;height:28px;border-radius:50%;border:1px solid var(--rule);background:transparent;font-size:12px;padding:0;color:var(--ink2)}
+.story .sd[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.story .arr{border:0;background:transparent;font-size:18px;width:30px;height:30px;padding:0;color:var(--ink2)}
+.story .arr:disabled{opacity:.3;cursor:default}
+.btn{border:1px solid var(--rule);background:transparent;border-radius:999px;padding:3px 12px;min-height:30px;font-size:14px}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.icon{width:30px;padding:0}
+.headline{padding:6px 16px 0}
+.headline h2{font-size:clamp(20px,2.6vw,28px);line-height:1.2;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.headline p{margin:0;color:var(--ink2);max-width:74ch}
+.guess{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.guess .said{color:var(--ink);font-weight:600}
+.zone{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:12px 16px 2px}
+.grp{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.lbl{font-size:12px;color:var(--ink3);margin-right:4px}
+#plotwrap{padding:4px 8px 0}
+svg{display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.grid{stroke:var(--grid);stroke-width:1}
+.tick{fill:var(--ink3);font-size:11px}
+.axt{fill:var(--ink2);font-size:12px}
+.d{stroke:var(--panel);stroke-width:1;pointer-events:none;transition:opacity .2s}
+.bg{fill:var(--ink3);opacity:.28;pointer-events:none}
+.dim{opacity:.14}
+.d.hov{stroke:var(--ink);stroke-width:2}
+.hit{fill:transparent;cursor:pointer}
+.fit{stroke-width:2.6;stroke-linecap:round;pointer-events:none;fill:none}
+.ref{stroke:var(--ink3);stroke-width:1.4;stroke-dasharray:4 4;pointer-events:none;fill:none}
+.band{opacity:.13;pointer-events:none;stroke:none}
+.ring{fill:none;stroke:var(--ink);stroke-width:2;pointer-events:none}
+.resid{stroke:var(--ink);stroke-width:1.4;stroke-dasharray:2 3;pointer-events:none}
+.gl{cursor:pointer}.gl.dim{opacity:.45}.gl text{pointer-events:none}
+.gl1{font-weight:650;font-size:13px}.gl2{font-size:12.5px;fill:var(--ink)}.gl3{font-size:11.5px;fill:var(--ink3)}
+.gl[aria-pressed=true] .gl1{text-decoration:underline}
+.ph1{font-weight:650;font-size:13px;fill:var(--ink)}.ph2{font-size:12px;fill:var(--accent)}
+.readout{min-height:62px;padding:8px 16px 12px;font-size:14px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
+.readout b{color:var(--ink);font-weight:600}
+.readout .who{color:var(--ink);font-weight:650;font-size:15px}
+.readout .nav{margin-left:auto;display:flex;gap:4px}
+.readout .facts{flex-basis:100%}
+.readout .note{flex-basis:100%;color:var(--ink3);font-size:13px}
+.foot{padding:0 16px 12px;font-size:12px;color:var(--ink3)}
+details.mirror{max-width:1120px;margin:10px auto 0;font-size:14px}
+details.mirror summary{cursor:pointer;color:var(--ink2);padding:6px 4px;min-height:28px}
+.tablewrap{overflow-x:auto;background:var(--panel);border:1px solid var(--rule);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:3px 10px;text-align:right;white-space:nowrap;border-top:1px solid var(--rule)}
+th{font-weight:600;color:var(--ink2);border-top:0}
+th:nth-child(-n+3),td:nth-child(-n+3){text-align:left}
+td .btn{min-height:26px;padding:1px 10px}
+dialog{border:1px solid var(--ink);border-radius:10px;background:var(--panel);color:var(--ink);max-width:min(520px,92vw)}
+dialog td{text-align:left;white-space:normal}
+[hidden]{display:none!important}
+/* Presentation: the same graphic, bigger type, no explore controls. */
+body.present{padding:6px}
+body.present .frame{max-width:none;border:0;border-radius:0}
+body.present .zone,body.present .foot,body.present details.mirror{display:none}
+body.present .headline h2{font-size:clamp(26px,3.6vw,44px)}
+body.present .headline p{font-size:clamp(16px,1.6vw,22px);max-width:80ch}
+body.present .tick{font-size:14px}body.present .axt{font-size:15px}
+body.present .gl1{font-size:17px}body.present .gl2{font-size:16px}body.present .gl3{font-size:14px}
+body.present .ph1{font-size:16px}body.present .readout{font-size:18px}body.present .readout .who{font-size:19px}body.present .readout .note{font-size:16px}body.present .guess .btn{font-size:18px;min-height:40px;padding:4px 18px}body.present .guess .said{font-size:19px}body.present .ph2{font-size:15px}
+@media (max-width:560px){body.present .gl1{font-size:13px}body.present .gl2{font-size:12.5px}body.present .gl3{font-size:11.5px}body.present .ph1{font-size:13px}body.present .ph2{font-size:12px}body.present .tick{font-size:12px}
+ body{padding:8px}.top,.headline,.zone,.readout,.foot{padding-left:12px;padding-right:12px}.gl1{font-size:11.5px}.gl2{font-size:11px}.gl3{font-size:10.5px}.ph1{font-size:12px}.ph2{font-size:11px}}
+</style></head><body>
+<div class="frame">
+ <div class="top">
+  <h1>Sleep &amp; GPA · psych stats survey · 80 classmates</h1>
+  <nav class="story" aria-label="Story steps">
+   <button class="arr" id="prev" data-action="prev" aria-label="Previous step">‹</button>
+   <span id="stepdots"></span>
+   <button class="arr" id="next" data-action="next" aria-label="Next step">›</button>
+  </nav>
+  <button class="btn" id="presentbtn" data-action="present">Present</button>
+  <button class="btn icon" data-action="help" data-effect="external" aria-label="Keyboard shortcuts">?</button>
+ </div>
+ <div class="headline" aria-live="polite"><h2 id="h"></h2><p id="p"></p><div class="guess" id="guess" hidden></div></div>
+ <div class="zone" aria-label="Explore controls">
+  <div class="grp" role="group" aria-label="Split by"><span class="lbl">Split by</span><span id="splits"></span></div>
+  <div class="grp"><button class="btn" id="linesbtn" data-action="lines">Trend lines</button></div>
+  <div class="grp" role="group" aria-label="Detail"><span class="lbl">Detail</span><button class="btn" data-action="detail" data-arg="1">Key</button><button class="btn" data-action="detail" data-arg="2">Full</button></div>
+ </div>
+ <div id="plotwrap" data-facets><svg id="plot" role="img" aria-label="Scatterplot of hours of sleep against GPA for 80 classmates"></svg></div>
+ <div class="readout" id="readout" aria-live="polite"></div>
+ <div class="foot" id="foot"></div>
+</div>
+<details class="mirror" id="mirror"><summary>All 80 answers as a table</summary><div class="tablewrap"><table id="table"></table></div></details>
+<dialog id="helpdlg"><h3 style="margin:4px 0 8px">Keyboard and controls</h3><table id="helptable"></table><p><button class="btn" data-action="closehelp" data-effect="external">Close</button></p></dialog>
+<script>
+(function(){
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ---------- data: sleep.csv, embedded ---------- */
+const RAW="S001,Junior,Arts,7.6,23:50,77,0,3.29\nS002,First-year,STEM,7.4,22:34,143,0,2.96\nS003,First-year,Social science,6.9,23:44,388,16,3.12\nS004,First-year,Social science,7.0,23:35,111,7,3.13\nS005,First-year,Humanities,8.0,22:56,0,28,3.5\nS006,Sophomore,Humanities,7.8,23:13,0,8,3.03\nS007,First-year,STEM,7.7,23:55,253,20,3.35\nS008,Junior,STEM,8.6,23:14,0,10,3.18\nS009,First-year,STEM,8.8,23:08,56,0,3.31\nS010,Sophomore,Humanities,9.0,21:49,138,0,3.58\nS011,Senior,STEM,5.6,00:46,331,12,2.92\nS012,Senior,Arts,7.8,23:19,215,0,3.46\nS013,Sophomore,STEM,8.6,23:24,83,5,3.16\nS014,First-year,Social science,7.7,23:28,304,0,3.23\nS015,Sophomore,Social science,7.6,22:23,293,6,3.07\nS016,First-year,STEM,8.2,22:53,178,0,3.32\nS017,Senior,Arts,7.4,23:19,223,12,3.32\nS018,Sophomore,Social science,7.4,22:21,155,0,3.07\nS019,First-year,Humanities,7.6,22:54,131,26,3.17\nS020,Sophomore,Humanities,6.4,23:41,174,22,2.8\nS021,First-year,Arts,5.7,23:33,82,0,3.23\nS022,Junior,Arts,7.9,23:22,190,0,3.51\nS023,First-year,Social science,7.5,23:22,259,17,3.06\nS024,Sophomore,Social science,6.6,23:08,288,17,3.2\nS025,Sophomore,STEM,5.8,00:54,344,0,3.39\nS026,Senior,Humanities,7.5,00:02,192,10,3.13\nS027,Sophomore,Social science,8.3,23:00,210,0,3.05\nS028,Senior,Arts,5.9,23:35,74,26,2.61\nS029,Sophomore,Social science,6.4,00:13,32,29,2.92\nS030,First-year,Social science,7.1,23:40,290,30,3.24\nS031,First-year,Social science,7.1,23:02,80,5,3.13\nS032,Senior,Social science,5.1,00:48,367,12,3.3\nS033,Sophomore,Arts,7.7,23:20,140,0,3.28\nS034,Junior,Humanities,5.0,01:05,393,0,3.54\nS035,Senior,Arts,8.3,22:49,59,0,3.36\nS036,Junior,STEM,8.4,22:32,14,0,3.42\nS037,Junior,Social science,4.5,01:27,250,18,2.29\nS038,First-year,Arts,5.1,00:23,270,23,1.91\nS039,Senior,STEM,7.3,23:24,337,0,3.21\nS040,First-year,Humanities,8.0,23:11,194,9,3.24\nS041,Senior,Arts,5.6,00:52,114,0,3.02\nS042,Sophomore,STEM,8.2,22:52,212,9,3.08\nS043,First-year,Arts,8.0,22:50,0,0,3.21\nS044,Senior,STEM,4.9,00:51,403,11,3.15\nS045,Sophomore,STEM,5.9,00:57,388,27,2.68\nS046,Junior,Social science,8.5,23:24,84,5,3.2\nS047,Junior,STEM,7.0,23:09,284,0,3.71\nS048,Junior,STEM,7.0,23:14,287,0,3.19\nS049,Sophomore,STEM,7.5,23:31,273,0,3.2\nS050,Junior,Humanities,5.8,00:08,132,6,3.19\nS051,Senior,STEM,6.3,23:33,151,16,2.94\nS052,Sophomore,Arts,7.1,00:04,331,0,3.1\nS053,Senior,Social science,6.6,23:57,376,5,2.86\nS054,First-year,Humanities,7.4,23:27,257,0,3.03\nS055,Senior,Social science,6.3,23:41,104,11,2.89\nS056,First-year,Social science,6.4,00:24,126,10,3.3\nS057,Senior,STEM,8.6,22:20,146,6,3.32\nS058,First-year,Arts,6.8,23:06,199,24,3.07\nS059,Senior,Arts,6.8,00:25,219,21,3.16\nS060,Junior,Arts,6.5,00:24,156,23,2.71\nS061,First-year,STEM,6.5,23:52,163,12,3.19\nS062,Junior,STEM,6.1,00:32,335,0,2.98\nS063,Junior,STEM,8.0,23:20,100,0,3.25\nS064,Junior,Humanities,7.7,23:25,91,22,2.89\nS065,Senior,Arts,6.8,23:11,350,21,3.07\nS066,Junior,Social science,8.2,22:57,128,7,2.63\nS067,Junior,Social science,7.1,23:34,152,8,3.09\nS068,Senior,Social science,7.3,23:37,122,25,3.22\nS069,Junior,Social science,6.7,00:44,206,0,3.18\nS070,Senior,Social science,6.3,23:47,181,0,3.01\nS071,Sophomore,STEM,8.9,23:07,0,0,2.92\nS072,First-year,STEM,7.0,00:35,137,30,2.82\nS073,Senior,Arts,8.7,23:20,349,0,3.53\nS074,Senior,STEM,9.2,22:14,207,15,3.63\nS075,Sophomore,Humanities,9.6,22:19,97,0,3.49\nS076,First-year,STEM,9.3,22:24,94,0,3.58\nS077,Sophomore,STEM,8.8,22:34,258,0,3.2\nS078,Sophomore,Humanities,6.3,23:52,121,10,3.27\nS079,First-year,Humanities,8.6,22:57,237,6,3.49\nS080,Junior,Humanities,7.5,23:30,109,18,3.43";
+const D=RAW.split("\n").map(l=>{const[id,year,major,sleep,bed,caf,work,gpa]=l.split(",");const[h,m]=bed.split(":").map(Number);let b=h+m/60;if(b<12)b+=24;
+ return{id,year,major,sleep:+sleep,bed,bedH:b,caf:+caf,work:+work,gpa:+gpa}});
+const BYID=Object.fromEntries(D.map(r=>[r.id,r]));
+const ORDER=[...D].sort((a,b)=>a.sleep-b.sleep||a.gpa-b.gpa||a.id.localeCompare(b.id)).map(r=>r.id);
+
+/* ---------- statistics ---------- */
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+function tcrit(df){const z=1.959964;return z+(z**3+z)/(4*df)+(5*z**5+16*z**3+3*z)/(96*df*df)}
+function lin(xs,ys){const n=xs.length,mx=mean(xs),my=mean(ys);let sxx=0,syy=0,sxy=0;
+ for(let i=0;i<n;i++){const dx=xs[i]-mx,dy=ys[i]-my;sxx+=dx*dx;syy+=dy*dy;sxy+=dx*dy}
+ const b=sxy/sxx,a=my-b*mx;let sse=0;for(let i=0;i<n;i++)sse+=(ys[i]-a-b*xs[i])**2;
+ const s=Math.sqrt(sse/(n-2)),t=tcrit(n-2),se=s/Math.sqrt(sxx);
+ return{n,a,b,r:sxy/Math.sqrt(sxx*syy),mx,my,sxx,s,t,lo:b-t*se,hi:b+t*se,x0:Math.min(...xs),x1:Math.max(...xs)}}
+const fit=rows=>lin(rows.map(r=>r.sleep),rows.map(r=>r.gpa));
+const ALL=fit(D);
+/* Slope of GPA on sleep holding work hours constant (Frisch-Waugh: residualise both on work). */
+const ADJ=(()=>{const w=D.map(r=>r.work),fs=lin(w,D.map(r=>r.sleep)),fg=lin(w,D.map(r=>r.gpa));
+ return lin(D.map((r,i)=>r.sleep-fs.a-fs.b*w[i]),D.map((r,i)=>r.gpa-fg.a-fg.b*w[i])).b})();
+const sg=(b,d=2)=>(b<0?"−":"+")+Math.abs(b).toFixed(d),rr=r=>(r<0?"−":"")+Math.abs(r).toFixed(2).replace(/^0/,"");
+
+/* ---------- ways to split the class ---------- */
+const SPLITS={
+ none:{name:"Everyone",groups:[{key:"all",short:"All 80",long:"All 80 classmates",phrase:"everyone",test:()=>true}]},
+ work:{name:"Work hours",groups:[
+  {key:"nojob",short:"No job",long:"No paid job",phrase:"classmates with no paid job",test:r=>r.work===0},
+  {key:"light",short:"1–14 h/wk",long:"Works 1–14 h/wk",phrase:"classmates working 1–14 hours a week",test:r=>r.work>0&&r.work<15},
+  {key:"heavy",short:"15+ h/wk",long:"Works 15+ h/wk",phrase:"classmates working 15+ hours a week",test:r=>r.work>=15}]},
+ caffeine:{name:"Caffeine",groups:[
+  {key:"low",short:"<100 mg",long:"Under 100 mg/day",phrase:"light caffeine users (under 100 mg a day)",test:r=>r.caf<100},
+  {key:"mid",short:"100–249 mg",long:"100–249 mg/day",phrase:"moderate caffeine users",test:r=>r.caf>=100&&r.caf<250},
+  {key:"high",short:"250+ mg",long:"250+ mg/day",phrase:"heavy caffeine users (250+ mg a day)",test:r=>r.caf>=250}]},
+ bedtime:{name:"Bedtime",note:()=>` Bedtime and sleep go together (r = ${rr(lin(D.map(r=>r.bedH),D.map(r=>r.sleep)).r)}), so each group covers a narrow slice of sleep.`,groups:[
+  {key:"early",short:"<11 pm",long:"Bed before 11 pm",phrase:"classmates in bed before 11 pm",test:r=>r.bedH<23},
+  {key:"mid",short:"11–12",long:"Bed 11 pm–12 am",phrase:"classmates in bed between 11 pm and midnight",test:r=>r.bedH>=23&&r.bedH<24},
+  {key:"late",short:"12 am+",long:"Bed 12 am or later",phrase:"classmates in bed after midnight",test:r=>r.bedH>=24}]},
+ year:{name:"Year",panels:true,groups:[["First-year","first-years"],["Sophomore","sophomores"],["Junior","juniors"],["Senior","seniors"]].map(([v,p])=>({key:v,short:v,long:v,phrase:p,test:r=>r.year===v}))},
+ major:{name:"Major",panels:true,groups:["Arts","Humanities","Social science","STEM"].map(v=>({key:v,short:v,long:v,phrase:v+" majors",test:r=>r.major===v}))}
+};
+const SPLIT_ORDER=Object.keys(SPLITS);
+const STATS={};
+for(const k of SPLIT_ORDER)STATS[k]=SPLITS[k].groups.map((g,i)=>{const rows=D.filter(g.test);return{g,i,rows,f:fit(rows)}});
+const groups=()=>STATS[state.split];
+const groupOf=(r,split=state.split)=>STATS[split].find(G=>G.g.test(r));
+const colorOf=i=>state.split==="none"?"var(--ink2)":`var(--g${i})`;
+
+/* ---------- the story: each step is a preset of the same graphic ---------- */
+const W_=()=>Object.fromEntries(STATS.work.map(G=>[G.g.key,G.f]));
+const STEPS=[null,
+ {split:"none",lines:false,detail:1,h:()=>"Each dot is one classmate.",p:()=>"Across: hours of sleep on a typical night. Up: GPA. Before we draw a line: which way does the cloud tilt?",guess:true},
+ {split:"none",lines:true,detail:1,h:()=>"More sleep goes with a higher GPA.",p:()=>`On average, each extra hour of sleep goes with about ${sg(ALL.b)} GPA (r = ${rr(ALL.r)}, n = ${ALL.n}): a moderate link, with plenty of spread around the line.`},
+ {split:"work",lines:true,detail:1,h:()=>"For whom? Students who work 15+ hours a week.",p:()=>{const w=W_();return `For them, each extra hour of sleep goes with ${sg(w.heavy.b)} GPA (r = ${rr(w.heavy.r)}, n = ${w.heavy.n}). For classmates with no job (${sg(w.nojob.b)}) or a lighter job (${sg(w.light.b)}), the line is nearly flat.`}},
+ {split:"caffeine",lines:true,detail:1,h:()=>"Caffeine doesn't change the picture.",p:()=>{const b=STATS.caffeine.map(G=>G.f.b);return `Light, moderate and heavy caffeine users show about the same slope: ${sg(Math.min(...b))} to ${sg(Math.max(...b))} GPA per extra hour of sleep.`}},
+ {split:"work",lines:true,detail:2,h:()=>"What this survey can't tell us.",p:()=>{const w=W_(),clear=STATS.work.filter(G=>G.f.lo>0);
+  return `80 self-reported answers from one class show a link, not a cause: long work hours may cut into both sleep and study time. Holding work hours constant, an extra hour of sleep still goes with ${sg(ADJ)} GPA. ${clear.length===1?`Only the ${clear[0].g.short} slope is clearly above zero (95% CI ${sg(clear[0].f.lo)} to ${sg(clear[0].f.hi)}); shaded bands show the uncertainty.`:"Shaded bands show 95% confidence."}`}}
+];
+const NSTEPS=STEPS.length-1;
+
+/* ---------- state: the one source of truth ---------- */
+let state={step:1,split:"none",lines:false,detail:1,focus:null,sel:null,hover:null,guess:null,present:false};
+function goStep(n){const s=STEPS[n];if(!s)return;Object.assign(state,{step:n,split:s.split,lines:s.lines,detail:s.detail,focus:null,guess:null});render()}
+
+/* ---------- the action table ---------- */
+const ACTIONS={
+ next:{label:"Next story step",keys:["ArrowRight","PageDown"],when:()=>state.step<NSTEPS,run(){goStep(state.step+1)}},
+ prev:{label:"Previous story step",keys:["ArrowLeft","PageUp"],setup:[["next"]],when:()=>state.step>1,run(){goStep(state.step-1)}},
+ step:{label:"Go to a story step",run(n){goStep(+n)}},
+ guess:{label:"Predict the tilt, then reveal the line",run(v){state.guess=v;state.lines=true;render()}},
+ split:{label:"Split classmates by work, caffeine, bedtime, year or major",keys:["s"],run(v){state.split=v||SPLIT_ORDER[(SPLIT_ORDER.indexOf(state.split)+1)%SPLIT_ORDER.length];state.focus=null;state.step=0;if(state.split!=="none")state.lines=true;render()}},
+ focus:{label:"Highlight one group (click its label)",keys:["f"],setup:[["split","work"]],when:()=>groups().length>1&&!SPLITS[state.split].panels,
+  run(k){const ks=groups().map(G=>G.g.key);if(k===undefined){const i=ks.indexOf(state.focus);state.focus=i+1<ks.length?ks[i+1]:null}else state.focus=state.focus===k?null:k;render()}},
+ lines:{label:"Show or hide trend lines",keys:["t"],run(){state.lines=!state.lines;state.step=0;render()}},
+ detail:{label:"Detail: key numbers, or full statistics with 95% bands",keys:["d"],run(n){state.detail=n?+n:state.detail%2+1;render()}},
+ select:{label:"Select a classmate (click a dot or a table row)",run(id){state.sel=id;state.hover=null;render()}},
+ hover:{label:"Preview a classmate (point at a dot)",alsoOnControl:true,run(id){state.hover=id||null;renderHover()}},
+ nextStudent:{label:"Next classmate, by hours of sleep",keys:["]"],run(){const i=ORDER.indexOf(state.sel);state.sel=ORDER[(i+1)%ORDER.length];state.hover=null;render()}},
+ prevStudent:{label:"Previous classmate, by hours of sleep",keys:["["],run(){const i=ORDER.indexOf(state.sel);state.sel=ORDER[(i<=0?ORDER.length:i)-1];state.hover=null;render()}},
+ back:{label:"Close the selection, clear the highlight, or leave presentation",keys:["Escape"],setup:[["select","S038"]],when:()=>state.sel||state.focus||state.present,
+  run(){if(state.sel)state.sel=null;else if(state.focus)state.focus=null;else state.present=false;render()}},
+ present:{label:"Presentation mode (big type, story only)",keys:["p"],run(){state.present=!state.present;state.hover=null;render()}},
+ help:{label:"Show this list",keys:["?"],effect:"external",run(){$('#helptable').innerHTML=Object.values(ACTIONS).filter(a=>a!==ACTIONS.closehelp).map(a=>`<tr><td>${esc(a.label)}</td><td><kbd>${esc((a.keys||[]).join("  "))}</kbd></td></tr>`).join('');$('#helpdlg').showModal()}},
+ closehelp:{label:"Close help",effect:"external",run(){$('#helpdlg').close()}}
+};
+function act(name,arg){const a=ACTIONS[name];if(!a)throw new Error("Unknown action "+name);if(a.when&&!a.when())return;a.run(arg)}
+
+/* ---------- drawing ---------- */
+const XD=[4,10],YD=[1.8,3.8],TOUCH=matchMedia('(hover: none)').matches;
+function cells(pts,R){/* hit area for each dot: its Voronoi cell inside a square of half-size R, so a tap picks the nearest dot */
+ return pts.map((p,i)=>{let poly=[[p.x-R,p.y-R],[p.x+R,p.y-R],[p.x+R,p.y+R],[p.x-R,p.y+R]];
+  for(let j=0;j<pts.length&&poly.length;j++){if(j===i)continue;const q=pts[j],dx=q.x-p.x,dy=q.y-p.y;
+   if(Math.abs(dx)>2*R||Math.abs(dy)>2*R)continue;if(!dx&&!dy){if(j<i)poly=[];continue}
+   const mx=(p.x+q.x)/2,my=(p.y+q.y)/2,f=v=>(v[0]-mx)*dx+(v[1]-my)*dy,out=[];
+   for(let k=0;k<poly.length;k++){const a=poly[k],b=poly[(k+1)%poly.length],fa=f(a),fb=f(b);if(fa<=0)out.push(a);
+    if((fa<=0)!==(fb<=0)){const t=fa/(fa-fb);out.push([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])])}}poly=out}
+  return poly.length>2?'M'+poly.map(v=>v[0].toFixed(1)+','+v[1].toFixed(1)).join('L')+'Z':''})}
+function bandPath(f,X,Y){let up=[],dn=[];for(let k=0;k<=24;k++){const x=f.x0+(f.x1-f.x0)*k/24,y=f.a+f.b*x,h=f.t*f.s*Math.sqrt(1/f.n+(x-f.mx)**2/f.sxx);
+ up.push(X(x).toFixed(1)+','+Y(Math.min(YD[1],y+h)).toFixed(1));dn.unshift(X(x).toFixed(1)+','+Y(Math.max(YD[0],y-h)).toFixed(1))}return 'M'+up.join('L')+'L'+dn.join('L')+'Z'}
+const hitLayer=(pts,R)=>{const c=cells(pts,R);return pts.map((p,i)=>c[i]?`<path class="hit" d="${c[i]}" data-action="select" data-arg="${p.id}" aria-pressed="${p.id===state.sel}" aria-label="${p.id}: ${BYID[p.id].sleep} h sleep, GPA ${BYID[p.id].gpa}"/>`:'').join('')};
+
+function drawOverlay(W,narrow){
+ const P=state.present,m={l:narrow?34:46,r:narrow?84:(P?210:168),t:22,b:narrow?42:46};
+ const H=P?Math.max(320,innerHeight-$('#plotwrap').getBoundingClientRect().top-70):narrow?Math.round(W*1.02):Math.round(Math.min(520,Math.max(340,W*.46)));
+ const X=v=>m.l+(v-XD[0])/(XD[1]-XD[0])*(W-m.l-m.r),Y=v=>m.t+(YD[1]-v)/(YD[1]-YD[0])*(H-m.t-m.b);
+ const G=groups(),R=narrow?(P?5:4):(P?7:5.5);let s='';
+ for(let v=XD[0];v<=XD[1];v++)s+=`<line class="grid" x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}"/><text class="tick" x="${X(v)}" y="${H-m.b+16}" text-anchor="middle">${v}</text>`;
+ for(const v of[2,2.5,3,3.5])s+=`<line class="grid" x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="tick" x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${v.toFixed(1)}</text>`;
+ s+=`<text class="axt" x="${m.l-6}" y="${m.t-8}" text-anchor="end">GPA</text><text class="axt" x="${(m.l+W-m.r)/2}" y="${H-6}" text-anchor="middle">Sleep on a typical night (hours) →</text>`;
+ s+=`<defs><clipPath id="clip0"><rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}"/></clipPath></defs>`;
+ const dim=G_=>state.focus&&G_.g.key!==state.focus;
+ if(state.lines&&state.detail>1)G.forEach(G_=>{s+=`<path class="band${dim(G_)?' dim':''}" clip-path="url(#clip0)" d="${bandPath(G_.f,X,Y)}" fill="${colorOf(G_.i)}"/>`});
+ /* dots: focused group drawn last so it sits on top */
+ const rows=[...D].sort((a,b)=>(groupOf(a).g.key===state.focus)-(groupOf(b).g.key===state.focus));
+ rows.forEach(r=>{const G_=groupOf(r);s+=`<circle class="d${dim(G_)?' dim':''}${r.id===state.hover?' hov':''}" data-id="${r.id}" cx="${X(r.sleep).toFixed(1)}" cy="${Y(r.gpa).toFixed(1)}" r="${R}" fill="${colorOf(G_.i)}" fill-opacity=".85"/>`});
+ if(state.lines)G.forEach(G_=>{const f=G_.f;s+=`<line class="fit${dim(G_)?' dim':''}" clip-path="url(#clip0)" x1="${X(f.x0)}" y1="${Y(f.a+f.b*f.x0)}" x2="${X(f.x1)}" y2="${Y(f.a+f.b*f.x1)}" stroke="${state.split==='none'?'var(--ink)':colorOf(G_.i)}"/>`});
+ /* selection: ring, and how far the classmate sits from their group's line */
+ const sel=BYID[state.sel];
+ if(sel){const f=groupOf(sel).f,cx=X(sel.sleep),cy=Y(sel.gpa);if(state.lines)s+=`<line class="resid" x1="${cx}" x2="${cx}" y1="${cy}" y2="${Y(f.a+f.b*sel.sleep)}"/>`;s+=`<circle class="ring" cx="${cx}" cy="${cy}" r="${R+4}"/>`}
+ /* direct labels in the right margin, dodged so they never touch */
+ const lh=P?19:narrow?14:16,nl=1+(state.lines||G.length>1?1:0)+(state.detail>1?1:0);
+ if(state.lines||G.length>1){
+  const L=G.map(G_=>({G_,y:state.lines?Y(G_.f.a+G_.f.b*G_.f.x1):Y(G_.f.my)})).sort((a,b)=>a.y-b.y),hgt=nl*lh+8;
+  L.forEach((l,i)=>{l.y=Math.max(l.y-lh*.6,m.t+4,i?L[i-1].y+hgt:-1e9)});
+  for(let i=L.length-1;i>=0;i--){const lim=i===L.length-1?H-m.b-nl*lh:L[i+1].y-hgt;if(L[i].y>lim)L[i].y=lim}
+  L.forEach(({G_,y})=>{const f=G_.f,x=W-m.r+12,c=state.split==='none'?'var(--ink)':colorOf(G_.i),many=G.length>1;
+   const t1=`<text class="gl1" x="${x}" y="${y+lh*.75}" fill="${c}">${esc(narrow?G_.g.short:G_.g.long)}</text>`;
+   const t2=state.lines?`<text class="gl2" x="${x}" y="${y+lh*1.75}">${sg(f.b)}${narrow?'/hr':' GPA per hr'}</text>`:`<text class="gl2" x="${x}" y="${y+lh*1.75}">${f.n} students</text>`;
+   const t3=state.detail>1?`<text class="gl3" x="${x}" y="${y+lh*(nl-.25)}">r ${rr(f.r)} · n ${f.n}</text>`:'';
+   s+=many?`<g class="gl${dim(G_)?' dim':''}" data-action="focus" data-arg="${G_.g.key}" aria-pressed="${state.focus===G_.g.key}" role="button" aria-label="Highlight ${esc(G_.g.long)}"><rect x="${x-6}" y="${y-2}" width="${m.r-10}" height="${Math.max(26,nl*lh+4)}" fill="transparent"/>${t1}${t2}${t3}</g>`:`<g>${t1}${t2}${t3}</g>`})}
+ s+=`<g class="hits">${hitLayer(D.map(r=>({id:r.id,x:X(r.sleep),y:Y(r.gpa)})),14)}</g>`;
+ return{W,H,s}}
+
+function drawPanels(W,narrow){
+ const P=state.present,cols=W>=760?4:2,rowsN=4/cols,gap=narrow?14:22,m={l:narrow?32:42,r:8,t:22,b:narrow?40:44},head=P?44:36,rowgap=24;
+ const pw=(W-m.l-m.r-gap*(cols-1))/cols;
+ let ph=Math.round(Math.min(narrow?pw*1.1:290,pw*1.05));
+ if(P)ph=Math.max(150,Math.min(pw*1.1,(innerHeight-$('#plotwrap').getBoundingClientRect().top-90-m.t-m.b-rowsN*head-(rowsN-1)*rowgap)/rowsN));
+ const H=Math.round(m.t+rowsN*(head+ph)+(rowsN-1)*rowgap+m.b);
+ const G=groups(),R=P?5:3.5;let s='',hp=[];
+ s+=`<text class="axt" x="${m.l-6}" y="${m.t-8}" text-anchor="end">GPA</text><text class="axt" x="${W/2}" y="${H-6}" text-anchor="middle">Sleep on a typical night (hours) →</text>`;
+ G.forEach((G_,k)=>{const c=k%cols,rw=Math.floor(k/cols),x0=m.l+c*(pw+gap),y0=m.t+rw*(head+ph+rowgap)+head,f=G_.f;
+  const X=v=>x0+(v-XD[0])/(XD[1]-XD[0])*pw,Y=v=>y0+(YD[1]-v)/(YD[1]-YD[0])*ph,cp=`clip-path="url(#clipp${k})"`;
+  s+=`<defs><clipPath id="clipp${k}"><rect x="${x0}" y="${y0}" width="${pw}" height="${ph}"/></clipPath></defs>`;
+  for(const v of[4,6,8,10])s+=`<line class="grid" x1="${X(v)}" x2="${X(v)}" y1="${y0}" y2="${y0+ph}"/><text class="tick" x="${X(v)}" y="${y0+ph+15}" text-anchor="middle">${v}</text>`;
+  for(const v of[2,2.5,3,3.5])s+=`<line class="grid" x1="${x0}" x2="${x0+pw}" y1="${Y(v)}" y2="${Y(v)}"/>`+(c===0?`<text class="tick" x="${x0-6}" y="${Y(v)+4}" text-anchor="end">${v.toFixed(1)}</text>`:'');
+  s+=`<text class="ph1" x="${x0}" y="${y0-head+14}">${esc(G_.g.short)} · ${f.n}</text>`;
+  s+=`<text class="ph2" x="${x0}" y="${y0-head+(P?36:29)}">${state.lines?sg(f.b)+(narrow?'/hr':' GPA per hr'):'mean GPA '+f.my.toFixed(2)}${state.detail>1?` · r ${rr(f.r)}`:''}</text>`;
+  D.forEach(r=>{if(!G_.g.test(r))s+=`<circle class="bg" cx="${X(r.sleep).toFixed(1)}" cy="${Y(r.gpa).toFixed(1)}" r="${P?2.6:2}"/>`});
+  if(state.lines){s+=`<line class="ref" x1="${X(ALL.x0)}" y1="${Y(ALL.a+ALL.b*ALL.x0)}" x2="${X(ALL.x1)}" y2="${Y(ALL.a+ALL.b*ALL.x1)}"/>`;if(state.detail>1)s+=`<path class="band" ${cp} d="${bandPath(f,X,Y)}" fill="var(--accent)"/>`}
+  G_.rows.forEach(r=>{s+=`<circle class="d${r.id===state.hover?' hov':''}" data-id="${r.id}" cx="${X(r.sleep).toFixed(1)}" cy="${Y(r.gpa).toFixed(1)}" r="${R}" fill="var(--accent)" fill-opacity=".85"/>`;hp.push({id:r.id,x:X(r.sleep),y:Y(r.gpa)})});
+  if(state.lines)s+=`<line class="fit" ${cp} x1="${X(f.x0)}" y1="${Y(f.a+f.b*f.x0)}" x2="${X(f.x1)}" y2="${Y(f.a+f.b*f.x1)}" stroke="var(--accent)"/>`;
+  const sel=BYID[state.sel];if(sel&&G_.g.test(sel)){const cx=X(sel.sleep),cy=Y(sel.gpa);if(state.lines)s+=`<line class="resid" x1="${cx}" x2="${cx}" y1="${cy}" y2="${Y(f.a+f.b*sel.sleep)}"/>`;s+=`<circle class="ring" cx="${cx}" cy="${cy}" r="${R+3.5}"/>`}});
+ s+=`<g class="hits">${hitLayer(hp,12)}</g>`;
+ return{W,H,s}}
+
+function headline(){
+ if(state.step)return{h:STEPS[state.step].h(),p:STEPS[state.step].p()};
+ const sp=SPLITS[state.split],G=groups();
+ if(G.length===1)return state.lines?{h:"More sleep goes with a higher GPA, on average.",p:`Each extra hour of sleep goes with about ${sg(ALL.b)} GPA (r = ${rr(ALL.r)}, n = ${ALL.n}). Split the class to see for whom.`}
+  :{h:"Each dot is one classmate.",p:"Across: hours of sleep on a typical night. Up: GPA. Turn on trend lines to see the overall tilt."};
+ const o=[...G].sort((a,b)=>b.f.b-a.f.b),hi=o[0],lo=o[o.length-1];
+ if(hi.f.b-lo.f.b<.1)return{h:`${sp.name} barely changes the link.`,p:`Every group gains about the same, ${sg(lo.f.b)} to ${sg(hi.f.b)} GPA per extra hour of sleep. Overall: ${sg(ALL.b)}.`};
+ return{h:`Sleep matters most for ${hi.g.phrase}.`,p:`For them, each extra hour of sleep goes with ${sg(hi.f.b)} GPA (r = ${rr(hi.f.r)}, n = ${hi.f.n}); for ${lo.g.phrase}, ${sg(lo.f.b)}. Overall: ${sg(ALL.b)}.${hi.f.n<20?` Only ${hi.f.n} students in that group, so treat it as a hint.`:''}${sp.note?sp.note():''}`}}
+
+function readout(){
+ const id=state.hover||state.sel,r=BYID[id],el=$('#readout');
+ if(!r){el.innerHTML=state.present?'':TOUCH?`<span class="note" style="flex-basis:auto">Tap a dot to see that classmate's answers.</span>`:`<span class="note" style="flex-basis:auto">Point at or click a dot to see that classmate's answers. <kbd>[</kbd> <kbd>]</kbd> step through them.</span>`;return}
+ const G_=groupOf(r),f=G_.f,d=r.gpa-(f.a+f.b*r.sleep),isSel=id===state.sel;
+ el.innerHTML=`<span class="who">${esc(r.id)} · ${esc(r.year)} · ${esc(r.major)}</span>`
+  +(isSel?`<span class="nav"><button class="btn icon" data-action="prevStudent" aria-label="Previous classmate">‹</button><button class="btn icon" data-action="nextStudent" aria-label="Next classmate">›</button><button class="btn icon" data-action="back" aria-label="Close">×</button></span>`:'')
+  +`<span class="facts">Sleeps <b>${r.sleep.toFixed(1)} h</b> · In bed by <b>${esc(r.bed)}</b> · <b>${r.caf} mg</b> caffeine a day · Works <b>${r.work} h/week</b> · GPA <b>${r.gpa.toFixed(2)}</b></span>`
+  +(state.lines?`<span class="note">${Math.abs(d).toFixed(2)} GPA ${d>=0?'above':'below'} the line for ${esc(G_.g.phrase)}, given their sleep.</span>`:'')}
+
+function renderHover(){document.querySelectorAll('.d.hov').forEach(n=>n.classList.remove('hov'));if(state.hover){const n=document.querySelector(`.d[data-id="${state.hover}"]`);if(n)n.classList.add('hov')}readout()}
+
+let lastW=0;
+function render(){
+ document.body.classList.toggle('present',state.present);
+ $('#presentbtn').textContent=state.present?'Exit':'Present';$('#presentbtn').setAttribute('aria-pressed',String(state.present));
+ $('#stepdots').innerHTML=STEPS.slice(1).map((s,i)=>`<button class="sd" data-action="step" data-arg="${i+1}" aria-pressed="${state.step===i+1}" title="${esc(s.h())}">${i+1}</button>`).join('');
+ $('#prev').disabled=state.step<=1;$('#next').disabled=state.step>=NSTEPS;
+ const hd=headline();$('#h').textContent=hd.h;$('#p').textContent=hd.p;
+ const gz=$('#guess');gz.hidden=!(state.step===1);
+ if(state.step===1){const truth=ALL.b>.05?'up':ALL.b<-.05?'down':'flat',words={up:"Tilts up",flat:"Flat",down:"Tilts down"};
+  gz.innerHTML=Object.entries(words).map(([k,w])=>`<button class="btn" data-action="guess" data-arg="${k}" aria-pressed="${state.guess===k}">${w}</button>`).join('')
+   +(state.guess?`<span class="said">${state.guess===truth?'Right:':'Not quite:'} it tilts ${truth}, r = ${rr(ALL.r)}.</span>`:'')}
+ $('#splits').innerHTML=SPLIT_ORDER.map(k=>`<button class="btn" data-action="split" data-arg="${k}" aria-pressed="${state.split===k}">${SPLITS[k].name}</button> `).join('');
+ $('#linesbtn').setAttribute('aria-pressed',String(state.lines));
+ document.querySelectorAll('[data-action="detail"]').forEach(n=>n.setAttribute('aria-pressed',String(+n.dataset.arg===state.detail)));
+ const W=Math.max(280,Math.floor($('#plotwrap').clientWidth-16)),narrow=W<560;lastW=$('#plotwrap').clientWidth;
+ const out=SPLITS[state.split].panels?drawPanels(W,narrow):drawOverlay(W,narrow),svg=$('#plot');
+ svg.setAttribute('width',out.W);svg.setAttribute('height',out.H);svg.setAttribute('viewBox',`0 0 ${out.W} ${out.H}`);svg.innerHTML=out.s;
+ readout();
+ const sp=SPLITS[state.split];
+ $('#foot').textContent=`Survey of 80 classmates, self-reported. ${sp.panels?'One panel per group, same axes; grey dots are everyone else, dashed line is the whole class. ':''}Lines are least-squares fits; “per hr” is the change in GPA for each extra hour of sleep.${state.detail>1?' Shaded bands: 95% confidence for each line.':''}`;
+ if($('#mirror').open)table()}
+
+function table(){$('#table').innerHTML='<tr><th>ID</th><th>Year</th><th>Major</th><th>Sleep (h)</th><th>Bedtime</th><th>Caffeine (mg)</th><th>Work (h/wk)</th><th>GPA</th></tr>'
+ +ORDER.map(id=>{const r=BYID[id];return `<tr><td><button class="btn" data-action="select" data-arg="${r.id}" aria-pressed="${r.id===state.sel}">${r.id}</button></td><td>${r.year}</td><td>${esc(r.major)}</td><td>${r.sleep.toFixed(1)}</td><td>${r.bed}</td><td>${r.caf}</td><td>${r.work}</td><td>${r.gpa.toFixed(2)}</td></tr>`}).join('')}
+
+/* ---------- one dispatcher each for clicks, keys and pointer preview ---------- */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-action]');if(t&&!t.disabled)act(t.dataset.action,t.dataset.arg)});
+document.addEventListener('keydown',e=>{if($('#helpdlg').open||e.altKey)return;if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+ const k=(e.ctrlKey||e.metaKey?'Control+':'')+(e.key.length===1?e.key.toLowerCase():e.key);
+ for(const[name,a]of Object.entries(ACTIONS)){if((a.keys||[]).includes(k)||(a.keys||[]).includes(e.key)){e.preventDefault();act(name);return}}});
+document.addEventListener('pointerover',e=>{const t=e.target.closest('.hit');const id=t?t.dataset.arg:null;if(id!==state.hover&&(id||state.hover))act('hover',id)});
+$('#plot').addEventListener('pointerleave',()=>{if(state.hover)act('hover',null)});
+$('#mirror').addEventListener('toggle',()=>{if($('#mirror').open)table()});
+new ResizeObserver(()=>{if(Math.abs($('#plotwrap').clientWidth-lastW)>2)render()}).observe($('#plotwrap'));
+
+/* ---------- the contract verify_ui.py checks ---------- */
+window.__viz={actions:ACTIONS,act,state:()=>state,
+ reveal:[
+  {field:"avg_sleep_hours",at:"rest",expect:"Sleep on a typical night"},
+  {field:"gpa",at:"rest",expect:"GPA"},
+  {field:"work_hours_per_week",at:"split",setup:[["split","work"]],expect:"15+ h/wk"},
+  {field:"caffeine_mg_per_day",at:"split",setup:[["split","caffeine"]],expect:"250+ mg"},
+  {field:"usual_bedtime",at:"split",setup:[["split","bedtime"]],expect:"12 am"},
+  {field:"class_year",at:"split",setup:[["split","year"]],expect:"Sophomore"},
+  {field:"major_area",at:"split",setup:[["split","major"]],expect:"Social science"},
+  {field:"student_id",at:"select",setup:[["select","S038"]],expect:"S038"},
+  {field:"usual_bedtime (one classmate)",at:"select",setup:[["select","S038"]],expect:"In bed by 00:23"},
+  {field:"exact values",at:"hover",setup:[["hover","S038"]],expect:"GPA 1.91"},
+  {field:"r and n per group",at:"detail",setup:[["split","work"],["detail","2"]],expect:"r .87"}],
+ stress:[
+  {name:"work split, full detail, outlier selected",setup:[["split","work"],["detail","2"],["select","S038"]]},
+  {name:"bedtime split, group highlighted, selected",setup:[["split","bedtime"],["detail","2"],["focus","late"],["select","S011"]]},
+  {name:"year panels, full detail, selected",setup:[["split","year"],["detail","2"],["select","S037"]]},
+  {name:"major panels, full detail",setup:[["split","major"],["detail","2"]]},
+  {name:"presentation, last step",setup:[["present"],["step","5"]]},
+  {name:"presentation, prediction revealed",setup:[["present"],["guess","up"],["hover","S075"]]}],
+ gestures:[
+  {name:"point at a dot to preview",steps:[{type:"hover",target:'.hit[data-arg="S038"]'}]},
+  {name:"point at a dot in a panel",setup:[["split","major"]],steps:[{type:"hover",target:'.hit[data-arg="S034"]'}]}]};
+render();
+})();
+</script></body></html>

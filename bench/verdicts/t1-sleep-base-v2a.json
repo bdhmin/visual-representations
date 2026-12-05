@@ -1,0 +1,46 @@
+{
+ "task": "t1-sleep",
+ "mapping": {
+  "A": "base",
+  "B": "v2a"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.5316768000000001,
+ "verdict": {
+  "ideal": "Open on a clear scatter of sleep vs GPA answering 'yes, and mainly for heavy workers', with subgroup lines (for whom), honest caveats (correlational, small n, outliers), easy controls to regroup/filter, and a large-type present mode for class.",
+  "A": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 8,
+   "craft": 8,
+   "phone": 8,
+   "overall": 9,
+   "best": "Full narrative deck: overall link, bedtime/caffeine partial correlations, for-whom 2\u00d72, robustness forest plot, explorer and methods, all accurate and slide-ready.",
+   "worst": "Text-heavy and long; some tiny labels; one slide's cards cut off at 720p; 16+ cutoff chosen where slope jumps (disclosed)."
+  },
+  "B": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 8,
+   "phone": 8,
+   "overall": 8,
+   "best": "Explorer-first scatter with per-group lines and a title that rewrites itself to state the current finding; clean, focused controls and a find-by-ID lookup.",
+   "worst": "Present slides are mostly the same scatter and run off the bottom at 720p (nav cut off); less depth on bedtime/caffeine/robustness visually."
+  },
+  "truth_checks": [
+   "Overall r=0.487, slope 0.124: both correct (.49, +0.12)",
+   "A: \u226415h slope 0.049 n=58, 16+h slope 0.369 r=.856 n=22: matches",
+   "B: 0h 0.046 n=33, 1\u201314h 0.013 n=24, 15+h 0.343 r=.869 n=23: matches",
+   "B: 7 students <6.5h sleep & 15+h work avg GPA 2.59 vs 3.20 others: correct; A: 13 short sleepers with 16+h job avg 2.81 vs 3.15: correct",
+   "Caffeine\u2013GPA r=-0.048: both say no link, correct"
+  ],
+  "winner": "A",
+  "strength": 1,
+  "reason": "Both are accurate, polished and answer 'for whom' clearly. A gives a richer, presentation-ready narrative (bedtime/caffeine controls, 2\u00d72 GPA table, robustness, methods) plus an explorer. B is a sharper explorer with self-updating titles but a thinner, repetitive deck that clips at 720p. A edges it for a class presentation."
+ },
+ "winner_condition": "base"
+}

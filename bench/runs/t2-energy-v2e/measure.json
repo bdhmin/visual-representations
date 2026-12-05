@@ -1,0 +1,67 @@
+{
+ "run": "t2-energy-v2e",
+ "page": "out/index.html",
+ "cost_usd": 2.90788,
+ "minutes": 14.9,
+ "turns": 42,
+ "finished": "success",
+ "files": [
+  "index.html"
+ ],
+ "page_kb": 40.1,
+ "desk": {
+  "texts": 126,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 37,
+  "small_targets": 0,
+  "overflow_px": 0,
+  "page_height": 2676,
+  "svg": 3,
+  "canvas": 0,
+  "title": "The EV is three-quarters of the bill jump, and most of its charging is at peak price",
+  "h1": "The EV is three-quarters of your bill jump, and 70% of its charging happens at the peak price",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "desk_dark": {
+  "tiny": 0,
+  "overlaps": 0,
+  "errors": []
+ },
+ "phone": {
+  "texts": 126,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 37,
+  "small_targets": 24,
+  "overflow_px": 0,
+  "page_height": 4192,
+  "svg": 3,
+  "canvas": 0,
+  "title": "The EV is three-quarters of the bill jump, and most of its charging is at peak price",
+  "h1": "The EV is three-quarters of your bill jump, and 70% of its charging happens at the peak price",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "controls": {
+  "1280x800": {
+   "checked": 20,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  },
+  "390x844": {
+   "checked": 20,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  }
+ }
+}

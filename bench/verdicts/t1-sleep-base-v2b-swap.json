@@ -1,0 +1,45 @@
+{
+ "task": "t1-sleep",
+ "mapping": {
+  "A": "v2b",
+  "B": "base"
+ },
+ "swap": true,
+ "effort": "high",
+ "cost_usd": 0.6009106,
+ "verdict": {
+  "ideal": "Show GPA vs sleep split by the factor that changes the link (paid work hours), with the finding as the headline, controls to explore cutoffs, other variables and subgroups, a projector-ready present mode, and honest caveats (correlational, small subgroups, influential low-GPA students).",
+  "A": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 8,
+   "interaction": 9,
+   "craft": 8,
+   "phone": 8,
+   "overall": 8,
+   "best": "The answer scatter is on screen at once, with a cutoff slider and a headline that rewrites itself to match the view; present mode fits 720p.",
+   "worst": "The 'every major and class year' headline rests on 4\u20139 heavy workers per group, and the large Arts slope is never linked to the single extreme student, S038."
+  },
+  "B": {
+   "fit": 9,
+   "answer": 8,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 9,
+   "phone": 8,
+   "overall": 9,
+   "best": "A full story arc: confidence bands, a chart treating work hours as a continuous moderator, the S038 point on major with a live toggle, a robustness slide, and a rich explorer.",
+   "worst": "The split by job hours doesn't appear until slide 3; some labels are very small; the explorer slide needs scrolling at 720p; the 15/16 cutoff is slightly convenient, though disclosed."
+  },
+  "truth_checks": [
+   "Overall slope 0.124, r = 0.487, n = 80: both correct",
+   "A's 15+ split: +0.343 (r = 0.869, n = 23) vs +0.041 (n = 57): correct",
+   "B's 16+ split: +0.369 (r = 0.856, n = 22) vs +0.049 (n = 58): correct",
+   "Caffeine r = -0.048, 2 of 23 heavy workers sleep 8 h or more, lowest GPAs 1.91 and 2.29: all match"
+  ],
+  "winner": "B",
+  "strength": 1,
+  "reason": "Both are accurate, polished and ready to present. A gets to the answer faster with a sharp interactive scatter. B gives a stats class the fuller, more careful story: confidence bands, work hours as a continuous moderator, honest handling of S038 driving the major effect, robustness checks and a richer explorer. That edges it ahead despite some small labels and a longer scroll."
+ },
+ "winner_condition": "base"
+}

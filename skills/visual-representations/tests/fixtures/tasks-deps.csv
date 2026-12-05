@@ -1,0 +1,6 @@
+id,task,depends_on,estimate_weeks
+A,Design,,4
+B,Build,A,5
+C,Test,B,3
+D,Docs,A,5
+E,Release,C;D,5

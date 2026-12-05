@@ -1,0 +1,67 @@
+{
+ "run": "t2-energy-v2b",
+ "page": "out/index.html",
+ "cost_usd": 2.3427688000000004,
+ "minutes": 11.5,
+ "turns": 28,
+ "finished": "success",
+ "files": [
+  "index.html"
+ ],
+ "page_kb": 37.4,
+ "desk": {
+  "texts": 79,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 35,
+  "small_targets": 1,
+  "overflow_px": 0,
+  "page_height": 1836,
+  "svg": 2,
+  "canvas": 0,
+  "title": "Your 2024 electricity bills rose $1,280: the EV and a price rise, not the rest of the house",
+  "h1": "Your 2024 bills rose $1,280. Charging the EV cost $981 and a price rise added $337; the rest of the house used slightly less",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "desk_dark": {
+  "tiny": 0,
+  "overlaps": 0,
+  "errors": []
+ },
+ "phone": {
+  "texts": 86,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 35,
+  "small_targets": 0,
+  "overflow_px": 0,
+  "page_height": 3471,
+  "svg": 2,
+  "canvas": 0,
+  "title": "Your 2024 electricity bills rose $1,280: the EV and a price rise, not the rest of the house",
+  "h1": "Your 2024 bills rose $1,280. Charging the EV cost $981 and a price rise added $337; the rest of the house used slightly less",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "controls": {
+  "1280x800": {
+   "checked": 17,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  },
+  "390x844": {
+   "checked": 17,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  }
+ }
+}

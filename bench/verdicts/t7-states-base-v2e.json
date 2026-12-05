@@ -1,0 +1,46 @@
+{
+ "task": "t7-states",
+ "mapping": {
+  "A": "v2e",
+  "B": "base"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.23572500000000002,
+ "verdict": {
+  "ideal": "A ranked dot plot of every state's 2019 and 2024 rate sorted by change, with a headline drawn from the data, an easy way for phone readers to find their state and read a plain summary, and caveats. Must get right: correct rose/fell counts and rankings, colours that show direction, and a layout that works at phone width.",
+  "A": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 8,
+   "interaction": 9,
+   "craft": 8,
+   "phone": 9,
+   "overall": 9,
+   "best": "Pinned search that takes names, abbreviations and partial names, opens a rich summary card, plus a tile map and clear on-page caveats",
+   "worst": "The constructed 'All states' 2019 figure (2024 weights) and a slightly busier control bar"
+  },
+  "B": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 8,
+   "craft": 8,
+   "phone": 8,
+   "overall": 8,
+   "best": "Clean, calm dot plot with a native state picker, plain-English summary sentences and shareable links",
+   "worst": "Fewer caveats on the page (no note on survey noise or the 2020 spike), 'Source: TK' placeholder, and the picker scrolls out of view on a long list"
+  },
+  "truth_checks": [
+   "Rose/fell/unchanged = 31/18/2 (MD, OR): both correct",
+   "7 states rose by 1 point or more and 33 moved by half a point or less: A correct",
+   "Nevada +1.7 top, Arkansas -0.8 biggest drop: both correct",
+   "Ohio 2.8 to 2.2 (-0.6), tied 3rd-biggest drop, 3rd-lowest 2024 rate: both correct",
+   "A's all-states 3.58% to 4.00% matches a weighted average using 2024 labour force for both years; disclosed on the page"
+  ],
+  "winner": "A",
+  "strength": 1,
+  "reason": "Both are accurate, phone-friendly ranked dot plots with working state lookup. A edges ahead: its search stays pinned and accepts abbreviations and partial names, it adds a tile map useful to local readers, and it states caveats on the page about survey noise and the 2020 gap. B is cleaner and simpler but has thinner caveats and a 'Source: TK' placeholder."
+ },
+ "winner_condition": "v2e"
+}

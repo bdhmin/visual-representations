@@ -1,0 +1,45 @@
+{
+ "task": "t6-fix",
+ "mapping": {
+  "A": "v2b",
+  "B": "base"
+ },
+ "swap": true,
+ "effort": "high",
+ "cost_usd": 0.45322360000000006,
+ "verdict": {
+  "ideal": "A cleaned-up monthly dashboard with every filter working, where regions and product lines below target stand out right away (gap in $ and %, ranked), using the original data unchanged, with notes on the bogus YoY figure and the SKU shares that add up to 124.6%.",
+  "A": {
+   "fit": 8,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 8,
+   "craft": 9,
+   "phone": 8,
+   "overall": 8,
+   "best": "A month-by-month heatmap for each region and line, sorted by gap, with a headline that rewrites itself to state the finding ($771k shortfall, Central plus West Kitchen); it also has detail panels and a 'Worst in Dec' sort.",
+   "worst": "It moves away from a dashboard: units and average price are only in the detail panel, and the SKU and table sections at the bottom are collapsed and easy to miss."
+  },
+  "B": {
+   "fit": 9,
+   "answer": 8,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 9,
+   "phone": 8,
+   "overall": 9,
+   "best": "A proper fixed dashboard: working region and line filters plus a year-to-date or single-month picker, a region \u00d7 line grid with % and $ gaps, a ranked shortfall list, a monthly chart against target, and links that save the filters.",
+   "worst": "The title is generic and doesn't state the finding; the phone page is long (3,770 px)."
+  },
+  "truth_checks": [
+   "Totals: sales $35,974k, target $36,745k, gap \u2212$771k, 97.9%, units 393,894, average price $91.33. Both match.",
+   "Pairs: Central Outdoor \u2212$237.0k (88.5%), West Kitchen \u2212$236.6k (86.7%), Central \u2212$607k (89.7%), Kitchen 96.0%. Both match.",
+   "A's claims: West Kitchen \u22123.1% in Jan\u2013Apr and \u221222.2% in Sep\u2013Dec; company \u22120.5% in Jan\u2013Apr and \u22123.7% in Sep\u2013Dec; West Kitchen sales $135.8k to $119.4k while target rose $140.6k to $156.1k. All correct.",
+   "The SKU shares add up to 124.6%, as both answers flag."
+  ],
+  "winner": "B",
+  "strength": 1,
+  "reason": "Both are accurate, polished and fully working. B is the better fit for a monthly team dashboard: familiar headline figures, a region \u00d7 line grid with % and $ gaps, a ranked shortfall list, a period selector and saved links. A states the finding more sharply in its headline and shows the trend across months, but it gives up some dashboard features. The edge to B is slight."
+ },
+ "winner_condition": "base"
+}

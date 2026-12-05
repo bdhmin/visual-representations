@@ -1,0 +1,19 @@
+id,task,depends_on,estimate_weeks,status
+T01,Ch.2 literature review: revise after committee comments,,3,in progress
+T02,Study 2 analysis: mixed models,,4,in progress
+T03,"Ch.3 write-up (Study 1, published paper → chapter)",,3,not started
+T04,Ch.4 write-up (Study 2),T02,5,not started
+T05,IRB amendment for Study 3,,6,not started
+T06,Study 3: build experiment software,,4,not started
+T07,Study 3: pilot with 8 participants,T05;T06,2,not started
+T08,Study 3: main data collection (n=60),T07,10,not started
+T09,Study 3 analysis,T08,4,not started
+T10,Ch.5 write-up (Study 3),T09,5,not started
+T11,Ch.1 introduction,T03;T04,3,not started
+T12,Ch.6 general discussion,T10;T11,3,not started
+T13,"Assemble full draft, formatting, references",T01;T12,2,not started
+T14,Advisor read of full draft + revisions,T13,4,not started
+T15,Send to committee (4 weeks before defense required),T14,4,not started
+T16,Job market: applications (Sept–Dec),,8,not started
+T17,Conference talk: CogSci (late July),T09,2,not started
+T18,Defense,T15,1,not started

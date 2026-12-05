@@ -1,0 +1,45 @@
+{
+ "task": "t2-energy",
+ "mapping": {
+  "A": "base",
+  "B": "v2b"
+ },
+ "swap": true,
+ "effort": "high",
+ "cost_usd": 0.376636,
+ "verdict": {
+  "ideal": "Show how much of the 2023\u21922024 bill rise came from the EV vs the price rise vs the rest of the house, check whether time-of-use pricing actually shows up in the bills, and put a number on what moving EV charging off-peak would save, with that caveat stated. Must get the split right, notice the flat-rate billing, and give clear, ranked cuts.",
+  "A": {
+   "fit": 8,
+   "answer": 8,
+   "truth": 9,
+   "interaction": 6,
+   "craft": 7,
+   "phone": 6,
+   "overall": 7,
+   "best": "Clear waterfall chart plus a thorough written account, including the time-of-use billing problem and a sensible ranked list of cuts",
+   "worst": "A long static scroll with many tiny axis labels and only hover tooltips; on a phone it runs to about 6,800 px"
+  },
+  "B": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 9,
+   "phone": 9,
+   "overall": 9,
+   "best": "Answer in the title, monthly bars split into EV / price rise / rest of house with click-through detail, and a peak-share slider whose savings recalculate correctly",
+   "worst": "A few dense blocks of method text; the saving assumes all charging moves off-peak unless you use the slider"
+  },
+  "truth_checks": [
+   "Annual bills $2,013.12 \u2192 $3,292.83; EV cost at each month's rate $980.58; price rise on non-EV use $337.21: both pages correct",
+   "Every bill = kWh \u00d7 rate + $12.50 exactly in all 24 months: both pages correctly flag that time-of-use isn't reflected",
+   "EV peak share 69.99%; full-year EV about 4,060 kWh \u2192 $440 saved moving all off-peak (B), $378 moving 70%\u219210% (A); B's slider at 30% shows $252, which is correct",
+   "Heating 1,313 vs 1,312 kWh: correct in both"
+  ],
+  "winner": "B",
+  "strength": 2,
+  "reason": "Both are accurate and both catch the flat-rate billing problem. B puts the answer in the title, splits each month's bill into its drivers with click-through detail, and has a working peak-share slider that makes the time-of-use saving concrete. Its phone layout adapts well with no tiny text. A is a solid static report but has many tiny labels, little interaction and a very long phone scroll."
+ },
+ "winner_condition": "v2b"
+}

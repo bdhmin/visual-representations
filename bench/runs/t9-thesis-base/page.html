@@ -1,0 +1,1251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thesis plan: can I defend by mid-August?</title>
+<style>
+:root{
+  --bg:#f5f3ef; --card:#fff; --ink:#1c232b; --muted:#5d6876; --faint:#8a94a1; --line:#e4e0d9; --line2:#efece6;
+  --crit:#c2410c; --crit-soft:#fbe3d6; --near:#c98a04; --near-soft:#fbefd0; --ok:#3a6aa3; --ok-soft:#dde8f5;
+  --good:#23794a; --good-soft:#dcf0e3; --bad:#b42318; --bad-soft:#fde4e1; --off:#d9d5ce;
+  --radius:12px; --W:18px; --LW:260px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--ok)}
+.wrap{max-width:1280px;margin:0 auto;padding:16px 20px 60px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+header.top h1{font-size:20px;margin:0;letter-spacing:-.01em}
+header.top .sub{color:var(--muted);font-size:13px;margin-top:2px}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 11px;cursor:pointer;font-size:14px;white-space:nowrap}
+.btn:hover{border-color:#cfc9bf}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.small{padding:3px 8px;font-size:13px}
+.btn.danger{color:var(--bad)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:14px}
+.card h2{font-size:16px;margin:0 0 10px;letter-spacing:-.005em}
+.card h3{font-size:14px;margin:14px 0 6px;color:var(--muted);font-weight:600}
+.hint{color:var(--muted);font-size:13px}
+.grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px}
+.grid2 > .card{margin-bottom:0}
+.grid2.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.row-gap{margin-bottom:14px}
+
+/* Verdict */
+.verdict .label{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.verdict .big{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:4px 0 6px}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.good{background:var(--good-soft);color:var(--good)}
+.pill.warn{background:var(--near-soft);color:#8a5d00}
+.mc{margin-top:14px;padding-top:12px;border-top:1px solid var(--line2)}
+.mc .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 4px}
+.mc .num b{display:block;font-size:19px;letter-spacing:-.01em;line-height:1.2}
+.mc .num span{font-size:12px;color:var(--muted)}
+.hist{width:100%;height:86px;display:block;margin-top:6px}
+.dates{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line2)}
+.dates label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+input[type=date],input[type=number],input[type=text],select,textarea{border:1px solid var(--line);border-radius:7px;padding:5px 7px;background:#fff;min-height:32px}
+input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:2px solid #9bb8de;outline-offset:1px}
+
+/* Worries */
+ul.worries{list-style:none;margin:0;padding:0}
+ul.worries li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line2)}
+ul.worries li:first-child{border-top:0;padding-top:2px}
+.dot{flex:0 0 10px;height:10px;border-radius:50%;margin-top:6px}
+.dot.bad{background:var(--bad)} .dot.warn{background:var(--near)} .dot.info{background:var(--ok)}
+details.checks{margin-top:10px;border-top:1px solid var(--line2);padding-top:8px}
+details.checks summary{cursor:pointer;font-weight:600;font-size:14px}
+details.checks ol{margin:8px 0 0;padding-left:20px}
+details.checks li{margin:6px 0}
+.chk{display:flex;flex-wrap:wrap;gap:6px 14px;margin:4px 0 0;padding:0;list-style:none;font-size:13px}
+.chk li b{font-variant-numeric:tabular-nums}
+
+/* Gantt */
+.tl-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);align-items:center}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.seg-crit{background:var(--crit)} .seg-near{background:var(--near)} .seg-ok{background:var(--ok)}
+.seg-wait{background:repeating-linear-gradient(135deg,var(--ok) 0 3px,var(--ok-soft) 3px 6px)}
+.seg-off{background:repeating-linear-gradient(135deg,#cfcac2 0 2px,#ece9e3 2px 5px)}
+.gscroll{overflow-x:auto;overflow-y:hidden;border:1px solid var(--line2);border-radius:8px;-webkit-overflow-scrolling:touch}
+.gantt{position:relative;min-width:100%}
+.grow{display:flex;height:32px;position:relative}
+.grow.head{height:38px;border-bottom:1px solid var(--line)}
+.grow.load{height:34px;border-bottom:1px solid var(--line)}
+.glab{position:sticky;left:0;z-index:3;flex:0 0 var(--LW);width:var(--LW);background:#fff;border-right:1px solid var(--line);display:flex;align-items:center;padding:0 8px;overflow:hidden}
+.grow:not(.head):not(.load):hover .glab,.grow:not(.head):not(.load):hover .gtrack{background-color:#faf8f4}
+.glab button{all:unset;cursor:pointer;display:flex;gap:6px;align-items:baseline;width:100%;min-width:0}
+.glab .tid{font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums;flex:0 0 auto}
+.glab .tname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px;flex:1 1 auto;min-width:0}
+.glab .tname.short,.m-only{display:none}
+.glab .tmeta{font-size:11px;color:var(--faint);flex:0 0 auto;font-variant-numeric:tabular-nums}
+.gtrack{position:relative;flex:0 0 auto;background-image:repeating-linear-gradient(90deg,transparent 0 calc(var(--W) - 1px),var(--line2) calc(var(--W) - 1px) var(--W))}
+.grow.head .gtrack{background:none}
+.mlab{position:absolute;top:4px;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.mlab b{color:var(--ink);font-weight:600}
+.span{position:absolute;top:15px;height:2px;background:#cbd3dc;border-radius:2px}
+.seg{position:absolute;top:8px;height:16px;border-radius:3px}
+.seg.part{opacity:.55;top:11px;height:10px}
+.seg.crit{background:var(--crit)} .seg.near{background:var(--near)} .seg.ok{background:var(--ok)}
+.seg.wait.crit{background:repeating-linear-gradient(135deg,var(--crit) 0 3px,var(--crit-soft) 3px 6px)}
+.seg.wait.near{background:repeating-linear-gradient(135deg,var(--near) 0 3px,var(--near-soft) 3px 6px)}
+.seg.wait.ok{background:repeating-linear-gradient(135deg,var(--ok) 0 3px,var(--ok-soft) 3px 6px)}
+.seg.wait.part{opacity:1}
+.bar-hit{position:absolute;top:4px;height:24px;cursor:pointer;background:transparent;border:0;padding:0}
+.endlab{position:absolute;top:8px;font-size:11px;color:var(--muted);white-space:nowrap;pointer-events:none}
+.due{position:absolute;top:5px;width:0;height:22px;border-left:2px dotted var(--bad)}
+.due::after{content:"due";position:absolute;left:3px;top:-2px;font-size:9.5px;color:var(--bad)}
+.pinmark{position:absolute;top:3px;width:6px;height:6px;border-radius:50%;background:var(--ink);margin-left:-3px}
+.over{position:absolute;top:0;bottom:0;pointer-events:none;z-index:1}
+.offcol{position:absolute;top:38px;bottom:0;background:repeating-linear-gradient(135deg,rgba(150,140,125,.16) 0 2px,rgba(150,140,125,.05) 2px 6px)}
+.vline{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed var(--ink)}
+.vline.target{border-color:var(--good)}
+.vline.proj{border-left-style:solid;border-color:var(--crit)}
+.vline.today{border-color:#8a94a1;border-left-style:dotted}
+.vline span{position:absolute;top:22px;left:4px;font-size:10.5px;font-weight:700;white-space:nowrap;background:rgba(255,255,255,.9);padding:0 3px;border-radius:3px}
+.vline.target span{color:var(--good)} .vline.proj span{color:var(--crit)} .vline.today span{color:var(--muted)}
+.vline.flip span{left:auto;right:4px}
+.mline{position:absolute;top:0;bottom:0;width:0;border-left:1px solid var(--line)}
+.loadbar{position:absolute;bottom:3px;border-radius:2px 2px 0 0;background:#9db5d3}
+.loadbar.full{background:#5f86b6}
+.toolbar-sort{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
+
+/* Levers */
+.levers{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.lever{border:1px solid var(--line);border-radius:10px;padding:12px 13px;display:flex;flex-direction:column;gap:6px;background:#fff}
+.lever.applied{border-color:var(--good);background:#f7fbf8}
+.lever.na{opacity:.6}
+.lever .lt{font-weight:600;font-size:14.5px;line-height:1.3}
+.lever .ld{font-size:13px;color:var(--muted)}
+.lever .lc{font-size:12px;color:var(--faint)}
+.lever .lf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:4px}
+.gain{font-size:13px;font-weight:600}
+.gain.pos{color:var(--good)} .gain.zero{color:var(--faint);font-weight:500}
+.scope-tag{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#8a5d00;background:var(--near-soft);border-radius:4px;padding:1px 6px;align-self:flex-start;font-weight:700}
+
+/* Task table */
+.tasks-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+table.tt{width:100%;border-collapse:collapse;font-size:13.5px}
+table.tt th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:6px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.tt td{padding:5px 6px;border-bottom:1px solid var(--line2);vertical-align:middle}
+table.tt tr.inactive td{color:var(--faint)}
+table.tt tr.inactive .tn{text-decoration:line-through}
+table.tt .tn{all:unset;cursor:pointer;font-weight:500}
+table.tt .tn:hover{text-decoration:underline}
+table.tt input[type=number]{width:66px}
+table.tt select{max-width:118px}
+.deps{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sl{font-size:12.5px;font-weight:600;white-space:nowrap}
+.sl.crit{color:var(--crit)} .sl.near{color:#9a6a00} .sl.ok{color:var(--good)} .sl.none{color:var(--faint);font-weight:400}
+.when{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:12.5px}
+.flag{color:var(--bad);font-weight:700}
+
+/* Settings */
+.offrow{display:grid;grid-template-columns:minmax(80px,1fr) 148px 148px 78px 34px;gap:6px;align-items:center;margin-bottom:6px}
+.offrow input{width:100%;min-width:0}
+.how p,.how li{font-size:13.5px;color:#36404b}
+.how ul{padding-left:18px}
+
+/* Dialog */
+dialog{border:0;border-radius:14px;padding:0;width:min(640px,96vw);max-height:92vh;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(20,24,30,.45)}
+.dlg{display:flex;flex-direction:column;max-height:92vh}
+.dlg-h{padding:14px 18px 10px;border-bottom:1px solid var(--line2)}
+.dlg-h .computed{font-size:13px;color:var(--muted);margin-top:4px}
+.dlg-b{padding:12px 18px;overflow:auto}
+.dlg-f{padding:10px 18px;border-top:1px solid var(--line2);display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.fgrid label,.fcol label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--muted)}
+.fgrid .full{grid-column:1/-1}
+.fgrid input,.fgrid select,.fgrid textarea{width:100%}
+.fgrid input[type=checkbox]{width:auto;flex:0 0 auto;min-height:0;margin:0}
+.dlg-h:focus{outline:none}
+.datebox{display:flex;gap:4px;align-items:center}
+.datebox input{flex:1;min-width:0}
+.checks-list{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;max-height:180px;overflow:auto;border:1px solid var(--line2);border-radius:8px;padding:6px 8px}
+.checks-list label{flex-direction:row;align-items:center;gap:6px;color:var(--ink);font-size:13px}
+.checks-list label.dis{color:var(--faint)}
+.cb{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;color:var(--ink)!important;font-size:13.5px!important}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+.menu{position:relative}
+.menu-pop{position:absolute;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:6px;display:none;z-index:20;min-width:230px}
+.menu-pop.open{display:block}
+.menu-pop button{all:unset;display:block;padding:8px 10px;border-radius:6px;cursor:pointer;font-size:14px;width:calc(100% - 20px)}
+.menu-pop button:hover{background:var(--bg)}
+.menu-pop hr{border:0;border-top:1px solid var(--line2);margin:4px 0}
+
+@media (max-width: 900px){
+  .grid2,.grid2.even{grid-template-columns:1fr}
+  .grid2 > .card{margin-bottom:14px}
+}
+@media (max-width: 640px){
+  :root{--W:14px;--LW:136px}
+  .wrap{padding:10px 10px 50px}
+  .card{padding:13px 13px;border-radius:10px}
+  .verdict .big{font-size:28px}
+  .glab .tmeta{display:none}
+  .glab .tname{font-size:12.5px}
+  .levers{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr}
+  .checks-list{grid-template-columns:1fr}
+  .offrow{grid-template-columns:1fr 1fr;padding-bottom:8px;border-bottom:1px solid var(--line2)}
+  .offrow .ol{grid-column:1/-1}
+  .offrow.hdr{display:none}
+  .offrow .btn{justify-self:end}
+  .mc .num b{font-size:15px}
+  .glab .tname.full{display:none}
+  .glab .tname.short{display:block}
+  .glab .tid{display:none}
+  .m-only{display:inline!important}
+  table.tt td.c-deps{display:none}
+  table.tt td.c-edit{display:none}
+  table.tt tr{grid-template-columns:1fr 1fr 1fr}
+  /* task table → cards */
+  table.tt thead{display:none}
+  table.tt, table.tt tbody{display:block}
+  table.tt tr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 8px;padding:10px 0;border-bottom:1px solid var(--line)}
+  table.tt td{border:0;padding:0;display:flex;flex-direction:column;gap:2px}
+  table.tt td[data-l]::before{content:attr(data-l);font-size:11px;color:var(--faint)}
+  table.tt td.c-name{grid-column:1/-1}
+  table.tt td.c-id{display:none}
+  table.tt td.c-deps{grid-column:1/-1}
+  table.tt td.c-edit{grid-column:3;justify-self:end;align-self:end}
+  table.tt input[type=number], table.tt select{width:100%;max-width:none}
+  header.top h1{font-size:18px}
+}
+@media print{ .actions,.lever .lf,.dates,.tasks-head .btn{display:none} body{background:#fff} .card{break-inside:avoid} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Thesis plan: final year</h1>
+      <div class="sub" id="sub"></div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="undoBtn" title="Undo (Ctrl+Z)">↶ Undo</button>
+      <button class="btn" id="replanBtn" title="Schedule remaining work starting this week">Re-plan from this week</button>
+      <div class="menu">
+        <button class="btn" id="menuBtn" aria-haspopup="true" aria-expanded="false">File ▾</button>
+        <div class="menu-pop" id="menuPop" role="menu">
+          <button data-act="export-json">Save plan file (.json)</button>
+          <button data-act="export-csv">Export tasks as CSV</button>
+          <button data-act="import">Open plan file (.json / .csv)…</button>
+          <button data-act="link">Copy link that contains this plan</button>
+          <hr>
+          <button data-act="print">Print / PDF</button>
+          <button data-act="reset" style="color:var(--bad)">Reset to original task list</button>
+        </div>
+      </div>
+      <input type="file" id="fileIn" accept=".json,.csv,text/csv,application/json" hidden>
+    </div>
+  </header>
+
+  <div class="grid2 row-gap">
+    <section class="card verdict" id="verdict" aria-live="polite"></section>
+    <section class="card" id="worries"></section>
+  </div>
+
+  <section class="card" id="timeline">
+    <div class="tl-head">
+      <h2 style="margin:0">Timeline</h2>
+      <div class="legend">
+        <span><i class="seg-crit"></i>critical (no slack)</span>
+        <span><i class="seg-near"></i>≤ 2 weeks slack</span>
+        <span><i class="seg-ok"></i>has slack</span>
+        <span><i class="seg-wait"></i>waiting on others</span>
+        <span><i class="seg-off"></i>time off</span>
+        <span class="toolbar-sort">Order <select id="sortSel"><option value="start">by start date</option><option value="list">as listed</option></select></span>
+      </div>
+    </div>
+    <div class="gscroll" id="gscroll"><div class="gantt" id="gantt"></div></div>
+    <p class="hint" style="margin:8px 0 0">Thin bars mean the task is sharing your week with something else. Tap a task to edit it. The top row shows how much of each week is booked.</p>
+  </section>
+
+  <section class="card" id="leversCard">
+    <h2>What would close the gap?</h2>
+    <p class="hint" style="margin-top:-4px">Each change shows how much earlier your projected defense would be if you applied it now, on top of the changes already applied. Applying one edits the task list, so you can see exactly what changed, and you can undo it.</p>
+    <div id="levers"></div>
+  </section>
+
+  <section class="card" id="tasksCard">
+    <div class="tasks-head">
+      <h2 style="margin:0">Tasks</h2>
+      <button class="btn small" id="addTask">+ Add task</button>
+    </div>
+    <p class="hint">Weeks = how long the task takes while it's running. Your time = how much of your week it takes during that time (writing is 100%; IRB review is mostly waiting). For tasks in progress, enter the weeks still left.</p>
+    <div id="tasks"></div>
+  </section>
+
+  <div class="grid2 even">
+    <section class="card" id="settings"></section>
+    <section class="card how" id="how">
+      <h2>How this works (and what I assumed)</h2>
+      <ul>
+        <li><b>One of you.</b> Your week is 100%. Each task takes its share (“Your time”) for as many weeks as you estimated. When more tasks are ready than you have time for, the one with the longest chain of work still behind it goes first. Lower-priority work fills the gaps. I read your estimates as <i>focused, full-time weeks</i>. If you meant calendar weeks alongside other work, lower “Your time” on those tasks.</li>
+        <li><b>Defaults I chose:</b> writing and analysis 100%; IRB amendment 10% (mostly waiting); pilot 50%; data collection 30% (about 6 sessions a week); advisor read 50%; committee read 20% (defense prep). In-progress estimates are taken as the weeks still left. A 2-week winter break, Dec 21 to Jan 1, is the only time off.</li>
+        <li><b>Fixed dates:</b> CogSci is pinned to Jul 19–30, 2027 (prep plus conference). Job applications are pinned to start Sep 6, 2027, at half time for 16 weeks, which spreads your 8 weeks of work across Sept–Dec. Data collection has a due date of May 7, 2027, an assumed end of spring semester. Change any of these in the task editor.</li>
+        <li><b>“Waiting on others”</b> tasks (IRB, committee) keep running during your time off. Everything else pauses.</li>
+        <li><b>Slack</b> is how much longer a task could take before your defense date moves. Zero slack means critical: every week lost there is lost from the defense.</li>
+        <li><b>Overruns:</b> the simulation replans 1,000 times. Each time, every task’s length is multiplied by a random factor that depends on its risk: low 0.9–1.2×, medium 0.85–1.5×, high 0.85–1.9× (most often 1.0–1.1×). A shared 0.95–1.1× factor is also applied to every task, because one optimistic person makes every estimate. Tasks marked “fixed” don't vary.</li>
+        <li><b>Saving:</b> the plan is saved in this browser only. To move it between your laptop and phone, use <i>File → Save plan file</i> and open that file on the other device. <i>Copy link</i> also works if the page is hosted somewhere.</li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<dialog id="dlg"><form method="dialog" class="dlg" id="dlgForm"></form></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+// ===== Scheduling engine (no DOM) =====
+// Time unit: one working day (Mon–Fri). Step i = working day i from the plan's start Monday.
+const Engine = (() => {
+  const DAY = 86400000;
+  const MAX = 5 * 156; // three years of working days
+
+  const toMs = s => { const [y, m, d] = String(s).split('-').map(Number); return Date.UTC(y, m - 1, d); };
+  const iso = ms => new Date(ms).toISOString().slice(0, 10);
+  const validDate = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(toMs(s));
+  const mondayOf = ms => { const dow = (new Date(ms).getUTCDay() + 6) % 7; return ms - dow * DAY; };
+  function split(startMs, s) {
+    const diff = Math.round((toMs(s) - startMs) / DAY);
+    const w = Math.floor(diff / 7), dow = ((diff % 7) + 7) % 7; // 0 = Monday
+    return [w, dow];
+  }
+  // first working day on/after a date
+  const stepOnOrAfter = (startMs, s) => { const [w, d] = split(startMs, s); return w * 5 + (d >= 5 ? 5 : d); };
+  // last working day on/before a date
+  const stepOnOrBefore = (startMs, s) => { const [w, d] = split(startMs, s); return w * 5 + (d >= 5 ? 4 : d); };
+  const stepMs = (startMs, i) => { const w = Math.floor(i / 5), r = i - w * 5; return startMs + (w * 7 + r) * DAY; };
+  const weekMondayMs = (startMs, i) => startMs + Math.floor(i / 5) * 7 * DAY;
+
+  const RISK = { // triangular(min, mode, max) multipliers on duration
+    fixed: null,
+    low: [0.9, 1.0, 1.2],
+    medium: [0.85, 1.0, 1.5],
+    high: [0.85, 1.1, 1.9],
+  };
+  const SHARED = [0.95, 1.0, 1.1]; // "I'm generally optimistic" factor applied to every uncertain task
+
+  function compile(plan) {
+    const startMs = mondayOf(toMs(validDate(plan.start) ? plan.start : '2026-12-07'));
+    const all = plan.tasks || [];
+    const act = all.filter(t => t.status !== 'done' && t.status !== 'dropped');
+    const idx = new Map(act.map((t, i) => [t.id, i]));
+    const n = act.length;
+    const deps = act.map(t => [...new Set((t.deps || []).filter(x => idx.has(x)).map(x => idx.get(x)))]);
+    const succ = act.map(() => []);
+    deps.forEach((ds, i) => ds.forEach(j => succ[j].push(i)));
+    const dur = Float64Array.from(act, t => Math.max(1, Math.round((+t.weeks || 0) * 5 * 100) / 100));
+    const load = Float64Array.from(act, t => Math.min(1, Math.max(0, (+t.load || 0) / 100)));
+    const ext = act.map((t, i) => !!t.waiting || load[i] === 0);
+    const nb = Int32Array.from(act, t => validDate(t.notBefore) ? Math.max(0, stepOnOrAfter(startMs, t.notBefore)) : 0);
+    const pin = Int32Array.from(act, t => validDate(t.fixedStart) ? Math.max(0, stepOnOrAfter(startMs, t.fixedStart)) : -1);
+    const due = act.map(t => validDate(t.dueBy) ? stepOnOrBefore(startMs, t.dueBy) : null);
+    const risk = act.map(t => (t.risk in RISK ? t.risk : 'medium'));
+    const cap = new Float64Array(MAX).fill(1);
+    for (const o of plan.timeOff || []) {
+      if (!validDate(o.from) || !validDate(o.to)) continue;
+      const a = Math.max(0, stepOnOrAfter(startMs, o.from)), b = Math.min(MAX - 1, stepOnOrBefore(startMs, o.to));
+      const c = Math.max(0, Math.min(1, (+o.capacity || 0) / 100));
+      for (let i = a; i <= b; i++) cap[i] = Math.min(cap[i], c);
+    }
+    // Topological order (Kahn); anything left over sits in or behind a cycle.
+    const indeg = deps.map(d => d.length), topo = [], q = [];
+    indeg.forEach((d, i) => { if (!d) q.push(i); });
+    while (q.length) { const i = q.shift(); topo.push(i); for (const s of succ[i]) if (--indeg[s] === 0) q.push(s); }
+    const blocked = new Array(n).fill(true); topo.forEach(i => blocked[i] = false);
+    // Priority: longest remaining chain (in planned days) through this task.
+    const tail = new Float64Array(n);
+    for (let k = topo.length - 1; k >= 0; k--) {
+      const i = topo[k]; let m = 0; for (const s of succ[i]) if (!blocked[s]) m = Math.max(m, tail[s]);
+      tail[i] = dur[i] + m;
+    }
+    const order = [...Array(n).keys()].filter(i => !blocked[i]).sort((a, b) =>
+      ((pin[b] >= 0) - (pin[a] >= 0)) || (tail[b] - tail[a]) || (a - b));
+    let goal = idx.has(plan.goal) ? idx.get(plan.goal) : -1;
+    return { startMs, act, idx, n, deps, succ, dur, load, ext, nb, pin, due, risk, cap, blocked, order, goal, tail };
+  }
+
+  // Simulate. durs: Float64Array of durations in days. opts.record: keep per-day allocation; opts.stopAtGoal.
+  function run(C, durs, opts = {}) {
+    const n = C.n, prog = new Float64Array(n), fin = new Int32Array(n).fill(-1), st = new Int32Array(n).fill(-1);
+    const rec = opts.record ? Array.from({ length: n }, () => []) : null;
+    const used = opts.record ? new Float64Array(MAX) : null;
+    let remaining = C.order.length, step = 0;
+    const goal = C.goal;
+    for (; step < MAX && remaining > 0; step++) {
+      let capLeft = C.cap[step];
+      const off = capLeft <= 0;
+      for (const i of C.order) {
+        if (fin[i] >= 0) continue;
+        if (C.pin[i] >= 0) { if (step < C.pin[i]) continue; }
+        else {
+          if (step < C.nb[i]) continue;
+          let ok = true;
+          for (const j of C.deps[i]) if (fin[j] < 0 || fin[j] >= step) { ok = false; break; }
+          if (!ok) continue;
+        }
+        const L = C.load[i], need = durs[i] - prog[i];
+        let inc, a;
+        if (C.ext[i]) { inc = Math.min(1, need); a = off ? 0 : Math.min(L * inc, capLeft); }
+        else {
+          if (off) continue;
+          a = Math.min(L * Math.min(1, need), capLeft);
+          if (a <= 1e-9) continue;
+          inc = a / L;
+        }
+        capLeft -= a; prog[i] += inc;
+        if (st[i] < 0) st[i] = step;
+        if (rec) { rec[i].push(step, inc, a); used[step] += a; }
+        if (prog[i] >= durs[i] - 1e-6) { fin[i] = step; remaining--; }
+      }
+      if (opts.stopAtGoal && goal >= 0 && fin[goal] >= 0) { step++; break; }
+    }
+    return { fin, st, rec, used, steps: step };
+  }
+
+  const goalFinish = (C, durs) => {
+    if (C.goal < 0 || C.blocked[C.goal]) return -1;
+    return run(C, durs, { stopAtGoal: true }).fin[C.goal];
+  };
+
+  // Slack: how many extra working days a task can take before the goal moves (capped at 60 = 12 weeks).
+  function slack(C, base) {
+    const out = new Array(C.n).fill(null);
+    if (base < 0) return out;
+    const durs = Float64Array.from(C.dur);
+    for (const i of C.order) {
+      if (i === C.goal) { out[i] = { days: 0, perWeek: 5 }; continue; }
+      const test = e => { durs[i] = C.dur[i] + e; const f = goalFinish(C, durs); durs[i] = C.dur[i]; return f > base; };
+      if (!test(60)) { out[i] = { days: 60, perWeek: 0, capped: true }; continue; }
+      let lo = 0, hi = 60; // lo: not delayed, hi: delayed
+      while (hi - lo > 1) { const m = (lo + hi) >> 1; if (test(m)) hi = m; else lo = m; }
+      durs[i] = C.dur[i] + 5; const f5 = goalFinish(C, durs); durs[i] = C.dur[i];
+      out[i] = { days: lo, perWeek: Math.max(0, f5 - base) };
+    }
+    return out;
+  }
+
+  function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function tri(r, [a, c, b]) { const u = r(), f = (c - a) / (b - a); return u < f ? a + Math.sqrt(u * (b - a) * (c - a)) : b - Math.sqrt((1 - u) * (b - a) * (b - c)); }
+
+  // Monte Carlo over duration uncertainty. A shared "how optimistic am I" factor links tasks a little.
+  function monteCarlo(C, N = 1000, seed = 12345) {
+    const r = mulberry32(seed), n = C.n;
+    const res = new Int32Array(N), mult = Array.from({ length: n }, () => new Float32Array(N));
+    const durs = new Float64Array(n);
+    for (let k = 0; k < N; k++) {
+      const g = tri(r, SHARED);
+      for (let i = 0; i < n; i++) {
+        const R = RISK[C.risk[i]];
+        const m = R ? tri(r, R) * g : 1;
+        mult[i][k] = m; durs[i] = C.dur[i] * m;
+      }
+      res[k] = goalFinish(C, durs);
+    }
+    const sorted = Int32Array.from(res).sort();
+    const pct = p => sorted[Math.min(N - 1, Math.floor(p * N))];
+    // Sensitivity: mean goal step when the task runs long (top third) minus when it runs short (bottom third)
+    const sens = [];
+    for (let i = 0; i < n; i++) {
+      if (!RISK[C.risk[i]]) continue;
+      const ord = [...Array(N).keys()].sort((a, b) => mult[i][a] - mult[i][b]);
+      const third = Math.floor(N / 3); let lo = 0, hi = 0;
+      for (let k = 0; k < third; k++) { lo += res[ord[k]]; hi += res[ord[N - 1 - k]]; }
+      sens.push({ i, days: (hi - lo) / third });
+    }
+    sens.sort((a, b) => b.days - a.days);
+    return { res, sorted, pct, sens, N };
+  }
+
+  // Pure dependency chain: longest path in planned weeks, ignoring your time, time off and pins.
+  function chain(plan) {
+    const act = (plan.tasks || []).filter(t => t.status !== 'done' && t.status !== 'dropped');
+    const by = new Map(act.map(t => [t.id, t]));
+    const memo = new Map(), visiting = new Set();
+    const ef = id => {
+      if (memo.has(id)) return memo.get(id);
+      if (visiting.has(id)) return { w: 0, path: [] };
+      visiting.add(id);
+      const t = by.get(id); let best = { w: 0, path: [] };
+      for (const d of t.deps || []) if (by.has(d)) { const r = ef(d); if (r.w > best.w) best = r; }
+      visiting.delete(id);
+      const out = { w: best.w + Math.max(0.2, +t.weeks || 0), path: [...best.path, id] };
+      memo.set(id, out); return out;
+    };
+    return by.has(plan.goal) ? ef(plan.goal) : { w: 0, path: [] };
+  }
+
+  return { compile, run, goalFinish, slack, monteCarlo, chain, toMs, iso, validDate, mondayOf, stepOnOrAfter, stepOnOrBefore, stepMs, weekMondayMs, MAX, DAY, RISK };
+})();
+if (typeof module !== 'undefined') module.exports = Engine;
+
+</script>
+<script>
+// ===== Default plan: thesis-tasks.csv + stated assumptions =====
+const DEFAULT_PLAN = {
+  version: 1,
+  start: '2026-12-07',
+  target: '2027-08-13',
+  goal: 'T18',
+  timeOff: [
+    { label: 'Winter break', from: '2026-12-21', to: '2027-01-01', capacity: 0 },
+  ],
+  levers: {},
+  tasks: [
+    { id: 'T01', short: 'Ch.2 revisions', task: 'Ch.2 literature review: revise after committee comments', deps: [], weeks: 3, status: 'in progress', load: 100, risk: 'low',
+      note: 'In progress. The 3 weeks are taken as the work still left.' },
+    { id: 'T02', short: 'Study 2 analysis', task: 'Study 2 analysis: mixed models', deps: [], weeks: 4, status: 'in progress', load: 100, risk: 'medium',
+      note: 'In progress. The 4 weeks are taken as the work still left. Mixed models often take extra time (convergence, robustness checks).' },
+    { id: 'T03', short: 'Ch.3', task: 'Ch.3 write-up (Study 1, published paper → chapter)', deps: [], weeks: 3, status: 'not started', load: 100, risk: 'low', note: '' },
+    { id: 'T04', short: 'Ch.4', task: 'Ch.4 write-up (Study 2)', deps: ['T02'], weeks: 5, status: 'not started', load: 100, risk: 'medium', note: '' },
+    { id: 'T05', short: 'IRB amendment', task: 'IRB amendment for Study 3', deps: [], weeks: 6, status: 'not started', load: 10, waiting: true, risk: 'high',
+      note: 'Mostly waiting on the IRB, so it counts as 10% of your time, and the review keeps going over your break. That only holds if you submit in the first week, before the break.' },
+    { id: 'T06', short: 'experiment software', task: 'Study 3: build experiment software', deps: [], weeks: 4, status: 'not started', load: 100, risk: 'high',
+      note: 'Software estimates usually run long.' },
+    { id: 'T07', short: 'pilot', task: 'Study 3: pilot with 8 participants', deps: ['T05', 'T06'], weeks: 2, status: 'not started', load: 50, risk: 'high',
+      note: 'High risk: if the pilot shows a design problem, the fix may need another IRB amendment.' },
+    { id: 'T08', short: 'data collection', task: 'Study 3: main data collection (n=60)', deps: ['T07'], weeks: 10, status: 'not started', load: 30, risk: 'high', dueBy: '2027-05-07',
+      note: 'About 6 sessions a week, roughly 30% of your time. The due date is an assumed end of spring semester, after which the participant pool thins out. Change it to your real date.' },
+    { id: 'T09', short: 'Study 3 analysis', task: 'Study 3 analysis', deps: ['T08'], weeks: 4, status: 'not started', load: 100, risk: 'medium', note: '' },
+    { id: 'T10', short: 'Ch.5', task: 'Ch.5 write-up (Study 3)', deps: ['T09'], weeks: 5, status: 'not started', load: 100, risk: 'medium', note: '' },
+    { id: 'T11', short: 'Ch.1', task: 'Ch.1 introduction', deps: ['T03', 'T04'], weeks: 3, status: 'not started', load: 100, risk: 'medium', note: '' },
+    { id: 'T12', short: 'Ch.6', task: 'Ch.6 general discussion', deps: ['T10', 'T11'], weeks: 3, status: 'not started', load: 100, risk: 'medium', note: '' },
+    { id: 'T13', short: 'assembly', task: 'Assemble full draft, formatting, references', deps: ['T01', 'T12'], weeks: 2, status: 'not started', load: 100, risk: 'low', note: '' },
+    { id: 'T14', short: 'advisor read', task: 'Advisor read of full draft + revisions', deps: ['T13'], weeks: 4, status: 'not started', load: 50, risk: 'high',
+      note: 'About half waiting for your advisor, half revising. Ask now whether they are around in July and August.' },
+    { id: 'T15', short: 'committee read', task: 'Send to committee (4 weeks before defense required)', deps: ['T14'], weeks: 4, status: 'not started', load: 20, waiting: true, risk: 'fixed',
+      note: 'Fixed by the 4-week rule. The 20% is for preparing your defense talk while the committee reads.' },
+    { id: 'T16', short: 'job market', task: 'Job market: applications (Sept–Dec)', deps: [], weeks: 16, status: 'not started', load: 50, fixedStart: '2027-09-06', risk: 'fixed',
+      note: 'You estimated 8 weeks of work across Sept–Dec. That is modeled here as 16 weeks at half time, starting Sep 6, 2027 (pinned).' },
+    { id: 'T17', short: 'CogSci talk', task: 'Conference talk: CogSci (late July)', deps: ['T09'], weeks: 2, status: 'not started', load: 50, fixedStart: '2027-07-19', risk: 'fixed',
+      note: 'Assumes CogSci runs about Jul 28–31, 2027: one week of talk prep plus the conference week (pinned). CogSci papers are usually due in early February, before Study 3 has any data. Check this year’s deadline.' },
+    { id: 'T18', short: 'defense', task: 'Defense', deps: ['T15'], weeks: 1, status: 'not started', load: 100, risk: 'fixed',
+      note: 'Defense week. Book the date with your committee early, because August is hard to schedule.' },
+  ],
+};
+if (typeof module !== 'undefined') module.exports = DEFAULT_PLAN;
+
+</script>
+<script>
+// ===== App =====
+(() => {
+'use strict';
+const E = Engine;
+const STORE = 'thesisPlan.v1';
+const $ = s => document.querySelector(s);
+const clone = o => JSON.parse(JSON.stringify(o));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const STATUSES = ['not started', 'in progress', 'done', 'dropped'];
+const RISKS = ['fixed', 'low', 'medium', 'high'];
+
+const fmt = (ms, o = {}) => new Date(ms).toLocaleDateString('en-US', Object.assign({ month: 'short', day: 'numeric', timeZone: 'UTC' }, o));
+const fmtY = ms => fmt(ms, { year: 'numeric' });
+const fmtMon = ms => new Date(ms).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' });
+const yy = ms => '’' + String(new Date(ms).getUTCFullYear()).slice(2);
+const fmtISO = s => E.validDate(s) ? fmtY(E.toMs(s)) : '';
+const wk = days => { const w = days / 5; return (Math.abs(w - Math.round(w)) < 0.05 ? Math.round(w) : w.toFixed(1)); };
+const wkR = days => { const w = days / 5; return Math.abs(w) >= 3 ? Math.round(w) : wk(days); };
+const plural = (n, s) => `${n} ${s}${+n === 1 ? '' : 's'}`;
+const shortName = t => t ? (t.short || String(t.task).split(/[:(,]/)[0].trim().split(/\s+/).slice(0, 4).join(' ')) : '?';
+
+// ---------- state ----------
+let plan, undoStack = [], ui = { sort: 'start' };
+let C, R, S, goalStep, targetStep, ancestors, mc = null, mcTimer = null, leverInfo = {};
+
+function loadPlan() {
+  try {
+    const h = location.hash.match(/plan=([^&]+)/);
+    if (h) {
+      const p = JSON.parse(decodeURIComponent(escape(atob(h[1].replace(/-/g, '+').replace(/_/g, '/')))));
+      if (p && Array.isArray(p.tasks) && confirm('Open the plan contained in this link? It will replace the plan saved in this browser.')) {
+        history.replaceState(null, '', location.pathname + location.search);
+        return normalize(p);
+      }
+    }
+  } catch (e) { console.warn(e); }
+  try { const s = localStorage.getItem(STORE); if (s) { const p = JSON.parse(s); if (p && Array.isArray(p.tasks)) return normalize(p); } } catch (e) { }
+  return normalize(clone(DEFAULT_PLAN));
+}
+function normalize(p) {
+  p.version = 1;
+  p.start = E.validDate(p.start) ? p.start : DEFAULT_PLAN.start;
+  p.target = E.validDate(p.target) ? p.target : DEFAULT_PLAN.target;
+  p.timeOff = Array.isArray(p.timeOff) ? p.timeOff : [];
+  p.levers = p.levers && typeof p.levers === 'object' ? p.levers : {};
+  p.tasks = p.tasks.filter(t => t && t.id).map(t => ({
+    id: String(t.id), short: t.short || '', task: String(t.task || t.id), deps: Array.isArray(t.deps) ? t.deps.map(String) : [],
+    weeks: Math.max(0, +t.weeks || 0), status: STATUSES.includes(t.status) ? t.status : 'not started',
+    load: Math.max(0, Math.min(100, t.load == null ? 100 : +t.load)), waiting: !!t.waiting,
+    risk: RISKS.includes(t.risk) ? t.risk : 'medium', notBefore: t.notBefore || '', fixedStart: t.fixedStart || '', dueBy: t.dueBy || '', note: t.note || '',
+  }));
+  if (!p.tasks.some(t => t.id === p.goal)) p.goal = (p.tasks.find(t => /defen/i.test(t.task)) || p.tasks[p.tasks.length - 1] || {}).id;
+  return p;
+}
+function save() {
+  try { localStorage.setItem(STORE, JSON.stringify(plan)); } catch (e) { }
+}
+function commit(mutator, msg) {
+  undoStack.push(JSON.stringify(plan));
+  if (undoStack.length > 80) undoStack.shift();
+  mutator(plan);
+  save(); recompute();
+  if (msg) toast(msg);
+}
+function undo() {
+  if (!undoStack.length) return;
+  plan = normalize(JSON.parse(undoStack.pop()));
+  save(); recompute(); toast('Undone');
+}
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2200); }
+
+const taskById = (p, id) => p.tasks.find(t => t.id === id);
+function nextId(p) {
+  let n = 1; const ids = new Set(p.tasks.map(t => t.id));
+  for (const t of p.tasks) { const m = /^T(\d+)$/.exec(t.id); if (m) n = Math.max(n, +m[1] + 1); }
+  let id; do { id = 'T' + String(n++).padStart(2, '0'); } while (ids.has(id)); return id;
+}
+// does `from` (transitively) depend on `target`?
+function dependsOn(p, from, target, seen = new Set()) {
+  if (from === target) return true;
+  if (seen.has(from)) return false; seen.add(from);
+  const t = taskById(p, from); if (!t) return false;
+  return t.deps.some(d => dependsOn(p, d, target, seen));
+}
+
+// ---------- levers ----------
+const STUDY3 = ['T05', 'T06', 'T07', 'T08', 'T09', 'T10'];
+const LEVERS = [
+  { id: 'prep', group: 'move', title: 'Get Study 3 analysis and Ch.5 methods ready during data collection',
+    detail: 'Pilot data arrives in late January. Use it to preregister and build the full analysis pipeline, and draft Ch.5 intro and methods while the main data comes in. Once collection ends, the analysis is mostly a re-run.',
+    changes: 'Adds a 3-week half-time task after the pilot · Study 3 analysis −2 wks · Ch.5 −2 wks',
+    needs: ['T07', 'T09', 'T10'],
+    ops: [{ type: 'add', task: { short: 'analysis prep', task: 'Study 3: analysis code + Ch.5 methods on pilot data', deps: ['T07'], weeks: 3, load: 50, risk: 'medium', status: 'not started', note: 'Added by “Get Study 3 analysis ready during data collection”.' } },
+      { type: 'depAdd', id: 'T09', dep: '$new' }, { type: 'delta', id: 'T09', by: -2 }, { type: 'delta', id: 'T10', by: -2 }] },
+  { id: 'advisor', group: 'move', title: 'Have your advisor read chapters as you finish them',
+    detail: 'Send Ch.2, 3 and 4 as each one is done, so the final full-draft read only covers Ch.1, 5, 6 and how the chapters fit together. Agree on this with your advisor now.',
+    changes: 'Advisor read −2 wks', needs: ['T14'], ops: [{ type: 'delta', id: 'T14', by: -2 }] },
+  { id: 'collect', group: 'move', title: 'Collect Study 3 data faster',
+    detail: 'Get an RA or a second testing room, or run more sessions a week: about 9 a week instead of 6.',
+    changes: 'Main data collection −3 wks', needs: ['T08'], ops: [{ type: 'delta', id: 'T08', by: -3 }] },
+  { id: 'irb', group: 'move', title: 'Submit the IRB amendment this week and ask for expedited review',
+    detail: 'Not fully in your control. Ask the IRB office whether the change qualifies for expedited or minor-modification review, and have them pre-check the form.',
+    changes: 'IRB amendment −2 wks', needs: ['T05'], ops: [{ type: 'delta', id: 'T05', by: -2 }] },
+  { id: 'ch3', group: 'move', title: 'Turn the published paper into Ch.3 with light edits',
+    detail: 'Use the paper close to as-is, with a short bridging preface, if your program allows it.',
+    changes: 'Ch.3 −1.5 wks', needs: ['T03'], ops: [{ type: 'delta', id: 'T03', by: -1.5 }] },
+  { id: 'cogsci', group: 'move', title: 'Skip the CogSci talk this year',
+    detail: 'This frees up the late-July weeks, right when the final draft is due. A poster on Study 2 is a lighter alternative.',
+    changes: 'CogSci talk marked “dropped”', needs: ['T17'], ops: [{ type: 'set', id: 'T17', field: 'status', value: 'dropped' }] },
+  { id: 'paper', group: 'scope', title: 'Write Ch.4 and Ch.5 as manuscript-style chapters',
+    detail: 'If your program allows it, write each chapter as the journal paper you would submit anyway, instead of a separate thesis version.',
+    changes: 'Ch.4 −2 wks · Ch.5 −1 wk', needs: ['T04', 'T10'], ops: [{ type: 'delta', id: 'T04', by: -2 }, { type: 'delta', id: 'T10', by: -1 }] },
+  { id: 'n40', group: 'scope', title: 'Run a smaller Study 3 (n≈40 instead of 60)',
+    detail: 'This is a scope decision. Check the power analysis and agree it with your advisor and committee before you start the main collection.',
+    changes: 'Main data collection −⅓', needs: ['T08'], ops: [{ type: 'scale', id: 'T08', factor: 2 / 3 }] },
+  { id: 'nostudy3', group: 'scope', title: 'Defend with Studies 1–2, and finish Study 3 after the defense',
+    detail: 'The biggest scope decision. Study 3 becomes a postdoc paper or a future-directions section. Only worth it if your committee would accept a two-study thesis.',
+    changes: 'Drops T05–T10 and the CogSci talk · Ch.6 no longer waits for Ch.5', needs: ['T12'],
+    conflicts: ['prep', 'collect', 'irb', 'cogsci', 'n40', 'paper'],
+    ops: [...STUDY3, 'T17'].map(id => ({ type: 'set', id, field: 'status', value: 'dropped' })).concat([{ type: 'depRemove', id: 'T12', dep: 'T10' }]) },
+];
+const isActive = t => t && t.status !== 'done' && t.status !== 'dropped';
+function applyOps(p, ops) {
+  const done = []; let newId = null;
+  const res = x => x === '$new' ? newId : x;
+  for (const op of ops) {
+    const t = op.id ? taskById(p, res(op.id)) : null;
+    if (op.type === 'add') {
+      newId = nextId(p); p.tasks.push(Object.assign({ deps: [], waiting: false, notBefore: '', fixedStart: '', dueBy: '' }, clone(op.task), { id: newId }));
+      done.push({ type: 'add', id: newId });
+    } else if (!t) continue;
+    else if (op.type === 'delta' || op.type === 'scale') {
+      const old = +t.weeks;
+      const target = op.type === 'scale' ? old * op.factor : old + op.by;
+      const nw = Math.max(0.5, Math.round(target * 10) / 10);
+      if (nw !== old) { t.weeks = nw; done.push({ type: 'delta', id: t.id, by: nw - old }); }
+    } else if (op.type === 'set') {
+      done.push({ type: 'set', id: t.id, field: op.field, old: t[op.field] }); t[op.field] = op.value;
+    } else if (op.type === 'depAdd') {
+      const d = res(op.dep); if (d && !t.deps.includes(d)) { t.deps.push(d); done.push({ type: 'depAdd', id: t.id, dep: d }); }
+    } else if (op.type === 'depRemove') {
+      if (t.deps.includes(op.dep)) { t.deps = t.deps.filter(x => x !== op.dep); done.push({ type: 'depRemove', id: t.id, dep: op.dep }); }
+    }
+  }
+  return done;
+}
+function revertOps(p, done) {
+  for (const op of [...done].reverse()) {
+    const t = taskById(p, op.id);
+    if (op.type === 'add') { p.tasks = p.tasks.filter(x => x.id !== op.id); p.tasks.forEach(x => x.deps = x.deps.filter(d => d !== op.id)); continue; }
+    if (!t) continue;
+    if (op.type === 'delta') t.weeks = Math.max(0, Math.round((t.weeks - op.by) * 10) / 10);
+    else if (op.type === 'set') t[op.field] = op.old;
+    else if (op.type === 'depAdd') t.deps = t.deps.filter(d => d !== op.dep);
+    else if (op.type === 'depRemove') { if (!t.deps.includes(op.dep)) t.deps.push(op.dep); }
+  }
+}
+function leverApplicable(p, L) { return L.needs.every(id => isActive(taskById(p, id))); }
+function doApplyLever(p, L) {
+  for (const c of L.conflicts || []) if (p.levers[c]) { revertOps(p, p.levers[c].ops); delete p.levers[c]; }
+  p.levers[L.id] = { ops: applyOps(p, L.ops) };
+}
+function doRevertLever(p, L) { if (p.levers[L.id]) { revertOps(p, p.levers[L.id].ops); delete p.levers[L.id]; } }
+
+// ---------- compute ----------
+function goalOf(p) { const Cx = E.compile(p); return { C: Cx, g: E.goalFinish(Cx, Cx.dur) }; }
+function recompute() {
+  C = E.compile(plan);
+  R = E.run(C, C.dur, { record: true });
+  goalStep = C.goal >= 0 ? R.fin[C.goal] : -1;
+  targetStep = E.stepOnOrBefore(C.startMs, plan.target);
+  S = E.slack(C, goalStep);
+  ancestors = new Set();
+  if (C.goal >= 0) { const st = [C.goal]; while (st.length) { const i = st.pop(); if (ancestors.has(i)) continue; ancestors.add(i); C.deps[i].forEach(j => st.push(j)); } }
+  // lever gains (deterministic)
+  leverInfo = {};
+  for (const L of LEVERS) {
+    const applied = !!plan.levers[L.id];
+    const p2 = clone(plan);
+    if (applied) doRevertLever(p2, L); else { if (!leverApplicable(p2, L)) { leverInfo[L.id] = { na: true, applied }; continue; } doApplyLever(p2, L); }
+    const { g } = goalOf(p2);
+    const gain = applied ? (g - goalStep) : (goalStep - g); // in working days; positive = earlier with lever
+    leverInfo[L.id] = { gain, applied };
+  }
+  mc = null;
+  renderAll();
+  clearTimeout(mcTimer);
+  mcTimer = setTimeout(runMC, 120);
+}
+function runMC() {
+  if (goalStep < 0) { mc = null; renderVerdict(); return; }
+  const Cx = C;
+  const r = E.monteCarlo(Cx, 1000, 20261207);
+  if (Cx !== C) return;
+  mc = r;
+  renderVerdict(); renderWorries();
+}
+const stepDate = i => E.stepMs(C.startMs, i);
+function classOf(i) {
+  const s = S[i]; if (!s) return 'ok';
+  if (s.days === 0) return 'crit';
+  if (s.days <= 10) return 'near';
+  return 'ok';
+}
+function slackText(i) {
+  const s = S[i]; if (!s || goalStep < 0) return ['—', 'none'];
+  if (R.st[i] > goalStep && !ancestors.has(i)) return ['after defense', 'none'];
+  if (s.capped) return [ancestors.has(i) ? '12+ wks' : '—', ancestors.has(i) ? 'ok' : 'none'];
+  if (s.days === 0) return ['none', 'crit'];
+  return [s.days < 5 ? plural(s.days, 'day') : plural(wk(s.days), 'wk'), s.days <= 10 ? 'near' : 'ok'];
+}
+
+// ---------- render ----------
+function renderAll() {
+  $('#sub').textContent = `Planning from ${fmtY(C.startMs)} · ${plan.tasks.filter(isActive).length} open tasks · saved in this browser`;
+  $('#undoBtn').disabled = !undoStack.length;
+  renderVerdict(); renderWorries(); renderGantt(); renderLevers(); renderTasks(); renderSettings();
+}
+
+function renderVerdict() {
+  const el = $('#verdict');
+  const tgtMs = E.toMs(plan.target);
+  if (goalStep < 0) {
+    el.innerHTML = `<div class="label">Projected defense</div><div class="big">Not schedulable</div><p>The finish-line task can't be scheduled. Check for circular dependencies, or pick a finish-line task in Settings.</p>${datesHtml()}`;
+    bindDates(); return;
+  }
+  const gMs = stepDate(goalStep);
+  const diffW = Math.round((gMs - tgtMs) / (7 * E.DAY) * 10) / 10;
+  const late = gMs > tgtMs;
+  const wTxt = Math.abs(diffW) < 1 ? 'less than a week' : plural(Math.round(Math.abs(diffW)), 'week');
+  let pill = late ? `<span class="pill bad">${wTxt} after your ${fmt(tgtMs)} target</span>`
+    : `<span class="pill ${diffW > -2 ? 'warn' : 'good'}">${wTxt} ahead of your ${fmt(tgtMs)} target</span>`;
+  let mcHtml = '<div class="mc"><div class="hint">Simulating overruns…</div></div>';
+  if (mc) {
+    const N = mc.N, ok = mc.res.filter(x => x >= 0 && x <= targetStep).length / N;
+    const pTxt = ok === 0 ? '<1%' : ok >= 0.995 ? '>99%' : Math.round(ok * 100) + '%';
+    mcHtml = `<div class="mc"><div class="label">Allowing for typical overruns</div>
+      <div class="nums">
+        <div class="num"><b style="color:${ok < 0.3 ? 'var(--bad)' : ok < 0.7 ? '#8a5d00' : 'var(--good)'}">${pTxt}</b><span>chance of defending by ${fmt(tgtMs)}</span></div>
+        <div class="num"><b>${fmtY(stepDate(mc.pct(0.5)))}</b><span>50% chance by</span></div>
+        <div class="num"><b>${fmtY(stepDate(mc.pct(0.8)))}</b><span>80% chance by</span></div>
+      </div>${histSvg()}</div>`;
+  }
+  el.innerHTML = `<div class="label">Projected defense, if every estimate holds</div>
+    <div class="big">${fmtY(gMs)}</div>${pill}${mcHtml}${datesHtml()}`;
+  bindDates();
+}
+function datesHtml() {
+  const opts = plan.tasks.map(t => `<option value="${esc(t.id)}" ${t.id === plan.goal ? 'selected' : ''}>${esc(t.id)} ${esc(shortName(t))}</option>`).join('');
+  return `<div class="dates">
+    <label>Target defense by<input type="date" id="tgtIn" value="${esc(plan.target)}"></label>
+    <label>Plan starts<input type="date" id="startIn" value="${esc(plan.start)}"></label>
+    <label>Finish line<select id="goalIn">${opts}</select></label></div>`;
+}
+function bindDates() {
+  $('#tgtIn').onchange = e => { if (E.validDate(e.target.value)) commit(p => p.target = e.target.value); };
+  $('#startIn').onchange = e => { if (E.validDate(e.target.value)) commit(p => p.start = e.target.value); };
+  $('#goalIn').onchange = e => commit(p => p.goal = e.target.value);
+}
+function histSvg() {
+  const res = mc.sorted, lo = Math.floor(res[0] / 5), hi = Math.floor(res[res.length - 1] / 5);
+  const tw = Math.floor(targetStep / 5);
+  const a = Math.min(lo, tw) - 1, b = Math.max(hi, tw) + 1, nb = b - a + 1;
+  const bins = new Array(nb).fill(0); for (const x of res) bins[Math.floor(x / 5) - a]++;
+  const mx = Math.max(...bins), W = 600, H = 86, bw = W / nb;
+  let s = `<svg class="hist" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Distribution of simulated defense dates">`;
+  bins.forEach((c, k) => { if (!c) return; const h = (c / mx) * (H - 22); const ok = (a + k) * 5 <= targetStep;
+    s += `<rect x="${(k * bw + 0.5).toFixed(1)}" y="${(H - 16 - h).toFixed(1)}" width="${Math.max(1, bw - 1).toFixed(1)}" height="${h.toFixed(1)}" fill="${ok ? '#4f9a6c' : '#d79a8a'}"/>`; });
+  const tx = ((tw - a) + 1) * bw;
+  s += `<line x1="${tx}" x2="${tx}" y1="0" y2="${H - 14}" stroke="#23794a" stroke-width="2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>`;
+  // month ticks
+  let last = -1;
+  for (let k = 0; k < nb; k++) {
+    const ms = E.weekMondayMs(C.startMs, (a + k) * 5), m = new Date(ms).getUTCMonth();
+    if (m !== last && k > 0) { s += `<line x1="${k * bw}" x2="${k * bw}" y1="${H - 16}" y2="${H - 12}" stroke="#aaa" vector-effect="non-scaling-stroke"/>`; }
+    last = m;
+  }
+  s += `<line x1="0" x2="${W}" y1="${H - 16}" y2="${H - 16}" stroke="#ccc" vector-effect="non-scaling-stroke"/></svg>`;
+  // labels in HTML so they don't stretch
+  const lab = (k, txt, align) => `<span style="position:absolute;left:${(k / nb * 100).toFixed(2)}%;transform:translateX(${align})">${txt}</span>`;
+  let labs = ''; last = -1; let lastK = -99, lastY = -1;
+  for (let k = 0; k < nb; k++) {
+    const ms = E.weekMondayMs(C.startMs, (a + k) * 5), d = new Date(ms), m = d.getUTCMonth(), y = d.getUTCFullYear();
+    if (m !== last && k - lastK >= Math.max(3, nb / 7) && k < nb - 3) { labs += lab(k, fmtMon(ms) + (y !== lastY ? ' ' + yy(ms) : ''), '0'); lastK = k; lastY = y; }
+    last = m;
+  }
+  return `<div style="position:relative">${s}<div style="position:relative;height:14px;font-size:10.5px;color:var(--muted);margin-top:-14px">${labs}</div></div>`;
+}
+
+function renderWorries() {
+  const el = $('#worries'); const items = [];
+  const name = i => esc(shortName(C.act[i]));
+  const nameC = i => { const s = name(i); return s.charAt(0).toUpperCase() + s.slice(1); };
+  const nameId = id => esc(shortName(taskById(plan, id)));
+  const tgtMs = E.toMs(plan.target);
+  if (goalStep < 0) items.push(['bad', 'The finish-line task never gets scheduled. Look for circular dependencies.']);
+  // dependency chain
+  const ch = E.chain(plan);
+  let offDays = 0; for (let s = 0; s <= targetStep && s < E.MAX; s++) if (C.cap[s] === 0) offDays++;
+  const calWeeks = (tgtMs - C.startMs) / (7 * E.DAY);
+  const workWeeks = Math.max(0, targetStep + 1 - offDays) / 5;
+  if (ch.path.length > 1) {
+    const path = ch.path.map(nameId).join(' → ');
+    const over = ch.w - workWeeks;
+    if (over > 0) items.push(['bad', `<b>The chain of tasks that must happen one after another is ${wk(ch.w * 5)} weeks long:</b> ${path}. You have about ${Math.round(workWeeks)} working weeks before ${fmt(tgtMs)} (${Math.round(calWeeks)} calendar weeks minus time off). Even if you did nothing else, this chain ends ${plural(wk(over * 5), 'week')} too late.`]);
+    else if (over > -4) items.push(['warn', `<b>Your longest chain of dependent tasks is ${wk(ch.w * 5)} weeks:</b> ${path}. That leaves only ${plural(wk(-over * 5), 'week')} of room before ${fmt(tgtMs)}.`]);
+  }
+  // capacity
+  let effort = 0, avail = 0;
+  C.act.forEach((t, i) => { if (C.pin[i] >= 0 && C.pin[i] > targetStep) return; effort += C.dur[i] * C.load[i] / 5; });
+  for (let s = 0; s <= targetStep && s < E.MAX; s++) avail += C.cap[s];
+  avail /= 5;
+  const critShare = C.order.filter(i => S[i] && S[i].days === 0).length / Math.max(1, C.order.length);
+  if (effort > avail) items.push(['bad', `<b>There's more work than time.</b> Your open tasks add up to about <b>${Math.round(effort)} weeks of your time</b>: each task's weeks × its share of your week. Before ${fmt(tgtMs)} you have about <b>${Math.round(avail)}</b> working weeks after time off. Even perfectly packed, that's ${plural(Math.round(effort - avail), 'week')} short.${critShare >= 0.6 ? ' That is also why nearly every bar on the timeline is red: with your time fully booked, any task running long pushes the defense.' : ''}`]);
+  else if (effort > 0.85 * avail) items.push(['warn', `<b>Your time is nearly fully booked:</b> about ${Math.round(effort)} weeks of work in ${Math.round(avail)} available weeks. There's little room for anything going wrong.`]);
+  // pinned tasks with unfinished prerequisites
+  C.act.forEach((t, i) => {
+    if (C.pin[i] < 0) return;
+    for (const j of C.deps[i]) if (R.fin[j] < 0 || R.fin[j] >= C.pin[i]) items.push(['bad', `<b>${nameC(i)}</b> is pinned to start ${fmt(stepDate(C.pin[i]))}, but it needs <b>${name(j)}</b>, which isn't finished until ${R.fin[j] >= 0 ? fmt(stepDate(R.fin[j])) : 'never'}.`]);
+  });
+  // due dates
+  C.act.forEach((t, i) => {
+    if (C.due[i] == null || R.fin[i] < 0) return;
+    const m = C.due[i] - R.fin[i];
+    if (m < 0) items.push(['bad', `<b>${nameC(i)}</b> is scheduled to finish ${fmt(stepDate(R.fin[i]))}, after its due date of ${fmtISO(t.dueBy)}.`]);
+    else if (m <= 15) items.push(['warn', `<b>${nameC(i)}</b> finishes ${fmt(stepDate(R.fin[i]))}, only ${plural(wk(m), 'week')} before its due date (${fmtISO(t.dueBy)}). A small slip upstream pushes it past.`]);
+  });
+  // pinned side-commitments that overlap the run-up to the defense
+  if (goalStep >= 0) C.act.forEach((t, i) => {
+    if (C.pin[i] < 0 || ancestors.has(i) || R.st[i] < 0 || R.st[i] >= goalStep) return;
+    const ov = Math.min(goalStep, R.fin[i]) - R.st[i] + 1;
+    if (ov >= 5 && C.load[i] >= 0.3) items.push(['warn', `<b>${nameC(i)}</b> (pinned, ${Math.round(C.load[i] * 100)}% of your time from ${fmt(stepDate(R.st[i]))}) overlaps the last ${plural(wk(ov), 'week')} before your defense and slows thesis work.`]);
+  });
+  // uncertainty drivers
+  if (mc && mc.sens.length) {
+    const top = mc.sens.slice(0, 3).filter(s => s.days >= 2.5);
+    if (top.length) items.push(['info', `<b>Biggest swings in the simulation:</b> ${top.map(s => `${name(s.i)} (±${wk(s.days)} wk)`).join(', ')}. When these run long, your defense moves the most. Watch them closely.`]);
+  }
+  if (!items.length) items.push(['info', 'Nothing alarming in the current plan. Keep the estimates up to date as you go.']);
+
+  // checkpoints on the critical path
+  const crit = C.order.filter(i => S[i] && S[i].days === 0 && R.fin[i] >= 0 && ancestors.has(i) && i !== C.goal).sort((a, b) => R.fin[a] - R.fin[b]);
+  const cps = crit.map(i => `<li>${name(i)} <b>${fmt(stepDate(R.fin[i]))}</b></li>`).join('');
+
+  el.innerHTML = `<h2>What to worry about</h2><ul class="worries">${items.map(([l, h]) => `<li><span class="dot ${l}"></span><div>${h}</div></li>`).join('')}</ul>
+    ${cps ? `<h3>Checkpoints: if these slip, the defense slips</h3><ul class="chk">${cps}</ul>` : ''}
+    <details class="checks"><summary>Things to check this month</summary><ol>
+      <li><b>Submit the IRB amendment before the winter break.</b> It starts the longest chain in the plan, so every week it waits pushes back the pilot, data collection, and everything after them. Ask the IRB whether small changes after the pilot can go through as a minor modification.</li>
+      <li><b>CogSci deadline.</b> CogSci papers are usually due around early February, but your talk depends on Study 3, which won't have data until spring. Check the 2027 deadline. Study 2 is the realistic candidate.</li>
+      <li><b>Graduate school deadlines.</b> Many schools require the final thesis to be deposited by a summer date, often a few weeks after the defense. Find yours, because it may pull your real deadline earlier than mid-August.</li>
+      <li><b>Committee availability.</b> Faculty travel in summer. Poll your committee now for a defense window and book it. A booked date also keeps everyone on schedule.</li>
+      <li><b>Funding end date.</b> If your funding ends in August, every week past that has a cost. That changes which of the options below is right.</li>
+      <li><b>Job market overlap.</b> If the defense slips into the fall, applications (Sept–Dec) take half your time just as you're finishing.</li>
+    </ol></details>`;
+}
+
+function renderGantt() {
+  const g = $('#gantt');
+  const LW = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--LW')) || 260;
+  let lastStep = Math.max(goalStep, targetStep);
+  C.act.forEach((t, i) => { if (R.fin[i] > lastStep) lastStep = R.fin[i]; });
+  const nW = Math.min(Math.ceil((lastStep + 1) / 5) + 3, 156);
+  const narrow = window.matchMedia('(max-width: 640px)').matches;
+  const avail = ($('#gscroll').clientWidth || 1000) - LW - 2;
+  const W = narrow ? 14 : Math.max(11, Math.min(24, Math.floor(avail / nW * 10) / 10));
+  g.style.setProperty('--W', W + 'px');
+  const trackW = nW * W;
+  const x = step => (Math.floor(step / 5) + (step % 5) / 5) * W;
+  const dayW = W / 5;
+  g.style.width = (LW + trackW) + 'px';
+
+  // header (months)
+  let head = '', lines = '';
+  let lastM = -1;
+  for (let k = 0; k < nW; k++) {
+    const ms = E.weekMondayMs(C.startMs, k * 5), d = new Date(ms), m = d.getUTCMonth();
+    if (m !== lastM) {
+      const showY = m === 0 || k === 0;
+      head += `<div class="mlab" style="left:${k * W + 3}px">${fmtMon(ms)}${showY ? ` <b>${yy(ms)}</b>` : ''}</div>`;
+      if (k > 0) lines += `<div class="mline" style="left:${LW + k * W}px"></div>`;
+      lastM = m;
+    }
+  }
+  // load row
+  let load = '';
+  for (let k = 0; k < nW; k++) {
+    let u = 0, cap = 0; for (let s = k * 5; s < k * 5 + 5; s++) { u += R.used[s] || 0; cap += C.cap[s]; }
+    if (cap === 0) continue;
+    const h = Math.round((u / 5) * 26);
+    if (h > 0) load += `<div class="loadbar ${u / cap > 0.97 ? 'full' : ''}" style="left:${k * W + 1}px;width:${W - 2}px;height:${h}px" title="Week of ${fmt(E.weekMondayMs(C.startMs, k * 5))}: ${Math.round(u / 5 * 100)}% booked"></div>`;
+  }
+  // rows
+  let rowsIdx = [...C.order];
+  if (ui.sort === 'start') rowsIdx.sort((a, b) => (R.st[a] - R.st[b]) || (R.fin[a] - R.fin[b]) || a - b);
+  else rowsIdx.sort((a, b) => plan.tasks.indexOf(C.act[a]) - plan.tasks.indexOf(C.act[b]));
+  let rows = '';
+  for (const i of rowsIdx) {
+    const t = C.act[i], cls = classOf(i), wait = C.ext[i] ? ' wait' : '';
+    let segs = '';
+    const rec = R.rec[i];
+    if (rec.length) {
+      // merge consecutive days with same speed class
+      let s0 = rec[0], prev = rec[0], full = rec[1] >= 0.98;
+      const flush = (a, b, f) => { segs += `<div class="seg ${cls}${wait}${f ? '' : ' part'}" style="left:${x(a)}px;width:${Math.max(2, x(b) - x(a) + dayW)}px"></div>`; };
+      for (let k = 3; k < rec.length; k += 3) {
+        const st = rec[k], f = rec[k + 1] >= 0.98;
+        if (st === prev + 1 && f === full) { prev = st; continue; }
+        flush(s0, prev, full); s0 = st; prev = st; full = f;
+      }
+      flush(s0, prev, full);
+    }
+    const a = R.st[i], b = R.fin[i];
+    const spanW = b >= 0 ? x(b) - x(a) + dayW : 0;
+    const [sl] = slackText(i);
+    const title = `${t.id} ${t.task}\n${a >= 0 ? fmt(stepDate(a)) : '?'} – ${b >= 0 ? fmtY(stepDate(b)) : 'not finished'} · ${t.weeks} wk at ${t.load}% · slack: ${sl}`;
+    const due = C.due[i] != null ? `<div class="due" style="left:${x(C.due[i]) + dayW}px" title="Due ${fmtISO(t.dueBy)}"></div>` : '';
+    const pin = C.pin[i] >= 0 ? `<div class="pinmark" style="left:${x(C.pin[i])}px" title="Pinned to ${fmtISO(t.fixedStart)}"></div>` : '';
+    const endLab = (cls === 'crit' && b >= 0 && ancestors.has(i)) ? `<div class="endlab" style="left:${x(b) + dayW + 4}px">${fmt(stepDate(b))}</div>` : '';
+    rows += `<div class="grow" data-i="${i}">
+      <div class="glab"><button type="button" data-edit="${esc(t.id)}" title="${esc(t.task)}"><span class="tid">${esc(t.id)}</span><span class="tname full">${esc(t.task)}</span><span class="tname short">${esc(shortName(t))}</span><span class="tmeta">${t.weeks}w·${t.load}%</span></button></div>
+      <div class="gtrack" style="width:${trackW}px">
+        ${a >= 0 ? `<div class="span" style="left:${x(a)}px;width:${spanW}px"></div>` : ''}${segs}${due}${pin}${endLab}
+        ${a >= 0 ? `<button type="button" class="bar-hit" data-edit="${esc(t.id)}" title="${esc(title)}" aria-label="Edit ${esc(t.task)}" style="left:${x(a)}px;width:${Math.max(spanW, 8)}px"></button>` : ''}
+      </div></div>`;
+  }
+  // overlays: time off, target, projection, today
+  let over = '';
+  let k = 0;
+  while (k < nW * 5) {
+    if (C.cap[k] === 0) { let e = k; while (e + 1 < nW * 5 && C.cap[e + 1] === 0) e++; over += `<div class="offcol" style="left:${LW + x(k)}px;width:${x(e) - x(k) + dayW}px"></div>`; k = e + 1; } else k++;
+  }
+  const tx = LW + x(targetStep) + dayW, px = goalStep >= 0 ? LW + x(goalStep) + dayW : null;
+  const close = px != null && Math.abs(px - tx) < 70;
+  over += `<div class="vline target${close && px < tx ? '' : (close ? ' flip' : '')}" style="left:${tx}px"><span>Target ${fmt(E.toMs(plan.target))}</span></div>`;
+  const edge = px != null && px > LW + trackW - 110;
+  if (px != null) over += `<div class="vline proj${(close && px < tx) || edge ? ' flip' : ''}" style="left:${px}px"><span>Projected ${fmt(stepDate(goalStep))}</span></div>`;
+  const now = Date.now(), today = E.stepOnOrAfter(C.startMs, new Date(now).toISOString().slice(0, 10));
+  if (today > 0 && today < nW * 5) over += `<div class="vline today" style="left:${LW + x(today)}px"><span style="top:4px">Today</span></div>`;
+
+  g.innerHTML = `<div class="grow head"><div class="glab"><span class="hint">Task</span></div><div class="gtrack" style="width:${trackW}px">${head}</div></div>
+    <div class="grow load"><div class="glab"><span class="hint" style="font-size:12px">Your week booked</span></div><div class="gtrack" style="width:${trackW}px">${load}</div></div>
+    ${rows}<div class="over" style="left:0;width:${LW + trackW}px">${lines}${over}</div>`;
+}
+
+function renderLevers() {
+  const el = $('#levers');
+  const card = L => {
+    const info = leverInfo[L.id] || {}, applied = !!plan.levers[L.id];
+    const g = info.gain || 0;
+    let gainHtml;
+    if (info.na && !applied) gainHtml = `<span class="gain zero">Doesn't apply to the current task list</span>`;
+    else if (applied) gainHtml = g > 0 ? `<span class="gain pos">Applied: defense ${plural(wkR(g), 'week')} earlier</span>` : `<span class="gain zero">Applied: no effect right now</span>`;
+    else gainHtml = g > 0 ? `<span class="gain pos">Defense ~${plural(wkR(g), 'week')} earlier</span>` : g < 0 ? `<span class="gain zero">${plural(wkR(-g), 'week')} later (it shifts the bottleneck)</span>` : `<span class="gain zero">No change right now: not on your critical path</span>`;
+    const btn = applied ? `<button class="btn small" data-lever-off="${L.id}">Undo this</button>`
+      : `<button class="btn small ${g > 0 ? 'primary' : ''}" data-lever-on="${L.id}" ${info.na ? 'disabled' : ''}>Apply</button>`;
+    return `<div class="lever ${applied ? 'applied' : ''} ${info.na && !applied ? 'na' : ''}">
+      ${L.group === 'scope' ? '<span class="scope-tag">Scope decision: talk to your advisor</span>' : ''}
+      <div class="lt">${esc(L.title)}</div><div class="ld">${esc(L.detail)}</div><div class="lc">${esc(L.changes)}</div>
+      <div class="lf">${gainHtml}${btn}</div></div>`;
+  };
+  el.innerHTML = `<h3 style="margin-top:4px">Schedule moves</h3><div class="levers">${LEVERS.filter(l => l.group === 'move').map(card).join('')}</div>
+    <h3>Scope decisions</h3><div class="levers">${LEVERS.filter(l => l.group === 'scope').map(card).join('')}</div>`;
+}
+
+function renderTasks() {
+  const el = $('#tasks');
+  const focusKey = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k : null;
+  const rows = plan.tasks.map(t => {
+    const i = C.idx.has(t.id) ? C.idx.get(t.id) : -1;
+    const act = i >= 0;
+    const when = act && R.st[i] >= 0 ? `${fmt(stepDate(R.st[i]))} – ${R.fin[i] >= 0 ? fmt(stepDate(R.fin[i]), { month: 'short', day: 'numeric', year: '2-digit' }) : '…'}` : '—';
+    const [sl, sc] = act ? slackText(i) : ['—', 'none'];
+    let flag = '';
+    if (act && C.due[i] != null && R.fin[i] > C.due[i]) flag = ` <span class="flag" title="Finishes after its due date">late</span>`;
+    const deps = t.deps.length ? t.deps.map(d => esc(d)).join(', ') : '—';
+    const opt = (arr, v) => arr.map(a => `<option ${a === v ? 'selected' : ''}>${a}</option>`).join('');
+    const extraM = t.deps.length ? `<span class="m-only">after ${t.deps.map(esc).join(', ')}${''}</span>` : '';
+    const extra = [t.fixedStart ? `pinned ${fmtISO(t.fixedStart)}` : '', t.notBefore ? `not before ${fmtISO(t.notBefore)}` : '', t.dueBy ? `due ${fmtISO(t.dueBy)}` : '', t.waiting ? 'waiting on others' : ''].filter(Boolean).join(' · ');
+    return `<tr class="${act ? '' : 'inactive'}">
+      <td class="c-id deps">${esc(t.id)}</td>
+      <td class="c-name"><button type="button" class="tn" data-edit="${esc(t.id)}">${esc(t.task)}</button>${extra || extraM ? `<div class="deps">${extraM}${extra && extraM ? '<span class="m-only"> · </span>' : ''}${extra}</div>` : ''}</td>
+      <td class="c-deps deps" data-l="After">${deps}</td>
+      <td data-l="Weeks"><input type="number" min="0" step="0.5" value="${t.weeks}" data-k="w-${esc(t.id)}" data-f="weeks" data-id="${esc(t.id)}" aria-label="Weeks for ${esc(t.id)}"></td>
+      <td data-l="Your time %"><input type="number" min="0" max="100" step="5" value="${t.load}" data-k="l-${esc(t.id)}" data-f="load" data-id="${esc(t.id)}" aria-label="Your time for ${esc(t.id)}"></td>
+      <td data-l="Risk"><select data-k="r-${esc(t.id)}" data-f="risk" data-id="${esc(t.id)}" aria-label="Risk for ${esc(t.id)}">${opt(RISKS, t.risk)}</select></td>
+      <td data-l="Status"><select data-k="s-${esc(t.id)}" data-f="status" data-id="${esc(t.id)}" aria-label="Status for ${esc(t.id)}">${opt(STATUSES, t.status)}</select></td>
+      <td data-l="Scheduled" class="when">${when}${flag}</td>
+      <td data-l="Slack"><span class="sl ${sc}">${sl}</span></td>
+      <td class="c-edit"><button type="button" class="btn small" data-edit="${esc(t.id)}">Edit</button></td></tr>`;
+  }).join('');
+  el.innerHTML = `<table class="tt"><thead><tr><th>ID</th><th>Task</th><th>After</th><th>Weeks</th><th>Your time %</th><th>Risk</th><th>Status</th><th>Scheduled</th><th>Slack</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
+  if (focusKey) { const f = el.querySelector(`[data-k="${CSS.escape(focusKey)}"]`); if (f) f.focus(); }
+}
+
+function renderSettings() {
+  const el = $('#settings');
+  const rows = plan.timeOff.map((o, k) => `<div class="offrow">
+      <input type="text" class="ol" value="${esc(o.label)}" data-off="${k}" data-f="label" aria-label="Label">
+      <input type="date" value="${esc(o.from)}" data-off="${k}" data-f="from" aria-label="From">
+      <input type="date" value="${esc(o.to)}" data-off="${k}" data-f="to" aria-label="To">
+      <label class="hint" style="display:flex;align-items:center;gap:4px"><input type="number" min="0" max="100" step="10" value="${o.capacity}" data-off="${k}" data-f="capacity" style="width:60px" aria-label="Working %">%</label>
+      <button class="btn small danger" data-off-del="${k}" aria-label="Remove">✕</button></div>`).join('');
+  el.innerHTML = `<h2>Time off and lighter weeks</h2>
+    <p class="hint" style="margin-top:-4px">0% = off. Use something like 50% for teaching-heavy weeks, conferences that aren't in the task list, or a slow summer month.</p>
+    <div class="offrow hdr hint" style="margin-bottom:2px"><span class="ol">Label</span><span>From</span><span>To</span><span>Working</span><span></span></div>
+    ${rows || '<p class="hint">No time off planned.</p>'}
+    <button class="btn small" id="addOff">+ Add time off</button>`;
+}
+
+// ---------- editor ----------
+function openEditor(id, isNew = false) {
+  const t = taskById(plan, id); if (!t) return;
+  const i = C.idx.has(id) ? C.idx.get(id) : -1;
+  let computed = 'Not scheduled (done or dropped).';
+  if (i >= 0 && R.st[i] >= 0) {
+    const [sl, sc] = slackText(i);
+    const pw = S[i] && S[i].days === 0 && S[i].perWeek ? ` Each extra week here moves the defense ~${plural(wk(S[i].perWeek), 'week')}.` : '';
+    computed = `Scheduled ${fmt(stepDate(R.st[i]))} – ${R.fin[i] >= 0 ? fmtY(stepDate(R.fin[i])) : 'not finished'} · slack: <b class="sl ${sc}">${sl}</b>.${pw}`;
+  }
+  const others = plan.tasks.filter(o => o.id !== id);
+  const depBoxes = others.map(o => {
+    const cyc = dependsOn(plan, o.id, id);
+    return `<label class="${cyc ? 'dis' : ''}" title="${cyc ? 'Would create a loop: this task already comes before it' : esc(o.task)}"><input type="checkbox" name="dep" value="${esc(o.id)}" ${t.deps.includes(o.id) ? 'checked' : ''} ${cyc ? 'disabled' : ''}> ${esc(o.id)} ${esc(shortName(o))}</label>`;
+  }).join('');
+  const opt = (arr, v) => arr.map(a => `<option ${a === v ? 'selected' : ''}>${a}</option>`).join('');
+  const dateField = (nm, label, v, help) => `<label>${label}<span class="datebox"><input type="date" name="${nm}" value="${esc(v)}">
+      <button type="button" class="btn small" data-shift="${nm}" data-by="-7" title="1 week earlier">−1w</button><button type="button" class="btn small" data-shift="${nm}" data-by="7" title="1 week later">+1w</button><button type="button" class="btn small" data-clear="${nm}" title="Clear">✕</button></span><span style="font-size:11.5px">${help}</span></label>`;
+  $('#dlgForm').innerHTML = `
+    <div class="dlg-h" tabindex="-1"><div class="hint">${esc(t.id)}${isNew ? ' · new task' : ''}</div>
+      <input type="text" name="task" value="${esc(t.task)}" style="width:100%;font-weight:600;font-size:16px;margin-top:4px" aria-label="Task name">
+      <div class="computed">${computed}</div></div>
+    <div class="dlg-b"><div class="fgrid">
+      <label>Weeks (remaining)<input type="number" name="weeks" min="0" step="0.5" value="${t.weeks}"></label>
+      <label>Your time while it runs (%)<input type="number" name="load" min="0" max="100" step="5" value="${t.load}"></label>
+      <label>Status<select name="status">${opt(STATUSES, t.status)}</select></label>
+      <label>Risk of running long<select name="risk">${opt(RISKS, t.risk)}</select></label>
+      <label class="full cb"><input type="checkbox" name="waiting" ${t.waiting ? 'checked' : ''}> Mostly waiting on others (IRB, committee…): keeps going during your time off</label>
+      <div class="full fcol"><label>Can only start after</label><div class="checks-list">${depBoxes}</div></div>
+      ${dateField('notBefore', 'Start no earlier than', t.notBefore, 'Push a task later without pinning it.')}
+      ${dateField('fixedStart', 'Pinned start (fixed date)', t.fixedStart, 'Starts on this date, whatever else is going on.')}
+      ${dateField('dueBy', 'Due by', t.dueBy, 'Flags the task if it finishes after this date.')}
+      <label>Short label<input type="text" name="short" value="${esc(t.short)}" placeholder="${esc(shortName(t))}"></label>
+      <label class="full">Notes<textarea name="note" rows="3">${esc(t.note)}</textarea></label>
+    </div></div>
+    <div class="dlg-f"><button type="button" class="btn danger" id="dlgDel">Delete task</button>
+      <span style="display:flex;gap:8px"><button type="button" class="btn" id="dlgCancel">Cancel</button><button type="submit" class="btn primary" value="save">Save</button></span></div>`;
+  const f = $('#dlgForm');
+  f.querySelectorAll('[data-shift]').forEach(b => b.onclick = () => {
+    const inp = f.elements[b.dataset.shift];
+    let base = E.validDate(inp.value) ? E.toMs(inp.value) : (i >= 0 && R.st[i] >= 0 ? stepDate(R.st[i]) : C.startMs);
+    inp.value = E.iso(base + (+b.dataset.by) * E.DAY);
+  });
+  f.querySelectorAll('[data-clear]').forEach(b => b.onclick = () => { f.elements[b.dataset.clear].value = ''; });
+  $('#dlgCancel').onclick = () => { $('#dlg').close(); if (isNew) { plan.tasks = plan.tasks.filter(x => x.id !== id); undoStack.pop(); save(); recompute(); } };
+  $('#dlgDel').onclick = () => {
+    if (!confirm(`Delete ${t.id} “${t.task}”? Tasks that depend on it will lose that dependency.`)) return;
+    $('#dlg').close();
+    if (isNew) { plan.tasks = plan.tasks.filter(x => x.id !== id); undoStack.pop(); save(); recompute(); return; }
+    commit(p => { p.tasks = p.tasks.filter(x => x.id !== id); p.tasks.forEach(x => x.deps = x.deps.filter(d => d !== id)); if (p.goal === id) p.goal = ''; normalize(p); }, `Deleted ${id}`);
+  };
+  f.onsubmit = e => {
+    e.preventDefault();
+    const v = n => f.elements[n].value;
+    const deps = [...f.querySelectorAll('input[name=dep]:checked')].map(c => c.value);
+    const upd = {
+      task: v('task').trim() || t.task, short: v('short').trim(), weeks: Math.max(0, +v('weeks') || 0), load: Math.max(0, Math.min(100, +v('load') || 0)),
+      status: v('status'), risk: v('risk'), waiting: f.elements.waiting.checked, deps,
+      notBefore: v('notBefore'), fixedStart: v('fixedStart'), dueBy: v('dueBy'), note: v('note'),
+    };
+    $('#dlg').close();
+    if (isNew) { Object.assign(taskById(plan, id), upd); save(); recompute(); toast(`Added ${id}`); }
+    else commit(p => Object.assign(taskById(p, id), upd), `Saved ${id}`);
+  };
+  $('#dlg').showModal();
+  f.querySelector('.dlg-h').focus();
+}
+
+// ---------- import / export ----------
+function download(name, text, type) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+const csvCell = v => { const s = String(v ?? ''); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+function toCSV(p) {
+  const cols = ['id', 'task', 'depends_on', 'estimate_weeks', 'status', 'your_time_pct', 'waiting', 'risk', 'not_before', 'fixed_start', 'due_by', 'short', 'note'];
+  const lines = [cols.join(',')];
+  for (const t of p.tasks) lines.push([t.id, t.task, t.deps.join(';'), t.weeks, t.status, t.load, t.waiting ? 'yes' : '', t.risk, t.notBefore, t.fixedStart, t.dueBy, t.short, t.note].map(csvCell).join(','));
+  return lines.join('\n') + '\n';
+}
+function parseCSV(text) {
+  const rows = []; let row = [], cell = '', q = false;
+  for (let k = 0; k < text.length; k++) {
+    const c = text[k];
+    if (q) { if (c === '"') { if (text[k + 1] === '"') { cell += '"'; k++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true; else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[k + 1] === '\n') k++; row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += c;
+  }
+  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+  return rows.filter(r => r.some(c => c.trim() !== ''));
+}
+function importCSV(text) {
+  const rows = parseCSV(text.replace(/^﻿/, ''));
+  const h = rows.shift().map(s => s.trim().toLowerCase());
+  const col = n => h.indexOf(n);
+  if (col('id') < 0 || col('task') < 0) throw new Error('CSV needs at least “id” and “task” columns.');
+  const get = (r, n) => col(n) >= 0 ? (r[col(n)] ?? '').trim() : null;
+  const p = clone(plan);
+  const known = new Map(plan.tasks.map(t => [t.id, t]));
+  p.tasks = rows.map(r => {
+    const id = get(r, 'id'), old = known.get(id) || DEFAULT_PLAN.tasks.find(t => t.id === id) || {};
+    const pick = (n, f, d) => { const v = get(r, n); return v === null || v === '' ? (old[f] ?? d) : v; };
+    return {
+      id, task: get(r, 'task') || id, short: pick('short', 'short', ''),
+      deps: (get(r, 'depends_on') || '').split(/[;|\s]+/).map(s => s.trim()).filter(Boolean),
+      weeks: +pick('estimate_weeks', 'weeks', 1), status: (get(r, 'status') || old.status || 'not started').toLowerCase(),
+      load: +pick('your_time_pct', 'load', 100),
+      waiting: get(r, 'waiting') === null ? !!old.waiting : /^(y|yes|true|1)$/i.test(get(r, 'waiting')),
+      risk: pick('risk', 'risk', 'medium'), notBefore: pick('not_before', 'notBefore', ''), fixedStart: pick('fixed_start', 'fixedStart', ''),
+      dueBy: pick('due_by', 'dueBy', ''), note: pick('note', 'note', ''),
+    };
+  });
+  p.levers = {};
+  return normalize(p);
+}
+function handleFile(file) {
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const text = String(rd.result);
+      let p;
+      if (/^\s*\{/.test(text)) { p = JSON.parse(text); if (!Array.isArray(p.tasks)) throw new Error('Not a plan file.'); p = normalize(p); }
+      else p = importCSV(text);
+      undoStack.push(JSON.stringify(plan)); plan = p; save(); recompute(); toast(`Opened ${file.name}`);
+    } catch (e) { alert('Could not open that file: ' + e.message); }
+  };
+  rd.readAsText(file);
+}
+
+// ---------- events ----------
+document.addEventListener('click', e => {
+  const ed = e.target.closest('[data-edit]'); if (ed) { openEditor(ed.dataset.edit); return; }
+  const on = e.target.closest('[data-lever-on]');
+  if (on) { const L = LEVERS.find(l => l.id === on.dataset.leverOn); commit(p => doApplyLever(p, L), 'Applied: ' + L.title); return; }
+  const off = e.target.closest('[data-lever-off]');
+  if (off) { const L = LEVERS.find(l => l.id === off.dataset.leverOff); commit(p => doRevertLever(p, L), 'Removed: ' + L.title); return; }
+  const del = e.target.closest('[data-off-del]');
+  if (del) { commit(p => p.timeOff.splice(+del.dataset.offDel, 1)); return; }
+  if (e.target.id === 'addOff') { commit(p => p.timeOff.push({ label: 'Time off', from: '2027-07-05', to: '2027-07-09', capacity: 0 })); return; }
+  const pop = $('#menuPop');
+  if (e.target.id === 'menuBtn') { pop.classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', pop.classList.contains('open')); return; }
+  const act = e.target.closest('[data-act]');
+  pop.classList.remove('open');
+  if (act) menuAction(act.dataset.act);
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.f && t.dataset.id) {
+    let v = t.value;
+    if (t.dataset.f === 'weeks') v = Math.max(0, +v || 0);
+    if (t.dataset.f === 'load') v = Math.max(0, Math.min(100, +v || 0));
+    // defer so focus has moved to the next field before the table re-renders (keeps Tab working)
+    setTimeout(() => commit(p => { const x = taskById(p, t.dataset.id); if (x) x[t.dataset.f] = v; }), 0);
+  } else if (t.dataset.off != null && t.dataset.f) {
+    let v = t.value; if (t.dataset.f === 'capacity') v = Math.max(0, Math.min(100, +v || 0));
+    if ((t.dataset.f === 'from' || t.dataset.f === 'to') && !E.validDate(v)) return;
+    commit(p => { p.timeOff[+t.dataset.off][t.dataset.f] = v; });
+  } else if (t.id === 'sortSel') { ui.sort = t.value; renderGantt(); }
+  else if (t.id === 'fileIn' && t.files[0]) { handleFile(t.files[0]); t.value = ''; }
+});
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !$('#dlg').open) { e.preventDefault(); undo(); }
+});
+$('#undoBtn').onclick = undo;
+$('#replanBtn').onclick = () => {
+  const todayMs = E.toMs(new Date().toISOString().slice(0, 10)), dow = (new Date(todayMs).getUTCDay() + 6) % 7;
+  const mon = E.iso(dow >= 5 ? E.mondayOf(todayMs) + 7 * E.DAY : E.mondayOf(todayMs));
+  if (mon <= plan.start) { toast(`Your plan already starts ${fmtY(C.startMs)}, so there's nothing to re-plan yet`); return; }
+  if (!confirm(`Schedule the remaining work starting the week of ${fmtY(E.toMs(mon))}?\n\nBefore you do this, mark finished tasks “done” and set the weeks still left on tasks in progress.`)) return;
+  commit(p => p.start = mon, 'Re-planned from ' + fmtY(E.toMs(mon)));
+};
+$('#addTask').onclick = () => {
+  undoStack.push(JSON.stringify(plan));
+  const id = nextId(plan);
+  plan.tasks.push({ id, short: '', task: 'New task', deps: [], weeks: 1, status: 'not started', load: 100, waiting: false, risk: 'medium', notBefore: '', fixedStart: '', dueBy: '', note: '' });
+  recompute(); openEditor(id, true);
+};
+function menuAction(a) {
+  const stamp = new Date().toISOString().slice(0, 10);
+  if (a === 'export-json') download(`thesis-plan-${stamp}.json`, JSON.stringify(plan, null, 2), 'application/json');
+  else if (a === 'export-csv') download(`thesis-tasks-${stamp}.csv`, toCSV(plan), 'text/csv');
+  else if (a === 'import') $('#fileIn').click();
+  else if (a === 'print') window.print();
+  else if (a === 'reset') { if (confirm('Reset to the original task list from thesis-tasks.csv, with my default assumptions? Your edits are lost (you can still Undo).')) commit(p => { const d = normalize(clone(DEFAULT_PLAN)); Object.keys(p).forEach(k => delete p[k]); Object.assign(p, d); }, 'Reset to original'); }
+  else if (a === 'link') {
+    const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(plan)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    const url = location.href.split('#')[0] + '#plan=' + b64;
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast('Link copied')).catch(() => prompt('Copy this link:', url));
+  }
+}
+let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(renderGantt, 150); });
+
+plan = loadPlan();
+recompute();
+window.__thesis = { get plan() { return plan; }, get mc() { return mc; }, get goalStep() { return goalStep; }, LEVERS };
+})();
+
+</script>
+</body>
+</html>

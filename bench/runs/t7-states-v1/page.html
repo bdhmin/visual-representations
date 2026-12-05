@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unemployment by state, 2019 to 2024</title>
+<style>
+:root{--bg:#f6f6f3;--panel:#fff;--ink:#17191c;--ink2:#4f5661;--ink3:#878d96;--rule:#e2e3de;--grid:#ecedea;
+ --up:#c2410c;--down:#1f62b0;--same:#7d838c;--sel:#fbf1d5;--hov:#f3f4f0;--focus:#1f62b0;
+ --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#111315;--panel:#191c1f;--ink:#eceef1;--ink2:#b2b8c1;--ink3:#7a818b;--rule:#2b2f34;--grid:#24282c;
+ --up:#f2884a;--down:#6aa9f2;--same:#8b919a;--sel:#33301f;--hov:#212428;--focus:#6aa9f2;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;padding:16px;background:var(--bg);color:var(--ink);font:15px/1.45 var(--font)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.frame{max-width:720px;margin:0 auto;background:var(--panel);border:1px solid var(--rule);border-radius:10px}
+.head{padding:18px 16px 4px}
+.kicker{margin:0 0 4px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+h1{margin:0 0 6px;font-size:22px;line-height:1.2;font-weight:700}
+.dek{margin:0;color:var(--ink2);font-size:15px}
+.up{color:var(--up)}.down{color:var(--down)}.same{color:var(--same)}
+.dek b{font-weight:600}
+.key{display:inline-block;vertical-align:-2px}
+.zone{padding:12px 16px 10px;display:flex;flex-direction:column;gap:8px}
+.find{position:relative}
+.find input{width:100%;font-size:16px;padding:9px 40px 9px 36px;border:1px solid var(--ink3);border-radius:8px;background:var(--panel);-webkit-appearance:none;appearance:none}
+.find input::-webkit-search-cancel-button{display:none}
+.find svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);pointer-events:none}
+.find .clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;background:transparent;border-radius:6px;font-size:20px;line-height:1;color:var(--ink2);cursor:pointer}
+.msg{margin:-2px 0 0;font-size:13px;color:var(--ink2);min-height:0}
+.opts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.opts select{font-size:16px;padding:6px 8px;border:1px solid var(--rule);border-radius:7px;background:var(--panel);max-width:100%}
+.btn{font-size:15px;border:1px solid var(--rule);background:transparent;border-radius:7px;padding:6px 12px;min-height:36px;cursor:pointer}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.btn.help{margin-left:auto;width:36px;padding:0}
+@media (max-width:560px){.btn.help{display:none}}
+.axis{position:sticky;top:0;z-index:2;background:var(--panel);border-bottom:1px solid var(--rule)}
+.axis svg{display:block;width:100%;height:30px}
+.axis text{font-size:12px;fill:var(--ink2);font-family:var(--font)}
+.plot{position:relative}
+#chart{display:block;width:100%;font-family:var(--font)}
+#chart:focus-visible{outline-offset:-2px}
+.grid{stroke:var(--grid);stroke-width:1}
+.row{cursor:pointer}
+.row .hit{fill:transparent}
+.row.peek .hit{fill:var(--hov)}
+.row .nm{font-size:13px;fill:var(--ink)}
+.row.sel .nm{font-weight:700}
+.row .chg{font-size:13px;font-variant-numeric:tabular-nums;font-weight:600}
+.row.up .chg{fill:var(--up)}
+.row.down .chg{fill:var(--down)}.row.same .chg{fill:var(--same)}
+.lk{stroke-width:2.5;stroke-linecap:round;fill:none}
+.row.up .lk{stroke:var(--up)}.row.down .lk{stroke:var(--down)}
+.d19{fill:var(--panel);stroke:var(--ink3);stroke-width:1.5}
+.row.up .d24{fill:var(--up)}.row.down .d24{fill:var(--down)}.row.same .d24{fill:var(--same)}
+.v{display:none;font-size:11.5px;fill:var(--ink2);font-variant-numeric:tabular-nums}
+.vals .v,.row.peek .v,.row.sel .v{display:inline}
+.row.dim{opacity:.22}
+.row.match .nm{font-weight:700}
+.grp text{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.grp .gu{fill:var(--up)}.grp .gd{fill:var(--down)}.grp .gs{fill:var(--same)}
+.grp line{stroke:var(--rule)}
+.band{fill:var(--sel)}
+.detail{position:absolute;left:0;right:0;z-index:1;padding:2px 48px 12px 16px;font-size:14px;line-height:1.45}
+.detail p{margin:0 0 3px}
+.detail .dh{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin-bottom:2px}
+.detail .reg{font-size:13px;color:var(--ink2)}
+.detail .big{font-size:15px;font-weight:600}
+.detail .x{position:absolute;right:6px;top:0;width:36px;height:36px;border:0;border-radius:6px;background:transparent;font-size:22px;line-height:1;color:var(--ink2);cursor:pointer}
+.detail .x:hover{background:var(--hov)}
+.foot{padding:10px 16px 16px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--ink2)}
+.foot p{margin:0 0 6px}
+details summary{cursor:pointer;font-size:14px;color:var(--ink);padding:6px 0;min-height:32px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:4px 6px;border-top:1px solid var(--rule);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--ink2)}
+td .tb{border:0;background:transparent;padding:4px 0;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+dialog{border:1px solid var(--rule);border-radius:10px;background:var(--panel);color:var(--ink);max-width:min(460px,92vw)}
+dialog td{text-align:left}
+[hidden]{display:none!important}
+@media (max-width:480px){body{padding:8px}.head{padding:14px 12px 2px}h1{font-size:20px}.zone{padding:10px 12px 8px}.foot{padding:10px 12px 14px}.detail{padding-left:10px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head><body>
+<div class="frame" id="viz">
+ <header class="head">
+  <p class="kicker">Unemployment rate by state</p>
+  <h1 id="title"></h1>
+  <p class="dek" id="dek"></p>
+ </header>
+ <div class="zone">
+  <div class="find">
+   <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".6"/></svg>
+   <input type="search" id="find" data-change="find" placeholder="Find your state" aria-label="Find your state by name or postal code" list="statelist" autocomplete="off" autocapitalize="words" enterkeyhint="search">
+   <button class="clear" data-action="clearfind" aria-label="Clear search" hidden>×</button>
+   <datalist id="statelist"></datalist>
+  </div>
+  <p class="msg" id="findmsg" aria-live="polite" hidden></p>
+  <div class="opts">
+   <select id="sort" data-change="sort" aria-label="Sort states"><option value="change">By change</option><option value="rate24">By 2024 rate</option><option value="name">A–Z</option></select>
+   <select id="region" data-change="region" aria-label="Census region"><option value="All">All regions</option><option>Northeast</option><option>Midwest</option><option>South</option><option>West</option></select>
+   <button class="btn" id="valbtn" data-action="values" aria-pressed="false">Show rates</button>
+   <button class="btn help" data-action="help" aria-label="Keyboard shortcuts">?</button>
+  </div>
+ </div>
+ <div class="axis" aria-hidden="true"><svg id="axis"></svg></div>
+ <div class="plot" id="plot">
+  <svg id="chart" tabindex="0" role="group" aria-label="Unemployment rate by state, 2019 and 2024. Use the up and down arrow keys to step through states; Escape closes the details."></svg>
+  <div class="detail" id="detail" hidden aria-live="polite"></div>
+ </div>
+ <footer class="foot">
+  <p id="note"></p>
+  <details id="tbl"><summary>All figures as a table</summary><div class="tw"><table id="table"></table></div></details>
+ </footer>
+</div>
+<dialog id="helpdlg" aria-label="Keyboard shortcuts"><table id="helptable"></table><p><button class="btn" data-action="closehelp">Close</button></p></dialog>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ---------- Data (from states.csv) ---------- */
+const RAW=[["Alabama","AL","South",4.9,4.7,2.3],["Alaska","AK","West",3.0,3.7,0.4],["Arizona","AZ","West",4.1,4.0,3.7],["Arkansas","AR","South",3.9,3.1,1.4],["California","CA","West",3.9,4.8,19.4],["Colorado","CO","West",4.3,4.5,3.2],["Connecticut","CT","Northeast",3.6,4.3,1.9],["Delaware","DE","South",4.1,4.0,0.5],["District of Columbia","DC","South",3.9,5.5,0.4],["Florida","FL","South",3.5,3.8,11.0],["Georgia","GA","South",3.8,3.6,5.4],["Hawaii","HI","West",3.2,3.0,0.7],["Idaho","ID","West",4.3,4.5,1.0],["Illinois","IL","Midwest",3.4,4.7,6.5],["Indiana","IN","Midwest",2.8,2.9,3.4],["Iowa","IA","Midwest",3.0,3.6,1.7],["Kansas","KS","Midwest",3.7,3.9,1.5],["Kentucky","KY","South",2.8,4.0,2.1],["Louisiana","LA","South",3.4,3.5,2.1],["Maine","ME","Northeast",3.8,4.3,0.7],["Maryland","MD","South",3.8,3.8,3.3],["Massachusetts","MA","Northeast",3.8,4.2,3.8],["Michigan","MI","Midwest",3.9,5.2,5.0],["Minnesota","MN","Midwest",3.5,3.9,3.1],["Mississippi","MS","South",3.1,2.5,1.3],["Missouri","MO","Midwest",3.3,3.8,3.1],["Montana","MT","West",3.8,3.6,0.6],["Nebraska","NE","Midwest",3.4,3.8,1.0],["Nevada","NV","West",3.9,5.6,1.6],["New Hampshire","NH","Northeast",2.7,2.0,0.8],["New Jersey","NJ","Northeast",2.3,3.7,4.8],["New Mexico","NM","West",3.3,3.7,1.0],["New York","NY","Northeast",3.5,3.9,9.9],["North Carolina","NC","South",3.6,3.8,5.3],["North Dakota","ND","Midwest",3.5,3.2,0.4],["Ohio","OH","Midwest",2.8,2.2,5.9],["Oklahoma","OK","South",4.1,3.5,1.9],["Oregon","OR","West",2.1,2.1,2.2],["Pennsylvania","PA","Northeast",3.6,3.5,6.6],["Rhode Island","RI","Northeast",4.2,4.4,0.6],["South Carolina","SC","South",3.7,4.1,2.5],["South Dakota","SD","Midwest",3.0,2.8,0.5],["Tennessee","TN","South",3.7,4.2,3.5],["Texas","TX","South",3.5,4.1,15.3],["Utah","UT","West",4.1,4.6,1.8],["Vermont","VT","Northeast",4.3,4.1,0.35],["Virginia","VA","South",3.6,4.2,4.5],["Washington","WA","West",4.2,5.2,4.1],["West Virginia","WV","South",3.2,3.0,0.8],["Wisconsin","WI","Midwest",3.9,3.5,3.1],["Wyoming","WY","West",3.5,3.4,0.3]];
+const DATA=RAW.map(([name,abbr,region,r19,r24,lf])=>({name,abbr,region,r19,r24,lf,d:Math.round((r24-r19)*10)/10}));
+const BY=Object.fromEntries(DATA.map(s=>[s.abbr,s]));
+const N=DATA.length;
+const dir=s=>s.d>0?'up':s.d<0?'down':'same';
+const median=a=>{const b=[...a].sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2};
+const MED24=median(DATA.map(s=>s.r24));
+const COUNT={up:DATA.filter(s=>s.d>0).length,down:DATA.filter(s=>s.d<0).length,same:DATA.filter(s=>s.d===0).length};
+const SHORT={"District of Columbia":"D.C.","North Carolina":"N.C.","South Carolina":"S.C.","New Hampshire":"N.H.","Massachusetts":"Mass.","Pennsylvania":"Pa.","West Virginia":"W.Va.","North Dakota":"N.D.","South Dakota":"S.D.","Rhode Island":"R.I.","Connecticut":"Conn.","Mississippi":"Miss.","Washington":"Wash.","Minnesota":"Minn.","New Jersey":"N.J.","New Mexico":"N.M."};
+const fmt=v=>v.toFixed(1);
+const sgn=d=>d>0?'+'+fmt(d):d<0?'−'+fmt(-d):'0.0';
+const ord=n=>{const t=n%100;return n+((t>10&&t<14)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'))};
+const sig2=x=>{const p=Math.pow(10,Math.floor(Math.log10(x))-1);return Math.round(x/p)*p};
+const lfText=lf=>lf>=1?(lf%1===0?lf.toFixed(0):String(lf))+' million':Math.round(lf*1e6).toLocaleString('en-US');
+
+/* ---------- State: the one truth every view reads ---------- */
+let state={sort:'change',region:'All',values:false,sel:null,q:'',peek:null};
+const SORTS=['change','rate24','name'],REGIONS=['All','Northeast','Midwest','South','West'];
+
+function matchesOf(q){q=q.trim().toLowerCase();if(!q)return[];
+ return DATA.filter(s=>s.name.toLowerCase().includes(q)||s.abbr.toLowerCase()===q||(q.length>=3&&SHORT[s.name]&&SHORT[s.name].toLowerCase().startsWith(q)));}
+function bestMatch(q,commit){const t=q.trim().toLowerCase(),m=matchesOf(q);if(!m.length)return null;
+ const exact=m.find(s=>s.name.toLowerCase()===t);if(exact)return exact;
+ if(m.length===1)return m[0];
+ const ab=m.find(s=>s.abbr.toLowerCase()===t),starts=m.filter(s=>s.name.toLowerCase().startsWith(t));
+ if(ab&&!starts.length)return ab;
+ if(commit)return ab||starts[0]||m[0];
+ return null;}
+function visible(){
+ let v=DATA.filter(s=>state.region==='All'||s.region===state.region);
+ const cmp={change:(a,b)=>b.d-a.d||b.r24-a.r24||a.name.localeCompare(b.name),rate24:(a,b)=>b.r24-a.r24||b.d-a.d||a.name.localeCompare(b.name),name:(a,b)=>a.name.localeCompare(b.name)}[state.sort];
+ return v.sort(cmp);}
+
+/* ---------- Actions: every control, key and the help sheet come from here ---------- */
+let pendingScroll=null;
+function choose(abbr,scroll){
+ const s=BY[abbr];if(!s)return;
+ if(state.region!=='All'&&s.region!==state.region)state.region='All';
+ state.sel=abbr;pendingScroll=scroll||'nearest';}
+const chartFocused=()=>document.activeElement===$('#chart');
+const ACTIONS={
+ select:{label:"Open or close a state's details (tap or click its row)",run(abbr){
+   if(abbr==null)return;
+   if(state.sel===abbr){state.sel=null;render();return}
+   choose(abbr,'nearest');render();}},
+ next:{label:"Next state",keys:["ArrowDown","j"],setup:[["select","NV"]],when:()=>state.sel!=null||chartFocused(),run(){step(1)}},
+ prev:{label:"Previous state",keys:["ArrowUp","k"],setup:[["select","MI"]],when:()=>state.sel!=null||chartFocused(),run(){step(-1)}},
+ deselect:{label:"Close the details, then clear the search",keys:["Escape"],setup:[["select","NV"]],when:()=>state.sel!=null||!!state.q,run(){
+   if(state.sel!=null)state.sel=null;else{state.q='';$('#find').value=''}render();}},
+ find:{label:"Find your state by name or postal code",run(q,commit){
+   state.q=String(q||'');$('#find').value=state.q;
+   const hit=bestMatch(state.q,commit===true);
+   if(hit)choose(hit.abbr,'center');
+   else if(state.sel&&state.q.trim()&&!matchesOf(state.q).some(s=>s.abbr===state.sel))state.sel=null;
+   render();}},
+ clearfind:{label:"Clear the search",setup:[["find","new"]],when:()=>!!state.q,run(){state.q='';$('#find').value='';render();$('#find').focus()}},
+ focusfind:{label:"Jump to the search box",keys:["/"],effect:"external",run(){$('#find').focus();$('#find').select()}},
+ sort:{label:"Sort: change, 2024 rate, A–Z",keys:["s"],run(v){
+   state.sort=SORTS.includes(v)?v:SORTS[(SORTS.indexOf(state.sort)+1)%SORTS.length];
+   if(state.sel)pendingScroll='nearest';render();}},
+ region:{label:"Show one census region",keys:["r"],run(v){
+   state.region=REGIONS.includes(v)?v:REGIONS[(REGIONS.indexOf(state.region)+1)%REGIONS.length];
+   if(state.sel&&state.region!=='All'&&BY[state.sel].region!==state.region)state.sel=null;
+   render();}},
+ values:{label:"Show the 2019 and 2024 rates on every row",keys:["v"],run(v){state.values=typeof v==='boolean'?v:!state.values;render();}},
+ help:{label:"Show keyboard shortcuts",keys:["?"],effect:"external",run(){
+   $('#helptable').innerHTML=Object.values(ACTIONS).filter(a=>a.label).map(a=>`<tr><td>${esc(a.label)}</td><td><kbd>${esc((a.keys||[]).join(' or ')||'—')}</kbd></td></tr>`).join('')+`<tr><td>See one state's two rates</td><td>Hover its row</td></tr>`;
+   $('#helpdlg').showModal();}},
+ closehelp:{label:"Close this list",keys:["Escape"],setup:[["help"]],effect:"external",run(){$('#helpdlg').close()}}
+};
+function act(name,arg,extra){const a=ACTIONS[name];if(!a)throw new Error("Unknown action "+name);if(a.when&&!a.when())return;a.run(arg,extra);}
+function step(k){const v=visible();if(!v.length)return;let i=v.findIndex(s=>s.abbr===state.sel);
+ i=i<0?(k>0?0:v.length-1):Math.max(0,Math.min(v.length-1,i+k));state.sel=v[i].abbr;pendingScroll='nearest';render();}
+
+/* ---------- Text for the selected state ---------- */
+function detailHTML(s){
+ const c=dir(s);
+ const move=s.d>0?`<span class="up">up ${fmt(s.d)} points</span>`:s.d<0?`<span class="down">down ${fmt(-s.d)} points</span>`:`<span class="same">no change</span>`;
+ let rank;
+ if(s.d===0){const w=DATA.some(x=>x.d===0&&x.abbr==='DC')?'':' states';rank=COUNT.same>1?`One of ${COUNT.same}${w} with no change.`:'The only one with no change.'}
+ else{const pool=DATA.filter(x=>Math.sign(x.d)===Math.sign(s.d)),r=pool.filter(x=>Math.abs(x.d)>Math.abs(s.d)).length+1,t=pool.filter(x=>x.d===s.d).length;
+  const sr=pool.filter(x=>Math.abs(x.d)<Math.abs(s.d)).length+1,tie=t>1?'Tied for the':'The',w=s.d>0?'rise':'drop',ws=s.d>0?'rises':'drops';
+  rank=r<=10?`${tie} ${r>1?ord(r)+'-':''}largest ${w} among the 50 states and D.C.`
+   :sr<=10?`${tie} ${sr>1?ord(sr)+'-':''}smallest of the ${pool.length} ${ws}.`
+   :`${tie} ${ord(r)}-largest of the ${pool.length} ${ws}.`}
+ const hi=DATA.filter(x=>x.r24>s.r24).length+1,lo=DATA.filter(x=>x.r24<s.r24).length+1,t2=DATA.filter(x=>x.r24===s.r24).length,useHi=hi<=lo,r2=useHi?hi:lo;
+ const pos=r2<=10?`Its 2024 rate was ${t2>1?'tied for ':''}the ${r2>1?ord(r2)+'-':''}${useHi?'highest':'lowest'} of the ${N} (median ${fmt(MED24)}%).`
+  :s.r24===MED24?`Its 2024 rate equaled the median of the ${N} (${fmt(MED24)}%).`
+  :`Its 2024 rate was ${s.r24>MED24?'above':'below'} the median of the ${N} (${fmt(MED24)}%).`;
+ const ppl=sig2(s.lf*1e6*s.r24/100);
+ return `<button class="x" data-action="deselect" aria-label="Close details">×</button>
+ <div class="dh"><strong>${esc(s.name)} (${s.abbr})</strong><span class="reg">Census region: ${esc(s.region)}</span></div>
+ <p class="big">${fmt(s.r19)}% in 2019 → ${fmt(s.r24)}% in 2024: ${move}</p>
+ <p>${rank} ${pos}</p>
+ <p>About ${ppl.toLocaleString('en-US')} people were unemployed in 2024, in a labor force of ${lfText(s.lf)}.</p>`;}
+
+/* ---------- Render ---------- */
+const ctx=document.createElement('canvas').getContext('2d');
+let FF=null;const tw=(t,px,w)=>{FF=FF||getComputedStyle(document.body).fontFamily;ctx.font=`${w||400} ${px}px ${FF}`;return ctx.measureText(t).width};
+let lastW=0;
+function layout(W){
+ const narrow=W<480,nameX=narrow?10:16,nameW=Math.max(100,Math.min(150,Math.round(W*(narrow?.31:.27)))),chgW=narrow?48:58;
+ const x0=nameX+nameW+6,x1=W-chgW-(narrow?4:10),a=x0+24,b=x1-(narrow?18:14);
+ return {W,narrow,nameX,nameW,chgW,x0,x1,rowH:narrow?28:26,grpH:30,x:v=>a+(v-2)/(6-2)*(b-a)};}
+function label(s,L){const full=s.name,fit=px=>tw(full,px,400)*1.04<=L.nameW-2;return fit(13)?[full,13]:fit(11.5)?[full,11.5]:[SHORT[full]||s.abbr,13];}
+function render(){
+ const plot=$('#plot'),W=Math.max(300,plot.clientWidth);lastW=W;const L=layout(W);
+ const v=visible(),q=state.q.trim(),m=new Set(matchesOf(q).map(s=>s.abbr)),searching=q&&m.size>0;
+ if(state.sel&&!v.some(s=>s.abbr===state.sel))state.sel=null;
+ // detail first, so its height can open a gap under the selected row
+ const det=$('#detail'),sel=state.sel?BY[state.sel]:null;
+ let gap=0;
+ if(sel){det.innerHTML=detailHTML(sel);det.hidden=false;gap=det.offsetHeight;}else{det.hidden=true;det.innerHTML='';}
+ // rows
+ const ticks=[2,3,4,5,6];let y=6,out='',rowsY={};
+ const groups=state.sort==='change';let lastG=null;
+ const gcount={up:0,down:0,same:0};v.forEach(s=>gcount[dir(s)]++);
+ const gname={up:['Rose','gu'],same:['No change','gs'],down:['Fell','gd']};
+ let body='',band='';
+ v.forEach((s,i)=>{
+  const g=dir(s);
+  if(groups&&g!==lastG){if(lastG!==null){body+=`<g class="grp"><line x1="${L.nameX}" x2="${W-L.nameX}" y1="${y+6}" y2="${y+6}"/></g>`;}
+   body+=`<g class="grp"><text class="${gname[g][1]}" x="${L.nameX}" y="${y+21}">${gname[g][0]} · ${gcount[g]}</text></g>`;y+=L.grpH;lastG=g;}
+  const H=L.rowH,cy=y+H/2,x19=L.x(s.r19),x24=L.x(s.r24),isSel=s.abbr===state.sel;
+  const cls=['row',g,isSel?'sel':'',state.peek===s.abbr?'peek':'',searching?(m.has(s.abbr)?'match':'dim'):''].join(' ').replace(/\s+/g,' ').trim();
+  let r=`<g class="${cls}" data-action="select" data-arg="${s.abbr}" data-row="${s.abbr}" aria-pressed="${isSel}">`;
+  if(isSel)band=`<rect class="band" x="0" y="${y}" width="${W}" height="${H+gap}" pointer-events="none"/>`;
+  r+=`<rect class="hit" x="0" y="${y}" width="${W}" height="${H}"/>`;
+  const [nm,px]=label(s,L);r+=`<text class="nm" x="${L.nameX}" y="${cy+4.5}"${px!==13?` style="font-size:${px}px"`:''}>${esc(nm)}</text>`;
+  const dx=x24-x19;
+  if(Math.abs(dx)>9)r+=`<line class="lk" x1="${x19+(dx>0?5:-5)}" x2="${x24-(dx>0?6:-6)}" y1="${cy}" y2="${cy}"/>`;
+  r+=`<circle class="d19" cx="${x19}" cy="${cy}" r="4"/><circle class="d24" cx="${x24}" cy="${cy}" r="5.5"/>`;
+  // exact values sit outside the pair, so they never land on a dot
+  if(s.d===0)r+=`<text class="v" x="${x24+10}" y="${cy+4}">${fmt(s.r24)}</text>`;
+  else{const lo=s.d>0?[x19,s.r19,4]:[x24,s.r24,5.5],hi=s.d>0?[x24,s.r24,5.5]:[x19,s.r19,4];
+   r+=`<text class="v" x="${lo[0]-lo[2]-4}" y="${cy+4}" text-anchor="end">${fmt(lo[1])}</text><text class="v" x="${hi[0]+hi[2]+4}" y="${cy+4}">${fmt(hi[1])}</text>`;}
+  r+=`<text class="chg" x="${W-L.nameX}" y="${cy+4.5}" text-anchor="end">${sgn(s.d)}</text></g>`;
+  body+=r;rowsY[s.abbr]=y;y+=H+(isSel?gap:0);
+ });
+ const Ht=y+8;
+ let grid='';ticks.forEach(t=>{grid+=`<line class="grid" x1="${L.x(t)}" x2="${L.x(t)}" y1="0" y2="${Ht}"/>`});
+ const c=$('#chart');c.setAttribute('viewBox',`0 0 ${W} ${Ht}`);c.setAttribute('height',Ht);
+ c.classList.toggle('vals',state.values);
+ c.innerHTML=band+grid+body;
+ if(sel){det.style.top=(rowsY[sel.abbr]+L.rowH)+'px';}
+ // axis strip (sticky)
+ $('#axis').setAttribute('viewBox',`0 0 ${W} 30`);
+ $('#axis').innerHTML=`<text x="${L.nameX}" y="20">${state.region==='All'?'State':esc(state.region)}</text>`+ticks.map(t=>`<text x="${L.x(t)}" y="20" text-anchor="middle">${t}%</text>`).join('')+`<text x="${W-L.nameX}" y="20" text-anchor="end">Change</text>`;
+ // controls reflect state
+ $('#sort').value=state.sort;$('#region').value=state.region;
+ const vb=$('#valbtn');vb.setAttribute('aria-pressed',String(state.values));vb.textContent=state.values?'Hide rates':'Show rates';
+ document.querySelector('.find .clear').hidden=!state.q;
+ const msg=$('#findmsg');
+ if(!q){msg.hidden=true;msg.textContent='';}
+ else if(!m.size){msg.hidden=false;msg.textContent=`No state matches “${q}”. Try a name like Ohio or a postal code like OH.`;}
+ else if(sel&&m.has(sel.abbr)&&(m.size===1||bestMatch(q))){msg.hidden=false;msg.textContent=`Showing ${sel.name}.`;}
+ else{msg.hidden=false;msg.textContent=`${m.size} states match. Tap one, or keep typing.`;}
+ if(pendingScroll&&sel){const mode=pendingScroll;pendingScroll=null;requestAnimationFrame(()=>scrollToSel(mode));}else pendingScroll=null;
+}
+function scrollToSel(mode){
+ const g=document.querySelector(`#chart [data-row="${state.sel}"]`);if(!g)return;
+ const r=g.getBoundingClientRect(),det=$('#detail'),bottom=det.hidden?r.bottom:det.getBoundingClientRect().bottom;
+ const vh=(window.visualViewport?visualViewport.height:innerHeight),top=r.top,axisH=34;
+ const smooth=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+ if(mode==='center'){if(top<axisH+8||bottom>vh-8)scrollBy({top:top-Math.max(axisH+12,vh*.3),behavior:smooth});}
+ else{if(top<axisH+4)scrollBy({top:top-axisH-8,behavior:smooth});else if(bottom>vh-4)scrollBy({top:Math.min(bottom-vh+12,top-axisH-8),behavior:smooth});}
+}
+function staticParts(){
+ const states=DATA.filter(s=>s.abbr!=='DC'),dcUp=BY.DC&&BY.DC.d>0,stUp=states.filter(s=>s.d>0).length;
+ $('#title').textContent=`Unemployment rose in ${stUp} states${dcUp?' and D.C.':''} from 2019 to 2024`;
+ const key=(c,f)=>`<svg class="key" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="${f?5.5:4}" fill="${f?c:'var(--panel)'}" stroke="${f?'none':'var(--ink3)'}" stroke-width="1.5"/></svg>`;
+ $('#dek').innerHTML=`Each line runs from a state’s 2019 rate ${key('',0)} to its 2024 rate ${key('var(--up)',1)}. The rate <b class="up">rose</b> in ${COUNT.up}, <b class="down">fell</b> in ${COUNT.down} and was <b class="same">unchanged</b> in ${COUNT.same}. Find your state, or tap any row for details.`;
+ $('#note').innerHTML=`Rates are the percentage of the labor force that is unemployed; change is in percentage points. People unemployed is an estimate: the 2024 rate times the 2024 labor force. Census regions follow Census Bureau definitions, which place Delaware, Maryland and D.C. in the South.<br>Source: states.csv (newsroom data file).`;
+ $('#statelist').innerHTML=DATA.map(s=>`<option value="${esc(s.name)}">`).join('');
+ $('#table').innerHTML=`<caption style="text-align:left;padding:4px 0;color:var(--ink2)">Unemployment rate (%) and labor force, by state</caption><thead><tr><th scope="col">State</th><th scope="col">2019</th><th scope="col">2024</th><th scope="col">Change</th><th scope="col">Labor force, 2024 (millions)</th></tr></thead><tbody>`+
+  [...DATA].sort((a,b)=>a.name.localeCompare(b.name)).map(s=>`<tr><td><button class="tb" data-action="select" data-arg="${s.abbr}" data-scroll="1">${esc(s.name)}</button></td><td>${fmt(s.r19)}</td><td>${fmt(s.r24)}</td><td>${sgn(s.d)}</td><td>${s.lf}</td></tr>`).join('')+`</tbody>`;
+}
+
+/* ---------- One dispatcher each for clicks, field input/changes and keys ---------- */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-action]');if(!t||t.disabled)return;
+ if(t.dataset.scroll&&state.sel===t.dataset.arg){choose(t.dataset.arg,'center');render();return}
+ act(t.dataset.action,t.dataset.arg);
+ if(t.dataset.scroll&&state.sel){pendingScroll=null;requestAnimationFrame(()=>scrollToSel('center'));}});
+const live=t=>t.tagName==='INPUT'&&(t.type==='search'||t.type==='text');
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.change&&live(t))act(t.dataset.change,t.value)});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.change&&!live(t))act(t.dataset.change,t.value)});
+document.addEventListener('keydown',e=>{
+ const ae=document.activeElement||document.body;
+ if(ae.id==='find'){if(e.key==='Enter'){e.preventDefault();act('find',ae.value,true);}else if(e.key==='Escape'&&state.q){e.preventDefault();act('clearfind');}return;}
+ if($('#helpdlg').open||/INPUT|TEXTAREA|SELECT/.test(ae.tagName))return;
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ if((e.key==='Enter'||e.key===' ')&&ae!==$('#chart'))return;
+ if((e.key==='Enter'||e.key===' ')&&ae===$('#chart')){e.preventDefault();if(state.sel==null)step(1);else{state.sel=null;render();}return;}
+ const k=e.key.length===1?e.key.toLowerCase():e.key;
+ for(const[name,a]of Object.entries(ACTIONS)){if((a.keys||[]).includes(k)||(a.keys||[]).includes(e.key)){if(a.when&&!a.when())return;e.preventDefault();act(name);return}}
+});
+/* Hover a row to see its two rates (pointer only; keyboard and touch use selection) */
+$('#chart').addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const g=e.target.closest('.row');const a=g?g.dataset.row:null;if(a===state.peek)return;
+ const old=state.peek&&document.querySelector(`#chart [data-row="${state.peek}"]`);if(old)old.classList.remove('peek');state.peek=a;if(g)g.classList.add('peek');});
+$('#chart').addEventListener('pointerleave',()=>{if(!state.peek)return;const old=document.querySelector(`#chart [data-row="${state.peek}"]`);if(old)old.classList.remove('peek');state.peek=null;});
+new ResizeObserver(()=>{if(Math.abs($('#plot').clientWidth-lastW)>1)render();}).observe($('#plot'));
+
+/* ---------- The contract verify_ui.py checks ---------- */
+window.__viz={actions:ACTIONS,act,state:()=>state,
+ reveal:[
+  {field:"state",at:"rest",expect:"Nevada"},
+  {field:"change (2024 minus 2019)",at:"rest",expect:"+1.7"},
+  {field:"unemployment_rate_2019",at:"select",setup:[["select","NV"]],expect:"3.9% in 2019"},
+  {field:"unemployment_rate_2024",at:"detail",setup:[["values",true]],expect:"5.6"},
+  {field:"census_region",at:"select",setup:[["select","NV"]],expect:"Census region: West"},
+  {field:"labor_force_2024_millions",at:"select",setup:[["select","NV"]],expect:"labor force of 1.6 million"},
+  {field:"abbr",at:"search",setup:[["find","nv"]],expect:"Nevada (NV)"}
+ ],
+ stress:[
+  {name:"full detail with a state open",setup:[["values",true],["select","NV"]]},
+  {name:"search with several matches",setup:[["find","new"]]},
+  {name:"sorted by 2024 rate with rates shown",setup:[["sort","rate24"],["values",true],["select","OH"]]},
+  {name:"one region with a state open",setup:[["region","Midwest"],["select","MI"],["values",true]]}
+ ],
+ gestures:[{name:"hover a row to see its two rates",steps:[{type:"hover",target:'#chart [data-row="NV"]'}]}]
+};
+staticParts();render();
+})();
+</script></body></html>

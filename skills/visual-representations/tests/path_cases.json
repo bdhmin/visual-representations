@@ -1,0 +1,232 @@
+[
+ {
+  "id": "p01",
+  "data": "bar.csv",
+  "expect": "bar",
+  "data_dim": "2D",
+  "display_dim": "2D"
+ },
+ {
+  "id": "p02",
+  "data": "multiline.csv",
+  "expect": "multi-line",
+  "data_dim": "3D",
+  "display_dim": "2D"
+ },
+ {
+  "id": "p03",
+  "data": "multiline.csv",
+  "answers": {
+   "time": "composition"
+  },
+  "expect": "stacked-area",
+  "data_dim": "3D",
+  "display_dim": "2D"
+ },
+ {
+  "id": "p04",
+  "data": "multiline.csv",
+  "answers": {
+   "time": "cycle"
+  },
+  "expect": "calendar-heatmap",
+  "data_dim": "3D",
+  "display_dim": "2D"
+ },
+ {
+  "id": "p05",
+  "data": "scatter.csv",
+  "expect": "scatter",
+  "data_dim": "2D",
+  "display_dim": "2D"
+ },
+ {
+  "id": "p06",
+  "data": "hist.csv",
+  "expect": "histogram",
+  "data_dim": "1D",
+  "display_dim": "2D"
+ },
+ {
+  "id": "p07",
+  "data": "part.csv",
+  "expect": "stacked-single",
+  "data_dim": "2D",
+  "display_dim": "1D"
+ },
+ {
+  "id": "p08",
+  "data": "variance.csv",
+  "expect": "diverging-bar",
+  "data_dim": "2D",
+  "display_dim": "2D"
+ },
+ {
+  "id": "p09",
+  "data": "choropleth.csv",
+  "expect": "choropleth",
+  "data_dim": "3D",
+  "display_dim": "2D"
+ },
+ {
+  "id": "p10",
+  "data": "choropleth.csv",
+  "answers": {
+   "geoRegion": "equal"
+  },
+  "expect": "tile-map",
+  "data_dim": "3D",
+  "display_dim": "2D"
+ },
+ {
+  "id": "p11",
+  "data": "gantt.csv",
+  "expect": "gantt",
+  "data_dim": "3D",
+  "display_dim": "2D"
+ },
+ {
+  "id": "p12",
+  "data": "sankey.csv",
+  "expect": "sankey",
+  "data_dim": "relational",
+  "display_dim": "2D"
+ },
+ {
+  "id": "p13",
+  "data": "km.csv",
+  "expect": "box",
+  "specialist": "kaplan-meier"
+ },
+ {
+  "id": "p14",
+  "data": "km.csv",
+  "answers": {
+   "root": "time",
+   "time": "survival"
+  },
+  "expect": "kaplan-meier"
+ },
+ {
+  "id": "p15",
+  "data": "surface.csv",
+  "expect": "contour",
+  "data_dim": "3D",
+  "display_dim": "2D"
+ },
+ {
+  "id": "p16",
+  "data": "surface.csv",
+  "answers": {
+   "surfaceView": "rotate"
+  },
+  "expect": "surface",
+  "data_dim": "3D",
+  "display_dim": "3D"
+ },
+ {
+  "id": "p17",
+  "data": "points3d.csv",
+  "expect": "scatter-3d",
+  "data_dim": "nD",
+  "display_dim": "3D"
+ },
+ {
+  "id": "p18",
+  "data": "terrain.csv",
+  "expect": "terrain",
+  "data_dim": "3D",
+  "display_dim": "2D"
+ },
+ {
+  "id": "p19",
+  "data": "cars.csv",
+  "expect": "splom",
+  "data_dim": "nD",
+  "display_dim": "2D"
+ },
+ {
+  "id": "p20",
+  "data": "cars.csv",
+  "answers": {
+   "manyVar": "profiles"
+  },
+  "expect": "parallel-coords",
+  "data_dim": "nD",
+  "display_dim": "2D"
+ },
+ {
+  "id": "p21",
+  "data": "bar.csv",
+  "answers": {
+   "quant": "lookup"
+  },
+  "expect": "table"
+ },
+ {
+  "id": "p22",
+  "data": null,
+  "answers": {
+   "process": "states"
+  },
+  "expect": "state",
+  "data_dim": "relational"
+ },
+ {
+  "id": "p23",
+  "data": null,
+  "answers": {
+   "process": "assembly"
+  },
+  "expect": "exploded",
+  "display_dim": "3D"
+ },
+ {
+  "id": "p24",
+  "data": "journey.csv",
+  "expect": "route-beads",
+  "data_dim": "nD",
+  "display_dim": "2D"
+ },
+ {
+  "id": "p25",
+  "data": "journey.csv",
+  "answers": {
+   "journey": "timing"
+  },
+  "expect": "space-time-path"
+ },
+ {
+  "id": "p26",
+  "data": "journey.csv",
+  "answers": {
+   "journey": "linear"
+  },
+  "expect": "strip-map",
+  "display_dim": "1D"
+ },
+ {
+  "id": "p27",
+  "data": "trend-events.csv",
+  "expect": "annotated-trend",
+  "data_dim": "3D"
+ },
+ {
+  "id": "p28",
+  "data": "budget-nested.csv",
+  "expect": "treemap",
+  "why": "department nests in division: a hierarchy"
+ },
+ {
+  "id": "p29",
+  "data": "tasks-deps.csv",
+  "expect": "gantt",
+  "why": "depends_on names other task IDs: a schedule"
+ },
+ {
+  "id": "p30",
+  "data": "people-clock-na.csv",
+  "expect": "splom",
+  "why": "row number is an ID, bedtime a clock measure, NA is missing: 4 measures, one row per person"
+ }
+]

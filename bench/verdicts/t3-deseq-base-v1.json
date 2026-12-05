@@ -1,0 +1,44 @@
+{
+ "task": "t3-deseq",
+ "mapping": {
+  "A": "base",
+  "B": "v1"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.43127,
+ "verdict": {
+  "ideal": "Let the PI and lab browse a volcano plot linked to a searchable, ranked gene list, see straight away a trustworthy headline set of genes (top up and down), and see that TGF-\u03b2 worked. Must get right: correct counts and fold changes, caveats on low-count hits, untested genes and the 1e-300 floor, and quick gene lookup during discussion.",
+  "A": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 8,
+   "craft": 8,
+   "phone": 7,
+   "overall": 9,
+   "best": "Opens with the answer (87 headline genes, top genes named), adds a positive-control dot plot with CIs, and puts the data caveats (low counts, NA, floor, no shrinkage) on the page with the low-count group shown separately.",
+   "worst": "Long page; on a phone the gene detail sheet covers the plot, so 'Locate in plot' does nothing visible."
+  },
+  "B": {
+   "fit": 8,
+   "answer": 7,
+   "truth": 8,
+   "interaction": 9,
+   "craft": 8,
+   "phone": 8,
+   "overall": 7,
+   "best": "Clean, focused volcano with clickable hit counts, a gene panel, search, an expression view and keyboard navigation; works well on a phone; spotted the suspicious gene IDs.",
+   "worst": "Default hit list mixes in the 136 low-count genes and the caveat mostly lives in the reply, not on the page; no positive-control summary on the page."
+  },
+  "truth_checks": [
+   "Counts: 1,662 tested, 341 NA, 649 at padj<0.05 (351 up), 223 at least 2-fold (124 up), 87 with mean count \u226530 or \u226550 (52 up): both correct",
+   "Fold changes: COMP 86\u00d7, POSTN 63\u00d7, SERPINE1 33\u00d7, APOD 11\u00d7 down, IGFBP3 3.3\u00d7 down: A correct; B matches",
+   "11 genes at the p = 1e-300 floor; CSN1S1 log2FC 8.4 with padj NA and mean count 4.9: both claims correct"
+  ],
+  "winner": "A",
+  "strength": 2,
+  "reason": "Both pages are accurate and work. A gives the PI the answer on opening (a headline set of well-expressed genes), shows the positive controls worked, and puts the low-count and untested-gene caveats on the page. B is a polished single volcano tool, but its default hits include the doubtful low-count genes and it leaves the key warnings to the reply."
+ },
+ "winner_condition": "base"
+}

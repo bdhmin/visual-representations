@@ -1,0 +1,81 @@
+student_id,class_year,major_area,avg_sleep_hours,usual_bedtime,caffeine_mg_per_day,work_hours_per_week,gpa
+S001,Junior,Arts,7.6,23:50,77,0,3.29
+S002,First-year,STEM,7.4,22:34,143,0,2.96
+S003,First-year,Social science,6.9,23:44,388,16,3.12
+S004,First-year,Social science,7.0,23:35,111,7,3.13
+S005,First-year,Humanities,8.0,22:56,0,28,3.5
+S006,Sophomore,Humanities,7.8,23:13,0,8,3.03
+S007,First-year,STEM,7.7,23:55,253,20,3.35
+S008,Junior,STEM,8.6,23:14,0,10,3.18
+S009,First-year,STEM,8.8,23:08,56,0,3.31
+S010,Sophomore,Humanities,9.0,21:49,138,0,3.58
+S011,Senior,STEM,5.6,00:46,331,12,2.92
+S012,Senior,Arts,7.8,23:19,215,0,3.46
+S013,Sophomore,STEM,8.6,23:24,83,5,3.16
+S014,First-year,Social science,7.7,23:28,304,0,3.23
+S015,Sophomore,Social science,7.6,22:23,293,6,3.07
+S016,First-year,STEM,8.2,22:53,178,0,3.32
+S017,Senior,Arts,7.4,23:19,223,12,3.32
+S018,Sophomore,Social science,7.4,22:21,155,0,3.07
+S019,First-year,Humanities,7.6,22:54,131,26,3.17
+S020,Sophomore,Humanities,6.4,23:41,174,22,2.8
+S021,First-year,Arts,5.7,23:33,82,0,3.23
+S022,Junior,Arts,7.9,23:22,190,0,3.51
+S023,First-year,Social science,7.5,23:22,259,17,3.06
+S024,Sophomore,Social science,6.6,23:08,288,17,3.2
+S025,Sophomore,STEM,5.8,00:54,344,0,3.39
+S026,Senior,Humanities,7.5,00:02,192,10,3.13
+S027,Sophomore,Social science,8.3,23:00,210,0,3.05
+S028,Senior,Arts,5.9,23:35,74,26,2.61
+S029,Sophomore,Social science,6.4,00:13,32,29,2.92
+S030,First-year,Social science,7.1,23:40,290,30,3.24
+S031,First-year,Social science,7.1,23:02,80,5,3.13
+S032,Senior,Social science,5.1,00:48,367,12,3.3
+S033,Sophomore,Arts,7.7,23:20,140,0,3.28
+S034,Junior,Humanities,5.0,01:05,393,0,3.54
+S035,Senior,Arts,8.3,22:49,59,0,3.36
+S036,Junior,STEM,8.4,22:32,14,0,3.42
+S037,Junior,Social science,4.5,01:27,250,18,2.29
+S038,First-year,Arts,5.1,00:23,270,23,1.91
+S039,Senior,STEM,7.3,23:24,337,0,3.21
+S040,First-year,Humanities,8.0,23:11,194,9,3.24
+S041,Senior,Arts,5.6,00:52,114,0,3.02
+S042,Sophomore,STEM,8.2,22:52,212,9,3.08
+S043,First-year,Arts,8.0,22:50,0,0,3.21
+S044,Senior,STEM,4.9,00:51,403,11,3.15
+S045,Sophomore,STEM,5.9,00:57,388,27,2.68
+S046,Junior,Social science,8.5,23:24,84,5,3.2
+S047,Junior,STEM,7.0,23:09,284,0,3.71
+S048,Junior,STEM,7.0,23:14,287,0,3.19
+S049,Sophomore,STEM,7.5,23:31,273,0,3.2
+S050,Junior,Humanities,5.8,00:08,132,6,3.19
+S051,Senior,STEM,6.3,23:33,151,16,2.94
+S052,Sophomore,Arts,7.1,00:04,331,0,3.1
+S053,Senior,Social science,6.6,23:57,376,5,2.86
+S054,First-year,Humanities,7.4,23:27,257,0,3.03
+S055,Senior,Social science,6.3,23:41,104,11,2.89
+S056,First-year,Social science,6.4,00:24,126,10,3.3
+S057,Senior,STEM,8.6,22:20,146,6,3.32
+S058,First-year,Arts,6.8,23:06,199,24,3.07
+S059,Senior,Arts,6.8,00:25,219,21,3.16
+S060,Junior,Arts,6.5,00:24,156,23,2.71
+S061,First-year,STEM,6.5,23:52,163,12,3.19
+S062,Junior,STEM,6.1,00:32,335,0,2.98
+S063,Junior,STEM,8.0,23:20,100,0,3.25
+S064,Junior,Humanities,7.7,23:25,91,22,2.89
+S065,Senior,Arts,6.8,23:11,350,21,3.07
+S066,Junior,Social science,8.2,22:57,128,7,2.63
+S067,Junior,Social science,7.1,23:34,152,8,3.09
+S068,Senior,Social science,7.3,23:37,122,25,3.22
+S069,Junior,Social science,6.7,00:44,206,0,3.18
+S070,Senior,Social science,6.3,23:47,181,0,3.01
+S071,Sophomore,STEM,8.9,23:07,0,0,2.92
+S072,First-year,STEM,7.0,00:35,137,30,2.82
+S073,Senior,Arts,8.7,23:20,349,0,3.53
+S074,Senior,STEM,9.2,22:14,207,15,3.63
+S075,Sophomore,Humanities,9.6,22:19,97,0,3.49
+S076,First-year,STEM,9.3,22:24,94,0,3.58
+S077,Sophomore,STEM,8.8,22:34,258,0,3.2
+S078,Sophomore,Humanities,6.3,23:52,121,10,3.27
+S079,First-year,Humanities,8.6,22:57,237,6,3.49
+S080,Junior,Humanities,7.5,23:30,109,18,3.43

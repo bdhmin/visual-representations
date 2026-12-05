@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Operating budget, FY2024 to FY2025: where the money goes and what grew</title>
+<style>
+:root{
+  --bg:#f6f6f3;--panel:#fff;--ink:#16181c;--ink2:#4a505a;--ink3:#646a75;--rule:#e2e3de;--grid:#ecece8;
+  --base:#a7adb6;--divbar:#596170;--item:#c4c8ce;--accent:#1f6fd1;--accent-ink:#1659ad;--cut:#d2641f;--cut-ink:#a3440c;
+  --selbg:#eef3fb;--hover:#f3f4f1;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--r:12px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#111315;--panel:#181b1e;--ink:#eceef1;--ink2:#b4bac3;--ink3:#9aa1ab;--rule:#2b2f34;--grid:#23272b;
+  --base:#69717c;--divbar:#a3aab4;--item:#4a5059;--accent:#5aa0f2;--accent-ink:#8cbcf6;--cut:#ec8a4c;--cut-ink:#f4a877;
+  --selbg:#1a2431;--hover:#1e2226;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--font);-webkit-text-size-adjust:100%}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 40px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--ink3);text-transform:uppercase}
+h1{margin:0;font-size:clamp(21px,3.2vw,28px);line-height:1.2;font-weight:700;text-wrap:balance;max-width:34em}
+.dek{margin:8px 0 0;color:var(--ink2);max-width:72ch}
+.frame{margin-top:16px;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r)}
+.zone{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--rule)}
+.grp{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--ink3)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-right:1px solid var(--rule);background:transparent;padding:0 11px;min-height:34px;font:inherit;font-size:14px;color:var(--ink2);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.zone label{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--ink3)}
+.search{min-height:34px;padding:0 10px;border:1px solid var(--rule);border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:14px;width:min(260px,100%)}
+.btn{min-height:34px;padding:0 12px;border:1px solid var(--rule);border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chart{position:relative;min-width:0;margin:0;padding:6px 12px 14px 12px}
+.chart svg{display:block;overflow:visible}
+.notes{margin:14px 2px 0;color:var(--ink3);font-size:13px;max-width:84ch}
+.notes p{margin:0 0 6px}.notes b{color:var(--ink2);font-weight:600}
+details.mirror{margin-top:10px;font-size:14px}details.mirror summary{cursor:pointer;color:var(--ink2);min-height:36px;display:flex;align-items:center}
+.tablewrap{overflow-x:auto;background:var(--panel);border:1px solid var(--rule);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13px}
+th,td{text-align:left;padding:4px 8px;border-top:1px solid var(--rule);white-space:nowrap}td.n,th.n{text-align:right}
+th{color:var(--ink3);font-weight:600;border-top:0}
+tr.dv td{font-weight:700;background:var(--hover)}tr.dp td{font-weight:600}tr.li td:first-child{padding-left:22px;color:var(--ink2)}
+/* Chart text and marks: real pixel sizes, never scaled */
+.hdr text{font-size:12px;font-weight:600;letter-spacing:.03em;fill:var(--ink3);text-transform:uppercase}
+.hdr .on text{fill:var(--ink)}
+.hdr g.mark{cursor:pointer}
+.name{font-size:14px;fill:var(--ink)}.name.b{font-weight:700}.name.i{font-size:13px;fill:var(--ink2)}
+.val{font-size:13px;fill:var(--ink2);font-variant-numeric:tabular-nums}.val.b{font-weight:700;fill:var(--ink)}
+.val.k{fill:var(--accent-ink);font-weight:700}.val.neg{fill:var(--cut-ink);font-weight:600}.val.dim{fill:var(--ink3)}
+.share{font-size:12.5px;fill:var(--ink3)}
+.note{font-size:12.5px;font-weight:600;fill:var(--ink2)}.note.key{fill:var(--accent-ink)}.note.cut{fill:var(--cut-ink)}
+.sum{font-size:13px;fill:var(--ink2)}.sum.h{font-weight:700;fill:var(--ink)}
+.bar{fill:var(--base)}.bar.div{fill:var(--divbar)}.bar.item{fill:var(--item)}.bar.key{fill:var(--accent)}.bar.neg{fill:var(--cut)}
+.zero{stroke:var(--ink3);stroke-width:1}
+.rule{stroke:var(--rule);stroke-width:1}
+.band{fill:var(--selbg)}.bandedge{fill:var(--accent)}
+.chev{fill:none;stroke:var(--ink3);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.chev.b{stroke:var(--ink);stroke-width:2}
+.mark{cursor:pointer;outline:none}.mark .hit{fill:transparent}.mark:hover .hit{fill:var(--hover)}
+.mark[aria-expanded="true"]:hover .hit{fill:transparent}
+.mark:focus-visible .hit{stroke:var(--accent);stroke-width:2;fill:transparent}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:760px){
+  main{padding:14px 12px 32px}.chart{padding:4px 8px 12px 8px}
+  .seg button,.btn,.search{min-height:44px}.seg button{padding:0 9px}.btn{padding:0 10px}.zone label{flex:1 1 100%}.search{flex:1;width:auto}.zone{gap:8px 10px}.grp>span.lab{display:none}}
+[hidden]{display:none!important}
+</style></head><body>
+<main>
+ <p class="kicker">Board packet · Operating budget, FY2024 to FY2025</p>
+ <h1 id="headline">Spending grew $100 million to $1.81 billion, and more than a third of the increase went to the School of Medicine</h1>
+ <p class="dek" id="dek">FY2025 budget for each division and department, and the change from FY2024, in US dollars. Tap a department to open its seven line items, or search for one.</p>
+ <div class="frame">
+  <div class="zone" role="toolbar" aria-label="View">
+   <span class="grp"><span class="lab">Rows</span><span class="seg" aria-label="Rows"><button data-action="view" data-arg="div">Divisions</button><button data-action="view" data-arg="dept">Departments</button><button data-action="view" data-arg="line">Line items</button></span></span>
+   <span class="grp"><span class="lab">Sort</span><span class="seg" aria-label="Sort by"><button data-action="sort" data-arg="b">Budget</button><button data-action="sort" data-arg="c">$ change</button><button data-action="sort" data-arg="p">% change</button></span></span>
+   <button class="btn" id="foldall" data-action="foldAll" aria-label="Fold or unfold all divisions">Fold all</button>
+   <label>Find <input class="search" id="find" type="search" list="names" placeholder="Department or line item" data-change="find" autocomplete="off"></label>
+   <datalist id="names"></datalist>
+  </div>
+  <figure class="chart" id="chart" aria-label="Bar table of the FY2025 budget and the change from FY2024. Tab to a row, use the up and down arrow keys to move, and Enter to open it."></figure>
+ </div>
+ <div class="notes" id="notes"></div>
+ <details class="mirror"><summary>Every division, department and line item as a table</summary><div class="tablewrap"><table id="table"></table></div></details>
+ <div class="sr" id="say" aria-live="polite"></div>
+</main>
+<script>
+(function(){
+/* ---------- Data: budget.csv, one row per division × department × line item ---------- */
+const RAW=[["Academic Affairs","College of Arts & Sciences","Salaries & wages",75340000,79478000],["Academic Affairs","College of Arts & Sciences","Benefits",32850000,34227000],["Academic Affairs","College of Arts & Sciences","Supplies & equipment",14462000,14781000],["Academic Affairs","College of Arts & Sciences","Contracted services",15786000,16061000],["Academic Affairs","College of Arts & Sciences","Travel",3651000,3708000],["Academic Affairs","College of Arts & Sciences","Facilities & utilities",15102000,15631000],["Academic Affairs","College of Arts & Sciences","Student support",10583000,10846000],["Academic Affairs","School of Engineering","Salaries & wages",67859000,69563000],["Academic Affairs","School of Engineering","Benefits",21042000,22198000],["Academic Affairs","School of Engineering","Supplies & equipment",12839000,13588000],["Academic Affairs","School of Engineering","Contracted services",10553000,11273000],["Academic Affairs","School of Engineering","Travel",3348000,3571000],["Academic Affairs","School of Engineering","Facilities & utilities",11244000,11393000],["Academic Affairs","School of Engineering","Student support",7830000,7976000],["Academic Affairs","School of Business","Salaries & wages",41198000,42656000],["Academic Affairs","School of Business","Benefits",11914000,12305000],["Academic Affairs","School of Business","Supplies & equipment",7146000,7314000],["Academic Affairs","School of Business","Contracted services",7143000,7602000],["Academic Affairs","School of Business","Travel",1384000,1469000],["Academic Affairs","School of Business","Facilities & utilities",5346000,5453000],["Academic Affairs","School of Business","Student support",3289000,3434000],["Academic Affairs","School of Education","Salaries & wages",21304000,20634000],["Academic Affairs","School of Education","Benefits",7520000,6937000],["Academic Affairs","School of Education","Supplies & equipment",3005000,2908000],["Academic Affairs","School of Education","Contracted services",2973000,2798000],["Academic Affairs","School of Education","Travel",644000,634000],["Academic Affairs","School of Education","Facilities & utilities",2255000,2193000],["Academic Affairs","School of Education","Student support",2062000,1952000],["Academic Affairs","Libraries","Salaries & wages",21824000,20258000],["Academic Affairs","Libraries","Benefits",6776000,6275000],["Academic Affairs","Libraries","Supplies & equipment",3082000,2913000],["Academic Affairs","Libraries","Contracted services",3663000,3304000],["Academic Affairs","Libraries","Travel",930000,898000],["Academic Affairs","Libraries","Facilities & utilities",3510000,3306000],["Academic Affairs","Libraries","Student support",1995000,1894000],["Academic Affairs","Graduate Division","Salaries & wages",12761000,13777000],["Academic Affairs","Graduate Division","Benefits",4182000,4237000],["Academic Affairs","Graduate Division","Supplies & equipment",2369000,2430000],["Academic Affairs","Graduate Division","Contracted services",2096000,2111000],["Academic Affairs","Graduate Division","Travel",606000,625000],["Academic Affairs","Graduate Division","Facilities & utilities",2120000,2139000],["Academic Affairs","Graduate Division","Student support",1630000,1665000],["Health Sciences","School of Medicine","Salaries & wages",185507000,201413000],["Health Sciences","School of Medicine","Benefits",84045000,91746000],["Health Sciences","School of Medicine","Supplies & equipment",32753000,36158000],["Health Sciences","School of Medicine","Contracted services",32590000,36545000],["Health Sciences","School of Medicine","Travel",7752000,8688000],["Health Sciences","School of Medicine","Facilities & utilities",29889000,33954000],["Health Sciences","School of Medicine","Student support",4595000,5085000],["Health Sciences","School of Nursing","Salaries & wages",29912000,30964000],["Health Sciences","School of Nursing","Benefits",8236000,8436000],["Health Sciences","School of Nursing","Supplies & equipment",4755000,4872000],["Health Sciences","School of Nursing","Contracted services",3869000,4053000],["Health Sciences","School of Nursing","Travel",1187000,1218000],["Health Sciences","School of Nursing","Facilities & utilities",3182000,3344000],["Health Sciences","School of Nursing","Student support",545000,536000],["Health Sciences","School of Public Health","Salaries & wages",22737000,23550000],["Health Sciences","School of Public Health","Benefits",8103000,8424000],["Health Sciences","School of Public Health","Supplies & equipment",3466000,3637000],["Health Sciences","School of Public Health","Contracted services",4236000,4438000],["Health Sciences","School of Public Health","Travel",990000,1007000],["Health Sciences","School of Public Health","Facilities & utilities",3001000,2946000],["Health Sciences","School of Public Health","Student support",488000,504000],["Health Sciences","Student Health Center","Salaries & wages",11779000,12377000],["Health Sciences","Student Health Center","Benefits",3803000,3993000],["Health Sciences","Student Health Center","Supplies & equipment",1995000,2057000],["Health Sciences","Student Health Center","Contracted services",1681000,1684000],["Health Sciences","Student Health Center","Travel",391000,396000],["Health Sciences","Student Health Center","Facilities & utilities",1381000,1414000],["Health Sciences","Student Health Center","Student support",260000,263000],["Research","Office of Research","Salaries & wages",21718000,22303000],["Research","Office of Research","Benefits",5351000,5146000],["Research","Office of Research","Supplies & equipment",2697000,2833000],["Research","Office of Research","Contracted services",2290000,2334000],["Research","Office of Research","Travel",683000,707000],["Research","Office of Research","Facilities & utilities",2747000,2788000],["Research","Office of Research","Student support",347000,341000],["Research","Sponsored Programs","Salaries & wages",94086000,101283000],["Research","Sponsored Programs","Benefits",23596000,26094000],["Research","Sponsored Programs","Supplies & equipment",11848000,12750000],["Research","Sponsored Programs","Contracted services",11890000,13079000],["Research","Sponsored Programs","Travel",3769000,4009000],["Research","Sponsored Programs","Facilities & utilities",9134000,9807000],["Research","Sponsored Programs","Student support",1537000,1641000],["Research","Core Facilities","Salaries & wages",16951000,16849000],["Research","Core Facilities","Benefits",4623000,4568000],["Research","Core Facilities","Supplies & equipment",2473000,2628000],["Research","Core Facilities","Contracted services",2573000,2654000],["Research","Core Facilities","Travel",533000,558000],["Research","Core Facilities","Facilities & utilities",2320000,2369000],["Research","Core Facilities","Student support",255000,257000],["Student Affairs","Housing & Dining","Salaries & wages",58470000,61972000],["Student Affairs","Housing & Dining","Benefits",18441000,19269000],["Student Affairs","Housing & Dining","Supplies & equipment",11897000,12689000],["Student Affairs","Housing & Dining","Contracted services",8701000,9000000],["Student Affairs","Housing & Dining","Travel",1995000,2125000],["Student Affairs","Housing & Dining","Facilities & utilities",8541000,8979000],["Student Affairs","Housing & Dining","Student support",6459000,6786000],["Student Affairs","Financial Aid Office","Salaries & wages",9738000,10144000],["Student Affairs","Financial Aid Office","Benefits",3120000,3195000],["Student Affairs","Financial Aid Office","Supplies & equipment",1754000,1721000],["Student Affairs","Financial Aid Office","Contracted services",1661000,1658000],["Student Affairs","Financial Aid Office","Travel",398000,417000],["Student Affairs","Financial Aid Office","Facilities & utilities",1405000,1403000],["Student Affairs","Financial Aid Office","Student support",1028000,1073000],["Student Affairs","Counseling & Wellness","Salaries & wages",6042000,7277000],["Student Affairs","Counseling & Wellness","Benefits",2827000,3429000],["Student Affairs","Counseling & Wellness","Supplies & equipment",1420000,1710000],["Student Affairs","Counseling & Wellness","Contracted services",1099000,1347000],["Student Affairs","Counseling & Wellness","Travel",239000,287000],["Student Affairs","Counseling & Wellness","Facilities & utilities",937000,1118000],["Student Affairs","Counseling & Wellness","Student support",654000,791000],["Student Affairs","Career Center","Salaries & wages",2730000,2944000],["Student Affairs","Career Center","Benefits",882000,880000],["Student Affairs","Career Center","Supplies & equipment",560000,578000],["Student Affairs","Career Center","Contracted services",535000,579000],["Student Affairs","Career Center","Travel",127000,131000],["Student Affairs","Career Center","Facilities & utilities",352000,359000],["Student Affairs","Career Center","Student support",282000,293000],["Operations","Facilities Management","Salaries & wages",62764000,64819000],["Operations","Facilities Management","Benefits",19530000,20081000],["Operations","Facilities Management","Supplies & equipment",10818000,11006000],["Operations","Facilities Management","Contracted services",8146000,8502000],["Operations","Facilities Management","Travel",2974000,3071000],["Operations","Facilities Management","Facilities & utilities",10148000,10485000],["Operations","Facilities Management","Student support",1435000,1397000],["Operations","Campus Police","Salaries & wages",11776000,11955000],["Operations","Campus Police","Benefits",4704000,4930000],["Operations","Campus Police","Supplies & equipment",1740000,1697000],["Operations","Campus Police","Contracted services",1972000,2104000],["Operations","Campus Police","Travel",509000,552000],["Operations","Campus Police","Facilities & utilities",1787000,1810000],["Operations","Campus Police","Student support",207000,210000],["Operations","IT Services","Salaries & wages",31583000,34818000],["Operations","IT Services","Benefits",13661000,15255000],["Operations","IT Services","Supplies & equipment",6649000,7522000],["Operations","IT Services","Contracted services",5586000,8097000],["Operations","IT Services","Travel",1340000,1532000],["Operations","IT Services","Facilities & utilities",5618000,6298000],["Operations","IT Services","Student support",706000,782000],["Operations","Sustainability Office","Salaries & wages",2310000,2333000],["Operations","Sustainability Office","Benefits",753000,788000],["Operations","Sustainability Office","Supplies & equipment",387000,415000],["Operations","Sustainability Office","Contracted services",292000,305000],["Operations","Sustainability Office","Travel",78000,83000],["Operations","Sustainability Office","Facilities & utilities",268000,261000],["Operations","Sustainability Office","Student support",34000,34000],["Athletics","Intercollegiate Athletics","Salaries & wages",27436000,31491000],["Athletics","Intercollegiate Athletics","Benefits",10630000,12065000],["Athletics","Intercollegiate Athletics","Supplies & equipment",6055000,6963000],["Athletics","Intercollegiate Athletics","Contracted services",4745000,5467000],["Athletics","Intercollegiate Athletics","Travel",1145000,1553000],["Athletics","Intercollegiate Athletics","Facilities & utilities",4763000,5487000],["Athletics","Intercollegiate Athletics","Student support",684000,774000],["Athletics","Recreation","Salaries & wages",9589000,10059000],["Athletics","Recreation","Benefits",2251000,2260000],["Athletics","Recreation","Supplies & equipment",1327000,1354000],["Athletics","Recreation","Contracted services",1387000,1410000],["Athletics","Recreation","Travel",367000,389000],["Athletics","Recreation","Facilities & utilities",965000,1024000],["Athletics","Recreation","Student support",134000,139000],["Administration","President's Office","Salaries & wages",4449000,4570000],["Administration","President's Office","Benefits",1299000,1307000],["Administration","President's Office","Supplies & equipment",971000,1014000],["Administration","President's Office","Contracted services",701000,739000],["Administration","President's Office","Travel",208000,218000],["Administration","President's Office","Facilities & utilities",677000,712000],["Administration","President's Office","Student support",102000,104000],["Administration","Finance & Budget","Salaries & wages",12945000,13679000],["Administration","Finance & Budget","Benefits",3365000,3487000],["Administration","Finance & Budget","Supplies & equipment",2312000,2304000],["Administration","Finance & Budget","Contracted services",2022000,2040000],["Administration","Finance & Budget","Travel",455000,477000],["Administration","Finance & Budget","Facilities & utilities",1444000,1468000],["Administration","Finance & Budget","Student support",229000,235000],["Administration","Human Resources","Salaries & wages",8432000,8874000],["Administration","Human Resources","Benefits",3363000,3449000],["Administration","Human Resources","Supplies & equipment",1529000,1559000],["Administration","Human Resources","Contracted services",1282000,1300000],["Administration","Human Resources","Travel",396000,425000],["Administration","Human Resources","Facilities & utilities",1271000,1301000],["Administration","Human Resources","Student support",195000,198000],["Administration","General Counsel","Salaries & wages",3374000,3594000],["Administration","General Counsel","Benefits",1154000,1198000],["Administration","General Counsel","Supplies & equipment",568000,610000],["Administration","General Counsel","Contracted services",647000,660000],["Administration","General Counsel","Travel",152000,157000],["Administration","General Counsel","Facilities & utilities",451000,464000],["Administration","General Counsel","Student support",65000,67000],["Administration","Advancement","Salaries & wages",15934000,16147000],["Administration","Advancement","Benefits",4647000,4758000],["Administration","Advancement","Supplies & equipment",2070000,2097000],["Administration","Advancement","Contracted services",1724000,1771000],["Administration","Advancement","Travel",607000,621000],["Administration","Advancement","Facilities & utilities",1982000,2022000],["Administration","Advancement","Student support",208000,221000]];
+
+/* ---------- Helpers ---------- */
+const $=s=>document.querySelector(s),NS="http://www.w3.org/2000/svg";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function el(tag,attrs,parent,text){const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(text!=null)n.textContent=text;if(parent)parent.appendChild(n);return n}
+const cx2d=document.createElement("canvas").getContext("2d");
+function textW(s,px,weight){cx2d.font=`${weight||400} ${px}px ${getComputedStyle(document.body).fontFamily}`;return cx2d.measureText(s).width}
+function wrap(s,px,maxW,weight){const words=s.split(" "),out=[];let line="";for(const w of words){const t=line?line+" "+w:w;if(line&&textW(t,px,weight)>maxW){out.push(line);line=w}else line=t}if(line)out.push(line);return out}
+const M=x=>{const a=Math.abs(x);return a>=1e9?"$"+(a/1e9).toFixed(2)+"B":a>=1e6?"$"+(a/1e6).toFixed(1)+"M":"$"+Math.round(a/1e3)+"K"};
+const money=x=>(x<0?"−":"")+M(x);
+const smoney=x=>(x>0?"+":x<0?"−":"±")+M(x);
+const pct1=x=>(x*100).toFixed(1)+"%";
+const spct=x=>(x>0?"+":x<0?"−":"±")+Math.abs(x*100).toFixed(1)+"%";
+const slug=s=>s.toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+
+/* ---------- Model: totals by division, department and line item ---------- */
+const TOT={kind:"total",name:"University total",a:0,b:0},DIVS=[],DEPTS=[],LINES=[],IDX={};
+RAW.forEach(([dv,dp,li,a,b])=>{
+ TOT.a+=a;TOT.b+=b;
+ const vid="v-"+slug(dv),did="d-"+slug(dp),lid="l-"+slug(li);
+ let D=IDX[vid];if(!D){D=IDX[vid]={id:vid,kind:"div",name:dv,a:0,b:0,kids:[]};DIVS.push(D)}
+ let P=IDX[did];if(!P){P=IDX[did]={id:did,kind:"dept",name:dp,div:dv,a:0,b:0,kids:[]};DEPTS.push(P);D.kids.push(P)}
+ let L=IDX[lid];if(!L){L=IDX[lid]={id:lid,kind:"line",name:li,a:0,b:0,kids:[],by:{}};LINES.push(L)}
+ D.a+=a;D.b+=b;P.a+=a;P.b+=b;L.a+=a;L.b+=b;
+ P.kids.push({kind:"item",name:li,a,b});
+ let LD=L.by[dv];if(!LD){LD=L.by[dv]={kind:"item",name:dv,a:0,b:0};L.kids.push(LD)}LD.a+=a;LD.b+=b;
+});
+const ALL=[TOT,...DIVS,...DEPTS,...LINES,...DEPTS.flatMap(p=>p.kids),...LINES.flatMap(l=>l.kids)];
+ALL.forEach(n=>{n.c=n.b-n.a;n.p=n.a?n.c/n.a:0;n.share=n.b/TOT.b;n.g=n.c/TOT.c||0});
+TOT.c=TOT.b-TOT.a;ALL.forEach(n=>{n.g=n.c/TOT.c});
+
+/* ---------- The findings, computed, so every number on the page comes from the data ---------- */
+const byC=[...DEPTS].sort((x,y)=>y.c-x.c),byP=[...DEPTS].sort((x,y)=>y.p-x.p),CUTS=DEPTS.filter(d=>d.c<0).sort((x,y)=>x.c-y.c);
+const TOP=byC[0],REST=(TOT.b-TOP.b)/(TOT.a-TOP.a)-1;
+const PEOPLE=LINES.filter(l=>/^(Salaries|Benefits)/.test(l.name)),PB=sum(PEOPLE,l=>l.b),PC=sum(PEOPLE,l=>l.c);
+const NOTES={};
+NOTES[TOP.id]={t:`${Math.round(TOP.g*100)}% of all growth; the rest of the university grew ${pct1(REST)}`,cls:"key"};
+["Fastest growth of any department","2nd-fastest growth","3rd-fastest growth"].forEach((lab,i)=>{const d=byP[i];if(!d||NOTES[d.id])return;
+ const big=[...d.kids].sort((x,y)=>y.p-x.p)[0];NOTES[d.id]={t:lab+(big.p>2*d.p&&big.c>=.2*d.c?`; ${big.name.toLowerCase()} ${spct(big.p)}`:""),cls:""}});
+CUTS.forEach((d,i)=>{NOTES[d.id]={t:i===0?(CUTS.length===1?"The only department cut":`Largest cut: only ${CUTS.length} of ${DEPTS.length} departments shrank`):"The other cut",cls:"cut"}});
+const lineByP=[...LINES].sort((x,y)=>y.p-x.p)[0];
+PEOPLE.forEach((l,i)=>{NOTES[l.id]={t:i===0?`Salaries and benefits: ${Math.round(PB/TOT.b*100)}% of spending, ${Math.round(PC/TOT.c*100)}% of the growth`:"",cls:"key"}});
+if(!NOTES[lineByP.id])NOTES[lineByP.id]={t:"Fastest-growing line item",cls:""};
+const TOTNOTE=`${Math.round(PB/TOT.b*100)}% goes to salaries and benefits, which also made up ${Math.round(PC/TOT.c*100)}% of the growth. ${DEPTS.length-CUTS.length} of ${DEPTS.length} departments grew.`;
+const KEY=new Set([TOP.id,...PEOPLE.map(l=>l.id)]);
+
+/* ---------- One state object; everything renders from it ---------- */
+let state={view:"div",sort:"b",sel:null,folded:[],find:""};
+const srt=a=>[...a].sort((x,y)=>y[state.sort]-x[state.sort]);
+function rows(){
+ const out=[{kind:"total",node:TOT}];
+ const open=n=>{if(state.sel===n.id){out.push({kind:"sum",node:n});srt(n.kids).forEach(k=>out.push({kind:"item",node:k,parent:n}))}};
+ if(state.view==="div")srt(DIVS).forEach(d=>{out.push({kind:"div",node:d});if(!state.folded.includes(d.id))srt(d.kids).forEach(p=>{out.push({kind:"dept",node:p});open(p)})});
+ else if(state.view==="dept")srt(DEPTS).forEach(p=>{out.push({kind:"dept",node:p});open(p)});
+ else srt(LINES).forEach(l=>{out.push({kind:"line",node:l});open(l)});
+ return out;
+}
+const selectable=()=>rows().filter(r=>r.kind==="dept"||r.kind==="line").map(r=>r.node);
+function domain(){
+ const ns=state.view==="div"?[...DIVS,...DEPTS,...DEPTS.flatMap(p=>p.kids)]:state.view==="dept"?[...DEPTS,...DEPTS.flatMap(p=>p.kids)]:[...LINES,...LINES.flatMap(l=>l.kids)];
+ return {ns,bmax:Math.max(...ns.map(n=>n.b)),cmin:Math.min(0,...ns.map(n=>n.c)),cmax:Math.max(0,...ns.map(n=>n.c))};
+}
+
+/* ---------- The action table: every control and key names one of these ---------- */
+const ACTIONS={
+ view:{label:"Show rows by division, as one list of departments, or by line item",run(v){state.view=v||"div";if(state.sel&&!selectable().some(n=>n.id===state.sel))state.sel=null;render()}},
+ sort:{label:"Sort rows by FY2025 budget, dollar change or percent change",run(k){state.sort=k||"b";render()}},
+ select:{label:"Open or close a row's breakdown",run(id){state.sel=state.sel===id?null:id;render({focus:id});const n=IDX[id];if(n)say(n.name+(state.sel?" opened":" closed"))}},
+ fold:{label:"Fold or unfold one division",run(id){const f=state.folded;if(f.includes(id))state.folded=f.filter(x=>x!==id);else{state.folded=[...f,id];const s=IDX[state.sel];if(s&&s.div===IDX[id].name)state.sel=null}render({focus:id})}},
+ foldAll:{label:"Fold or unfold every division",when:()=>state.view==="div",run(){if(state.folded.length===DIVS.length)state.folded=[];else{state.folded=DIVS.map(d=>d.id);if(IDX[state.sel]&&IDX[state.sel].kind==="dept")state.sel=null}render()}},
+ next:{label:"Open the next row",keys:["ArrowDown"],run(){step(1)}},
+ prev:{label:"Open the previous row",keys:["ArrowUp"],setup:[["select","d-school-of-nursing"]],run(){step(-1)}},
+ clear:{label:"Close the open row",keys:["Escape"],setup:[["select","d-school-of-medicine"]],when:()=>state.sel!=null,run(){const id=state.sel;state.sel=null;render({focus:id})}},
+ find:{label:"Find a department or line item by name",run(q){state.find=q||"";const t=state.find.trim().toLowerCase();if(t.length<2){render();return}
+  const pool=[...DEPTS,...LINES],m=pool.find(n=>n.name.toLowerCase()===t)||pool.find(n=>n.name.toLowerCase().startsWith(t))||pool.find(n=>n.name.toLowerCase().includes(t));
+  if(m){if(m.kind==="line")state.view="line";else{if(state.view==="line")state.view="div";state.folded=state.folded.filter(id=>IDX[id].name!==m.div)}state.sel=m.id}
+  render({scroll:m&&m.id})}}
+};
+function act(name,arg){const a=ACTIONS[name];if(!a)throw new Error("Unknown action "+name);if(a.when&&!a.when())return;a.run(arg)}
+function step(d){const r=selectable();if(!r.length)return;const i=r.findIndex(x=>x.id===state.sel);const n=r[i<0?(d>0?0:r.length-1):(i+d+r.length)%r.length];state.sel=n.id;render({focus:n.id,scroll:n.id});say(n.name+" opened")}
+function say(t){$("#say").textContent=t}
+
+/* ---------- Draw at the container's real width, so text keeps its CSS size on every screen ---------- */
+const host=$("#chart");let lastW=0,kbd=false;
+document.addEventListener("pointerdown",()=>{kbd=false},true);
+function draw(){
+ const W=Math.max(300,host.clientWidth-(innerWidth<=760?16:24)),narrow=W<640,R=rows(),D=domain(),fv=13;
+ let nameW,bx0,bW,cx0;
+ if(!narrow){nameW=Math.round(Math.min(330,Math.max(230,W*.31)));bx0=nameW+14;const rest=W-bx0;bW=Math.round(rest*.48);cx0=bx0+bW+24}
+ else{nameW=W;bx0=0;bW=Math.round(W*.46);cx0=Math.round(W*.51)}
+ const cW=W-cx0;
+ const withShare=n=>!narrow&&(n.kind==="div"||n.kind==="line");
+ const bLab=n=>money(n.b)+(withShare(n)?` (${pct1(n.share)})`:"");
+ const bLabW=Math.max(...D.ns.map(n=>textW(bLab(n),fv,700)))+8;
+ const kb=Math.max(.0000001,(bW-bLabW)/D.bmax);
+ const cLabW=Math.max(...D.ns.map(n=>textW(smoney(n.c)+"  "+spct(n.p),fv,700)))+8;
+ const kc=(cW-cLabW)/(D.cmax-D.cmin),zero=cx0+(-D.cmin)*kc;
+ const ind={div:18,dept:state.view==="div"?34:18,line:18,item:state.view==="div"?50:34};
+ /* layout pass: heights first, so bands and the zero line can be drawn behind the rows */
+ const L=[];let y=0;
+ const hdrH=narrow?34:30;y+=hdrH;
+ R.forEach(r=>{
+  const n=r.node,o={r,y};
+  if(r.kind==="total"){o.notes=wrap(TOTNOTE,12.5,W-4,600);o.h=(narrow?52:36)+o.notes.length*17+8}
+  else if(r.kind==="div"){o.h=narrow?50:36}
+  else if(r.kind==="dept"||r.kind==="line"){const nt=NOTES[n.id];o.notes=nt&&nt.t?wrap(nt.t,12.5,(narrow?W:nameW)-ind[r.kind]-6,600):[];o.h=narrow?26+o.notes.length*16+24:30+o.notes.length*16+(o.notes.length?6:0)}
+  else if(r.kind==="sum"){const s=n.kind==="dept"?`${n.div} · FY2024 ${money(n.a)} → FY2025 ${money(n.b)} · ${pct1(n.share)} of the university budget · ${pct1(n.g)} of all growth · by\u00a0line\u00a0item:`
+    :`FY2024 ${money(n.a)} → FY2025 ${money(n.b)} · ${pct1(n.share)} of the university budget · ${pct1(n.g)} of all growth · by\u00a0division:`;
+   o.lines=wrap(s,13,W-ind.item-8);o.h=o.lines.length*18+8}
+  else if(r.kind==="item"){o.h=narrow?40:25}
+  L.push(o);y+=o.h;
+ });
+ const H=y+6,svg=el("svg",{width:W,height:H,role:"group","aria-label":"FY2025 budget and change from FY2024"});
+ /* selection band behind the open row and its breakdown */
+ const open=L.findIndex(o=>o.r.node.id===state.sel&&(o.r.kind==="dept"||o.r.kind==="line"));
+ if(open>=0){let e=open+1;while(e<L.length&&(L[e].r.kind==="sum"||L[e].r.kind==="item"))e++;const y0=L[open].y,y1=L[e-1].y+L[e-1].h;
+  el("rect",{class:"band",x:-6,y:y0,width:W+12,height:y1-y0,rx:6},svg);el("rect",{class:"bandedge",x:-6,y:y0,width:3,height:y1-y0,rx:1.5},svg)}
+ /* column headers: also a direct way to sort */
+ const hg=el("g",{class:"hdr"},svg),hb=hdrH-11;
+ if(!narrow)el("text",{x:0,y:hb},hg,state.view==="line"?"Line item":state.view==="dept"?"Department":"Division and department");
+ [["b",bx0,narrow?"FY2025 budget":"FY2025 budget (share)"],["c",cx0,"Change from FY2024"]].forEach(([k,x,t])=>{
+  const on=state.sort===k||(k==="c"&&state.sort==="p"),suf=on?(k==="c"&&state.sort==="p"?" (%) ↓":" ↓"):"";let lab=t+suf;if(textW(lab,12,600)>(k==="b"?cx0-bx0:W-cx0)-6)lab=(k==="b"?"Budget":"Change")+suf;
+  const g=el("g",{class:"mark"+(on?" on":""),"data-action":"sort","data-arg":k,role:"button",tabindex:"0","aria-pressed":String(on),"aria-label":"Sort by "+t},hg);
+  el("rect",{class:"hit",x:x-4,y:0,width:Math.min(textW(lab,12,600)+12,(k==="b"?cx0-bx0:W-cx0)),height:hdrH-2,rx:4},g);el("text",{x,y:hb},g,lab)});
+ el("line",{class:"rule",x1:-6,x2:W+6,y1:hdrH-0.5,y2:hdrH-0.5},svg);
+ /* zero line for the change column, only beside bars so it never crosses text */
+ const zs=[];
+ const bars=(g,n,by,bh,cls,bold)=>{
+  const bw=Math.max(1.5,n.b*kb);el("rect",{class:"bar "+cls,x:bx0,y:by,width:bw,height:bh,rx:2},g);
+  el("text",{class:"val"+(cls==="key"?" k":bold?" b":""),x:bx0+bw+6,y:by+bh/2+4.5},g,bLab(n));
+  const cw=Math.max(1.5,Math.abs(n.c)*kc),neg=n.c<0;
+  el("rect",{class:"bar "+(neg?"neg":cls),x:neg?zero-cw:zero,y:by,width:cw,height:bh,rx:2},g);
+  const t=el("text",{class:"val"+(neg?" neg":cls==="key"?" k":bold?" b":""),x:neg?zero+6:zero+cw+6,y:by+bh/2+4.5},g);
+  el("tspan",{},t,smoney(n.c));el("tspan",{dx:"7",class:neg?"":"dim"},t,spct(n.p));
+  zs.push([by-3,by+bh+3]);
+ };
+ const chev=(g,x,cy,openNow,bold)=>el("path",{class:"chev"+(bold?" b":""),d:openNow?`M${x},${cy-2.5} l4.5,5 l4.5,-5`:`M${x+2},${cy-5} l5,5 l-5,5`},g);
+ const tab=selectable().some(n=>n.id===state.sel)?state.sel:(selectable()[0]||{}).id;
+ L.forEach(o=>{
+  const {r,y}=o,n=r.node;
+  if(r.kind==="total"){
+   const g=el("g",{},svg),b1=narrow?20:23;
+   el("text",{class:"name b",x:0,y:b1},g,"University total");
+   const b2=narrow?44:23;
+   el("text",{class:"val b",x:bx0,y:b2},g,money(n.b));
+   const t=el("text",{class:"val b",x:zero+6,y:b2},g);el("tspan",{},t,smoney(n.c));el("tspan",{dx:"7",class:"dim"},t,spct(n.p));
+   o.notes.forEach((s,i)=>el("text",{class:"note",x:0,y:(narrow?52:36)+12+i*17},g,s));
+   el("line",{class:"rule",x1:-6,x2:W+6,y1:y+o.h-.5,y2:y+o.h-.5},svg);
+   g.setAttribute("transform",`translate(0,${y})`);
+  }
+  else if(r.kind==="div"){
+   const fold=state.folded.includes(n.id);
+   const g=el("g",{class:"mark","data-action":"fold","data-arg":n.id,role:"button",tabindex:"-1","aria-expanded":String(!fold),
+     "aria-label":`${n.name}: ${money(n.b)} in FY2025, ${pct1(n.share)} of the budget, ${smoney(n.c)} (${spct(n.p)}) from FY2024. ${fold?"Show":"Hide"} its ${n.kids.length} departments`},svg);
+   el("rect",{class:"hit",x:-6,y:0,width:W+12,height:o.h},g);
+   if(r!==L[1].r)el("line",{class:"rule",x1:-6,x2:W+6,y1:.5,y2:.5},g);
+   const b1=narrow?20:23;chev(g,2,b1-4.5,!fold,true);
+   el("text",{class:"name b",x:ind.div,y:b1},g,n.name);
+   if(narrow)el("text",{class:"share",x:ind.div+textW(n.name,14,700)+8,y:b1},g,`${pct1(n.share)} of budget`+(fold?` · ${n.kids.length} depts`:""));
+   else if(fold)el("text",{class:"share",x:ind.div+textW(n.name,14,700)+8,y:b1},g,`${n.kids.length} depts`);
+   bars(g,n,narrow?29:13,narrow?11:12,"div",true);
+   g.setAttribute("transform",`translate(0,${y})`);zs.forEach(z=>{if(!z.done){z[0]+=y;z[1]+=y;z.done=1}});
+  }
+  else if(r.kind==="dept"||r.kind==="line"){
+   const isOpen=state.sel===n.id,key=KEY.has(n.id),nt=NOTES[n.id],x=ind[r.kind];
+   const g=el("g",{class:"mark","data-action":"select","data-arg":n.id,role:"button",tabindex:n.id===tab?"0":"-1","aria-expanded":String(isOpen),"aria-pressed":String(isOpen),
+     "aria-label":`${n.name}: ${money(n.b)} in FY2025, ${smoney(n.c)} (${spct(n.p)}) from FY2024.${nt&&nt.t?" "+nt.t+".":""} ${isOpen?"Hide":"Show"} breakdown`},svg);
+   el("rect",{class:"hit",x:-6,y:0,width:W+12,height:o.h,rx:isOpen?6:0},g);
+   const b1=narrow?18:20;chev(g,x-15,b1-4.5,isOpen,false);
+   el("text",{class:"name"+(isOpen||key?" b":""),x,y:b1},g,n.name);
+   o.notes.forEach((s,i)=>el("text",{class:"note"+(nt.cls?" "+nt.cls:""),x,y:b1+16+i*16},g,s));
+   const by=narrow?26+o.notes.length*16:8;
+   bars(g,n,by,narrow?12:14,key?"key":"",false);
+   g.setAttribute("transform",`translate(0,${y})`);zs.forEach(z=>{if(!z.done){z[0]+=y;z[1]+=y;z.done=1}});
+  }
+  else if(r.kind==="sum"){
+   const g=el("g",{transform:`translate(0,${y})`},svg);
+   o.lines.forEach((s,i)=>el("text",{class:"sum",x:ind.item,y:16+i*18},g,s));
+  }
+  else if(r.kind==="item"){
+   const g=el("g",{},svg),b1=narrow?15:17;
+   el("text",{class:"name i",x:ind.item,y:b1},g,n.name);
+   bars(g,n,narrow?22:8,narrow?10:10,"item",false);
+   g.setAttribute("transform",`translate(0,${y})`);zs.forEach(z=>{if(!z.done){z[0]+=y;z[1]+=y;z.done=1}});
+  }
+ });
+ /* merge the zero-line pieces into runs */
+ zs.sort((a,b)=>a[0]-b[0]);const runs=[];zs.forEach(z=>{const l=runs[runs.length-1];if(l&&z[0]<=l[1]+8)l[1]=Math.max(l[1],z[1]);else runs.push([z[0],z[1]])});
+ const zg=el("g",{"aria-hidden":"true"});runs.forEach(([a,b])=>el("line",{class:"zero",x1:zero,x2:zero,y1:a,y2:b},zg));svg.insertBefore(zg,svg.querySelector(".hdr"));
+ host.replaceChildren(svg);lastW=host.clientWidth;
+}
+
+function render(opt){
+ opt=opt||{};
+ draw();
+ document.querySelectorAll('.zone [data-action="view"]').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.arg===state.view)));
+ document.querySelectorAll('.zone [data-action="sort"]').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.arg===state.sort)));
+ const fa=$("#foldall"),all=state.folded.length===DIVS.length;fa.disabled=state.view!=="div";fa.textContent=all?"Unfold all":"Fold all";fa.setAttribute("aria-pressed",String(all&&state.view==="div"));
+ if($("#find")!==document.activeElement)$("#find").value=state.find;
+ const id=opt.focus||opt.scroll,m=id&&host.querySelector(`.mark[data-arg="${id}"]`);
+ if(m&&opt.scroll){const r=m.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)m.scrollIntoView({block:"center"})}
+ if(m&&opt.focus&&kbd&&(host.contains(document.activeElement)||document.activeElement===document.body))m.focus({preventScroll:!opt.scroll});
+}
+
+/* ---------- Notes and the table mirror: built once from the data ---------- */
+(function(){
+ const lines=new Set(RAW.map(r=>r[2])).size,cs=byP[0];
+ $("#notes").innerHTML=`<p><b>Source:</b> budget.csv, the university's operating budget for FY2024 and FY2025: ${RAW.length} rows (${DEPTS.length} departments in ${DIVS.length} divisions × ${lines} line items), in US dollars. Totals here are sums of those rows.</p>
+ <p><b>How it's computed:</b> change = FY2025 − FY2024; % change is relative to FY2024; share of growth = a unit's change ÷ the university's ${money(TOT.c)} increase. Bars in each column share one scale, so a department's bar can be compared with its division's.</p>
+ <p><b>Checks:</b> every department has all ${lines} line items in both years; no amount is missing, zero or negative; no department appears under two divisions. The file has no official totals to reconcile against, so please tie the ${money(TOT.b)} total to the adopted budget.</p>
+ <p><b>Read with care:</b> these are budgeted amounts, not actual spending, and are not adjusted for inflation. Budget can move between units in a reorganization, and this data can't tell a cut from a transfer. Percent changes run high for small units: ${esc(cs.name)}'s ${spct(cs.p)} is ${smoney(cs.c)}.</p>`;
+ const tr=(cls,a,b,n)=>`<tr class="${cls}"><td>${esc(a)}</td><td>${esc(b)}</td><td class="n">${money(n.a)}</td><td class="n">${money(n.b)}</td><td class="n">${smoney(n.c)}</td><td class="n">${spct(n.p)}</td><td class="n">${pct1(n.share)}</td></tr>`;
+ let h=`<thead><tr><th>Division / department</th><th>Line item</th><th class="n">FY2024</th><th class="n">FY2025</th><th class="n">Change</th><th class="n">%</th><th class="n">Share</th></tr></thead><tbody>`+tr("dv","University total","",TOT);
+ [...DIVS].sort((x,y)=>y.b-x.b).forEach(d=>{h+=tr("dv",d.name,"",d);[...d.kids].sort((x,y)=>y.b-x.b).forEach(p=>{h+=tr("dp",p.name,"All line items",p);p.kids.forEach(k=>{h+=tr("li","",k.name,k)})})});
+ $("#table").innerHTML=h+"</tbody>";
+ $("#names").innerHTML=[...DEPTS,...LINES].map(n=>`<option value="${esc(n.name)}">`).join("");
+})();
+
+/* ---------- One dispatcher each for clicks, field changes and keys ---------- */
+document.addEventListener("click",e=>{const t=e.target.closest("[data-action]");if(t&&!t.disabled)act(t.dataset.action,t.dataset.arg)});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset.change)act(t.dataset.change,t.value)});
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset.change)act(t.dataset.change,t.value)});
+document.addEventListener("keydown",e=>{
+ kbd=true;
+ if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+ const m=e.target.closest&&e.target.closest("svg [data-action]");
+ if((e.key==="Enter"||e.key===" ")&&m){e.preventDefault();act(m.dataset.action,m.dataset.arg);return}
+ for(const[name,a]of Object.entries(ACTIONS))if((a.keys||[]).includes(e.key)){e.preventDefault();act(name);return}});
+new ResizeObserver(()=>{if(Math.abs(host.clientWidth-lastW)>1)draw()}).observe(host);
+
+/* ---------- The contract scripts/verify_ui.py checks ---------- */
+window.__viz={actions:ACTIONS,act,state:()=>state,
+ reveal:[
+  {field:"division",at:"rest",expect:"Health Sciences"},
+  {field:"department",at:"rest",expect:"School of Medicine"},
+  {field:"fy2025_usd",at:"rest",expect:money(TOP.b)},
+  {field:"change",at:"rest",expect:smoney(TOP.c)},
+  {field:"fy2024_usd",at:"select",setup:[["select",TOP.id]],expect:"FY2024 "+money(TOP.a)},
+  {field:"line_item",at:"expand",setup:[["select",TOP.id]],expect:"Supplies & equipment"},
+  {field:"line_item by division",at:"expand",setup:[["view","line"],["select","l-travel"]],expect:"by\u00a0division"}],
+ stress:[
+  {name:"Medicine open",setup:[["select",TOP.id]]},
+  {name:"all departments by % change, IT open",setup:[["view","dept"],["sort","p"],["select","d-it-services"]]},
+  {name:"line items, salaries open",setup:[["view","line"],["select","l-salaries-and-wages"]]},
+  {name:"all divisions folded",setup:[["foldAll"]]},
+  {name:"by $ change, Arts & Sciences open",setup:[["sort","c"],["select","d-college-of-arts-and-sciences"]]}]};
+render();
+})();
+</script></body></html>

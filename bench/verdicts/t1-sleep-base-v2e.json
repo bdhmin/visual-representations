@@ -1,0 +1,45 @@
+{
+ "task": "t1-sleep",
+ "mapping": {
+  "A": "base",
+  "B": "v2e"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.5185354,
+ "verdict": {
+  "ideal": "One opening view showing sleep vs GPA and that the link is concentrated among heavy job workers (the 'for whom'), with correct slopes/r, correlation-not-causation and small-n/outlier caveats; presentable slides plus a working explorer that also works on a phone.",
+  "A": {
+   "fit": 9,
+   "answer": 8,
+   "truth": 8,
+   "interaction": 8,
+   "craft": 9,
+   "phone": 7,
+   "overall": 8,
+   "best": "Clean projector-ready slide narrative: answer cards, then overall pattern, bedtime/caffeine partials, the job-hours split with a 2x2 table, a dose-response slider, a live S038 toggle, and a trust slide; plus a full explorer that recalculates.",
+   "worst": "Cut at 16+ h while citing a 15 h research norm; its own reply admits the slope jumps between 15 and 16 (disclosed but looks cherry-picked); tiny n-labels on phone."
+  },
+  "B": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 8,
+   "phone": 8,
+   "overall": 8,
+   "best": "Answer-first scatter with split fits and a finding headline that updates as you explore; a cutoff-sensitivity chart showing the result holds wherever the cutoff is drawn; all controls worked.",
+   "worst": "Present mode keeps toolbars and the search box on screen, so slides look like an app; dense statistical text (F-tests, CIs) is heavy for projection."
+  },
+  "truth_checks": [
+   "Overall r=0.487, slope +0.124: both show .49 / +0.12, correct",
+   "15+ cut: n=23, slope 0.343, r=.869; others +0.041. B's +0.34/r=.87/+0.04 is correct",
+   "16+ cut: n=22, slope 0.369, r=.856; others +0.049. A's +0.37/.86/+0.05 is correct",
+   "2x2 mean GPAs: 2.81 (n=13), 3.15, 3.24, and 3.19 (16+ cut) / 3.23 (15+ cut) match both pages"
+  ],
+  "winner": "A",
+  "strength": 1,
+  "reason": "Both are accurate, well caveated and fully working. A's cleaner full-screen slide narrative suits a class talk better: answer, overall, confounds, for whom, dose-response, trust, then the explorer. B is more answer-first, justifies its cutoff better and is slightly better on phone, but its present mode carries app controls and dense stats. A's slightly convenient 16+ cutoff keeps the edge narrow."
+ },
+ "winner_condition": "base"
+}

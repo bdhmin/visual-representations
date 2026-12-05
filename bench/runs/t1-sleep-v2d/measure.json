@@ -1,0 +1,91 @@
+{
+ "run": "t1-sleep-v2d",
+ "page": "out/index.html",
+ "cost_usd": 4.194349,
+ "minutes": 22.3,
+ "turns": 49,
+ "finished": "success",
+ "files": [
+  "index.html",
+  "screenshots/1280-dark.png",
+  "screenshots/1280-explore-by-major-bedtime.png",
+  "screenshots/1280-explore-by-work-caffeine-one-group-hidden.png",
+  "screenshots/1280-explore-by-year-work-hours.png",
+  "screenshots/1280-explore-caffeine.png",
+  "screenshots/1280-explore-one-student-selected.png",
+  "screenshots/1280-resting-view.png",
+  "screenshots/1280-slide-2-gap.png",
+  "screenshots/1280-slide-3-groups.png",
+  "screenshots/1280-slide-4-other-measures.png",
+  "screenshots/1280-slide-5-robustness.png",
+  "screenshots/1280-slide-6-limits.png",
+  "screenshots/390-dark.png",
+  "screenshots/390-explore-by-major-bedtime.png",
+  "screenshots/390-explore-by-work-caffeine-one-group-hidden.png",
+  "screenshots/390-explore-by-year-work-hours.png",
+  "screenshots/390-explore-caffeine.png",
+  "screenshots/390-explore-one-student-selected.png",
+  "screenshots/390-resting-view.png",
+  "screenshots/390-slide-2-gap.png",
+  "screenshots/390-slide-3-groups.png",
+  "screenshots/390-slide-4-other-measures.png",
+  "screenshots/390-slide-5-robustness.png",
+  "screenshots/390-slide-6-limits.png"
+ ],
+ "page_kb": 65.8,
+ "desk": {
+  "texts": 27,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 5,
+  "small_targets": 0,
+  "overflow_px": 0,
+  "page_height": 800,
+  "svg": 1,
+  "canvas": 0,
+  "title": "Sleep and GPA: it matters most for students who work 15+ hours a week",
+  "h1": "Sleep goes with higher GPA \u2014 mostly for classmates who work 15+ hours a week",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "desk_dark": {
+  "tiny": 0,
+  "overlaps": 0,
+  "errors": []
+ },
+ "phone": {
+  "texts": 25,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 4,
+  "small_targets": 0,
+  "overflow_px": 0,
+  "page_height": 883,
+  "svg": 1,
+  "canvas": 0,
+  "title": "Sleep and GPA: it matters most for students who work 15+ hours a week",
+  "h1": "Sleep goes with higher GPA \u2014 mostly for classmates who work 15+ hours a week",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "controls": {
+  "1280x800": {
+   "checked": 35,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  },
+  "390x844": {
+   "checked": 34,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  }
+ }
+}

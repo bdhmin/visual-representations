@@ -1,0 +1,45 @@
+{
+ "task": "t9-thesis",
+ "mapping": {
+  "A": "base",
+  "B": "v2b"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.4959108,
+ "verdict": {
+  "ideal": "A dependency-aware, one-person schedule (Gantt) that states plainly whether a mid-Aug 2027 defense is feasible (it isn't as planned), shows the critical Study 3 chain and the capacity gap, names the real risks (IRB, data collection, advisor/committee reads, job market, CogSci) and what would close the gap, and lets the user edit estimates, dependencies and pins with the date updating live.",
+  "A": {
+   "fit": 8,
+   "answer": 8,
+   "truth": 8,
+   "interaction": 8,
+   "craft": 6,
+   "phone": 6,
+   "overall": 7,
+   "best": "Deepest analysis: chance of finishing by the target with 50%/80% dates, schedule fixes vs. scope decisions with one-click Apply, an editable task table and dates that can't slip.",
+   "worst": "Long and dense, with overlapping timeline labels. On a phone the timeline scrolls sideways in a box and the page is about 9,400 px tall. The reply's 'earliest mid-September' is a bit early (the chain ends around Oct 1)."
+  },
+  "B": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 8,
+   "phone": 8,
+   "overall": 8,
+   "best": "Headline sentence that updates live, a full Gantt you can click or drag to edit, a worry list beside the chart, and fixes with 'Try' plus undo. Calm and readable on desktop and phone.",
+   "worst": "No chance-of-finishing estimate, only a single 'if it runs long' date. Lighter pale bars and the scheduler putting the in-progress lit review in August can confuse at first, though the page explains it."
+  },
+  "truth_checks": [
+   "Longest chain T05\u2192T07\u2192T08\u2192T09\u2192T10\u2192T12\u2192T13\u2192T14\u2192T15\u2192T18 = 41 weeks, as both say; with the 2-week break it ends around Oct 4, 2027, matching B's Oct 1; A's reply says 'mid-September' (slightly early), its page says '7 weeks too late' (correct)",
+   "Work time without T16/T17 using B's shares = 45.6 weeks (B says 46); using A's shares about 44.4 (A says about 45); both consistent",
+   "Aug 13, 2027 is a Friday, Jan 10, 2028 a Monday; B's 22 weeks late and A's Jan 6 at 21 weeks late both check out",
+   "Checked in the browser: A's 'Defend with Studies 1\u20132' moves the date to Jul 30, 2027, and B's 'proposal chapter' fix moves it to the week of Aug 9, 2027, matching their replies"
+  ],
+  "winner": "B",
+  "strength": 2,
+  "reason": "Both reach the same correct verdict and both work. B puts the answer in a live headline over a clean, full-width Gantt you edit by clicking or dragging, with risks and 'Try' fixes beside it, and it reads well on a phone. A goes deeper (chance of finishing, an editable table, scope fixes) but is long and dense, has overlapping timeline labels and a clumsier phone layout, and its reply understates the chain's end date."
+ },
+ "winner_condition": "v2b"
+}

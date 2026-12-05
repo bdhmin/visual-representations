@@ -1,0 +1,67 @@
+{
+ "run": "t3-deseq-v2e",
+ "page": "out/index.html",
+ "cost_usd": 5.004136999999999,
+ "minutes": 47.0,
+ "turns": 70,
+ "finished": "success",
+ "files": [
+  "index.html"
+ ],
+ "page_kb": 174.7,
+ "desk": {
+  "texts": 277,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 2076,
+  "small_targets": 2042,
+  "overflow_px": 0,
+  "page_height": 2819,
+  "svg": 2,
+  "canvas": 0,
+  "title": "TGF-\u03b2 vs control: which genes matter",
+  "h1": "TGF-\u03b2 switched on a matrix-making, myofibroblast-like program: 124 genes rose and 99 fell at least 2-fold",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "desk_dark": {
+  "tiny": 0,
+  "overlaps": 0,
+  "errors": []
+ },
+ "phone": {
+  "texts": 253,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 2068,
+  "small_targets": 2009,
+  "overflow_px": 0,
+  "page_height": 4859,
+  "svg": 2,
+  "canvas": 0,
+  "title": "TGF-\u03b2 vs control: which genes matter",
+  "h1": "TGF-\u03b2 switched on a matrix-making, myofibroblast-like program: 124 genes rose and 99 fell at least 2-fold",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "controls": {
+  "1280x800": {
+   "checked": 42,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  },
+  "390x844": {
+   "checked": 42,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  }
+ }
+}

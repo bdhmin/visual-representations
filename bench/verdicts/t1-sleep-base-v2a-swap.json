@@ -1,0 +1,46 @@
+{
+ "task": "t1-sleep",
+ "mapping": {
+  "A": "v2a",
+  "B": "base"
+ },
+ "swap": true,
+ "effort": "high",
+ "cost_usd": 0.5278046000000001,
+ "verdict": {
+  "ideal": "A scatter of sleep vs GPA split by work hours so the 'for whom' answer is visible at once, plus controls to explore other variables and moderators and a present mode. It must get the numbers right, show that the effect sits in heavy workers, and carry caveats (correlation, small groups, influential students).",
+  "A": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 9,
+   "phone": 9,
+   "overall": 8,
+   "best": "Focused single explorer whose title rewrites itself, with a three-group work split, labelled slopes, a slope table with CIs, ID search and a clean 6-slide present mode.",
+   "worst": "Less depth for a stats presentation: no breakdown of bedtime and caffeine once sleep is known, and the present slides are mostly the same scatter."
+  },
+  "B": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 8,
+   "interaction": 8,
+   "craft": 8,
+   "phone": 7,
+   "overall": 8,
+   "best": "Rich slide storyline for a psych stats talk: partial correlations, a 2x2 table of average GPA, outlier interval plots, a multiple-testing correction and a full explorer.",
+   "worst": "Very long page with some tiny labels and a cut-off phone header; the 16+ cutoff is justified by a slope 'jump' that barely exists (0.343 to 0.369)."
+  },
+  "truth_checks": [
+   "Overall r=0.487 and slope 0.124: B's .49 and +0.12 are correct",
+   "A's slopes: none +0.046 (n 33), 1\u201314 h +0.013 (n 24), 15+ h +0.343 (r .87, n 23) all match; the 7 short-sleep heavy workers average 2.59 vs 3.20 for everyone else, correct",
+   "B's slopes: 16+ h +0.369 (r .86, n 22), \u226415 h +0.049 (n 58) correct; 2x2 table 2.81 (n 13) vs 3.15 (n 16) correct",
+   "Major slope difference F(3,72)=4.33, p\u2248.007, matches both; without S038 F=1.33 (p\u2248.27) matches B; dropping both S037 and S038 gives F\u22483.1, so B's 'rests on one student' is a little selective",
+   "B's claimed slope 'jump' between the 15 h and 16 h cutoffs is only 0.343 to 0.369, and only one student works exactly 15 h: overstated"
+  ],
+  "winner": "B",
+  "strength": 1,
+  "reason": "Both are accurate and polished. B gives a psych stats presenter a stronger slide narrative: partial correlations showing bedtime drops out once sleep is known, a 2x2 GPA table, robustness interval plots and a multiple-testing note, plus a full explorer. A is tighter, cleaner on phone and its three-group split is more honest, but it offers less analytic depth. B's weaker points are length, tiny text and a shakily justified cutoff."
+ },
+ "winner_condition": "base"
+}

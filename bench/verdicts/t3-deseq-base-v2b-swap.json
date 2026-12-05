@@ -1,0 +1,45 @@
+{
+ "task": "t3-deseq",
+ "mapping": {
+  "A": "v2b",
+  "B": "base"
+ },
+ "swap": true,
+ "effort": "high",
+ "cost_usd": 0.5467264,
+ "verdict": {
+  "ideal": "Lets the PI and lab browse which genes changed: a volcano/MA plot linked to a searchable ranked list, with the top up/down genes visible at once. Must call hits on padj, exclude the untested genes with no padj, flag the genes tied at the p floor and the suspicious low-count hits, and be presentable on a projector.",
+  "A": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 8,
+   "phone": 8,
+   "overall": 9,
+   "best": "Slide-paced layout for lab meeting: volcano and ranked list share the first screen, the title states the finding, and headlines update live with the cutoffs",
+   "worst": "Labels crowd at the p-value floor on the volcano; a few overlapping text items on desktop"
+  },
+  "B": {
+   "fit": 8,
+   "answer": 8,
+   "truth": 9,
+   "interaction": 8,
+   "craft": 7,
+   "phone": 7,
+   "overall": 8,
+   "best": "Thorough: control dot plot with CIs, linked volcano and table with stars and CSV download, careful caveats (low-count step, untested genes, IGFBP3 direction)",
+   "worst": "Very long scrolling page with some tiny text and small star targets; the 'Locate in plot' control appeared dead; harder to present"
+  },
+  "truth_checks": [
+   "Counts: 1662 tested, 341 untested, 649 at padj<0.05 (351 up), 223 at least 2-fold (124 up/99 down), 87 well expressed (52 up): both pages match",
+   "COMP 86x, POSTN 63x, SERPINE1 33x, APOD 10.7x down, IGFBP3 3.3x down, 11 genes at padj 1.5e-298: both correct",
+   "Low-count hit rates: A's 55% for mean 8-20 at 2x (106/194) and B's 58% below 30 vs 4% at 30-50 (152/262, 4/101) both verified",
+   "CSN1S1 +8.4 has padj NA: both correctly exclude it from hits"
+  ],
+  "winner": "A",
+  "strength": 1,
+  "reason": "Both are accurate and handle the key caveats well. A's slide format puts the volcano, ranked list and headline finding on one screen, with headlines that update with the cutoffs, so it suits a projected lab meeting. B is richer (CI dot plot, stars, CSV download, IGFBP3 flag) but it is a long scrolling report with tiny text and small targets, and is less suited to presenting."
+ },
+ "winner_condition": "v2b"
+}

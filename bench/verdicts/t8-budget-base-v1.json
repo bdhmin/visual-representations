@@ -1,0 +1,45 @@
+{
+ "task": "t8-budget",
+ "mapping": {
+  "A": "v1",
+  "B": "base"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.43037780000000003,
+ "verdict": {
+  "ideal": "One page the board can take in at a glance: total budget and growth, division and department sizes ranked, and which units grew or shrank, with growth drawn clearly (not just as numbers). The key finding stated up front, drill-down to line items, correct totals, readable on a phone.",
+  "A": {
+   "fit": 7,
+   "answer": 6,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 8,
+   "phone": 8,
+   "overall": 7,
+   "best": "Compact, polished explorer with a shared-scale drill-down, sort by $ or % growth, expense-type regrouping, and detail strips with exact figures; every control worked at both widths.",
+   "worst": "Growth, the second half of the question, shows only as tiny slivers at the end of the budget bars (cuts are nearly invisible), and the title states the topic rather than the finding."
+  },
+  "B": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 8,
+   "craft": 8,
+   "phone": 8,
+   "overall": 8,
+   "best": "Finding-first headline and key numbers, plus a separate change-bar column next to budget bars for every division and department, with short notes on Medicine, the cuts and the fastest growers. Reads like a board-packet graphic.",
+   "worst": "Budget bars use only a small part of their column, and the page is long on a phone (about 3,400 px)."
+  },
+  "truth_checks": [
+   "Total FY2025 $1,814.7M vs FY2024 $1,714.5M, +$100.2M (+5.8%): both correct",
+   "Medicine +$36.5M = 36.4% of growth, $23.6M from salaries and benefits (B); Health Sciences 41% of the increase (A): both correct",
+   "Libraries \u22127.0% and Education \u22124.3% are the only departments that shrank; Counseling & Wellness +20.7% is the fastest department; Athletics +12.5% is the fastest division: correct",
+   "Salaries and benefits are 70.0% of the budget and 67.4% of the increase (B): correct; A's bar lengths match its axis scale"
+  ],
+  "winner": "B",
+  "strength": 2,
+  "reason": "Both are accurate and work. B serves a board packet better: the headline states the finding, growth gets its own bar column so the board sees what grew without re-sorting, and notes call out Medicine and the cuts. A is a well-built explorer, but growth shows only as slivers and its title states the topic rather than the finding."
+ },
+ "winner_condition": "base"
+}

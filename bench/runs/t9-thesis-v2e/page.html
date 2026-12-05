@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thesis plan: when can you defend?</title>
+<style>
+:root{
+  --bg:#f6f6f3;--panel:#fff;--ink:#16181c;--ink2:#4a505a;--ink3:#626873;--rule:#e2e3de;--grid:#ecece8;
+  --base:#8a94a2;--crit:#c2410c;--crit-ink:#a3360a;--gap:rgba(194,65,12,.07);--off:#efede4;--lane:#a9b1bc;--ok:#1d7f4e;--sel:#16181c;--chip:#f1f2ee;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--r:12px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#111315;--panel:#181b1e;--ink:#eceef1;--ink2:#b4bac3;--ink3:#979ea8;--rule:#2b2f34;--grid:#23272b;
+  --base:#6d7684;--crit:#ef7d3a;--crit-ink:#f59a62;--gap:rgba(239,125,58,.11);--off:#23262a;--lane:#5a636f;--ok:#4fbf85;--sel:#eceef1;--chip:#22262b;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--font);-webkit-text-size-adjust:100%}
+main{max-width:1200px;margin:0 auto;padding:20px 16px 40px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--ink3);text-transform:uppercase}
+h1{margin:0;font-size:clamp(21px,3vw,28px);line-height:1.2;font-weight:700;text-wrap:balance;max-width:40ch}
+.dek{margin:8px 0 0;color:var(--ink2);max-width:78ch}
+.dek b{color:var(--ink)}
+.frame{margin-top:16px;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r)}
+.zone{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--rule)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-right:1px solid var(--rule);background:transparent;padding:0 12px;min-height:34px;font:inherit;font-size:14px;color:var(--ink2);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.btn{min-height:34px;padding:0 12px;border:1px solid var(--rule);border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.sm{min-height:30px;padding:0 9px;font-size:13px}
+.spacer{flex:1}
+.savestate{font-size:13px;color:var(--ink3)}
+:focus-visible{outline:2px solid var(--crit);outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-areas:"chart panel" "wis panel";align-items:start}
+#chartwrap{grid-area:chart}.panel{grid-area:panel;align-self:stretch}.wis{grid-area:wis;padding:4px 16px 14px 16px;border-top:1px solid var(--rule)}
+.wis h3{margin:12px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--ink3)}
+.wigrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));column-gap:24px}
+.zone.foot{border-bottom:0;border-top:1px solid var(--rule)}
+.chart{position:relative;min-width:0;margin:0;padding:6px 6px 10px 10px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--ink2);padding:6px 2px 2px}
+.legend i{display:inline-block;width:18px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.legend .k-crit{background:var(--crit)}.legend .k-base{background:var(--base)}
+.legend .k-wait{border:1.5px solid var(--base);background:transparent}
+.legend .k-off{background:var(--off);border:1px solid var(--rule)}
+.legend .k-tgt{width:0;height:12px;border-left:2px dashed var(--ink2);border-radius:0}
+.modenote{margin:6px 2px 0;font-size:13px;color:var(--crit-ink);font-weight:600}
+.chart svg{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.panel{border-left:1px solid var(--rule);padding:14px 16px;font-size:14px;min-width:0}
+.panel h2{margin:0 0 2px;font-size:17px;line-height:1.25}
+.panel h3{margin:16px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--ink3)}
+.panel h3:first-child{margin-top:0}
+.panel .sub{margin:0 0 8px;color:var(--ink3);font-size:13px}
+.panel p{margin:0 0 8px}
+.panel ul{margin:0;padding-left:18px}.panel li{margin:0 0 7px}
+.steps{display:grid;grid-template-columns:1fr auto;gap:3px 10px;margin:0 0 6px;font-variant-numeric:tabular-nums}
+.steps dt{color:var(--ink2)}.steps dd{margin:0;text-align:right;font-weight:600}
+.steps .last{color:var(--crit-ink)}.steps .ok{color:var(--ok)}
+.wi{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-top:1px solid var(--rule);font-size:14px}
+.wi b{font-weight:600}.wi .d{grid-column:1;color:var(--ink3);font-size:13px}
+.wi .res{grid-column:1;font-variant-numeric:tabular-nums;font-size:13.5px}
+.wi .res .meets{color:var(--ok);font-weight:600}
+.wi .btn{grid-column:2;grid-row:1/span 3;align-self:center}
+.field{margin:10px 0 0}.field>label,.field>.lab{display:block;font-size:13px;color:var(--ink3);margin-bottom:3px}
+.field input[type=text],.field input[type=date],.field input[type=number],.field select{min-height:34px;padding:0 8px;border:1px solid var(--rule);border-radius:7px;background:transparent;color:var(--ink);font:inherit;font-size:14px;max-width:100%}
+.field input[type=text]{width:100%}
+.field select option{background:var(--panel);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{display:inline-flex;align-items:center;border:1px solid var(--rule);border-radius:999px;background:var(--chip);overflow:hidden}
+.chip button{border:0;background:transparent;color:var(--ink);font:inherit;font-size:13px;min-height:30px;padding:0 8px;cursor:pointer}
+.chip button.x{padding:0 9px;color:var(--ink2);border-left:1px solid var(--rule)}
+.risk{padding:7px 9px;border-radius:7px;background:var(--chip);margin:8px 0}
+.risk.crit{border-left:3px solid var(--crit)}
+.warn{color:var(--crit-ink);font-weight:600}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:var(--ink2);margin-top:6px}
+.check input{margin:0;width:24px;height:24px;flex:none}
+.offrow{display:grid;grid-template-columns:1fr auto;gap:4px 8px;padding:6px 0;border-top:1px solid var(--rule)}
+.offrow .row input[type=date]{width:150px}.offrow input[type=number]{width:70px}
+details.set{margin-top:14px;border-top:1px solid var(--rule);padding-top:8px}
+details.set summary{cursor:pointer;color:var(--ink2);min-height:32px;display:flex;align-items:center;font-weight:600}
+.notes{margin:12px 2px 0;color:var(--ink3);font-size:13px;max-width:96ch}
+.notes p{margin:0 0 6px}
+details.mirror{margin-top:12px;font-size:14px}
+details.mirror summary{cursor:pointer;color:var(--ink2);min-height:34px;display:flex;align-items:center}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13.5px}
+th,td{text-align:left;padding:5px 8px;border-top:1px solid var(--rule);vertical-align:top}td.n,th.n{text-align:right;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--panel);border-radius:8px;padding:6px 8px 6px 12px;display:flex;gap:10px;align-items:center;z-index:5;max-width:calc(100vw - 24px);font-size:14px}
+.toast .btn{color:var(--panel);border-color:var(--panel)}
+dialog{border:1px solid var(--rule);border-radius:10px;background:var(--panel);color:var(--ink);max-width:min(560px,92vw)}
+dialog td{padding:4px 8px}
+/* chart text and marks at real pixel sizes */
+.axis text{font-size:12px;fill:var(--ink3)}.grid line{stroke:var(--grid)}
+.lbl{font-size:13px;fill:var(--ink)}.dim .lbl{fill:var(--ink3)}
+.det{font-size:12px;fill:var(--ink2);font-variant-numeric:tabular-nums}
+.mark{cursor:pointer;outline:none}
+.mark .bar{fill:var(--base)}.mark.crit .bar{fill:var(--crit)}
+.mark.wait .bar{fill-opacity:.25;stroke:var(--base);stroke-width:1.5}.mark.wait.crit .bar{stroke:var(--crit)}
+.mark.dim .bar{opacity:.28}
+.mark.sel .bar{stroke:var(--sel);stroke-width:2;fill-opacity:1}
+.mark.sel.wait .bar{fill-opacity:.45}
+.mark:focus-visible .bar{stroke:var(--sel);stroke-width:3}
+.mark .hl{fill:var(--chip)}
+.mark .mv{cursor:grab}.mark .rs{cursor:ew-resize}
+.mark .grip{fill:var(--panel);stroke:var(--sel);stroke-width:1.5}
+.flag{font-size:13px;fill:var(--crit-ink);font-weight:700}
+.ann{font-size:12.5px;font-weight:600}.ann.late{fill:var(--crit-ink)}.ann.ok{fill:var(--ok)}
+.tgt line{stroke:var(--ink2);stroke-dasharray:4 3;stroke-width:1.5}.tgt text{font-size:12px;fill:var(--ink2);font-weight:600}
+.dfn line{stroke:var(--crit);stroke-width:1.5}.dfn.ok line{stroke:var(--ok)}
+.today line{stroke:var(--ink3);stroke-width:1}.today text{font-size:12px;fill:var(--ink3)}
+.lane .area{fill:var(--lane)}.lane .over{fill:var(--crit)}.lane line{stroke:var(--ink3);stroke-dasharray:2 3}
+.lane text{font-size:12px;fill:var(--ink2)}.lane .offl{fill:var(--ink3)}
+.preview{font-size:12.5px;fill:var(--ink);font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:900px){
+  main{padding:14px 10px 32px}.stage{grid-template-columns:1fr;grid-template-areas:"chart" "panel" "wis"}.wis{padding:4px 12px 12px}.wigrid{grid-template-columns:1fr}.panel{border-left:0;border-top:1px solid var(--rule)}
+  .seg button,.btn,.field input,.field select{min-height:44px}.btn.sm{min-height:40px}.chip button{min-height:40px}
+  .chart{padding:4px 4px 8px 6px}}
+[hidden]{display:none!important}
+</style></head><body>
+<main>
+ <p class="kicker" id="kicker">Thesis plan</p>
+ <h1 id="headline">Working out your plan…</h1>
+ <p class="dek" id="dek"></p>
+ <div class="frame">
+  <div class="zone" role="toolbar" aria-label="Plan">
+   <span class="seg" aria-label="Schedule"><button data-action="mode" data-arg="one">You, one person</button><button data-action="mode" data-arg="deps">Dependencies only</button></span>
+   <button class="btn" data-action="detail" id="detailbtn">Show estimates</button>
+   <button class="btn" id="undo" data-action="undo">Undo</button>
+   <button class="btn" id="redo" data-action="redo">Redo</button>
+   <button class="btn" data-action="add">+ Task</button>
+   <span class="spacer"></span>
+   <button class="btn" data-action="help" data-effect="external" aria-label="Keyboard shortcuts and actions">?</button>
+  </div>
+  <div class="stage">
+   <figure class="chart" id="chartwrap" style="margin:0">
+    <div class="legend" aria-hidden="true"><span><i class="k-crit"></i>Critical: a week's slip moves the defense</span><span><i class="k-base"></i>Has slack</span><span><i class="k-wait"></i>Pale: mostly waiting on others</span><span><i class="k-off"></i>Time off</span><span><i class="k-tgt"></i>Your target</span></div>
+    <p class="modenote" id="modenote" hidden></p>
+    <div id="chart" aria-label="Gantt chart of the plan. Tab to a task, press Enter to edit it; arrow keys move between tasks."></div>
+   </figure>
+   <aside class="panel" id="panel" aria-live="polite"></aside>
+   <section class="wis" id="wis" aria-live="polite"></section>
+  </div>
+  <div class="zone foot" role="toolbar" aria-label="Your plan file">
+   <button class="btn" data-action="save" id="savebtn">Save in this browser</button>
+   <button class="btn" data-action="exportcsv" data-effect="external">Export CSV</button>
+   <button class="btn" data-action="importcsv" data-effect="external">Import CSV</button>
+   <button class="btn" id="reset" data-action="reset">Reset to my CSV</button>
+   <span class="savestate" id="savestate"></span>
+  </div>
+ </div>
+ <div class="notes" id="notes"></div>
+ <details class="mirror"><summary>All tasks as a table</summary><div class="tablewrap"><table id="table"></table></div></details>
+ <input type="file" id="filein" accept=".csv,text/csv" hidden>
+ <div class="sr" id="say" aria-live="polite"></div>
+</main>
+<div class="toast" id="toast" hidden role="status"><span id="toastmsg"></span><button class="btn sm" data-action="undo" id="toastundo">Undo</button></div>
+<dialog id="helpdlg"><h2 style="margin-top:0;font-size:17px">Actions and shortcuts</h2><table id="helptable"></table><p style="font-size:13px;color:var(--ink3)">Select a task by clicking its row. Then drag its bar to change when it starts, or drag its right end to change the estimate.</p><p><button class="btn" data-action="closehelp" data-effect="external">Close</button></p></dialog>
+<script>
+(function(){
+"use strict";
+/* ================= Data: your CSV, plus my assumptions (editable on the page) ================= */
+const W_FULL="Assumed to take your full week while it runs (your estimate = remaining weeks of focused work).";
+const ORIGINAL={start:"2026-12-07",target:"2027-08-13",cap:100,goal:"T18",
+ off:[{id:"O1",name:"Winter break",start:"2026-12-21",weeks:2},{id:"O2",name:"CogSci trip",start:"2027-07-26",weeks:1}],
+ tasks:[
+ {id:"T01",name:"Ch.2 literature review: revise after committee comments",label:"Ch.2 lit review revisions",deps:[],est:3,load:100,status:"in progress",why:W_FULL},
+ {id:"T02",name:"Study 2 analysis: mixed models",label:"Study 2 analysis (mixed models)",deps:[],est:4,load:100,status:"in progress",why:W_FULL},
+ {id:"T03",name:"Ch.3 write-up (Study 1, published paper → chapter)",label:"Ch.3 write-up (Study 1)",deps:[],est:3,load:100,status:"not started",why:W_FULL},
+ {id:"T04",name:"Ch.4 write-up (Study 2)",label:"Ch.4 write-up (Study 2)",deps:["T02"],est:5,load:100,status:"not started",why:W_FULL},
+ {id:"T05",name:"IRB amendment for Study 3",label:"IRB amendment, Study 3",deps:[],est:6,load:10,status:"not started",why:"Mostly waiting for the IRB: assumed 10% of your week (writing it, answering queries). Pauses over time off."},
+ {id:"T06",name:"Study 3: build experiment software",label:"Study 3 software",deps:[],est:4,load:100,status:"not started",why:W_FULL},
+ {id:"T07",name:"Study 3: pilot with 8 participants",label:"Study 3 pilot (n=8)",deps:["T05","T06"],est:2,load:75,status:"not started",why:"Running 8 sessions and fixing what breaks: assumed 75% of your week."},
+ {id:"T08",name:"Study 3: main data collection (n=60)",label:"Study 3 data collection (n=60)",deps:["T07"],est:10,load:50,status:"not started",why:"Running sessions: assumed half your week, so writing continues at half speed alongside it."},
+ {id:"T09",name:"Study 3 analysis",label:"Study 3 analysis",deps:["T08"],est:4,load:100,status:"not started",why:W_FULL},
+ {id:"T10",name:"Ch.5 write-up (Study 3)",label:"Ch.5 write-up (Study 3)",deps:["T09"],est:5,load:100,status:"not started",why:W_FULL},
+ {id:"T11",name:"Ch.1 introduction",label:"Ch.1 introduction",deps:["T03","T04"],est:3,load:100,status:"not started",why:W_FULL},
+ {id:"T12",name:"Ch.6 general discussion",label:"Ch.6 general discussion",deps:["T10","T11"],est:3,load:100,status:"not started",why:W_FULL},
+ {id:"T13",name:"Assemble full draft, formatting, references",label:"Assemble full draft",deps:["T01","T12"],est:2,load:100,status:"not started",why:W_FULL},
+ {id:"T14",name:"Advisor read of full draft + revisions",label:"Advisor read + revisions",deps:["T13"],est:4,load:30,status:"not started",why:"Mostly your advisor's reading time: assumed 30% of your week for revisions."},
+ {id:"T15",name:"Send to committee (4 weeks before defense required)",label:"Committee reads draft (4 wk rule)",deps:["T14"],est:4,load:15,status:"not started",firm:true,why:"The committee's 4 weeks: assumed 15% of your week (slides, small fixes). A rule, so it never runs long in the simulation."},
+ {id:"T16",name:"Job market: applications (Sept–Dec)",label:"Job applications",deps:[],est:8,load:50,status:"not started",pin:"2027-09-06",fixed:true,firm:true,why:"Fixed window: assumed half your week for 8 weeks from Mon Sep 6, 2027 (most deadlines fall Oct–Nov)."},
+ {id:"T17",name:"Conference talk: CogSci (late July)",label:"CogSci talk prep",deps:["T09"],est:2,load:50,status:"not started",pin:"2027-07-12",fixed:true,firm:true,why:"Fixed date: 2 weeks of prep at half your week, Jul 12–23, before CogSci (assumed Jul 26–30). Needs Study 3 analysis done first."},
+ {id:"T18",name:"Defense",label:"Defense",deps:["T15"],est:1,load:100,status:"not started",firm:true,why:"Defense week. Doesn't run long in the simulation."}
+ ]};
+ORIGINAL.tasks.forEach(t=>{t.pin=t.pin||null;t.fixed=!!t.fixed;t.firm=!!t.firm});
+const WRITING=["T01","T02","T03","T04","T06","T09","T10","T11","T12","T13"];
+const STORE="thesis-plan-v1";
+
+/* ================= Helpers ================= */
+const $=s=>document.querySelector(s),NS="http://www.w3.org/2000/svg",DAY=864e5;
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const pd=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||"");return m?Date.UTC(+m[1],+m[2]-1,+m[3]):NaN};
+const iso=ms=>new Date(ms).toISOString().slice(0,10);
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmt=(ms,yr=true)=>{const d=new Date(ms);return MON[d.getUTCMonth()]+" "+d.getUTCDate()+(yr?", "+d.getUTCFullYear():"")};
+const wk=x=>{const r=Math.round(x*2)/2;return (r%1?r.toFixed(1):String(r))};
+const plural=(n,w)=>n+" "+w+(n===1?"":"s");
+function el(tag,attrs,parent,text){const n=document.createElementNS(NS,tag);for(const k in attrs)if(attrs[k]!=null)n.setAttribute(k,attrs[k]);if(text!=null)n.textContent=text;if(parent)parent.appendChild(n);return n}
+const cx2d=document.createElement("canvas").getContext("2d");
+function textW(s,px,weight){cx2d.font=`${weight||400} ${px}px ${getComputedStyle(document.body).fontFamily}`;return cx2d.measureText(s).width}
+function fit(s,px,maxW){if(textW(s,px)<=maxW)return s;let t=s;while(t.length>3&&textW(t+"…",px)>maxW)t=t.slice(0,-1);return t.trimEnd()+"…"}
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function tri(r,a,c,b){const u=r(),F=(c-a)/(b-a);return u<F?a+Math.sqrt(u*(b-a)*(c-a)):b-Math.sqrt((1-u)*(b-a)*(b-c))}
+
+/* ================= Scheduler =================
+   Day by day from the plan start. Each day your time (100%, or 0 in time off) goes first to fixed-date tasks,
+   then to tasks you pinned to a start date, then to whatever heads the longest remaining chain.
+   A task needing L of your week progresses one day per day if it gets L; with less, it slows in proportion. */
+const MAXD=1600;
+function schedule(plan,o){
+ o=o||{};
+ const S=pd(plan.start),tasks=plan.tasks.filter(t=>t.status!=="done"&&!(o.skip&&o.skip.has(t.id))),n=tasks.length;
+ const ix=new Map(tasks.map((t,i)=>[t.id,i]));
+ const deps=tasks.map(t=>t.deps.map(d=>ix.get(d)).filter(x=>x!==undefined));
+ const succ=tasks.map(()=>[]);deps.forEach((ds,i)=>ds.forEach(d=>succ[d].push(i)));
+ const est=tasks.map(t=>Math.max(.1,+t.est||0)*(o.factors&&!t.firm?o.factors[t.id]:1)+(o.bump&&o.bump[t.id]||0));
+ const lp=new Array(n).fill(-1),onstack=new Array(n).fill(false);
+ const est0=tasks.map(t=>Math.max(.1,+t.est||0));   // priorities use your estimates, not the simulated overruns
+ const L=i=>{if(lp[i]>=0)return lp[i];if(onstack[i])return 0;onstack[i]=true;let m=0;for(const s of succ[i])m=Math.max(m,L(s));onstack[i]=false;return lp[i]=est0[i]+m};
+ for(let i=0;i<n;i++)L(i);
+ const off=new Uint8Array(MAXD);
+ if(!o.noOff)(plan.off||[]).forEach(p=>{const a=Math.round((pd(p.start)-S)/DAY);if(isNaN(a))return;for(let d=Math.max(0,a);d<Math.min(MAXD,a+Math.round(p.weeks*7));d++)off[d]=1});
+ const cap=o.unlimited?1e9:Math.max(.05,(+plan.cap||100)/100);
+ const load=tasks.map(t=>Math.min(1,Math.max(.05,(+t.load||100)/100)));
+ const rem=est.map(e=>e*7),nb=tasks.map(t=>t.pin?Math.round((pd(t.pin)-S)/DAY):0);
+ const cls=tasks.map(t=>t.fixed&&t.pin?0:t.pin?1:2);
+ const start=new Array(n).fill(-1),fin=new Array(n).fill(-1),used=new Float32Array(MAXD);
+ let left=n,d=0;
+ const cmp=(a,b)=>cls[a]-cls[b]||(cls[a]<2?nb[a]-nb[b]:0)||lp[b]-lp[a]||(start[b]>=0)-(start[a]>=0)||a-b;
+ for(;left>0&&d<MAXD;d++){
+  let free=off[d]?0:cap;
+  const ready=[];
+  for(let i=0;i<n;i++){if(fin[i]>=0||d<nb[i])continue;
+   if(!(tasks[i].fixed&&tasks[i].pin)){let ok=true;for(const j of deps[i])if(fin[j]<0||fin[j]>=d){ok=false;break}if(!ok)continue}
+   ready.push(i)}
+  if(!ready.length||free<=1e-9)continue;
+  ready.sort(cmp);
+  for(const i of ready){if(free<=1e-9)break;const a=Math.min(load[i],free);rem[i]-=a/load[i];free-=a;used[d]+=a;if(start[i]<0)start[i]=d;if(rem[i]<=1e-9){fin[i]=d;left--}}
+ }
+ const goalI=ix.has(plan.goal)?ix.get(plan.goal):-1;
+ let goal=goalI>=0?fin[goalI]:-1;
+ if(goalI<0){goal=-1;for(let i=0;i<n;i++)if(!tasks[i].fixed)goal=Math.max(goal,fin[i])}
+ return {S,tasks,ix,deps,succ,est,load,start,fin,used,days:d,unfinished:left>0,goal:(goalI>=0&&fin[goalI]<0)||left>0&&goalI<0?-1:goal,lp};
+}
+const dayMs=(R,d)=>R.S+d*DAY;
+function workday(ms){const w=new Date(ms).getUTCDay();return w===6?ms-DAY:w===0?ms-2*DAY:ms}   // ends shown on a weekday
+const goalMs=R=>R.goal<0?NaN:workday(dayMs(R,R.goal));
+
+/* ================= Analysis of a plan (cached per plan) ================= */
+function analyse(plan,mode){
+ const A={};
+ A.R=schedule(plan);A.defense=goalMs(A.R);
+ A.Rd=schedule(plan,{unlimited:true});
+ A.view=mode==="deps"?A.Rd:A.R;
+ const critFor=unl=>{const V=unl?A.Rd:A.R,base=V.goal,out={};
+  V.tasks.forEach(t=>{
+   if(base<0){out[t.id]={slack:0,delta:0};return}
+   const g1=schedule(plan,{unlimited:unl,bump:{[t.id]:1}}).goal,delta=g1<0?99:g1-base;
+   if(delta>2){out[t.id]={slack:0,delta};return}
+   let k=1;for(const w of [2,3,4,6,8,12,16,26]){const g=schedule(plan,{unlimited:unl,bump:{[t.id]:w}}).goal;if(g<0||g-base>2)break;k=w}
+   out[t.id]={slack:k,delta,more:k>=26};
+  });return out};
+ A.critOne=critFor(false);A.crit=mode==="deps"?critFor(true):A.critOne;
+ // why the date lands where it does
+ A.depsNoOff=goalMs(schedule(plan,{unlimited:true,noOff:true}));A.depsOff=goalMs(A.Rd);
+ const S=pd(plan.start),T=pd(plan.target),tday=Math.round((T-S)/DAY);
+ let offDays=0;(plan.off||[]).forEach(p=>{const a=Math.round((pd(p.start)-S)/DAY);for(let d=a;d<a+p.weeks*7;d++)if(d>=0&&d<=tday)offDays++});
+ A.offWeeksTotal=(plan.off||[]).reduce((s,p)=>s+(+p.weeks||0),0);
+ A.workWeeks=Math.max(0,(tday+1-offDays)/7*(plan.cap/100));
+ const anc=new Set(),byId=new Map(plan.tasks.map(t=>[t.id,t]));
+ const up=id=>{const t=byId.get(id);if(!t)return;t.deps.forEach(x=>{if(!anc.has(x)){anc.add(x);up(x)}})};
+ if(byId.has(plan.goal)){anc.add(plan.goal);up(plan.goal)}
+ A.need=[...anc].map(id=>byId.get(id)).filter(t=>t&&t.status!=="done").reduce((s,t)=>s+t.est*t.load/100,0);
+ // fixed-date tasks: their cost, and whether what they wait for is ready
+ A.fixed=plan.tasks.filter(t=>t.fixed&&t.pin&&t.status!=="done").map(t=>{
+  const g=goalMs(schedule(plan,{skip:new Set([t.id])}));
+  const R=A.R,ps=t.deps.map(id=>R.ix.get(id)).filter(i=>i!==undefined);
+  const ready=ps.length?Math.max(...ps.map(i=>R.fin[i])):-1,startD=Math.round((pd(t.pin)-R.S)/DAY);
+  return {t,cost:isNaN(g)||isNaN(A.defense)?0:Math.round((A.defense-g)/DAY/7*2)/2,ready:ready>=0?workday(dayMs(R,ready)):null,late:ps.length>0&&(ready<0||ready>=startD),dep:ps.length?R.tasks[ps.reduce((a,b)=>R.fin[a]>R.fin[b]?a:b)]:null,startD,pLate:0};
+ });
+ // estimates that run long: 300 simulated plans
+ const N=300,rng=mulberry(20261207),out=[];let hit=0;const lateCount=A.fixed.map(()=>0);
+ const ids=plan.tasks.map(t=>t.id),firm=new Map(plan.tasks.map(t=>[t.id,t.firm]));
+ for(let k=0;k<N;k++){const g=tri(rng,.95,1.05,1.5),f={};ids.forEach(id=>{const l=tri(rng,.9,1,1.35);f[id]=firm.get(id)?1:g*l});
+  const R=schedule(plan,{factors:f}),m=goalMs(R);out.push(isNaN(m)?Infinity:m);if(m<=T)hit++;
+  A.fixed.forEach((x,j)=>{const ps=x.t.deps.map(id=>R.ix.get(id)).filter(i=>i!==undefined);if(ps.length&&ps.some(i=>R.fin[i]<0||R.fin[i]>=x.startD))lateCount[j]++})}
+ out.sort((a,b)=>a-b);const q=p=>out[Math.min(N-1,Math.floor(p*(N-1)))];
+ A.mc={N,q25:q(.25),q50:q(.5),q75:q(.75),q90:q(.9),p:hit/N};
+ A.fixed.forEach((x,j)=>x.pLate=lateCount[j]/N);
+ // how full your weeks are before the defense
+ const R=A.R;let full=0,work=0;
+ for(let d=0;d+7<=Math.max(0,R.goal);d+=7){let u=0,offd=0;for(let k=d;k<d+7;k++)u+=R.used[k];
+  const s=dayMs(R,d);const isOff=(plan.off||[]).some(p=>{const a=pd(p.start),b=a+p.weeks*7*DAY;return s>=a&&s<b});if(isOff)continue;work++;if(u/7>=.95*plan.cap/100)full++}
+ A.fullWeeks=full;A.workWeeksBefore=work;
+ // the longest chain ignoring your time
+ const Rd=A.Rd;A.chain=[];if(Rd.goal>=0){let i=Rd.ix.get(plan.goal);if(i===undefined){i=Rd.fin.indexOf(Math.max(...Rd.fin))}
+  while(i!==undefined&&i>=0){A.chain.unshift(Rd.tasks[i]);const ds=Rd.deps[i];if(!ds.length)break;i=ds.reduce((a,b)=>Rd.fin[a]>=Rd.fin[b]?a:b)}}
+ A.chainWeeks=A.chain.reduce((s,t)=>s+t.est,0);
+ // in-progress work the schedule defers: what finishing it first would cost
+ A.inprog=null;{const R=A.R,late=plan.tasks.filter(t=>t.status==="in progress"&&!t.pin&&R.ix.has(t.id)&&R.start[R.ix.get(t.id)]>28);
+  if(late.length){const p2=clone(plan);p2.tasks.forEach(t=>{if(t.status==="in progress"&&!t.pin)t.pin=plan.start});const R2=schedule(p2),m=goalMs(R2);
+   const fx=A.fixed.filter(z=>z.dep).map(z=>{const i=R2.ix.get(z.dep.id);return {z,ready:i!==undefined&&R2.fin[i]>=0?workday(dayMs(R2,R2.fin[i])):null,late:i===undefined||R2.fin[i]<0||R2.fin[i]>=z.startD}});
+   A.inprog={late,delta:isNaN(m)||isNaN(A.defense)?0:Math.round((m-A.defense)/DAY/7*2)/2,fx}}}
+ // what would close the gap
+ A.whatifs=WHATIFS.map(w=>{if(!w.ok(plan))return null;const p=clone(plan);w.apply(p);const m=goalMs(schedule(p));return {w,m,delta:isNaN(m)||isNaN(A.defense)?0:(m-A.defense)/DAY/7}}).filter(Boolean);
+ return A;
+}
+const has=(p,id)=>p.tasks.some(t=>t.id===id&&t.status!=="done"),get=(p,id)=>p.tasks.find(t=>t.id===id);
+const WHATIFS=[
+ {key:"advisor",label:"Your advisor reads chapters as you finish them",d:"The final read and revisions then take 1 week, not 4.",ok:p=>has(p,"T14")&&get(p,"T14").est>1,apply:p=>{get(p,"T14").est=1}},
+ {key:"ra",label:"An RA or undergrad runs most Study 3 sessions",d:"Your share of data collection drops from half your week to a fifth.",ok:p=>has(p,"T08")&&get(p,"T08").load>20,apply:p=>{get(p,"T08").load=20}},
+ {key:"n30",label:"A smaller Study 3 (n = 30), if power allows",d:"Collection 5 weeks instead of 10; analysis 3 instead of 4.",ok:p=>has(p,"T08")&&get(p,"T08").est>5,apply:p=>{get(p,"T08").est=5;if(has(p,"T09"))get(p,"T09").est=Math.min(get(p,"T09").est,3)}},
+ {key:"three",label:"All three of the above together",d:"Advisor reads as you go, an RA runs sessions, n = 30.",ok:p=>["advisor","ra","n30"].every(k=>WHATIFS.find(w=>w.key===k).ok(p)),apply:p=>["advisor","ra","n30"].forEach(k=>WHATIFS.find(w=>w.key===k).apply(p))},
+ {key:"nostudy3",label:"Leave Study 3 out of the thesis",d:"Studies 1–2 only, with Study 3 as a paper after you defend. Removes IRB through Ch.5 and the CogSci talk. A decision for you and your advisor.",ok:p=>["T05","T06","T07","T08","T09","T10"].some(id=>has(p,id)),apply:p=>{const drop=new Set(["T05","T06","T07","T08","T09","T10","T17"]);p.tasks=p.tasks.filter(t=>!drop.has(t.id));p.tasks.forEach(t=>t.deps=t.deps.filter(x=>!drop.has(x)))}},
+ {key:"halftime",check:true,label:"Your writing estimates already allow for other work",d:"I read each writing, analysis and software estimate as weeks of full-time work. If you meant calendar weeks at about half your time, try this.",ok:p=>WRITING.some(id=>has(p,id)&&get(p,id).load>50),apply:p=>WRITING.forEach(id=>{if(has(p,id)&&get(p,id).load>50)get(p,id).load=50})}
+];
+
+/* ================= State ================= */
+let plan=clone(ORIGINAL),saved=null;
+try{const s=JSON.parse(localStorage.getItem(STORE)||"null");if(s&&s.plan&&Array.isArray(s.plan.tasks)&&s.plan.start){plan=s.plan;saved=s.savedAt}}catch(e){}
+let state={plan,sel:null,mode:"one",detail:false,savedAt:saved,savedKey:saved?JSON.stringify(plan):null};
+let past=[],future=[],cache={key:null,A:null},toastTimer=null;
+const P=()=>state.plan,task=id=>P().tasks.find(t=>t.id===id);
+function edit(fn,msg){past.push(JSON.stringify(P()));if(past.length>200)past.shift();future=[];fn(P());render();if(msg)toast(msg)}
+function toast(m,noUndo){$("#toastmsg").textContent=m;$("#toastundo").hidden=!!noUndo||!past.length;$("#toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{$("#toast").hidden=true},7000)}
+function say(t){$("#say").textContent=t}
+function model(){const k=JSON.stringify(P())+"|"+state.mode;if(cache.key!==k){cache={key:k,A:analyse(P(),state.mode)}}return cache.A}
+const rowsOrder=()=>{const V=model().view;return V.tasks.map((t,i)=>i).sort((a,b)=>(V.start[a]<0?1e9:V.start[a])-(V.start[b]<0?1e9:V.start[b])||(V.fin[a]-V.fin[b])||V.tasks[a].id.localeCompare(V.tasks[b].id)).map(i=>V.tasks[i].id)};
+function wouldCycle(from,dep){const seen=new Set();const go=id=>{if(id===from)return true;if(seen.has(id))return false;seen.add(id);const t=task(id);return t?t.deps.some(go):false};return go(dep)}
+const nextId=()=>{let m=0;P().tasks.forEach(t=>{const k=+String(t.id).replace(/\D/g,"");if(k>m)m=k});return "T"+String(m+1).padStart(2,"0")};
+const selT=()=>state.sel?task(state.sel):null;
+function snapPin(day){return iso(pd(P().start)+Math.max(0,Math.round(day/7)*7)*DAY)}
+
+/* ================= Actions: every control and key names one of these ================= */
+const ACTIONS={
+ select:{label:"Select a task to edit it",run(id){if(!id||!task(id))return;state.sel=id;render(true);say(task(id).label+" selected")}},
+ next:{label:"Next task",keys:["ArrowDown"],run(){step(1)}},
+ prev:{label:"Previous task",keys:["ArrowUp"],setup:[["select","T03"]],run(){step(-1)}},
+ deselect:{label:"Close the task editor",keys:["Escape"],setup:[["select","T03"]],when:()=>state.sel!=null,run(){state.sel=null;render()}},
+ mode:{label:"Schedule as one person, or by dependencies only",keys:["m"],run(m){state.mode=m||(state.mode==="one"?"deps":"one");render()}},
+ detail:{label:"Show estimates and slack on the bars",keys:["e"],run(){state.detail=!state.detail;render()}},
+ add:{label:"Add a task",keys:["a"],run(){const id=nextId();edit(p=>{p.tasks.push({id,name:"New task",label:"New task",deps:[],est:2,load:100,status:"not started",pin:null,fixed:false,firm:false,why:"Added by you."})});state.sel=id;render();const n=$("#f-name");if(n){n.focus();n.select()}}},
+ remove:{label:"Remove the selected task",keys:["Delete"],setup:[["select","T03"]],when:()=>!!selT(),run(){const t=selT();edit(p=>{p.tasks=p.tasks.filter(x=>x.id!==t.id);p.tasks.forEach(x=>x.deps=x.deps.filter(d=>d!==t.id))},"Removed “"+t.label+"”");state.sel=null;render()}},
+ rename:{label:"Rename the selected task",when:()=>!!selT(),run(v){const t=selT();v=String(v||"").trim();if(!v||v===t.label)return;edit(()=>{t.label=v;if(!t.name||t.name==="New task")t.name=v})}},
+ longer:{label:"Estimate +½ week",keys:["+","="],setup:[["select","T03"]],when:()=>!!selT(),run(){const t=selT();edit(()=>{t.est=Math.round((t.est+.5)*2)/2})}},
+ shorter:{label:"Estimate −½ week",keys:["-"],setup:[["select","T03"]],when:()=>!!selT()&&selT().est>.5,run(){const t=selT();edit(()=>{t.est=Math.max(.5,Math.round((t.est-.5)*2)/2)})}},
+ setest:{label:"Type an estimate in weeks",when:()=>!!selT(),run(v){const t=selT(),x=Math.round(parseFloat(v)*2)/2;if(!(x>=.5)||x===t.est||x>104)return render();edit(()=>{t.est=x})}},
+ setload:{label:"Set the share of your week a task needs",when:()=>!!selT(),run(v){const t=selT(),x=Math.max(5,Math.min(100,parseInt(v,10)));if(!x||x===t.load)return;edit(()=>{t.load=x})}},
+ adddep:{label:"Add a task it waits for",when:()=>!!selT(),run(v){const t=selT();if(!v||!task(v)||t.deps.includes(v))return render();if(wouldCycle(t.id,v)){toast("That would make a loop: “"+task(v).label+"” already waits for this task.",true);return render()}edit(()=>{t.deps.push(v)})}},
+ undep:{label:"Stop waiting for a task",when:()=>!!selT(),run(v){const t=selT();if(!t.deps.includes(v))return;edit(()=>{t.deps=t.deps.filter(d=>d!==v)})}},
+ setpin:{label:"Pin the start date",when:()=>!!selT(),run(v){const t=selT();if(isNaN(pd(v))){if(!v&&t.pin&&!t.fixed)edit(()=>{t.pin=null});return}if(v===t.pin)return;edit(()=>{t.pin=v<=P().start&&!t.fixed?null:v})}},
+ unpin:{label:"Start as soon as possible",when:()=>!!selT()&&!!selT().pin,run(){const t=selT();edit(()=>{t.pin=null;t.fixed=false})}},
+ setfixed:{label:"Fixed date on or off",when:()=>!!selT(),run(v){const t=selT(),on=v===true||v==="true";if(on===t.fixed)return;const V=model().view,i=V.ix.get(t.id);edit(()=>{t.fixed=on;if(on&&!t.pin)t.pin=snapPin(i!==undefined&&V.start[i]>=0?V.start[i]:0)})}},
+ setstatus:{label:"Set the status",when:()=>!!selT(),run(v){const t=selT();if(!["not started","in progress","done"].includes(v)||v===t.status)return;edit(()=>{t.status=v},v==="done"?"Marked “"+t.label+"” done":null)}},
+ later:{label:"Pin a week later",keys:["]"],setup:[["select","T03"]],when:()=>!!selT(),run(){shift(7)}},
+ earlier:{label:"Pin a week earlier",keys:["["],setup:[["select","T03"],["later"],["later"]],when:()=>!!selT()&&!!selT().pin,run(){shift(-7)}},
+ whatif:{label:"Try a change that would close the gap",run(k){const w=WHATIFS.find(x=>x.key===k);if(!w||!w.ok(P()))return;edit(p=>w.apply(p),"Applied: "+w.label)}},
+ undo:{label:"Undo",keys:["Control+z"],setup:[["add"]],run(){if(!past.length)return;future.push(JSON.stringify(P()));state.plan=JSON.parse(past.pop());if(state.sel&&!task(state.sel))state.sel=null;$("#toast").hidden=true;render()}},
+ redo:{label:"Redo",keys:["Control+Shift+z","Control+y"],setup:[["add"],["undo"]],run(){if(!future.length)return;past.push(JSON.stringify(P()));state.plan=JSON.parse(future.pop());if(state.sel&&!task(state.sel))state.sel=null;render()}},
+ reset:{label:"Go back to the tasks and estimates in your CSV",when:()=>JSON.stringify(P())!==JSON.stringify(ORIGINAL),run(){edit(p=>{state.plan=clone(ORIGINAL)},"Back to your CSV");state.sel=null;render()}},
+ save:{label:"Save this plan in this browser",run(){state.savedAt=new Date().toISOString();try{localStorage.setItem(STORE,JSON.stringify({plan:P(),savedAt:state.savedAt}));state.savedKey=JSON.stringify(P());toast("Saved in this browser",true)}catch(e){toast("This browser won't let the page save; use Export CSV",true)}render()}},
+ exportcsv:{label:"Download the plan as CSV",effect:"external",run(){const b=new Blob([toCSV()],{type:"text/csv"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="thesis-plan.csv";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}},
+ importcsv:{label:"Load a plan from a CSV file",effect:"external",run(){$("#filein").click()}},
+ settarget:{label:"Set your target date",run(v){if(isNaN(pd(v))||v===P().target)return;edit(p=>{p.target=v})}},
+ setstart:{label:"Set the date the plan starts from",run(v){if(isNaN(pd(v))||v===P().start)return;edit(p=>{p.start=v})}},
+ setcap:{label:"Set how much of your week goes to this plan",run(v){const x=parseInt(v,10);if(!(x>=10&&x<=100)||x===P().cap)return;edit(p=>{p.cap=x})}},
+ offadd:{label:"Add time off",run(){const id="O"+(Math.max(0,...P().off.map(o=>+o.id.slice(1)))+1);edit(p=>{p.off.push({id,name:"Time off",start:snapPin(28*7),weeks:1})})}},
+ offremove:{label:"Remove a period of time off",run(id){const o=P().off.find(x=>x.id===id);if(!o)return;edit(p=>{p.off=p.off.filter(x=>x.id!==id)},"Removed “"+o.name+"”")}},
+ offname:{label:"Rename time off",run(v,id){const o=P().off.find(x=>x.id===id);if(!o||!String(v).trim()||v===o.name)return;edit(()=>{o.name=String(v).trim()})}},
+ offstart:{label:"Move time off",run(v,id){const o=P().off.find(x=>x.id===id);if(!o||isNaN(pd(v))||v===o.start)return;edit(()=>{o.start=v})}},
+ offweeks:{label:"Change the length of time off",run(v,id){const o=P().off.find(x=>x.id===id),x=Math.round(parseFloat(v)*2)/2;if(!o||!(x>=.5&&x<=26)||x===o.weeks)return;edit(()=>{o.weeks=x})}},
+ help:{label:"Show every action and shortcut",keys:["?"],effect:"external",run(){$("#helptable").innerHTML=Object.values(ACTIONS).map(a=>`<tr><td>${esc(a.label)}</td><td>${esc((a.keys||[]).join(", ").replace("Control","Ctrl"))}</td></tr>`).join("");$("#helpdlg").showModal()}},
+ closehelp:{label:"Close this sheet",effect:"external",run(){$("#helpdlg").close()}}
+};
+function act(name,arg,extra){const a=ACTIONS[name];if(!a)throw new Error("Unknown action "+name);if(a.when&&!a.when())return;a.run(arg,extra)}
+function step(d){const r=rowsOrder();if(!r.length)return;const i=r.indexOf(state.sel);state.sel=r[i<0?(d>0?0:r.length-1):(i+d+r.length)%r.length];render(true);say(task(state.sel).label)}
+function shift(days){const t=selT(),V=model().view,i=V.ix.get(t.id);const cur=t.pin?Math.round((pd(t.pin)-pd(P().start))/DAY):(i!==undefined&&V.start[i]>=0?V.start[i]:0);const nd=Math.max(0,Math.round(cur/7)*7+days);
+ edit(()=>{t.pin=nd===0&&!t.fixed?null:snapPin(nd)})}
+
+/* ================= CSV in and out ================= */
+function csvCell(v){v=v==null?"":String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function toCSV(){const A=model(),R=A.R;const head=["id","task","depends_on","estimate_weeks","status","your_time_pct","pinned_start","fixed_date","no_overrun","short_label","planned_start","planned_finish"];
+ return [head.join(",")].concat(P().tasks.map(t=>{const i=R.ix.get(t.id);return [t.id,t.name,t.deps.join(";"),t.est,t.status,t.load,t.pin||"",t.fixed?"yes":"",t.firm?"yes":"",t.label,i!==undefined&&R.start[i]>=0?iso(dayMs(R,R.start[i])):"",i!==undefined&&R.fin[i]>=0?iso(workday(dayMs(R,R.fin[i]))):""].map(csvCell).join(",")})).join("\n")+"\n"}
+function parseCSV(txt){const rows=[];let row=[],cell="",q=false;for(let i=0;i<txt.length;i++){const c=txt[i];if(q){if(c==='"'){if(txt[i+1]==='"'){cell+='"';i++}else q=false}else cell+=c}else if(c==='"')q=true;else if(c===","){row.push(cell);cell=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&txt[i+1]==="\n")i++;row.push(cell);rows.push(row);row=[];cell=""}else cell+=c}
+ if(cell||row.length){row.push(cell);rows.push(row)}return rows.filter(r=>r.some(x=>x.trim()))}
+$("#filein").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;f.text().then(txt=>{const r=parseCSV(txt),h=r.shift().map(x=>x.trim());const c=k=>h.indexOf(k);
+ if(c("id")<0||c("task")<0||c("estimate_weeks")<0){toast("That file needs id, task and estimate_weeks columns",true);return}
+ const known=new Map(ORIGINAL.tasks.map(t=>[t.id,t]));
+ const tasks=r.map(x=>{const id=x[c("id")].trim(),k=known.get(id)||{},g=n=>c(n)>=0?(x[c(n)]||"").trim():"";const ld=parseInt(g("your_time_pct"),10);
+  return {id,name:g("task"),label:g("short_label")||(k.name===g("task")?k.label:"")||g("task"),deps:g("depends_on").split(";").map(s=>s.trim()).filter(Boolean),est:Math.max(.5,parseFloat(g("estimate_weeks"))||1),
+   load:ld>=5?Math.min(100,ld):(k.load||100),status:["not started","in progress","done"].includes(g("status"))?g("status"):"not started",pin:/^\d{4}-\d\d-\d\d$/.test(g("pinned_start"))?g("pinned_start"):(c("pinned_start")<0?k.pin||null:null),
+   fixed:c("fixed_date")>=0?g("fixed_date")==="yes":!!k.fixed,firm:c("no_overrun")>=0?g("no_overrun")==="yes":!!k.firm,why:k.why||"Imported."}});
+ const ids=new Set(tasks.map(t=>t.id));tasks.forEach(t=>t.deps=t.deps.filter(d=>ids.has(d)&&d!==t.id));
+ edit(p=>{p.tasks=tasks},"Loaded "+plural(tasks.length,"task")+" from "+f.name);state.sel=null;render()});e.target.value=""});
+
+/* ================= Drawing: at the container's real width, so text keeps its size ================= */
+const host=$("#chart");let lastW=0,geo=null;
+function draw(focus){
+ const A=model(),V=A.view,plan=P(),W=Math.max(300,host.clientWidth),narrow=W<620,order=rowsOrder();
+ const S=V.S,T=pd(plan.target),tday=(T-S)/DAY;
+ const labPx=13,labelW=narrow?0:Math.min(250,Math.max(150,...order.map(id=>textW(task(id).label,labPx)+22)));
+ const x0=narrow?6:labelW,x1=W-(narrow?8:14),top=50,rowH=narrow?42:28,barH=narrow?14:16;
+ const n=order.length,rowsBottom=top+n*rowH,laneTop=rowsBottom+34,laneH=46,H=laneTop+laneH+(narrow?22:24);
+ let dmax=Math.max(tday+21,V.goal+21,30);V.fin.forEach(f=>{if(f>dmax-7)dmax=f+10});
+ const endM=new Date(S+dmax*DAY);dmax=Math.round((Date.UTC(endM.getUTCFullYear(),endM.getUTCMonth()+1,1)-S)/DAY);
+ const x=d=>x0+d/dmax*(x1-x0),pxDay=(x1-x0)/dmax;
+ geo={x0,x1,pxDay,dmax,S};
+ const svg=el("svg",{width:W,height:H,role:"group","aria-label":"Plan as a Gantt chart"});
+ // time off bands
+ const offG=el("g",{"aria-hidden":"true"},svg);
+ (plan.off||[]).forEach(o=>{const a=(pd(o.start)-S)/DAY,b=a+o.weeks*7;if(b<=0||a>=dmax)return;const xa=x(Math.max(0,a)),xb=x(Math.min(dmax,b));
+  el("path",{d:`M${xa},${top-8}H${xb}V${laneTop+laneH}H${xa}Z`,fill:"var(--off)"},offG)});
+ // months
+ const ax=el("g",{class:"axis","aria-hidden":"true"},svg),gr=el("g",{class:"grid"},svg);
+ const s0=new Date(S);let months=[];for(let k=0;;k++){const m=Date.UTC(s0.getUTCFullYear(),s0.getUTCMonth()+k,1);const d=(m-S)/DAY;if(d>dmax)break;if(d>=0)months.push({d,m})}
+ const pxMonth=30.4*pxDay,stepM=pxMonth>=44?1:pxMonth>=24?2:3;
+ months.forEach((mo,k)=>{el("line",{x1:x(mo.d),x2:x(mo.d),y1:top-8,y2:rowsBottom+8},gr);
+  const dt=new Date(mo.m),mi=dt.getUTCMonth();if(mi%stepM!==0&&!(stepM>1&&k===0&&false))return;
+  const lab=MON[mi]+(mi===0||mo===months[0]?" ’"+String(dt.getUTCFullYear()).slice(2):"");const lx=x(mo.d)+3;if(lx+textW(lab,12)>W)return;
+  el("text",{x:lx,y:14},ax,lab)});
+ // gap between target and defense
+ const late=V.goal>=0&&(workday(dayMs(V,V.goal))>T),gx=x(Math.min(dmax,Math.max(0,tday+1))),dx=V.goal>=0?x(V.goal+1):null;
+ if(late&&dx!=null)el("path",{d:`M${gx},${top-8}H${dx}V${rowsBottom+8}H${gx}Z`,fill:"var(--gap)","aria-hidden":"true"},svg);
+ if(tday>=0&&tday<=dmax){const g=el("g",{class:"tgt"},svg);el("line",{x1:gx,x2:gx,y1:top-8,y2:rowsBottom+8},g);
+  const tl="Target "+fmt(T,false);const tw=textW(tl,12,600);el("text",{x:Math.max(x0,Math.min(W-tw-2,gx-tw/2)),y:rowsBottom+24},g,tl)}
+ // today
+ const now=Date.now(),td=(now-S)/DAY;if(td>0&&td<dmax){const g=el("g",{class:"today"},svg);el("line",{x1:x(td),x2:x(td),y1:top-8,y2:rowsBottom+8},g)}
+ // defense marker and how far off the target it is
+ if(dx!=null){const dm=workday(dayMs(V,V.goal)),wks=Math.round((dm-T)/DAY/7);const g=el("g",{class:"dfn"+(late?"":" ok")},svg);
+  el("line",{x1:dx,x2:dx,y1:top-8,y2:rowsBottom+8},g);
+  const txt=(state.mode==="deps"?"Dependencies only: ":"Defense ")+fmt(dm,true)+(wks>0?" · "+plural(wks,"week")+" late":wks<0?" · "+plural(-wks,"week")+" early":" · on target");
+  const w=textW(txt,12.5,600);let tx=dx-w-2>x0?dx-w-2:Math.min(dx+4,W-w-2);if(tx<0)tx=2;
+  el("text",{class:"ann "+(late?"late":"ok"),x:tx,y:36},g,txt)}
+ // rows
+ const sel=state.sel,rel=new Set();if(sel){const t=task(sel);if(t){t.deps.forEach(d=>rel.add(d));P().tasks.forEach(u=>{if(u.deps.includes(sel))rel.add(u.id)})}}
+ const rowsG=el("g",{},svg);
+ order.forEach((id,r)=>{const i=V.ix.get(id),t=V.tasks[i],y=top+r*rowH;
+  const s=V.start[i],f=V.fin[i],c=A.crit[id]||{slack:0},isSel=id===sel,dim=sel&&!isSel&&!rel.has(id);
+  const fx=A.fixed.find(z=>z.t.id===id),warnTxt=fx&&fx.late?"needs "+(fx.dep?fx.dep.label:"its prerequisites")+" first":null;
+  const cls="mark"+(c.slack===0?" crit":"")+(t.load<=30?" wait":"")+(isSel?" sel":"")+(dim?" dim":"");
+  const sd=s<0?null:fmt(dayMs(V,s),false),fd=f<0?null:fmt(workday(dayMs(V,f)),false);
+  const g=el("g",{class:cls,"data-action":"select","data-arg":id,"aria-pressed":String(isSel),role:"button",tabindex:(isSel||(!sel&&r===0))?"0":"-1",
+   "aria-label":`${t.label}: ${sd?sd+" to "+fd:"not scheduled"}, ${wk(t.est)} weeks at ${t.load}% of your week, ${c.slack===0?"critical":"slack about "+c.slack+" weeks"}${warnTxt?", warning: "+warnTxt:""}`},rowsG);
+  if(isSel)el("path",{class:"hl",d:`M0,${y}H${W}V${y+rowH}H0Z`},g);
+  el("rect",{x:0,y:y,width:W,height:rowH,fill:"transparent"},g);
+  const bx=s<0?x0:x(s),bw=s<0?0:Math.max(3,x(f+1)-x(s)),by=narrow?y+rowH-barH-6:y+(rowH-barH)/2;
+  const det=state.detail?`${wk(t.est)} wk at ${t.load}%`+(c.slack>0?` · ${c.more?"26+":c.slack} wk slack`:""):"";
+  if(narrow){let lab=t.label+(det?" · "+det:"");const lw=Math.min(textW(lab,12.5),W-12);lab=fit(lab,12.5,W-12);
+   const lx=Math.max(4,Math.min(bx,W-lw-6));el("text",{class:"lbl",x:lx,y:y+15,style:"font-size:12.5px"},g,lab+(warnTxt?"":""));
+   if(warnTxt){const wx=lx+textW(lab,12.5)+6;if(wx+14<W)el("text",{class:"flag",x:wx,y:y+15},g,"⚠")}}
+  else{el("text",{class:"lbl",x:6,y:y+rowH/2+4.5},g,fit(t.label,labPx,labelW-(warnTxt?30:14)));
+   if(warnTxt)el("text",{class:"flag",x:labelW-20,y:y+rowH/2+4.5},g,"⚠")}
+  if(s>=0){const b=el("rect",{class:"bar"+(isSel?" mv":""),x:bx,y:by,width:bw,height:barH,rx:3,"data-id":id},g);
+   if(!narrow&&det){const dw=textW(det,12);const after=bx+bw+6;el("text",{class:"det",x:after+dw<W-2?after:Math.max(x0,bx-dw-6),y:by+barH/2+4.2},g,det)}
+   if(isSel){el("rect",{class:"grip",x:bx+bw-5,y:by+3,width:4,height:barH-6,rx:1.5,"pointer-events":"none"},g);
+    el("rect",{class:"rs","data-id":id,x:bx+bw-(narrow?14:9),y:by-(narrow?10:6),width:narrow?28:18,height:barH+(narrow?20:12),fill:"transparent"},g)}}
+ });
+ // lane: how much of your week is booked
+ const lane=el("g",{class:"lane"},svg),U=V.used,wkN=Math.ceil(dmax/7),vals=[];
+ for(let k=0;k<wkN;k++){let u=0;for(let d=k*7;d<k*7+7;d++)u+=(U[d]||0);vals.push(u/7)}
+ const peak=Math.max(1,...vals),ymax=state.mode==="deps"?Math.max(1,peak):1,yv=v=>laneTop+laneH-Math.min(v,ymax)/ymax*laneH;
+ let dA=`M${x(0)},${laneTop+laneH}`;vals.forEach((v,k)=>{const vv=Math.min(v,1);dA+=`L${x(k*7)},${yv(vv)}L${x(Math.min(dmax,k*7+7))},${yv(vv)}`});dA+=`L${x(Math.min(dmax,wkN*7))},${laneTop+laneH}Z`;
+ el("path",{class:"area",d:dA},lane);
+ if(peak>1.001){let dO="";vals.forEach((v,k)=>{if(v>1.001)dO+=`M${x(k*7)},${yv(1)}V${yv(v)}H${x(Math.min(dmax,k*7+7))}V${yv(1)}Z`});el("path",{class:"over",d:dO},lane)}
+ el("line",{x1:x0,x2:x1,y1:yv(1),y2:yv(1)},lane);
+ const pk=vals.indexOf(Math.max(...vals));
+ const laneLab=state.mode==="deps"&&peak>1.001?`Needs up to ${Math.round(peak*100)}% of your week (${fmt(S+pk*7*DAY,false)})`:"Your week, booked";
+ if(narrow)el("text",{x:x0+2,y:laneTop+laneH+16},lane,laneLab);
+ else{el("text",{x:6,y:laneTop+laneH/2+4},lane,state.mode==="deps"&&peak>1.001?"Your week, booked":laneLab);
+  if(state.mode==="deps"&&peak>1.001)el("text",{x:x0+2,y:laneTop+laneH+17},lane,laneLab);else el("text",{x:x1,y:yv(1)-4,"text-anchor":"end"},lane,"100%")}
+ if(state.mode==="one"){const capv=.95*plan.cap/100,isOffW=k=>{let o=0;for(let d=k*7;d<k*7+7;d++)if(!(U[d]>0))o++;return o>=5&&(plan.off||[]).some(p=>{const a=(pd(p.start)-S)/DAY;return k*7>=a-3&&k*7<a+p.weeks*7})};
+  let best=[0,-1],cur=-1;vals.forEach((v,k)=>{if(v>=capv||(cur>=0&&isOffW(k))){if(cur<0)cur=k;if(v>=capv&&k-cur>best[1]-best[0])best=[cur,k]}else cur=-1});
+  if(best[1]-best[0]>=8){const a=best[0]*7,b=best[1]*7+6,t1=`Fully booked ${fmt(S+a*DAY,false)} – ${fmt(workday(S+b*DAY),false)}`,tw=textW(t1,12,600),cxm=(x(a)+x(b+1))/2;
+   if(tw+12<x(b+1)-x(a))el("text",{x:cxm-tw/2,y:laneTop+laneH/2+8,style:"fill:var(--ink);font-weight:600"},lane,t1)}}
+ if(!narrow)(plan.off||[]).forEach(o=>{const a=(pd(o.start)-S)/DAY,b=a+o.weeks*7;if(b<=0||a>=dmax)return;const cxm=x((Math.max(0,a)+Math.min(dmax,b))/2),lab=o.name,w=textW(lab,12);
+  if(state.mode==="deps"&&peak>1.001)return;el("text",{class:"offl",x:Math.max(x0,Math.min(W-w-2,cxm-w/2)),y:laneTop+laneH+17},lane,lab)});
+ if(!n)el("text",{x:x0+4,y:top+20,class:"lbl"},svg,"No open tasks. Add one with + Task.");
+ host.replaceChildren(svg);lastW=host.clientWidth;
+ if(focus){const fm=host.querySelector('.mark[tabindex="0"]');fm&&fm.focus({preventScroll:true})}
+}
+
+/* ================= Words: headline, panel, notes, table ================= */
+function render(focus){
+ const A=model(),plan=P(),T=pd(plan.target),D=A.defense;
+ draw(focus);
+ const nOpen=plan.tasks.filter(t=>t.status!=="done").length;
+ $("#kicker").textContent=`Thesis plan · ${plural(nOpen,"open task")} · from ${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][new Date(pd(plan.start)).getUTCDay()]} ${fmt(pd(plan.start))}`;
+ const wks=isNaN(D)?0:Math.round((D-T)/DAY/7),tShort=fmt(T,false);
+ let h;if(isNaN(D))h="This plan can't finish: check for a loop in what waits for what";
+ else if(wks>0)h=`Defending by ${tShort} isn't realistic as planned: you'd defend around ${fmt(D)}`;
+ else h=`You can defend by ${tShort} if your estimates hold`+(wks<0?`, with ${plural(-wks,"week")} to spare`:"");
+ $("#headline").textContent=h;document.title=h;
+ const mc=A.mc,pTxt=mc.p===0?"in none of them":mc.p<.01?"in fewer than 1 in 100":mc.p>.99?"in nearly all of them":`in ${Math.round(mc.p*100)}%`;
+ $("#dek").innerHTML=isNaN(D)?"":`If every estimate holds, the defense lands <b>${wks>0?plural(wks,"week")+" after":wks<0?plural(-wks,"week")+" before":"on"}</b> your ${esc(fmt(T))} target. Estimates usually run long: in ${mc.N} simulated versions of this year it falls between <b>${esc(new Date(mc.q25).getUTCFullYear()===new Date(mc.q75).getUTCFullYear()?fmt(mc.q25,false):fmt(mc.q25))}</b> and <b>${esc(fmt(mc.q75))}</b> half the time, and by ${esc(tShort)} ${pTxt}.`;
+ // toolbar
+ document.querySelectorAll('[data-action="mode"]').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.arg===state.mode)));
+ $("#detailbtn").setAttribute("aria-pressed",String(state.detail));
+ $("#undo").disabled=!past.length;$("#redo").disabled=!future.length;
+ $("#reset").disabled=JSON.stringify(plan)===JSON.stringify(ORIGINAL);
+ const key=JSON.stringify(plan);
+ $("#savestate").textContent=state.savedAt?(state.savedKey===key?"Saved "+new Date(state.savedAt).toLocaleString([], {month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}):"Unsaved changes"):(past.length?"Changes not saved":"");
+ const mn=$("#modenote");mn.hidden=state.mode!=="deps";
+ if(state.mode==="deps")mn.textContent=`Dependencies only: as if you could work on everything at once. Orange marks the classic critical path. The defense could be ${isNaN(A.depsOff)?"—":fmt(A.depsOff)}, but only by booking you beyond a full week (orange in the strip at the bottom).`;
+ renderPanel(A);renderWhatifs(A);renderNotes(A);renderTable(A);
+}
+const depChip=(id,rm)=>{const t=task(id);if(!t)return"";return `<span class="chip"><button data-action="select" data-arg="${esc(id)}">${esc(id)} · ${esc(t.label)}</button>${rm?`<button class="x" data-action="undep" data-arg="${esc(id)}" aria-label="Stop waiting for ${esc(t.label)}">×</button>`:""}</span>`};
+/* Update a container in place, so a field being edited (and its focus) survives a re-render. */
+function morph(a,b){if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(b.cloneNode(true));return}
+ if(a.nodeType===3){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;return}if(a.nodeType!==1)return;
+ for(const at of [...a.attributes])if(!b.hasAttribute(at.name))a.removeAttribute(at.name);
+ for(const at of [...b.attributes])if(a.getAttribute(at.name)!==at.value)a.setAttribute(at.name,at.value);
+ morphKids(a,b);
+ if(a!==document.activeElement){if(a.tagName==="INPUT"){if(a.type==="checkbox")a.checked=b.hasAttribute("checked");else if(a.value!==(b.getAttribute("value")||""))a.value=b.getAttribute("value")||""}
+  else if(a.tagName==="SELECT"){const o=[...b.options].findIndex(x=>x.hasAttribute("selected"));a.selectedIndex=o<0?0:o}}}
+function morphKids(a,b){const ak=[...a.childNodes],bk=[...b.childNodes];bk.forEach((n,i)=>{if(i<ak.length)morph(ak[i],n);else a.appendChild(n.cloneNode(true))});for(let i=bk.length;i<ak.length;i++)ak[i].remove()}
+function setHTML(node,html){const t=document.createElement(node.tagName);t.innerHTML=html;morphKids(node,t)}
+function renderPanel(A){
+ const p={set innerHTML(h){setHTML($("#panel"),h)}},plan=P(),t=selT(),R=A.R,V=A.view;
+ if(t){
+  const i=V.ix.get(t.id),s=i!==undefined?V.start[i]:-1,f=i!==undefined?V.fin[i]:-1,c=A.crit[t.id];
+  const span=s>=0?(f-s+1)/7:0,stretched=s>=0&&span>t.est+.4;
+  const fx=A.fixed.find(z=>z.t.id===t.id);
+  const succ=plan.tasks.filter(u=>u.deps.includes(t.id));
+  const opts=plan.tasks.filter(u=>u.id!==t.id&&!t.deps.includes(u.id)&&!wouldCycle(t.id,u.id));
+  let when=t.status==="done"?"Done. It no longer takes any time.":s<0?"Not scheduled: something it waits for can't finish.":`<b>${esc(fmt(dayMs(V,s),false))} – ${esc(fmt(workday(dayMs(V,f))))}</b>: ${wk(t.est)} ${t.est===1?"week":"weeks"} at ${t.load}% of your week`+(stretched?`, spread over ${wk(span)} weeks because it shares your time with other tasks.`:".");
+  let risk="";if(c&&t.status!=="done"){risk=c.slack===0?`<p class="risk crit"><b>Critical.</b> If this runs a week long, your defense moves ${c.delta>=6?"a full week":plural(Math.round(c.delta),"day")}.</p>`:`<p class="risk">Has slack: it can slip about ${c.more?"26 or more":plural(c.slack,"week")} before your defense moves.</p>`}
+  if(fx&&fx.late)risk+=`<p class="warn">⚠ Starts ${esc(fmt(pd(t.pin)))}, but ${esc(fx.dep?fx.dep.label:"what it waits for")} isn't done until ${fx.ready?esc(fmt(fx.ready)):"later"}.</p>`;
+  else if(fx&&fx.pLate>0)risk+=`<p>In ${Math.round(fx.pLate*100)}% of simulated years, ${esc(fx.dep?fx.dep.label:"what it waits for")} isn't done by ${esc(fmt(pd(t.pin),false))}.</p>`;
+  if(t.pin&&!t.fixed&&s>=0){const pinD=Math.round((pd(t.pin)-V.S)/DAY);if(s>pinD+3)risk+=`<p class="warn">Pinned to ${esc(fmt(pd(t.pin),false))}, but it can't start until ${esc(fmt(dayMs(V,s),false))}.</p>`}
+  const loads=[5,10,15,20,25,30,40,50,60,75,80,90,100];if(!loads.includes(t.load))loads.push(t.load);loads.sort((a,b)=>a-b);
+  if(state.mode==="deps")when+=` <i style="color:var(--ink3)">(Dependencies-only view: dates assume you could work on everything at once.)</i>`;
+  p.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:6px"><button class="btn sm" data-action="prev" aria-label="Previous task">‹ Previous</button><button class="btn sm" data-action="next" aria-label="Next task">Next ›</button></div><h2>${esc(t.label)}</h2><p class="sub">${esc(t.id)} · ${esc(t.status)}${t.name&&t.name!==t.label?" · “"+esc(t.name)+"”":""}</p>
+  <p>${when}</p>${risk}
+  <div class="field"><label for="f-name">Name</label><input type="text" id="f-name" value="${esc(t.label)}" data-change="rename"></div>
+  <div class="field"><span class="lab">Estimate, in weeks</span><div class="row"><button class="btn" data-action="shorter" aria-label="Half a week less" ${t.est<=.5?"disabled":""}>−½</button><input type="number" id="f-est" min="0.5" step="0.5" value="${t.est}" style="width:80px" aria-label="Estimate in weeks" data-change="setest"><button class="btn" data-action="longer" aria-label="Half a week more">+½</button></div></div>
+  <div class="field"><label for="f-load">Share of your week while it runs</label><select id="f-load" data-change="setload">${loads.map(l=>`<option value="${l}"${l===t.load?" selected":""}>${l}%${l===100?" (full-time)":l<=15?" (mostly waiting)":""}</option>`).join("")}</select></div>
+  <div class="field"><span class="lab">Waits for</span><div class="row">${t.deps.map(d=>depChip(d,true)).join("")||'<span style="color:var(--ink3)">Nothing. It can start any time.</span>'}</div>
+   <div class="row" style="margin-top:6px"><select id="f-dep" data-change="adddep" aria-label="Add a task it waits for"><option value="">+ Add a task it waits for…</option>${opts.map(u=>`<option value="${esc(u.id)}">${esc(u.id)} · ${esc(u.label)}</option>`).join("")}</select></div></div>
+  <div class="field"><span class="lab">Needed by</span><div class="row">${succ.map(u=>depChip(u.id,false)).join("")||'<span style="color:var(--ink3)">Nothing waits for it.</span>'}</div></div>
+  <div class="field"><label for="f-pin">${t.fixed?"Fixed start date":"Don't start before"}</label><div class="row"><input type="date" id="f-pin" value="${esc(t.pin||"")}" data-change="setpin"><button class="btn" data-action="earlier" aria-label="A week earlier" ${t.pin?"":"disabled"}>−1 wk</button><button class="btn" data-action="later" aria-label="A week later">+1 wk</button>${t.pin?`<button class="btn" data-action="unpin">As soon as possible</button>`:""}</div>
+   <label class="check"><input type="checkbox" data-change="setfixed" ${t.fixed?"checked":""}> Fixed date: it happens then even if what it waits for is late (you'll get a warning)</label></div>
+  <div class="field"><label for="f-status">Status</label><select id="f-status" data-change="setstatus">${["not started","in progress","done"].map(v=>`<option${v===t.status?" selected":""}>${v}</option>`).join("")}</select></div>
+  <p style="margin-top:12px;color:var(--ink3);font-size:13px">${esc(t.why||"")}${t.firm?"":" Can run long in the simulation."}</p>
+  <div class="row" style="margin-top:10px"><button class="btn" data-action="remove">Remove task</button><button class="btn" data-action="deselect">Close</button></div>
+  <p style="margin-top:10px;color:var(--ink3);font-size:13px">Drag the bar to change when it starts; drag its right end to change the estimate. Keys: [ ] move a week, + − change the estimate.</p>`;
+  return;
+ }
+ const T=pd(plan.target),D=A.defense,wl=x=>x>0?"+"+wk(x):wk(x);
+ const steps=[];if(!isNaN(A.depsNoOff))steps.push(["Dependencies alone",A.depsNoOff]);
+ if(A.offWeeksTotal>0&&!isNaN(A.depsOff)&&A.depsOff!==A.depsNoOff)steps.push(["+ "+plural(+wk(A.offWeeksTotal),"week")+" of time off",A.depsOff]);
+ if(!isNaN(D))steps.push(["+ you're one person"+(plan.cap<100?" ("+plan.cap+"% of your week)":""),D]);
+ let html=`<h3>Why it lands there</h3><dl class="steps">${steps.map((s,k)=>`<dt>${esc(s[0])}</dt><dd class="${k===steps.length-1?(s[1]>T?"last":"ok"):""}">${esc(fmt(s[1]))}</dd>`).join("")}</dl>
+ <p>The tasks your defense depends on need about <b>${Math.round(A.need)} weeks of your time</b>; there are about ${Math.round(A.workWeeks)} working weeks between ${esc(fmt(pd(plan.start),false))} and ${esc(fmt(T,false))}.</p>`;
+ const worries=[];
+ A.fixed.filter(z=>z.late).forEach(z=>worries.push(`<span class="warn">⚠ ${esc(z.t.label)}</span> starts ${esc(fmt(pd(z.t.pin),false))}, but ${esc(z.dep?z.dep.label:"what it waits for")} isn't done until ${z.ready?esc(fmt(z.ready)):"later"}.`));
+ const nCrit=Object.values(A.critOne).filter(c=>c.slack===0).length,nAll=Object.keys(A.critOne).length;
+ if(A.workWeeksBefore>0&&A.fullWeeks/A.workWeeksBefore>.6)worries.push(`<b>You're the bottleneck.</b> Your week is fully booked in ${A.fullWeeks} of the ${A.workWeeksBefore} working weeks before the defense, so ${nCrit} of ${nAll} tasks are critical: a week lost almost anywhere is a week later defense.`);
+ else if(nCrit)worries.push(`<b>${plural(nCrit,"task")} ${nCrit===1?"is":"are"} critical</b> (orange): a week's slip there moves the defense.`);
+ if(A.chain.length>2&&!isNaN(A.depsNoOff)){const names=A.chain.map(t=>t.label.replace(/,? Study 3$/,"").replace(/^Study 3 /,""));const short=names.length>5?names.slice(0,4).join(" → ")+" → … → "+names[names.length-1]:names.join(" → ");
+  worries.push(`<b>The longest chain</b> (${esc(short)}) takes ${wk(A.chainWeeks)} weeks even if you did nothing else, so the defense can't come before ${esc(fmt(A.depsNoOff))}. Don't let its first steps wait.`)}
+ A.fixed.filter(z=>!z.late&&z.dep).forEach(z=>{if(z.pLate>=.02)worries.push(`<b>${esc(z.t.label)}</b> (${esc(fmt(pd(z.t.pin),false))}) needs ${esc(z.dep.label)}, done ${esc(fmt(z.ready,false))} here; in ${Math.round(z.pLate*100)}% of simulated years it isn't ready in time.`)});
+ const costly=A.fixed.filter(z=>z.cost>=1);
+ if(costly.length)worries.push(`<b>Fixed-date work takes weeks from the thesis:</b> ${costly.map(z=>`${esc(z.t.label)} (${esc(fmt(pd(z.t.pin),false))}) +${plural(+wk(z.cost),"week")}`).join(", ")} on the defense date. That cost disappears only if the thesis is done first.`);
+ if(A.inprog){const ip=A.inprog,R=A.R,names=[...ip.late].sort((a,b)=>R.start[R.ix.get(a.id)]-R.start[R.ix.get(b.id)]).map(t=>`${esc(t.label)} (resumes ${esc(fmt(dayMs(R,R.start[R.ix.get(t.id)]),false))})`).join(" and ");
+  const fxs=ip.fx.filter(f=>f.ready).map(f=>`${esc(f.z.dep.label)} to ${esc(fmt(f.ready,false))}${f.late?` — too late for ${esc(f.z.t.label)} (${esc(fmt(pd(f.z.t.pin),false))})`:`, with ${esc(f.z.t.label)} starting ${esc(fmt(pd(f.z.t.pin),false))}`}`).join("; ");
+  worries.push(`<b>In-progress work waits:</b> ${names} ${ip.late.length>1?"wait":"waits"}, because other tasks hold up more of the plan. Finishing your in-progress tasks first ${ip.delta>0?"moves the defense "+plural(+wk(ip.delta),"week")+" later":ip.delta<0?"moves the defense "+plural(+wk(-ip.delta),"week")+" earlier":"doesn't move the defense"}${fxs?" but pushes "+fxs:""}.`)}
+ if(!isNaN(D)&&new Date(D).getUTCMonth()>=6&&new Date(D).getUTCMonth()<=7)worries.push("Committees are hard to gather in July and August. Book the date early.");
+ if(worries.length)html+=`<h3>What to worry about</h3><ul>${worries.slice(0,6).map(w=>`<li>${w}</li>`).join("")}</ul>`;
+ const done=plan.tasks.filter(t=>t.status==="done");
+ if(done.length)html+=`<h3>Done</h3><div class="row">${done.map(t=>depChip(t.id,false)).join("")}</div>`;
+ html+=`<details class="set"${settingsOpen?" open":""} id="settings"><summary>Dates, time off and your hours</summary>
+  <div class="field"><label for="s-target">Target defense date</label><input type="date" id="s-target" value="${esc(plan.target)}" data-change="settarget"></div>
+  <div class="field"><label for="s-start">Plan from (set to today when you update remaining weeks)</label><input type="date" id="s-start" value="${esc(plan.start)}" data-change="setstart"></div>
+  <div class="field"><label for="s-cap">Share of your week for this plan</label><select id="s-cap" data-change="setcap">${[100,90,80,70,60,50].map(v=>`<option value="${v}"${v===plan.cap?" selected":""}>${v}%${v===100?" (all of it)":""}</option>`).join("")}</select></div>
+  <div class="field"><span class="lab">Time off (everything pauses)</span>${plan.off.map(o=>`<div class="offrow"><input type="text" value="${esc(o.name)}" aria-label="Name" data-change="offname" data-arg="${o.id}"><button class="btn sm" data-action="offremove" data-arg="${o.id}" aria-label="Remove ${esc(o.name)}">Remove</button><div class="row"><input type="date" value="${esc(o.start)}" aria-label="${esc(o.name)} starts" data-change="offstart" data-arg="${o.id}"><input type="number" min="0.5" step="0.5" value="${o.weeks}" aria-label="${esc(o.name)} weeks" data-change="offweeks" data-arg="${o.id}"> wk</div></div>`).join("")}
+  <button class="btn sm" data-action="offadd" style="margin-top:6px">+ Add time off</button></div></details>`;
+ p.innerHTML=html;
+}
+function renderWhatifs(A){const T=pd(P().target),wl=x=>x>0?"+"+wk(x):wk(x);
+ const wis=A.whatifs.filter(x=>!x.w.check),chk=A.whatifs.filter(x=>x.w.check);
+ const wiHtml=x=>`<div class="wi"><b>${esc(x.w.label)}</b><span class="d">${esc(x.w.d)}</span><span class="res">→ ${isNaN(x.m)?"—":esc(fmt(x.m))} <span style="color:var(--ink3)">(${wl(x.delta)} wk)</span>${x.m<=T?' <span class="meets">✓ meets your target</span>':""}</span><button class="btn sm" data-action="whatif" data-arg="${x.w.key}">Try it</button></div>`;
+ let html="";
+ if(wis.length)html+=`<h3>${wks(A)>0?"What would close the gap":"What would add a buffer"}</h3><div class="wigrid">${wis.map(wiHtml).join("")}</div>`;
+ if(chk.length)html+=`<h3>Or check an assumption</h3><div class="wigrid">${chk.map(wiHtml).join("")}</div>`;
+ if(html)html+=`<p style="color:var(--ink3);font-size:13px;margin:8px 0 0">Each date is the defense with that one change on top of the current plan. “Try it” applies it; Undo takes it back.</p>`;
+ setHTML($("#wis"),html);$("#wis").hidden=!html}
+let settingsOpen=false;document.addEventListener("toggle",e=>{if(e.target.id==="settings")settingsOpen=e.target.open},true);
+const wks=A=>isNaN(A.defense)?0:Math.round((A.defense-pd(P().target))/DAY/7);
+function renderNotes(A){
+ $("#notes").innerHTML=`<p><b>How the schedule is worked out.</b> Day by day from the plan start, your time goes first to fixed-date tasks, then to tasks you pinned, then to whatever heads the longest remaining chain. A task that needs half your week runs alongside others; a full-time task slows down when it shares your week. Time off pauses everything, including reviews by others (a cautious simplification). <i>Critical</i> means adding a week to that task moves the defense by more than 2 days. Dates are when tasks end, shown on the nearest weekday.</p>
+ <p><b>The range.</b> ${A.mc.N} simulated versions of the plan. Each draws one "optimism" factor for the whole plan (0.95–1.5×, most likely 1.05×) and a separate factor for each task (0.9–1.35×), because people tend to underestimate all their tasks together. In a classic study, students' thesis work took about 1.6× as long as they predicted (Buehler, Griffin &amp; Ross, 1994). The committee's 4 weeks, the defense week, the CogSci talk and job applications don't stretch.</p>
+ <p><b>My assumptions; change any of them.</b> Your estimates are remaining weeks of focused, full-time work. Share of your week: IRB amendment 10% (mostly waiting), pilot 75%, data collection 50% (you run sessions), advisor read 30%, committee read 15%, CogSci talk prep 50%; everything else 100%. Job applications: half your week for 8 weeks from Sep 6, 2027. CogSci: prep Jul 12–23, conference Jul 26–30 (I don't know the 2027 dates). Winter break Dec 21 – Jan 1. Target: Fri Aug 13, 2027. CogSci submissions are usually due months before the conference; if yours needs Study 3 results, that deadline is the real one.</p>
+ <p><b>Saving.</b> Edits stay on this page until you press <i>Save in this browser</i>, which keeps them in this browser's local storage only, so your phone and laptop each have their own copy. <i>Export CSV</i> makes a file you can back up or load on another device with <i>Import CSV</i>. Source: thesis-tasks.csv (18 tasks).</p>`;
+}
+function renderTable(A){const R=A.R,plan=P();
+ const rows=[...plan.tasks].sort((a,b)=>{const ia=R.ix.get(a.id),ib=R.ix.get(b.id);return (ia===undefined?1e9:R.start[ia])-(ib===undefined?1e9:R.start[ib])||a.id.localeCompare(b.id)});
+ $("#table").innerHTML=`<thead><tr><th>ID</th><th>Task</th><th>Waits for</th><th class="n">Estimate</th><th class="n">Your week</th><th>Status</th><th class="n">Start</th><th class="n">End</th><th class="n">Slack</th></tr></thead><tbody>`+
+ rows.map(t=>{const i=R.ix.get(t.id),c=A.critOne[t.id];return `<tr><td>${esc(t.id)}</td><td>${esc(t.name||t.label)}</td><td>${esc(t.deps.join(", ")||"—")}</td><td class="n">${wk(t.est)} wk</td><td class="n">${t.load}%</td><td>${esc(t.status)}${t.fixed?" · fixed date":t.pin?" · pinned":""}</td><td class="n">${i!==undefined&&R.start[i]>=0?esc(fmt(dayMs(R,R.start[i]))):"—"}</td><td class="n">${i!==undefined&&R.fin[i]>=0?esc(fmt(workday(dayMs(R,R.fin[i])))):"—"}</td><td class="n">${c?(c.slack===0?"critical":(c.more?"26+":c.slack)+" wk"):"—"}</td></tr>`}).join("")+"</tbody>"}
+
+/* ================= One dispatcher each for clicks, field changes and keys ================= */
+let dragged=false;
+document.addEventListener("click",e=>{if(dragged){dragged=false;return}const t=e.target.closest("[data-action]");if(t&&!t.disabled)act(t.dataset.action,t.dataset.arg)});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.change)act(t.dataset.change,t.type==="checkbox"?t.checked:t.value,t.dataset.arg)});
+document.addEventListener("keydown",e=>{
+ if($("#helpdlg").open)return;
+ const ae=document.activeElement;if(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)){if(e.key==="Enter"&&ae.dataset.change&&ae.type!=="checkbox"){act(ae.dataset.change,ae.value,ae.dataset.arg)}return}
+ if((e.key==="Enter"||e.key===" ")&&e.target.closest&&e.target.closest(".mark")){e.preventDefault();act("select",e.target.closest(".mark").dataset.arg);return}
+ if(e.target.closest&&e.target.closest("button")&&(e.key==="Enter"||e.key===" "))return;
+ const k=(e.ctrlKey||e.metaKey?"Control+":"")+(e.shiftKey&&e.key.length===1&&/[a-z]/i.test(e.key)?"Shift+":"")+(e.key.length===1?e.key.toLowerCase():e.key);
+ for(const[name,a]of Object.entries(ACTIONS)){const ks=a.keys||[];if(ks.includes(k)||(!e.ctrlKey&&!e.metaKey&&ks.includes(e.key))){e.preventDefault();act(name);return}}});
+/* Drag the selected bar to pin its start; drag its right end to change the estimate. */
+let drag=null;
+host.addEventListener("pointerdown",e=>{const h=e.target.closest(".rs,.mv");if(!h||!geo)return;const id=h.dataset.id,t=task(id);if(!t||id!==state.sel)return;
+ const V=model().view,i=V.ix.get(id);drag={kind:h.classList.contains("rs")?"rs":"mv",id,x:e.clientX,startD:V.start[i],est:t.est,ratio:Math.min(1,t.est/Math.max(.5,(V.fin[i]-V.start[i]+1)/7)),bar:host.querySelector(`.bar[data-id="${id}"]`),moved:false,pid:e.pointerId};
+ drag.bx=+drag.bar.getAttribute("x");drag.bw=+drag.bar.getAttribute("width");try{host.setPointerCapture(e.pointerId)}catch(_){}});
+host.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>4)drag.moved=true;if(!drag.moved)return;e.preventDefault();
+ const svg=host.querySelector("svg");let pv=svg.querySelector(".preview");if(!pv)pv=el("text",{class:"preview"},svg);
+ if(drag.kind==="mv"){drag.bar.setAttribute("x",drag.bx+dx);const nd=Math.max(0,Math.round((drag.startD+dx/geo.pxDay)/7)*7);pv.textContent="Start "+fmt(geo.S+nd*DAY,false)}
+ else{drag.bar.setAttribute("width",Math.max(3,drag.bw+dx));const ne=Math.max(.5,Math.round((drag.est+dx/geo.pxDay/7*drag.ratio)*2)/2);pv.textContent="Estimate "+wk(ne)+" wk"}
+ const bx=+drag.bar.getAttribute("x"),bw=+drag.bar.getAttribute("width"),by=+drag.bar.getAttribute("y");pv.setAttribute("x",Math.min(geo.x1-90,bx+bw+8));pv.setAttribute("y",by-4)});
+function endDrag(e){if(!drag)return;const d=drag;drag=null;if(!d.moved)return;dragged=true;setTimeout(()=>{dragged=false},0);const dx=e.clientX-d.x,t=task(d.id);if(!t)return render();
+ if(d.kind==="mv"){const nd=Math.max(0,Math.round((d.startD+dx/geo.pxDay)/7)*7);const pin=nd===0&&!t.fixed?null:snapPin(nd);if(pin===t.pin)return render();
+  edit(()=>{t.pin=pin});const V=model().view,i=V.ix.get(t.id);if(pin&&V.start[i]>Math.round((pd(pin)-V.S)/DAY)+3)toast(`“${t.label}” can't start until ${fmt(dayMs(V,V.start[i]),false)}: it waits for other tasks`)}
+ else{const ne=Math.max(.5,Math.round((d.est+dx/geo.pxDay/7*d.ratio)*2)/2);if(ne===t.est)return render();edit(()=>{t.est=ne})}}
+host.addEventListener("pointerup",endDrag);host.addEventListener("pointercancel",()=>{if(drag){drag=null;render()}});
+new ResizeObserver(()=>{if(Math.abs(host.clientWidth-lastW)>1)draw()}).observe(host);
+
+/* ================= The contract scripts/verify_ui.py checks ================= */
+window.__viz={actions:ACTIONS,act,state:()=>state,
+ reveal:[
+  {field:"task (short label)",at:"rest",expect:"Study 3 data collection (n=60)"},
+  {field:"task (full name)",at:"select",setup:[["select","T03"]],expect:"published paper → chapter"},
+  {field:"id",at:"select",setup:[["select","T07"]],expect:"T07 ·"},
+  {field:"depends_on",at:"select",setup:[["select","T07"]],expect:"T05 · IRB amendment"},
+  {field:"estimate_weeks",at:"detail",setup:[["detail"]],expect:"10 wk at 50%"},
+  {field:"status",at:"select",setup:[["select","T01"]],expect:"in progress"},
+  {field:"defense date",at:"rest",expect:"you'd defend around"}],
+ stress:[
+  {name:"estimates shown, most connected task selected",setup:[["detail"],["select","T09"]]},
+  {name:"dependencies only",setup:[["mode","deps"],["detail"]]},
+  {name:"every gap-closer applied",setup:[["whatif","three"],["whatif","nostudy3"]]},
+  {name:"six tasks added",setup:[["add"],["add"],["add"],["add"],["add"],["add"],["deselect"]]}],
+ gestures:[
+  {name:"drag a selected bar later",setup:[["select","T03"]],steps:[{type:"drag",from:'.bar.mv[data-id="T03"]',dx:90}]},
+  {name:"drag a bar's end to lengthen it",setup:[["select","T04"]],steps:[{type:"drag",from:'.rs[data-id="T04"]',dx:60}]}]};
+render();
+})();
+</script></body></html>

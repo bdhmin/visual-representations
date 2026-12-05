@@ -1,0 +1,46 @@
+{
+ "task": "t8-budget",
+ "mapping": {
+  "A": "v2e",
+  "B": "base"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.3924674,
+ "verdict": {
+  "ideal": "A board-ready graphic that shows at a glance where the FY2025 money goes (by division/department, and by spending type) and what grew (dollar and percent change), with the headline finding (Medicine = ~36% of the $100M increase; only Libraries and Education were cut) stated plainly, the option to open line items, honest caveats (budgets, nominal dollars, two years only), and readable on a phone.",
+  "A": {
+   "fit": 8,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 8,
+   "phone": 7,
+   "overall": 8,
+   "best": "A rich but calm ranked chart: $/% toggle with a university-average line, sort by increase, Find, inline line items plus a detail panel, and well-chosen notes with caveats where a claim rests on one row",
+   "worst": "On a phone the % figures are hidden in $ mode and the detail panel ends up far below the chart; the spending-type view sits behind a toggle"
+  },
+  "B": {
+   "fit": 8,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 7,
+   "craft": 8,
+   "phone": 8,
+   "overall": 7,
+   "best": "Clear static layout: headline, three key numbers, the division/department chart, and the spending-type section all visible with no clicks; $ and % stay visible on a phone",
+   "worst": "Less depth for 'what grew' (no % view or sort by increase, no Find); fewer notes; some redundancy in the spending-type section"
+  },
+  "truth_checks": [
+   "Total FY24 $1.7145B to FY25 $1.8147B, +$100.15M (+5.84%): both correct",
+   "School of Medicine +$36.46M = 36.4% of the increase; $23.6M of it salaries and benefits (B); without Medicine, growth was 4.8% (A): all correct",
+   "Salaries and benefits are 70.0% of the budget and 67.4% of the increase: both correct",
+   "Only Libraries (-7.0%) and Education (-4.3%) shrank; Counseling +20.7%, with all 7 line items up 19-23% (A); Athletics +12.5%: correct",
+   "A's caveats: contracted services grew 6.3% without IT Services, and Intercollegiate Athletics is 93% of Athletics' growth: both verified"
+  ],
+  "winner": "A",
+  "strength": 1,
+  "reason": "Both are accurate, use nearly the same structure and put the key finding up front. A gives the board more on 'what grew': a % view with a university-average line, sorting, search, a detail panel, and caveats on the page. B is simpler, shows spending type with no clicks and handles the phone slightly better, but has less depth. Small edge to A."
+ },
+ "winner_condition": "v2e"
+}

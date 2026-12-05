@@ -1,0 +1,44 @@
+{
+ "task": "t8-budget",
+ "mapping": {
+  "A": "base",
+  "B": "v2b"
+ },
+ "swap": true,
+ "effort": "high",
+ "cost_usd": 0.42450239999999995,
+ "verdict": {
+  "ideal": "Lead with the headline: the budget grew $100M to $1.81B and Medicine took about a third of that. Show where the money goes and what grew by division and department, with FY2025 size and dollar/percent change on honest shared scales and the cuts clearly flagged. Let readers drill into line items, and make it readable on a phone for the online board packet.",
+  "A": {
+   "fit": 8,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 7,
+   "craft": 8,
+   "phone": 8,
+   "overall": 8,
+   "best": "Calm, fully visible page: headline, KPI strip, two-bar division/department table, short notes and a spending-type section all on show without clicks; rows open to line items.",
+   "worst": "Mostly fixed: you can't re-sort by growth, so finding what grew most means scanning; no dark mode; blue on every increase makes the Medicine story a bit less prominent."
+  },
+  "B": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 10,
+   "interaction": 9,
+   "craft": 9,
+   "phone": 8,
+   "overall": 9,
+   "best": "Same clear two-bar table, with Medicine highlighted and notes on the key rows. Working sort by $/% change, department/line-item views, fold and search; the open-row detail shows FY2024 to FY2025 and share of growth.",
+   "worst": "Spending-type breakdown sits behind a switch rather than in the default view; the controls take up a lot of the top of the page on a phone."
+  },
+  "truth_checks": [
+   "Total FY24 $1,714.5M to FY25 $1,814.7M, +$100.15M (+5.84%): both correct",
+   "Medicine +$36.46M (+9.7%) = 36% of growth; B's 'rest grew 4.8%' checks out (4.76%)",
+   "Only Libraries (-7.0%) and Education (-4.3%) shrank; Counseling +20.7% fastest department, Athletics +12.5% fastest division; salaries+benefits 70% of spending, 67% of growth; IT contracted services +45%: all correct in both"
+  ],
+  "winner": "B",
+  "strength": 1,
+  "reason": "Both are accurate, well-made two-bar tables with the same correct headline. B adds useful, working controls (sort by growth, department and line-item views, search), highlights Medicine more clearly, notes the cuts in place, supports dark mode and adds sensible caveats about transfers and tying the total to the adopted budget. A is calmer and shows spending type without a click, but is less exploratory. Slight edge to B."
+ },
+ "winner_condition": "v2b"
+}

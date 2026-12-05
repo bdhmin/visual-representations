@@ -1,0 +1,83 @@
+{
+ "run": "t8-budget-base",
+ "page": "out/index.html",
+ "cost_usd": 1.2785090000000001,
+ "minutes": 6.3,
+ "turns": 23,
+ "finished": "success",
+ "files": [
+  "build_chart.py",
+  "index.html",
+  "template.html"
+ ],
+ "page_kb": 35.4,
+ "desk": {
+  "texts": 278,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 84,
+  "overlap_examples": [
+   ", change from FY2024 / +$40.6M",
+   ", change from FY2024 / +8.2%",
+   ", change from FY2024 / +$36.5M",
+   ", change from FY2024 / +9.7%",
+   ", change from FY2024 / +$1.7M",
+   ", change from FY2024 / +3.4%"
+  ],
+  "controls": 29,
+  "small_targets": 0,
+  "overflow_px": 0,
+  "page_height": 2234,
+  "svg": 0,
+  "canvas": 0,
+  "title": "Operating budget: where the money goes and what grew, FY2025 vs FY2024",
+  "h1": "The budget grew $100 million. The School of Medicine accounted for more than a third of the increase.",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "desk_dark": {
+  "tiny": 0,
+  "overlaps": 84,
+  "errors": []
+ },
+ "phone": {
+  "texts": 278,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 84,
+  "overlap_examples": [
+   ", change from FY2024 / +$40.6M",
+   ", change from FY2024 / +8.2%",
+   ", change from FY2024 / +$36.5M",
+   ", change from FY2024 / +9.7%",
+   ", change from FY2024 / +$1.7M",
+   ", change from FY2024 / +3.4%"
+  ],
+  "controls": 29,
+  "small_targets": 0,
+  "overflow_px": 0,
+  "page_height": 3358,
+  "svg": 0,
+  "canvas": 0,
+  "title": "Operating budget: where the money goes and what grew, FY2025 vs FY2024",
+  "h1": "The budget grew $100 million. The School of Medicine accounted for more than a third of the increase.",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "controls": {
+  "1280x800": {
+   "checked": 13,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  },
+  "390x844": {
+   "checked": 13,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  }
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "task": "t2-energy",
+ "mapping": {
+  "A": "v1",
+  "B": "base"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.3137394,
+ "verdict": {
+  "ideal": "Show how the EV, price rises and other loads make up the 2023\u21922024 bill jump; correctly quantify off-peak EV savings; check whether the data actually reflects time-of-use pricing and caveat accordingly; present clearly with a ranked list of cuts.",
+  "A": {
+   "fit": 8,
+   "answer": 9,
+   "truth": 7,
+   "interaction": 9,
+   "craft": 9,
+   "phone": 8,
+   "overall": 8,
+   "best": "Single integrated stacked chart with working off-peak what-if slider, month breakdowns and a clear headline/summary of cuts.",
+   "worst": "Assumes the rate is an average and misses that bills exactly equal kWh\u00d7rate regardless of peak share, so the time-of-use premise goes unchallenged; appliance greys hard to distinguish."
+  },
+  "B": {
+   "fit": 8,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 5,
+   "craft": 7,
+   "phone": 6,
+   "overall": 8,
+   "best": "Catches that the bills don't behave like time-of-use bills and makes 'confirm your plan' step 1; waterfall plus ranked cuts with honest caveats.",
+   "worst": "Long static report with tiny chart axis text; some savings figures are generic rules of thumb, not from the data."
+  },
+  "truth_checks": [
+   "Bill = total kWh \u00d7 rate + 12.50 within $0.10 in all 24 months; peak share has no effect on the bill (supports B's warning)",
+   "Yearly totals $2,013/$3,293, EV $981, price effect $337: both correct",
+   "Peak share 70% (2,368/3,383 kWh); A's $343 Mar\u2013Dec and ~$440/yr savings correct; A's Dec what-if \u2212$33.31 correct; B's ~$380/yr (70%\u219210% peak) consistent",
+   "Heating 1,313 vs 1,312 kWh, as B states; A's \u2212$44 + $6 weather = B's \u2212$38"
+  ],
+  "winner": "B",
+  "strength": 1,
+  "reason": "Both get the decomposition and savings numbers right, and A is the more polished interactive tool. B noticed that every bill equals kWh \u00d7 one flat monthly rate whatever the peak share, which contradicts the time-of-use premise. It made checking the plan the first step, which matters directly for the main saving lever. A assumes the rate is an average without flagging this. B's weaker interaction and small text cost it some of that edge."
+ },
+ "winner_condition": "base"
+}

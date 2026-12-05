@@ -1,0 +1,45 @@
+{
+ "task": "t2-energy",
+ "mapping": {
+  "A": "v2b",
+  "B": "base"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.3493622,
+ "verdict": {
+  "ideal": "Show how the $1,280 rise splits into EV, price rises and the rest of the house; show the EV peak share and what moving charging off-peak would save; notice that the bills are flat-rate despite the stated time-of-use plan; give a ranked, sized list of where to cut. Must get the split right, flag the time-of-use mismatch, and put sizes on the cuts.",
+  "A": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 9,
+   "phone": 8,
+   "overall": 9,
+   "best": "Each month's bar is split into rest of house, price rise and EV, with clickable month details, plus an appliance ranking with a working off-peak savings slider",
+   "worst": "Where-to-cut advice is spread across per-appliance panels instead of one ordered list of actions"
+  },
+  "B": {
+   "fit": 8,
+   "answer": 8,
+   "truth": 9,
+   "interaction": 6,
+   "craft": 7,
+   "phone": 6,
+   "overall": 8,
+   "best": "Clear waterfall chart, peak/off-peak chart and a numbered list of cuts, including the point that savings are larger if $0.31 is an average rate",
+   "worst": "Long scrolling report with tiny axis labels (43 at desktop, 58 on phone) and an appliance chart that does not show the EV/price split"
+  },
+  "truth_checks": [
+   "Yearly bills: 2023 = $2,013.12, 2024 = $3,292.83; EV 2024 = 3,383 kWh costing $980.58 at each month's rate. Both correct",
+   "Every bill = total kWh \u00d7 rate + $12.50 exactly in all 24 months (an apparent ~$0.10 gap was a bug in my own script). Both pages' flat-rate warning is correct",
+   "Weighted peak share = 0.70; annualised 4,060 kWh \u00d7 0.70 \u00d7 $0.155 = $440 (A); moving from 70% to 10% at peak = $378 (B says $380). Both consistent",
+   "Yearly costs at $0.31: water heater $627, other $860, heating $407. Both match"
+  ],
+  "winner": "A",
+  "strength": 1,
+  "reason": "Both are accurate and both catch the time-of-use mismatch. A's monthly bars show the EV, price-rise and rest-of-house split directly, and its savings slider and month details work well on desktop and phone. B is a strong written report with a good ordered list of cuts, but it is longer and less integrated, and its chart text is tiny."
+ },
+ "winner_condition": "v2b"
+}

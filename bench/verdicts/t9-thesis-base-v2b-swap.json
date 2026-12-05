@@ -1,0 +1,44 @@
+{
+ "task": "t9-thesis",
+ "mapping": {
+  "A": "v2b",
+  "B": "base"
+ },
+ "swap": true,
+ "effort": "high",
+ "cost_usd": 0.533135,
+ "verdict": {
+  "ideal": "Open to a clear verdict on mid-August with the projected defense date and gap, the critical Study 3 chain and top risks named, a readable timeline, and easy editing of estimates/dependencies with what-if levers and re-planning as the year progresses.",
+  "A": {
+   "fit": 8,
+   "answer": 9,
+   "truth": 8,
+   "interaction": 8,
+   "craft": 7,
+   "phone": 8,
+   "overall": 8,
+   "best": "One-sentence verdict headline (week of Jan 10, 2028, 22 weeks late) plus a side panel of risks and Try levers with weeks saved; a good click-to-edit panel that also works on a phone.",
+   "worst": "Gantt rows in task-ID order make the schedule look scattered and hard to follow; dependencies only show when a task is selected."
+  },
+  "B": {
+   "fit": 9,
+   "answer": 8,
+   "truth": 8,
+   "interaction": 9,
+   "craft": 8,
+   "phone": 6,
+   "overall": 8,
+   "best": "Timeline sorted by start date with end-date labels and a week-load row, overrun simulation with probabilities, editable task table, undoable lever cards that separate scheduling moves from scope decisions, and Re-plan from this week.",
+   "worst": "Dense and long; on a phone the timeline needs sideways scrolling and the page is ~9,400px tall; the reply wrongly says the chain allows mid-September."
+  },
+  "truth_checks": [
+   "Study 3 chain T05\u2192T07\u2192T08\u2192T09\u2192T10\u2192T12\u2192T13\u2192T14\u2192T15\u2192T18 = 41 weeks; with a 2-week break from Dec 7 it ends ~Oct 1, 2027. Both pages correct; B's reply says 'mid-September', which is wrong.",
+   "Working weeks Dec 7 to Aug 13 \u2248 35.6 \u2212 2 = ~34: both correct.",
+   "Load from each answer's own time shares: A \u224845.6 (says 46, with 37 full-time, which matches); B \u224845.4 (says 45). Both consistent; projected defenses of Jan 2028 fit with work plus job-market load."
+  ],
+  "winner": "B",
+  "strength": 1,
+  "reason": "Both are correct and the controls work. B is better for planning and re-planning: a timeline sorted by start date with end dates, odds of finishing on time, an editable task table, undoable lever cards and re-planning from the current week. A has a sharper headline and a better phone layout, but its Gantt in task-ID order is harder to read. B's small error (mid-September in the reply) and its density keep the edge slight."
+ },
+ "winner_condition": "base"
+}

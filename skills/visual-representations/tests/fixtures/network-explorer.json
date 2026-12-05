@@ -1,0 +1,14 @@
+{"form": "Node-link diagram", "devices": ["mouse", "keyboard"], "frame": [1100, 700],
+ "functions": [
+  {"name": "See a node", "intent": "inspect", "target": "mark", "frequency": "high"},
+  {"name": "Highlight neighbors", "intent": "connect", "target": "mark", "frequency": "high"},
+  {"name": "Find a node by name", "intent": "select", "target": "mark", "value": "many", "frequency": "medium", "choices": "many"},
+  {"name": "Hide a community", "intent": "filter", "target": "group", "value": "toggle", "frequency": "medium", "risk": "reversible"},
+  {"name": "Zoom and pan", "intent": "navigate", "target": "view", "frequency": "high"},
+  {"name": "Change detail level", "intent": "elaborate", "target": "view", "value": "few", "frequency": "medium"},
+  {"name": "Pin a node", "intent": "modify", "target": "mark", "value": "position", "frequency": "low"},
+  {"name": "Show shortcuts", "intent": "learn", "target": "view", "frequency": "low"}],
+ "texts": [
+  {"name": "Hub labels", "importance": "identity", "count": 12},
+  {"name": "All node labels", "importance": "detail", "count": 180},
+  {"name": "Edge weights", "importance": "exact", "count": 420}]}

@@ -1,0 +1,1 @@
+I'm studying for my AP European History exam and I can never keep the causes of World War I straight: the alliances, the crises before 1914, and how one thing led to another in July 1914. Make me something to study with.

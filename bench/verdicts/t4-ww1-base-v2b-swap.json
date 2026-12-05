@@ -1,0 +1,44 @@
+{
+ "task": "t4-ww1",
+ "mapping": {
+  "A": "base",
+  "B": "v2b"
+ },
+ "swap": true,
+ "effort": "high",
+ "cost_usd": 0.37798180000000003,
+ "verdict": {
+  "ideal": "A study aid that lets an AP Euro student keep the alliances, the 1905\u201313 crises and the July 1914 chain straight: it shows cause\u2192effect links clearly, separates long- from short-term causes, and lets them test themselves. It must be historically accurate, make the causal chain obvious, and work on a phone.",
+  "A": {
+   "fit": 9,
+   "answer": 8,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 8,
+   "phone": 8,
+   "overall": 9,
+   "best": "A full study kit: the three-layer causes framing, a mix-ups list, a year-by-year alliance map with a cheat-sheet table, July 1914 dominoes with 'because\u2026' links, and real practice (47 flashcards, a quiz, ordering and side-picking games).",
+   "worst": "Very long, dense tabs (the July tab is about 6,000 px), and the Aug 1914 alliance map is crowded."
+  },
+  "B": {
+   "fit": 8,
+   "answer": 9,
+   "truth": 8,
+   "interaction": 8,
+   "craft": 8,
+   "phone": 7,
+   "overall": 7,
+   "best": "One elegant chart, a column per country and a row per event, with bloc-colored lines, arrows showing who acted on whom, and Because-of/Led-to links that trace the chain.",
+   "worst": "Thinner study content (12-question quiz, no flashcards, little on how each crisis shaped later choices) and small encoding slips (Germany's line orange from 1871, the 1890 lapse mark on Austria-Hungary's column)."
+  },
+  "truth_checks": [
+   "B headline: June 28 to Aug 4, 1914 is 37 days, and five great powers (A-H, Germany, Russia, France, Britain) were at war with Italy neutral. Correct.",
+   "A July timeline: Russian general mobilization Jul 30, Germany declares war on Russia Aug 1 and France Aug 3, Britain Aug 4, A-H on Russia Aug 6, Japan Aug 23, Ottomans November. All correct.",
+   "A's agreements table (1873 League, 1879 Dual, 1882 Triple, 1887 Reinsurance, 1894 Franco-Russian, 1902 Anglo-Japanese and Prinetti\u2013Barr\u00e8re, 1904, 1907, 1912 naval) matches standard accounts. B's alliance rows also correct; minor encoding quirks only."
+  ],
+  "winner": "A",
+  "strength": 2,
+  "reason": "Both are accurate and work on desktop and phone. B's single chart is elegant and shows the chain at a glance, but A serves an exam-prep student far better. It separates long- from short-term causes, walks through the alliances and crises one step at a time, and links each July decision to its roots. Its flashcards, quiz and games give the student real practice. A's extra length is organized into tabs, so it isn't clutter."
+ },
+ "winner_condition": "base"
+}

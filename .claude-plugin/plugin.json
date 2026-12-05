@@ -1,0 +1,23 @@
+{
+  "name": "visual-representations",
+  "description": "Choose, justify and build the visual representation that fits a question: finds the finding in the data, picks a form from 77 data forms, 31 domain specialists and 262 catalogued types, and builds one interactive page that leads with the answer, checked in a real browser at desktop and phone widths.",
+  "version": "2.0.0",
+  "author": {
+    "name": "Bryan Min, Jordan and Sanaa",
+    "url": "https://github.com/bdhmin"
+  },
+  "homepage": "https://github.com/bdhmin/visual-representations",
+  "repository": "https://github.com/bdhmin/visual-representations",
+  "license": "MIT",
+  "keywords": [
+    "visualization",
+    "data-visualization",
+    "charts",
+    "diagrams",
+    "dataviz",
+    "skill"
+  ],
+  "skills": [
+    "./skills/visual-representations"
+  ]
+}

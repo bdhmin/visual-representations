@@ -1,0 +1,20 @@
+{"form": "Itinerary route map", "devices": ["mouse", "touch", "keyboard"], "frame": [1200, 780],
+ "functions": [
+  {"name": "See a stop's details", "intent": "inspect", "target": "mark", "frequency": "high"},
+  {"name": "Select a stop", "intent": "select", "target": "mark", "frequency": "high"},
+  {"name": "Add a stop", "intent": "create", "target": "mark", "value": "position", "frequency": "high", "risk": "safe", "choices": "few"},
+  {"name": "Remove a stop", "intent": "delete", "target": "mark", "frequency": "medium", "risk": "reversible"},
+  {"name": "Change nights", "intent": "modify", "target": "mark", "value": "count", "frequency": "high", "risk": "safe", "shown_as_marks": true},
+  {"name": "Reorder stops", "intent": "reorder", "target": "mark", "value": "position", "frequency": "medium", "risk": "safe"},
+  {"name": "Switch travel mode", "intent": "modify", "target": "relation", "value": "toggle", "frequency": "medium", "risk": "safe"},
+  {"name": "Edit a note", "intent": "annotate", "target": "mark", "value": "text", "frequency": "medium", "risk": "safe"},
+  {"name": "Change start date", "intent": "modify", "target": "parameter", "value": "date", "frequency": "low", "risk": "safe"},
+  {"name": "Change detail level", "intent": "elaborate", "target": "view", "value": "few", "frequency": "medium", "risk": "safe"},
+  {"name": "Undo", "intent": "history", "target": "view", "frequency": "medium"},
+  {"name": "Show shortcuts", "intent": "learn", "target": "view", "frequency": "low"}],
+ "texts": [
+  {"name": "Stop name", "importance": "identity", "count": 6},
+  {"name": "Date range per stop", "importance": "answer", "count": 6},
+  {"name": "Travel time per leg", "importance": "answer", "count": 5},
+  {"name": "Notes", "importance": "detail", "count": 6},
+  {"name": "Exact dates per night", "importance": "exact", "count": 14}]}

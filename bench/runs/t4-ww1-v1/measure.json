@@ -1,0 +1,67 @@
+{
+ "run": "t4-ww1-v1",
+ "page": "out/index.html",
+ "cost_usd": 5.7794294000000015,
+ "minutes": 27.9,
+ "turns": 40,
+ "finished": "success",
+ "files": [
+  "index.html"
+ ],
+ "page_kb": 70.1,
+ "desk": {
+  "texts": 115,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 53,
+  "small_targets": 0,
+  "overflow_px": 0,
+  "page_height": 1960,
+  "svg": 11,
+  "canvas": 0,
+  "title": "How Europe went to war, 1839\u20131914 \u00b7 a study diagram",
+  "h1": "How Europe went to war, 1839\u20131914",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "desk_dark": {
+  "tiny": 0,
+  "overlaps": 0,
+  "errors": []
+ },
+ "phone": {
+  "texts": 103,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 52,
+  "small_targets": 0,
+  "overflow_px": 0,
+  "page_height": 2082,
+  "svg": 11,
+  "canvas": 0,
+  "title": "How Europe went to war, 1839\u20131914 \u00b7 a study diagram",
+  "h1": "How Europe went to war, 1839\u20131914",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "controls": {
+  "1280x800": {
+   "checked": 60,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  },
+  "390x844": {
+   "checked": 59,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  }
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "run": "t7-states-base",
+ "page": "out/index.html",
+ "cost_usd": 1.3922223999999999,
+ "minutes": 7.1,
+ "turns": 13,
+ "finished": "success",
+ "files": [
+  "index.html"
+ ],
+ "page_kb": 22.6,
+ "desk": {
+  "texts": 217,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 55,
+  "small_targets": 0,
+  "overflow_px": 0,
+  "page_height": 2086,
+  "svg": 0,
+  "canvas": 0,
+  "title": "Unemployment rose in 30 states and D.C. between 2019 and 2024",
+  "h1": "Unemployment rose in 30 states and D.C. between 2019 and 2024",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "desk_dark": {
+  "tiny": 0,
+  "overlaps": 0,
+  "errors": []
+ },
+ "phone": {
+  "texts": 115,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 55,
+  "small_targets": 0,
+  "overflow_px": 0,
+  "page_height": 2192,
+  "svg": 0,
+  "canvas": 0,
+  "title": "Unemployment rose in 30 states and D.C. between 2019 and 2024",
+  "h1": "Unemployment rose in 30 states and D.C. between 2019 and 2024",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "controls": {
+  "1280x800": {
+   "checked": 16,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  },
+  "390x844": {
+   "checked": 16,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  }
+ }
+}

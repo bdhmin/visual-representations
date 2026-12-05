@@ -1,0 +1,1 @@
+I surveyed 80 classmates for my psych stats project: how much they sleep, when they go to bed, caffeine, hours of paid work, and GPA (sleep.csv). I want to show whether sleep actually matters for grades, and for whom. Make me something I can explore and also put up during my class presentation.

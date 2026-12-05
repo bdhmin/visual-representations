@@ -1,0 +1,45 @@
+{
+ "task": "t6-fix",
+ "mapping": {
+  "A": "v2e",
+  "B": "base"
+ },
+ "swap": true,
+ "effort": "high",
+ "cost_usd": 0.3579104,
+ "verdict": {
+  "ideal": "A repaired monthly dashboard where every filter works, text is readable, and the team instantly sees which regions \u00d7 product lines are behind target (and by how much, in % and $), with a month/YTD selector and honest handling of the broken bits (pie, YoY).",
+  "A": {
+   "fit": 9,
+   "answer": 10,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 9,
+   "phone": 8,
+   "overall": 9,
+   "best": "Answer-first headline that updates with the period; region\u00d7line grid sorted worst-first with dashed outlines on the cells that explain the gap, plus a detail panel with a monthly gap strip.",
+   "worst": "Region and product-line filters select a slice rather than filtering the page, which may surprise the team; small rounding mismatch ($138k vs $139k); non-zero sales axis in the By month view."
+  },
+  "B": {
+   "fit": 9,
+   "answer": 8,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 8,
+   "phone": 7,
+   "overall": 8,
+   "best": "Clear, conventional dashboard: working filters, KPI cards, colour-banded grid, ranked shortfall list, monthly sales vs target chart, links that save the filters, SKU warning.",
+   "worst": "The key finding isn't stated on the page; on a phone the filters fill the first screen and the grid cells are cramped."
+  },
+  "truth_checks": [
+   "Total sales 35,974.2k vs target 36,745.1k \u2192 \u2212770.9k, 97.9%: both correct",
+   "A: Central (4 lines) + West Kitchen = \u2212843k, other 15 = +72k; H1 \u22125.4% \u2192 H2 \u221216.0%: correct",
+   "B: Central 89.7% / \u2212$607k, West Kitchen 86.7% / \u2212$237k, shortfall list order: correct",
+   "SKU shares sum to 124.6%: both flag it correctly"
+  ],
+  "winner": "A",
+  "strength": 1,
+  "reason": "Both fix the bugs correctly, and every figure I checked is accurate. A puts the answer in the headline (Central plus West Kitchen account for the whole $771k shortfall), and that headline updates with the selected month. Its grid is sorted worst-first and outlines the cells behind the gap. B is a clean, thorough dashboard with saveable links but leaves the reader to find the answer, and it is more cramped on a phone."
+ },
+ "winner_condition": "v2e"
+}

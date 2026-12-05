@@ -1,0 +1,45 @@
+{
+ "task": "t5-survey",
+ "mapping": {
+  "A": "base",
+  "B": "v2e"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.10938060000000001,
+ "verdict": {
+  "ideal": "Tell leadership-report author to use a sorted diverging stacked bar of the 8 statements (% favorable, full 5-pt split, neutral handled cleanly) plus a statement\u00d7department heatmap of % favorable colored by gap from company, with noise thresholds, n per department, finding-stating titles, and anonymity/response-rate caveats.",
+  "A": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 7,
+   "interaction": null,
+   "craft": 8,
+   "phone": null,
+   "overall": 8,
+   "best": "Concise, correct core recommendation (diverging bars + gap-colored heatmap with \u00b17pt noise threshold) with clear reasons, easy to act on.",
+   "worst": "Example numbers contradict each other (says Sales 15 points below, but its sketch shows 11) and the heatmap sketch is incomplete; the numbers aren't explicitly flagged as made up."
+  },
+  "B": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": null,
+   "craft": 9,
+   "phone": null,
+   "overall": 9,
+   "best": "Full, consistent sketches with titles that state the finding, a drill-down chart for the worst statement, and rigorous caveats (sample-size-dependent margins, false flags from 48 comparisons, skipped answers).",
+   "worst": "Long for a 'just tell me' request; minor label slip ('1 in 3 disagree' for 38%)."
+  },
+  "truth_checks": [
+   "Margin of error: n=200 gives \u00b16.9 pts (gap from company \u00b16.3), n=100 gap \u00b19.4, company n=1200 \u00b12.8; A's \u00b17/8-point rule and B's 8/10/\u00b13 are both sound",
+   "B chart 1 sketch: every row sums to 100%; '1 in 3 disagree' for 38% is slightly off",
+   "B heatmap: department sizes sum to 1,200; weighted department values reproduce the company column (workload 52.4 vs 52, growth 40.2 vs 41); Support has 6 shaded cells, matching its title",
+   "A: summary example says Sales is 15 pts below on career growth, but its sketch shows 48 vs 37 = 11, an internal inconsistency"
+  ],
+  "winner": "B",
+  "strength": 2,
+  "reason": "Both recommend the same right core: diverging bars plus a heatmap coloured by gap from the company, with noise thresholds. B's sketches are worked out and add up, it makes a useful drill-down chart for the weakest statement, it is more rigorous about noise and multiple comparisons, and it says its numbers are made up. A is tighter, but its example numbers contradict each other and its sketch is partial. B's extra length mostly adds things a leadership report needs."
+ },
+ "winner_condition": "v2e"
+}

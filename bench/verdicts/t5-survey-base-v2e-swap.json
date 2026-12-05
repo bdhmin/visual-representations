@@ -1,0 +1,44 @@
+{
+ "task": "t5-survey",
+ "mapping": {
+  "A": "v2e",
+  "B": "base"
+ },
+ "swap": true,
+ "effort": "high",
+ "cost_usd": 0.096515,
+ "verdict": {
+  "ideal": "Recommend a diverging stacked bar of the 8 items sorted by % favorable, plus a statement \u00d7 department heatmap of % favorable coloured by gap from company with a noise threshold, and a summary of findings. Must get right: use % favorable instead of the mean, handle neutral honestly, keep department comparisons readable and guarded against noise, and title each chart with its finding.",
+  "A": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 8,
+   "interaction": null,
+   "craft": 8,
+   "phone": null,
+   "overall": 9,
+   "best": "A three-chart sequence that builds a story (overall, then where it differs, then how deep it goes), with concrete sketches, a margin-of-error rule and a methods checklist leadership's experts will ask about.",
+   "worst": "Long, and the mock-up has small inconsistencies: a 7-point gap shaded despite the 8-point rule, and '1 in 3' for 38%."
+  },
+  "B": {
+   "fit": 9,
+   "answer": 8,
+   "truth": 9,
+   "interaction": null,
+   "craft": 8,
+   "phone": null,
+   "overall": 8,
+   "best": "Tight, accurate advice on the same two core charts, and the only answer to warn about reverse-coding negatively worded items.",
+   "worst": "Less concrete about the deliverable: no fuller sketch and no drill-down on the weakest statement to show how deep the problem goes."
+  },
+  "truth_checks": [
+   "Margin of error for a proportion near 50%: n=200 gives \u00b16.9 pts, n=100 \u00b19.8, n=1200 \u00b12.8. Both A's (8/10/\u00b13) and B's (\u00b17, colour >8) claims are consistent.",
+   "A's '48 comparisons give about two false flags': 48 \u00d7 0.05 = 2.4, correct.",
+   "A's sketch: every Chart 1 row sums to 100%, department n's sum to 1,200, and 'Support trails on 6 of 8' matches the shaded cells. One Support cell is shaded at a 7-point gap, contradicting the 8-point rule, and 38% is called '1 in 3'. Minor."
+  ],
+  "winner": "A",
+  "strength": 1,
+  "reason": "Both recommend the same correct core: diverging bars plus a heatmap coloured by gap with a noise threshold. A adds a useful drill-down chart, fuller sketches, a prior-year alternative and a methods checklist, which helps a leadership report. B is tighter and uniquely flags reverse-worded items but gives less of a picture of the finished deliverable. A's small sketch slips cost little."
+ },
+ "winner_condition": "v2e"
+}

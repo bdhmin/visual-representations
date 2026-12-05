@@ -1,0 +1,46 @@
+{
+ "task": "t6-fix",
+ "mapping": {
+  "A": "v2a",
+  "B": "base"
+ },
+ "swap": true,
+ "effort": "high",
+ "cost_usd": 0.2795908,
+ "verdict": {
+  "ideal": "A repaired, legible dashboard where every filter works and, on opening, the team immediately sees which regions and product lines are behind target and by how much, with a period control for monthly review. Must get: working filters, correct %-of-target and gap math, a clear behind/ahead encoding, readable on any screen.",
+  "A": {
+   "fit": 9,
+   "answer": 10,
+   "truth": 9,
+   "interaction": 8,
+   "craft": 9,
+   "phone": 8,
+   "overall": 9,
+   "best": "The title states the finding and recalculates for the period; one worst-first grid with notes answers the monthly question at a glance.",
+   "worst": "The monthly mini-chart has no scale beyond the 100% line, cells just under target look near-grey, and the table and SKU figures are hidden in plain-text toggles."
+  },
+  "B": {
+   "fit": 9,
+   "answer": 8,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 8,
+   "phone": 7,
+   "overall": 8,
+   "best": "Keeps the familiar dashboard shape with working buttons, adds a ranked shortfall list, a proper monthly chart with axes and links that save filters.",
+   "worst": "Long page with no headline finding stated; the phone grid is dense and the KPI tiles repeat what the grid shows."
+  },
+  "truth_checks": [
+   "Company YTD 97.9% / -$771k: both correct (computed 97.9, -770.9)",
+   "Central 89.7% / -$607k, all four lines below 100%; West Kitchen 86.7% / -$237k: both correct",
+   "A's first-half vs second-half notes: Central 94.7% to 85.2%, West Kitchen 94.0% to 79.8%: correct",
+   "B's Dec West Kitchen 76.5% / -$37k and A's Dec company 95.2% / -$138k: correct",
+   "Both correctly flag that SKU shares sum to 124.6% and remove the made-up YoY figure"
+  ],
+  "winner": "A",
+  "strength": 1,
+  "reason": "Both are accurate and fully working. A puts the answer in a title that updates with the period and keeps the page compact around one worst-first grid, so the monthly 'who is behind' question is answered at once. B is more complete and familiar, with a ranked shortfall list and a better monthly chart, but it is longer, never states the finding and is denser on a phone."
+ },
+ "winner_condition": "v2a"
+}

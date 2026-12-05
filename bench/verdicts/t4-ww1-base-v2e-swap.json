@@ -1,0 +1,46 @@
+{
+ "task": "t4-ww1",
+ "mapping": {
+  "A": "base",
+  "B": "v2e"
+ },
+ "swap": true,
+ "effort": "high",
+ "cost_usd": 0.6736758000000002,
+ "verdict": {
+  "ideal": "A study tool that keeps three things straight: how the two alliance blocs formed (1879\u20131907), how each crisis from 1905 to 1913 hardened them, and the July 1914 cause-and-effect chain with clear 'because' links. Must get the facts and dates right, make causes visible rather than a list, offer self-testing in AP style, and work on a phone.",
+  "A": {
+   "fit": 9,
+   "answer": 8,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 9,
+   "phone": 8,
+   "overall": 9,
+   "best": "Domino chain with a 'because\u2026' link at each step, plus a year-by-year alliance map and a 'what each power learned' bridge from the crises to July 1914; framed as three causal layers.",
+   "worst": "Content is split across five long tabs, so no single view joins alliances, crises and July; the 1907 map gets crowded and the phone tab bar must be scrolled sideways."
+  },
+  "B": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 8,
+   "interaction": 9,
+   "craft": 8,
+   "phone": 8,
+   "overall": 8,
+   "best": "One timeline with a column per country shows alliances, crises and the July chain together, with tap-for-details cause and effect links, filters by MAIN cause, and practice in AP formats (sources, short answer, essay plan).",
+   "worst": "Dense chart with an 11-item legend, hard for a student to read at a glance; the 1871 'war declared' arrow wrongly shows Germany declaring war on France."
+  },
+  "truth_checks": [
+   "37 days from Sarajevo (28 Jun) to Britain's declaration (4 Aug 1914): computed 37, both correct",
+   "B's 'five crises in nine years': 1905\u20131913 inclusive is nine years, five crises counting both Balkan Wars; correct",
+   "A's crisis cards (Agadir July 1911 and the Mansion House speech, Bosnia 1908\u201309, Russia's general mobilization 30 Jul, Ottoman\u2013German alliance 2 Aug, Japan joins Aug 1914) match standard accounts",
+   "B's 1871 row draws a 'war declared' arrow from Germany to France, but France declared war in 1870; minor direction error",
+   "A's quiz has 32 questions as its reply claims"
+  ],
+  "winner": "A",
+  "strength": 1,
+  "reason": "Both are excellent, accurate and work fully on desktop and phone. B's single timeline is a clever way to see everything at once, but it is dense and legend-heavy. A's three-layer framing, step-through alliance map, domino chain with 'because' links and 'what each power learned' section teach the causal chain more clearly to a student who keeps mixing things up, and its finish is a little more polished."
+ },
+ "winner_condition": "base"
+}

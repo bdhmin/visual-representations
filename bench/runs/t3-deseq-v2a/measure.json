@@ -1,0 +1,67 @@
+{
+ "run": "t3-deseq-v2a",
+ "page": "out/index.html",
+ "cost_usd": 4.656427799999999,
+ "minutes": 30.7,
+ "turns": 60,
+ "finished": "success",
+ "files": [
+  "index.html"
+ ],
+ "page_kb": 168.0,
+ "desk": {
+  "texts": 56,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 479,
+  "small_targets": 241,
+  "overflow_px": 0,
+  "page_height": 1172,
+  "svg": 1,
+  "canvas": 0,
+  "title": "TGF-\u03b2 vs control in dermal fibroblasts: which genes changed",
+  "h1": "TGF-\u03b2 switched on matrix and contractile genes: 124 up, 99 down at least 2-fold",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "desk_dark": {
+  "tiny": 0,
+  "overlaps": 0,
+  "errors": []
+ },
+ "phone": {
+  "texts": 47,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 470,
+  "small_targets": 232,
+  "overflow_px": 0,
+  "page_height": 2077,
+  "svg": 1,
+  "canvas": 0,
+  "title": "TGF-\u03b2 vs control in dermal fibroblasts: which genes changed",
+  "h1": "TGF-\u03b2 switched on matrix and contractile genes: 124 up, 99 down at least 2-fold",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "controls": {
+  "1280x800": {
+   "checked": 42,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  },
+  "390x844": {
+   "checked": 42,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  }
+ }
+}

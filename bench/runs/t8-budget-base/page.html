@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operating budget: where the money goes and what grew, FY2025 vs FY2024</title>
+<style>
+  :root {
+    --ink: #1c2025;
+    --ink-2: #555d66;
+    --ink-3: #7c858f;
+    --rule: #e3e6ea;
+    --rule-2: #c9ced4;
+    --bg-hover: #f2f5f8;
+    --size-1: #3d4b5c;   /* division / university-wide totals */
+    --size-2: #8a97a6;   /* department */
+    --size-3: #c0c8d1;   /* line item */
+    --up: #2b6cb0;
+    --down: #d2601a;
+    --zero: #9aa3ad;
+    --name-w: 236px;
+    --lab-s: 66px;       /* room reserved for the budget label */
+    --lab-c: 118px;      /* room reserved for the change label */
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; color: var(--ink); background: #fff;
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 28px 28px 40px; }
+  .num, .lab { font-variant-numeric: tabular-nums; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ---- header ---- */
+  .kicker { font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 8px; font-weight: 600; }
+  h1 { font-size: 27px; line-height: 1.2; margin: 0 0 10px; font-weight: 700; letter-spacing: -.01em; max-width: 34em; }
+  .dek { font-size: 16.5px; color: var(--ink-2); margin: 0 0 22px; max-width: 46em; }
+  .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); margin: 0 0 22px; }
+  .kpi { padding: 12px 16px 14px 0; }
+  .kpi + .kpi { padding-left: 16px; border-left: 1px solid var(--rule); }
+  .kpi .v { font-size: 26px; font-weight: 700; line-height: 1.15; }
+  .kpi .v small { font-size: 15px; font-weight: 600; color: var(--ink-2); }
+  .kpi .k { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+
+  /* ---- key ---- */
+  .key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: 13.5px; color: var(--ink-2); margin: 0 0 10px; }
+  .sw { display: inline-block; width: 12px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 5px; }
+  .key button {
+    font: inherit; font-size: 13px; color: var(--up); background: none; border: 1px solid var(--rule-2);
+    border-radius: 4px; padding: 3px 9px; cursor: pointer; margin-left: auto;
+  }
+  .key button:hover { background: var(--bg-hover); }
+
+  /* ---- chart grid ---- */
+  .row, .colhead, .note {
+    display: grid;
+    grid-template-columns: var(--name-w) minmax(0, 1fr) minmax(0, 1.2fr);
+    column-gap: 20px;
+  }
+  .colhead {
+    position: sticky; top: 0; z-index: 3; background: #fff;
+    font-size: 12.5px; font-weight: 600; color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em;
+    padding: 8px 0 6px; border-bottom: 1px solid var(--rule-2);
+  }
+  .section-title {
+    font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--ink);
+    margin: 26px 0 0; padding-bottom: 4px;
+  }
+  .section-title:first-of-type { margin-top: 14px; }
+  .section-title span { font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--ink-2); }
+
+  .row {
+    width: 100%; margin: 0; padding: 0; border: 0; background: none; text-align: left; font: inherit; color: inherit;
+    min-height: 30px; align-items: stretch;
+  }
+  .name { display: flex; align-items: center; padding: 4px 0; min-width: 0; }
+  .cell { position: relative; min-height: 26px; }
+  .bar { position: absolute; top: 50%; transform: translateY(-50%); height: var(--h, 10px); border-radius: 1px; min-width: 1px; }
+  .lab { position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: 13px; line-height: 1; }
+  .size .bar { left: 0; width: calc((100% - var(--lab-s)) * var(--f)); background: var(--sc); }
+  .size .lab { left: calc((100% - var(--lab-s)) * var(--f) + 6px); }
+  .chg::before {
+    content: ""; position: absolute; top: 0; bottom: 0; width: 1px; background: var(--zero);
+    left: calc((100% - var(--lab-c)) * var(--z));
+  }
+  .chg .bar { left: calc((100% - var(--lab-c)) * var(--f0)); width: calc((100% - var(--lab-c)) * (var(--f1) - var(--f0))); }
+  .chg .bar.up { background: var(--up); }
+  .chg .bar.down { background: var(--down); }
+  .chg .lab { left: calc((100% - var(--lab-c)) * var(--fl) + 6px); }
+  .chg .lab .p { color: var(--ink-3); margin-left: 6px; }
+  .chg .lab.down .d { color: var(--down); }
+
+  /* division rows */
+  .row.div { border-top: 1px solid var(--rule-2); margin-top: 8px; min-height: 36px; --h: 14px; --sc: var(--size-1); }
+  .row.div .name { font-weight: 700; font-size: 15.5px; }
+  .row.div .lab { font-weight: 700; font-size: 13.5px; }
+  .row.div.first { margin-top: 0; border-top: 0; }
+  /* department rows (buttons) */
+  .row.dept { cursor: pointer; --h: 10px; --sc: var(--size-2); border-radius: 3px; }
+  @media (hover: hover) { .row.dept:hover { background: var(--bg-hover); } }
+  .row.dept:focus-visible { outline: 2px solid var(--up); outline-offset: 1px; }
+  .row.dept .name { padding-left: 2px; }
+  .chev { flex: none; width: 16px; color: var(--ink-3); font-size: 11px; transition: transform .15s; display: inline-block; text-align: center; margin-right: 4px; }
+  .row.dept[aria-expanded="true"] .chev { transform: rotate(90deg); }
+  .row.dept[aria-expanded="true"] { background: var(--bg-hover); }
+  /* line-item rows */
+  .items { position: relative; background: #fafbfc; margin: 0 0 4px; padding: 2px 0 4px; }
+  .items::before { content: ""; position: absolute; left: 9px; top: 0; bottom: 0; width: 2px; background: var(--rule-2); }
+  .row.item { min-height: 22px; --h: 6px; --sc: var(--size-3); }
+  .row.item .name { padding-left: 33px; font-size: 13px; color: var(--ink-2); padding-top: 1px; padding-bottom: 1px; }
+  .row.item .cell { min-height: 20px; }
+  .row.item .lab { font-size: 12px; color: var(--ink-2); }
+  /* university-wide spending-type rows */
+  .row.cat { --h: 12px; --sc: var(--size-1); min-height: 32px; border-top: 1px solid var(--rule); }
+  .row.cat.first { border-top: 1px solid var(--rule-2); }
+  .row.cat .name { font-weight: 600; }
+
+  /* annotations */
+  .note { font-size: 13px; line-height: 1.35; color: var(--ink); }
+  .note p { grid-column: 3; margin: 0; padding: 1px 0 7px calc((100% - var(--lab-c)) * var(--z) + 10px); position: relative; }
+  .note .tx { display: block; border-left: 2px solid var(--ink); padding-left: 8px; max-width: 34em; }
+
+  footer { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 12.5px; color: var(--ink-2); }
+  footer p { margin: 0 0 6px; max-width: 60em; }
+
+  /* ---- phone ---- */
+  @media (max-width: 640px) {
+    :root { --lab-s: 56px; --lab-c: 110px; }
+    body { font-size: 14px; }
+    .wrap { padding: 18px 16px 32px; }
+    h1 { font-size: 22px; }
+    .dek { font-size: 15px; margin-bottom: 16px; }
+    .kpis { grid-template-columns: 1fr 1fr; }
+    .kpi { padding: 10px 10px 10px 0; }
+    .kpi + .kpi { padding-left: 10px; }
+    .kpi:nth-child(3) { grid-column: 1 / -1; border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); }
+    .kpi .v { font-size: 22px; }
+    .kpi .v small { font-size: 13px; }
+    .kpi .k { font-size: 12.5px; }
+    .key { font-size: 12.5px; }
+    .key button { margin-left: 0; }
+    .row, .colhead, .note { grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); column-gap: 12px; }
+    .colhead .h-name { display: none; }
+    .colhead { font-size: 11px; }
+    .name { grid-column: 1 / -1; padding: 6px 0 0; }
+    .row.div .name { font-size: 15px; padding-top: 8px; }
+    .row.item .name { padding-left: 22px; padding-top: 3px; }
+    .cell { min-height: 22px; }
+    .lab { font-size: 12px; }
+    .row.div .lab { font-size: 12.5px; }
+    .row.item .lab { font-size: 11px; }
+    .chg .lab .p { margin-left: 4px; }
+    .note p { grid-column: 1 / -1; padding: 2px 0 8px 0; }
+    .items::before { left: 4px; }
+    .row.dept .name { padding-left: 0; }
+  }
+  @media print {
+    .colhead { position: static; }
+    .key button { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="kicker">Board packet · Operating budget, FY2025 compared with FY2024</p>
+  <h1 id="title">The budget grew $100 million. The School of Medicine accounted for more than a third of the increase.</h1>
+  <p class="dek">The operating budget rose 5.8% to $1.81 billion in fiscal 2025. Most of the money goes to people: salaries and benefits make up 70% of spending. Libraries and the School of Education were the only departments whose budgets got smaller.</p>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="key" id="key">
+    <span>Bars show each unit’s FY2025 budget and its dollar change from FY2024:</span>
+    <span><i class="sw" style="background:var(--up)"></i>Increase</span>
+    <span><i class="sw" style="background:var(--down)"></i>Decrease</span>
+    <span>Select a department to see its line items.</span>
+    <button type="button" id="toggle-all" aria-pressed="false">Show all line items</button>
+  </div>
+
+  <figure id="chart" aria-labelledby="title" style="margin:0">
+    <div class="colhead" aria-hidden="true">
+      <span class="h-name">Division / department</span>
+      <span>FY2025 budget</span>
+      <span>Change from FY2024</span>
+    </div>
+    <div id="rows"></div>
+  </figure>
+
+  <footer>
+    <p><strong>Source:</strong> University operating budget by division, department and line item, FY2024 and FY2025 (budget.csv). Amounts are budgeted figures in nominal dollars, not adjusted for inflation.</p>
+    <p>All bars in each column use the same scale, so lengths can be compared across divisions, departments, line items and the spending-type section. Percent changes are relative to FY2024. Amounts under $1 million are shown in thousands. Divisions and departments are sorted by FY2025 budget.</p>
+  </footer>
+</main>
+
+<script>
+const DATA = [{"div":"Academic Affairs","dept":"College of Arts & Sciences","item":"Salaries & wages","a":75340000,"b":79478000},{"div":"Academic Affairs","dept":"College of Arts & Sciences","item":"Benefits","a":32850000,"b":34227000},{"div":"Academic Affairs","dept":"College of Arts & Sciences","item":"Supplies & equipment","a":14462000,"b":14781000},{"div":"Academic Affairs","dept":"College of Arts & Sciences","item":"Contracted services","a":15786000,"b":16061000},{"div":"Academic Affairs","dept":"College of Arts & Sciences","item":"Travel","a":3651000,"b":3708000},{"div":"Academic Affairs","dept":"College of Arts & Sciences","item":"Facilities & utilities","a":15102000,"b":15631000},{"div":"Academic Affairs","dept":"College of Arts & Sciences","item":"Student support","a":10583000,"b":10846000},{"div":"Academic Affairs","dept":"School of Engineering","item":"Salaries & wages","a":67859000,"b":69563000},{"div":"Academic Affairs","dept":"School of Engineering","item":"Benefits","a":21042000,"b":22198000},{"div":"Academic Affairs","dept":"School of Engineering","item":"Supplies & equipment","a":12839000,"b":13588000},{"div":"Academic Affairs","dept":"School of Engineering","item":"Contracted services","a":10553000,"b":11273000},{"div":"Academic Affairs","dept":"School of Engineering","item":"Travel","a":3348000,"b":3571000},{"div":"Academic Affairs","dept":"School of Engineering","item":"Facilities & utilities","a":11244000,"b":11393000},{"div":"Academic Affairs","dept":"School of Engineering","item":"Student support","a":7830000,"b":7976000},{"div":"Academic Affairs","dept":"School of Business","item":"Salaries & wages","a":41198000,"b":42656000},{"div":"Academic Affairs","dept":"School of Business","item":"Benefits","a":11914000,"b":12305000},{"div":"Academic Affairs","dept":"School of Business","item":"Supplies & equipment","a":7146000,"b":7314000},{"div":"Academic Affairs","dept":"School of Business","item":"Contracted services","a":7143000,"b":7602000},{"div":"Academic Affairs","dept":"School of Business","item":"Travel","a":1384000,"b":1469000},{"div":"Academic Affairs","dept":"School of Business","item":"Facilities & utilities","a":5346000,"b":5453000},{"div":"Academic Affairs","dept":"School of Business","item":"Student support","a":3289000,"b":3434000},{"div":"Academic Affairs","dept":"School of Education","item":"Salaries & wages","a":21304000,"b":20634000},{"div":"Academic Affairs","dept":"School of Education","item":"Benefits","a":7520000,"b":6937000},{"div":"Academic Affairs","dept":"School of Education","item":"Supplies & equipment","a":3005000,"b":2908000},{"div":"Academic Affairs","dept":"School of Education","item":"Contracted services","a":2973000,"b":2798000},{"div":"Academic Affairs","dept":"School of Education","item":"Travel","a":644000,"b":634000},{"div":"Academic Affairs","dept":"School of Education","item":"Facilities & utilities","a":2255000,"b":2193000},{"div":"Academic Affairs","dept":"School of Education","item":"Student support","a":2062000,"b":1952000},{"div":"Academic Affairs","dept":"Libraries","item":"Salaries & wages","a":21824000,"b":20258000},{"div":"Academic Affairs","dept":"Libraries","item":"Benefits","a":6776000,"b":6275000},{"div":"Academic Affairs","dept":"Libraries","item":"Supplies & equipment","a":3082000,"b":2913000},{"div":"Academic Affairs","dept":"Libraries","item":"Contracted services","a":3663000,"b":3304000},{"div":"Academic Affairs","dept":"Libraries","item":"Travel","a":930000,"b":898000},{"div":"Academic Affairs","dept":"Libraries","item":"Facilities & utilities","a":3510000,"b":3306000},{"div":"Academic Affairs","dept":"Libraries","item":"Student support","a":1995000,"b":1894000},{"div":"Academic Affairs","dept":"Graduate Division","item":"Salaries & wages","a":12761000,"b":13777000},{"div":"Academic Affairs","dept":"Graduate Division","item":"Benefits","a":4182000,"b":4237000},{"div":"Academic Affairs","dept":"Graduate Division","item":"Supplies & equipment","a":2369000,"b":2430000},{"div":"Academic Affairs","dept":"Graduate Division","item":"Contracted services","a":2096000,"b":2111000},{"div":"Academic Affairs","dept":"Graduate Division","item":"Travel","a":606000,"b":625000},{"div":"Academic Affairs","dept":"Graduate Division","item":"Facilities & utilities","a":2120000,"b":2139000},{"div":"Academic Affairs","dept":"Graduate Division","item":"Student support","a":1630000,"b":1665000},{"div":"Health Sciences","dept":"School of Medicine","item":"Salaries & wages","a":185507000,"b":201413000},{"div":"Health Sciences","dept":"School of Medicine","item":"Benefits","a":84045000,"b":91746000},{"div":"Health Sciences","dept":"School of Medicine","item":"Supplies & equipment","a":32753000,"b":36158000},{"div":"Health Sciences","dept":"School of Medicine","item":"Contracted services","a":32590000,"b":36545000},{"div":"Health Sciences","dept":"School of Medicine","item":"Travel","a":7752000,"b":8688000},{"div":"Health Sciences","dept":"School of Medicine","item":"Facilities & utilities","a":29889000,"b":33954000},{"div":"Health Sciences","dept":"School of Medicine","item":"Student support","a":4595000,"b":5085000},{"div":"Health Sciences","dept":"School of Nursing","item":"Salaries & wages","a":29912000,"b":30964000},{"div":"Health Sciences","dept":"School of Nursing","item":"Benefits","a":8236000,"b":8436000},{"div":"Health Sciences","dept":"School of Nursing","item":"Supplies & equipment","a":4755000,"b":4872000},{"div":"Health Sciences","dept":"School of Nursing","item":"Contracted services","a":3869000,"b":4053000},{"div":"Health Sciences","dept":"School of Nursing","item":"Travel","a":1187000,"b":1218000},{"div":"Health Sciences","dept":"School of Nursing","item":"Facilities & utilities","a":3182000,"b":3344000},{"div":"Health Sciences","dept":"School of Nursing","item":"Student support","a":545000,"b":536000},{"div":"Health Sciences","dept":"School of Public Health","item":"Salaries & wages","a":22737000,"b":23550000},{"div":"Health Sciences","dept":"School of Public Health","item":"Benefits","a":8103000,"b":8424000},{"div":"Health Sciences","dept":"School of Public Health","item":"Supplies & equipment","a":3466000,"b":3637000},{"div":"Health Sciences","dept":"School of Public Health","item":"Contracted services","a":4236000,"b":4438000},{"div":"Health Sciences","dept":"School of Public Health","item":"Travel","a":990000,"b":1007000},{"div":"Health Sciences","dept":"School of Public Health","item":"Facilities & utilities","a":3001000,"b":2946000},{"div":"Health Sciences","dept":"School of Public Health","item":"Student support","a":488000,"b":504000},{"div":"Health Sciences","dept":"Student Health Center","item":"Salaries & wages","a":11779000,"b":12377000},{"div":"Health Sciences","dept":"Student Health Center","item":"Benefits","a":3803000,"b":3993000},{"div":"Health Sciences","dept":"Student Health Center","item":"Supplies & equipment","a":1995000,"b":2057000},{"div":"Health Sciences","dept":"Student Health Center","item":"Contracted services","a":1681000,"b":1684000},{"div":"Health Sciences","dept":"Student Health Center","item":"Travel","a":391000,"b":396000},{"div":"Health Sciences","dept":"Student Health Center","item":"Facilities & utilities","a":1381000,"b":1414000},{"div":"Health Sciences","dept":"Student Health Center","item":"Student support","a":260000,"b":263000},{"div":"Research","dept":"Office of Research","item":"Salaries & wages","a":21718000,"b":22303000},{"div":"Research","dept":"Office of Research","item":"Benefits","a":5351000,"b":5146000},{"div":"Research","dept":"Office of Research","item":"Supplies & equipment","a":2697000,"b":2833000},{"div":"Research","dept":"Office of Research","item":"Contracted services","a":2290000,"b":2334000},{"div":"Research","dept":"Office of Research","item":"Travel","a":683000,"b":707000},{"div":"Research","dept":"Office of Research","item":"Facilities & utilities","a":2747000,"b":2788000},{"div":"Research","dept":"Office of Research","item":"Student support","a":347000,"b":341000},{"div":"Research","dept":"Sponsored Programs","item":"Salaries & wages","a":94086000,"b":101283000},{"div":"Research","dept":"Sponsored Programs","item":"Benefits","a":23596000,"b":26094000},{"div":"Research","dept":"Sponsored Programs","item":"Supplies & equipment","a":11848000,"b":12750000},{"div":"Research","dept":"Sponsored Programs","item":"Contracted services","a":11890000,"b":13079000},{"div":"Research","dept":"Sponsored Programs","item":"Travel","a":3769000,"b":4009000},{"div":"Research","dept":"Sponsored Programs","item":"Facilities & utilities","a":9134000,"b":9807000},{"div":"Research","dept":"Sponsored Programs","item":"Student support","a":1537000,"b":1641000},{"div":"Research","dept":"Core Facilities","item":"Salaries & wages","a":16951000,"b":16849000},{"div":"Research","dept":"Core Facilities","item":"Benefits","a":4623000,"b":4568000},{"div":"Research","dept":"Core Facilities","item":"Supplies & equipment","a":2473000,"b":2628000},{"div":"Research","dept":"Core Facilities","item":"Contracted services","a":2573000,"b":2654000},{"div":"Research","dept":"Core Facilities","item":"Travel","a":533000,"b":558000},{"div":"Research","dept":"Core Facilities","item":"Facilities & utilities","a":2320000,"b":2369000},{"div":"Research","dept":"Core Facilities","item":"Student support","a":255000,"b":257000},{"div":"Student Affairs","dept":"Housing & Dining","item":"Salaries & wages","a":58470000,"b":61972000},{"div":"Student Affairs","dept":"Housing & Dining","item":"Benefits","a":18441000,"b":19269000},{"div":"Student Affairs","dept":"Housing & Dining","item":"Supplies & equipment","a":11897000,"b":12689000},{"div":"Student Affairs","dept":"Housing & Dining","item":"Contracted services","a":8701000,"b":9000000},{"div":"Student Affairs","dept":"Housing & Dining","item":"Travel","a":1995000,"b":2125000},{"div":"Student Affairs","dept":"Housing & Dining","item":"Facilities & utilities","a":8541000,"b":8979000},{"div":"Student Affairs","dept":"Housing & Dining","item":"Student support","a":6459000,"b":6786000},{"div":"Student Affairs","dept":"Financial Aid Office","item":"Salaries & wages","a":9738000,"b":10144000},{"div":"Student Affairs","dept":"Financial Aid Office","item":"Benefits","a":3120000,"b":3195000},{"div":"Student Affairs","dept":"Financial Aid Office","item":"Supplies & equipment","a":1754000,"b":1721000},{"div":"Student Affairs","dept":"Financial Aid Office","item":"Contracted services","a":1661000,"b":1658000},{"div":"Student Affairs","dept":"Financial Aid Office","item":"Travel","a":398000,"b":417000},{"div":"Student Affairs","dept":"Financial Aid Office","item":"Facilities & utilities","a":1405000,"b":1403000},{"div":"Student Affairs","dept":"Financial Aid Office","item":"Student support","a":1028000,"b":1073000},{"div":"Student Affairs","dept":"Counseling & Wellness","item":"Salaries & wages","a":6042000,"b":7277000},{"div":"Student Affairs","dept":"Counseling & Wellness","item":"Benefits","a":2827000,"b":3429000},{"div":"Student Affairs","dept":"Counseling & Wellness","item":"Supplies & equipment","a":1420000,"b":1710000},{"div":"Student Affairs","dept":"Counseling & Wellness","item":"Contracted services","a":1099000,"b":1347000},{"div":"Student Affairs","dept":"Counseling & Wellness","item":"Travel","a":239000,"b":287000},{"div":"Student Affairs","dept":"Counseling & Wellness","item":"Facilities & utilities","a":937000,"b":1118000},{"div":"Student Affairs","dept":"Counseling & Wellness","item":"Student support","a":654000,"b":791000},{"div":"Student Affairs","dept":"Career Center","item":"Salaries & wages","a":2730000,"b":2944000},{"div":"Student Affairs","dept":"Career Center","item":"Benefits","a":882000,"b":880000},{"div":"Student Affairs","dept":"Career Center","item":"Supplies & equipment","a":560000,"b":578000},{"div":"Student Affairs","dept":"Career Center","item":"Contracted services","a":535000,"b":579000},{"div":"Student Affairs","dept":"Career Center","item":"Travel","a":127000,"b":131000},{"div":"Student Affairs","dept":"Career Center","item":"Facilities & utilities","a":352000,"b":359000},{"div":"Student Affairs","dept":"Career Center","item":"Student support","a":282000,"b":293000},{"div":"Operations","dept":"Facilities Management","item":"Salaries & wages","a":62764000,"b":64819000},{"div":"Operations","dept":"Facilities Management","item":"Benefits","a":19530000,"b":20081000},{"div":"Operations","dept":"Facilities Management","item":"Supplies & equipment","a":10818000,"b":11006000},{"div":"Operations","dept":"Facilities Management","item":"Contracted services","a":8146000,"b":8502000},{"div":"Operations","dept":"Facilities Management","item":"Travel","a":2974000,"b":3071000},{"div":"Operations","dept":"Facilities Management","item":"Facilities & utilities","a":10148000,"b":10485000},{"div":"Operations","dept":"Facilities Management","item":"Student support","a":1435000,"b":1397000},{"div":"Operations","dept":"Campus Police","item":"Salaries & wages","a":11776000,"b":11955000},{"div":"Operations","dept":"Campus Police","item":"Benefits","a":4704000,"b":4930000},{"div":"Operations","dept":"Campus Police","item":"Supplies & equipment","a":1740000,"b":1697000},{"div":"Operations","dept":"Campus Police","item":"Contracted services","a":1972000,"b":2104000},{"div":"Operations","dept":"Campus Police","item":"Travel","a":509000,"b":552000},{"div":"Operations","dept":"Campus Police","item":"Facilities & utilities","a":1787000,"b":1810000},{"div":"Operations","dept":"Campus Police","item":"Student support","a":207000,"b":210000},{"div":"Operations","dept":"IT Services","item":"Salaries & wages","a":31583000,"b":34818000},{"div":"Operations","dept":"IT Services","item":"Benefits","a":13661000,"b":15255000},{"div":"Operations","dept":"IT Services","item":"Supplies & equipment","a":6649000,"b":7522000},{"div":"Operations","dept":"IT Services","item":"Contracted services","a":5586000,"b":8097000},{"div":"Operations","dept":"IT Services","item":"Travel","a":1340000,"b":1532000},{"div":"Operations","dept":"IT Services","item":"Facilities & utilities","a":5618000,"b":6298000},{"div":"Operations","dept":"IT Services","item":"Student support","a":706000,"b":782000},{"div":"Operations","dept":"Sustainability Office","item":"Salaries & wages","a":2310000,"b":2333000},{"div":"Operations","dept":"Sustainability Office","item":"Benefits","a":753000,"b":788000},{"div":"Operations","dept":"Sustainability Office","item":"Supplies & equipment","a":387000,"b":415000},{"div":"Operations","dept":"Sustainability Office","item":"Contracted services","a":292000,"b":305000},{"div":"Operations","dept":"Sustainability Office","item":"Travel","a":78000,"b":83000},{"div":"Operations","dept":"Sustainability Office","item":"Facilities & utilities","a":268000,"b":261000},{"div":"Operations","dept":"Sustainability Office","item":"Student support","a":34000,"b":34000},{"div":"Athletics","dept":"Intercollegiate Athletics","item":"Salaries & wages","a":27436000,"b":31491000},{"div":"Athletics","dept":"Intercollegiate Athletics","item":"Benefits","a":10630000,"b":12065000},{"div":"Athletics","dept":"Intercollegiate Athletics","item":"Supplies & equipment","a":6055000,"b":6963000},{"div":"Athletics","dept":"Intercollegiate Athletics","item":"Contracted services","a":4745000,"b":5467000},{"div":"Athletics","dept":"Intercollegiate Athletics","item":"Travel","a":1145000,"b":1553000},{"div":"Athletics","dept":"Intercollegiate Athletics","item":"Facilities & utilities","a":4763000,"b":5487000},{"div":"Athletics","dept":"Intercollegiate Athletics","item":"Student support","a":684000,"b":774000},{"div":"Athletics","dept":"Recreation","item":"Salaries & wages","a":9589000,"b":10059000},{"div":"Athletics","dept":"Recreation","item":"Benefits","a":2251000,"b":2260000},{"div":"Athletics","dept":"Recreation","item":"Supplies & equipment","a":1327000,"b":1354000},{"div":"Athletics","dept":"Recreation","item":"Contracted services","a":1387000,"b":1410000},{"div":"Athletics","dept":"Recreation","item":"Travel","a":367000,"b":389000},{"div":"Athletics","dept":"Recreation","item":"Facilities & utilities","a":965000,"b":1024000},{"div":"Athletics","dept":"Recreation","item":"Student support","a":134000,"b":139000},{"div":"Administration","dept":"President's Office","item":"Salaries & wages","a":4449000,"b":4570000},{"div":"Administration","dept":"President's Office","item":"Benefits","a":1299000,"b":1307000},{"div":"Administration","dept":"President's Office","item":"Supplies & equipment","a":971000,"b":1014000},{"div":"Administration","dept":"President's Office","item":"Contracted services","a":701000,"b":739000},{"div":"Administration","dept":"President's Office","item":"Travel","a":208000,"b":218000},{"div":"Administration","dept":"President's Office","item":"Facilities & utilities","a":677000,"b":712000},{"div":"Administration","dept":"President's Office","item":"Student support","a":102000,"b":104000},{"div":"Administration","dept":"Finance & Budget","item":"Salaries & wages","a":12945000,"b":13679000},{"div":"Administration","dept":"Finance & Budget","item":"Benefits","a":3365000,"b":3487000},{"div":"Administration","dept":"Finance & Budget","item":"Supplies & equipment","a":2312000,"b":2304000},{"div":"Administration","dept":"Finance & Budget","item":"Contracted services","a":2022000,"b":2040000},{"div":"Administration","dept":"Finance & Budget","item":"Travel","a":455000,"b":477000},{"div":"Administration","dept":"Finance & Budget","item":"Facilities & utilities","a":1444000,"b":1468000},{"div":"Administration","dept":"Finance & Budget","item":"Student support","a":229000,"b":235000},{"div":"Administration","dept":"Human Resources","item":"Salaries & wages","a":8432000,"b":8874000},{"div":"Administration","dept":"Human Resources","item":"Benefits","a":3363000,"b":3449000},{"div":"Administration","dept":"Human Resources","item":"Supplies & equipment","a":1529000,"b":1559000},{"div":"Administration","dept":"Human Resources","item":"Contracted services","a":1282000,"b":1300000},{"div":"Administration","dept":"Human Resources","item":"Travel","a":396000,"b":425000},{"div":"Administration","dept":"Human Resources","item":"Facilities & utilities","a":1271000,"b":1301000},{"div":"Administration","dept":"Human Resources","item":"Student support","a":195000,"b":198000},{"div":"Administration","dept":"General Counsel","item":"Salaries & wages","a":3374000,"b":3594000},{"div":"Administration","dept":"General Counsel","item":"Benefits","a":1154000,"b":1198000},{"div":"Administration","dept":"General Counsel","item":"Supplies & equipment","a":568000,"b":610000},{"div":"Administration","dept":"General Counsel","item":"Contracted services","a":647000,"b":660000},{"div":"Administration","dept":"General Counsel","item":"Travel","a":152000,"b":157000},{"div":"Administration","dept":"General Counsel","item":"Facilities & utilities","a":451000,"b":464000},{"div":"Administration","dept":"General Counsel","item":"Student support","a":65000,"b":67000},{"div":"Administration","dept":"Advancement","item":"Salaries & wages","a":15934000,"b":16147000},{"div":"Administration","dept":"Advancement","item":"Benefits","a":4647000,"b":4758000},{"div":"Administration","dept":"Advancement","item":"Supplies & equipment","a":2070000,"b":2097000},{"div":"Administration","dept":"Advancement","item":"Contracted services","a":1724000,"b":1771000},{"div":"Administration","dept":"Advancement","item":"Travel","a":607000,"b":621000},{"div":"Administration","dept":"Advancement","item":"Facilities & utilities","a":1982000,"b":2022000},{"div":"Administration","dept":"Advancement","item":"Student support","a":208000,"b":221000}];
+const NOTES = {"dept:School of Medicine": "More than a third (36%) of the university-wide increase. $23.6M of it is salaries and benefits.", "div:Athletics": "Fastest-growing division (+12.5%).", "dept:Counseling & Wellness": "Fastest-growing department (+20.7%).", "dept:School of Education": "Libraries and Education are the only departments whose budgets shrank (−$4.6M combined).", "item:Benefits": "Salaries and benefits together: 70% of the budget and 67% of the increase."};
+
+(function () {
+  // ---------- aggregate ----------
+  const divs = new Map();
+  const cats = new Map();
+  let A = 0, B = 0;
+  for (const r of DATA) {
+    A += r.a; B += r.b;
+    if (!divs.has(r.div)) divs.set(r.div, { name: r.div, a: 0, b: 0, depts: new Map() });
+    const dv = divs.get(r.div); dv.a += r.a; dv.b += r.b;
+    if (!dv.depts.has(r.dept)) dv.depts.set(r.dept, { name: r.dept, a: 0, b: 0, items: [] });
+    const dp = dv.depts.get(r.dept); dp.a += r.a; dp.b += r.b;
+    dp.items.push({ name: r.item, a: r.a, b: r.b });
+    if (!cats.has(r.item)) cats.set(r.item, { name: r.item, a: 0, b: 0 });
+    const c = cats.get(r.item); c.a += r.a; c.b += r.b;
+  }
+  const byB = (x, y) => y.b - x.b;
+  const divList = [...divs.values()].sort(byB);
+  divList.forEach(d => { d.deptList = [...d.depts.values()].sort(byB); d.deptList.forEach(p => p.items.sort(byB)); });
+  const catList = [...cats.values()].sort(byB);
+
+  // ---------- shared scales ----------
+  const all = [];
+  divList.forEach(d => { all.push(d); d.deptList.forEach(p => { all.push(p); p.items.forEach(i => all.push(i)); }); });
+  catList.forEach(c => all.push(c));
+  const sizeMax = Math.max(...all.map(x => x.b));
+  const dMax = Math.max(...all.map(x => x.b - x.a));
+  const dMinRaw = Math.min(0, ...all.map(x => x.b - x.a));
+  const lo = Math.min(dMinRaw * 1.1, -0.06 * dMax);   // keep a visible band for decreases
+  const hi = dMax;
+  const fx = v => (v - lo) / (hi - lo);
+  const z = fx(0);
+  document.documentElement.style.setProperty('--z', z.toFixed(4));
+
+  // ---------- formatting ----------
+  const MINUS = '−';
+  function money(v, signed) {
+    const x = Math.abs(v);
+    if (x < 500) return '$0';
+    const s = v < 0 ? MINUS : (signed ? '+' : '');
+    if (x >= 999500) return s + '$' + (x / 1e6).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + 'M';
+    return s + '$' + Math.round(x / 1e3) + 'K';
+  }
+  function pct(p) {
+    const t = (Math.abs(p) * 100).toFixed(1);
+    if (t === '0.0') return '0.0%';
+    return (p < 0 ? MINUS : '+') + t + '%';
+  }
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  function cells(x) {
+    const d = x.b - x.a, p = d / x.a;
+    const f = (x.b / sizeMax).toFixed(4);
+    const e = fx(d);
+    const f0 = Math.min(z, e), f1 = Math.max(z, e);
+    const dir = d < 0 ? 'down' : 'up';
+    return `<span class="cell size" style="--f:${f}"><span class="bar" aria-hidden="true"></span>` +
+             `<span class="lab"><span class="sr">FY2025 budget </span>${money(x.b)}</span></span>` +
+           `<span class="cell chg"><span class="bar ${dir}" aria-hidden="true" style="--f0:${f0.toFixed(4)};--f1:${f1.toFixed(4)}"></span>` +
+             `<span class="lab ${dir}" style="--fl:${f1.toFixed(4)}"><span class="sr">, change from FY2024 </span><span class="d">${money(d, true)}</span><span class="p">${pct(p)}</span></span></span>`;
+  }
+  function note(key) {
+    return NOTES[key] ? `<div class="note"><p><span class="tx">${esc(NOTES[key])}</span></p></div>` : '';
+  }
+
+  // ---------- KPIs ----------
+  const people = cats.get('Salaries & wages').b + cats.get('Benefits').b;
+  document.getElementById('kpis').innerHTML =
+    `<div class="kpi"><div class="v num">$${(B / 1e9).toFixed(2)}B</div><div class="k">FY2025 operating budget</div></div>` +
+    `<div class="kpi"><div class="v num">+$${((B - A) / 1e6).toFixed(1)}M <small>${pct((B - A) / A)}</small></div><div class="k">Increase from FY2024 ($${(A / 1e9).toFixed(2)}B)</div></div>` +
+    `<div class="kpi"><div class="v num">${Math.round(people / B * 100)}%</div><div class="k">of spending goes to salaries and benefits</div></div>`;
+
+  // ---------- rows ----------
+  let h = '<h2 class="section-title">By division and department</h2>';
+  let n = 0;
+  divList.forEach((d, di) => {
+    h += `<div class="row div${di === 0 ? ' first' : ''}"><span class="name">${esc(d.name)}</span>${cells(d)}</div>`;
+    h += note('div:' + d.name);
+    d.deptList.forEach(p => {
+      const id = 'li-' + (n++);
+      h += `<button type="button" class="row dept" aria-expanded="false" aria-controls="${id}">` +
+           `<span class="name"><span class="chev" aria-hidden="true">&#9654;</span>${esc(p.name)}</span>${cells(p)}</button>`;
+      h += `<div class="items" id="${id}" hidden>` +
+           p.items.map(i => `<div class="row item"><span class="name">${esc(i.name)}</span>${cells(i)}</div>`).join('') +
+           `</div>`;
+      h += note('dept:' + p.name);
+    });
+  });
+  h += '<h2 class="section-title">By type of spending <span>· all divisions combined, same scale</span></h2>';
+  catList.forEach((c, ci) => {
+    h += `<div class="row cat${ci === 0 ? ' first' : ''}"><span class="name">${esc(c.name)}</span>${cells(c)}</div>`;
+    h += note('item:' + c.name);
+  });
+  const root = document.getElementById('rows');
+  root.innerHTML = h;
+
+  // ---------- interaction ----------
+  const depts = [...root.querySelectorAll('.row.dept')];
+  function setOpen(btn, open) {
+    btn.setAttribute('aria-expanded', String(open));
+    document.getElementById(btn.getAttribute('aria-controls')).hidden = !open;
+  }
+  const toggleAll = document.getElementById('toggle-all');
+  function syncToggle() {
+    const allOpen = depts.every(b => b.getAttribute('aria-expanded') === 'true');
+    toggleAll.textContent = allOpen ? 'Hide all line items' : 'Show all line items';
+    toggleAll.setAttribute('aria-pressed', String(allOpen));
+  }
+  depts.forEach(b => b.addEventListener('click', () => { setOpen(b, b.getAttribute('aria-expanded') !== 'true'); syncToggle(); }));
+  toggleAll.addEventListener('click', () => {
+    const open = toggleAll.getAttribute('aria-pressed') !== 'true';
+    depts.forEach(b => setOpen(b, open)); syncToggle();
+  });
+  window.addEventListener('beforeprint', () => { depts.forEach(b => setOpen(b, false)); syncToggle(); });
+})();
+</script>
+</body>
+</html>

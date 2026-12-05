@@ -1,0 +1,91 @@
+{
+ "run": "t3-deseq-base",
+ "page": "out/index.html",
+ "cost_usd": 3.8532602000000002,
+ "minutes": 16.4,
+ "turns": 50,
+ "finished": "success",
+ "files": [
+  "index.html",
+  "src/build_page.py",
+  "src/template.html"
+ ],
+ "page_kb": 192.9,
+ "desk": {
+  "texts": 903,
+  "tiny": 17,
+  "tiny_examples": [
+   "6.9\u00d7 \u2191",
+   "3.2\u00d7 \u2193",
+   "FDR 5%",
+   "\u25b2 p reported as 1e-300 (numerical floor)",
+   "MMP1",
+   "0%"
+  ],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 154,
+  "small_targets": 76,
+  "overflow_px": 0,
+  "page_height": 7175,
+  "svg": 4,
+  "canvas": 0,
+  "title": "TGF-\u03b2 vs control \u00b7 dermal fibroblasts \u00b7 DESeq2 results",
+  "h1": "What TGF-\u03b2 does to human dermal fibroblasts",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "desk_dark": {
+  "tiny": 17,
+  "overlaps": 0,
+  "errors": []
+ },
+ "phone": {
+  "texts": 704,
+  "tiny": 22,
+  "tiny_examples": [
+   "FDR 5%",
+   "\u25b2 p at 1e-300 floor",
+   "0%",
+   "25%",
+   "50%",
+   "75%"
+  ],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 154,
+  "small_targets": 76,
+  "overflow_px": 0,
+  "page_height": 11716,
+  "svg": 4,
+  "canvas": 0,
+  "title": "TGF-\u03b2 vs control \u00b7 dermal fibroblasts \u00b7 DESeq2 results",
+  "h1": "What TGF-\u03b2 does to human dermal fibroblasts",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "controls": {
+  "1280x800": {
+   "checked": 59,
+   "fails": 1,
+   "fail_kinds": [
+    "DEAD"
+   ],
+   "examples": [
+    "DEAD: Locate in plot (clicking it changed nothing)"
+   ]
+  },
+  "390x844": {
+   "checked": 58,
+   "fails": 1,
+   "fail_kinds": [
+    "DEAD"
+   ],
+   "examples": [
+    "DEAD: Locate in plot (clicking it changed nothing)"
+   ]
+  }
+ }
+}

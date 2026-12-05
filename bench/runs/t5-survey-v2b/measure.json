@@ -1,0 +1,8 @@
+{
+ "run": "t5-survey-v2b",
+ "page": null,
+ "cost_usd": 0.0914682,
+ "minutes": 0.7,
+ "turns": 2,
+ "finished": "success"
+}

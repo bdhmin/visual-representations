@@ -1,0 +1,44 @@
+{
+ "task": "t9-thesis",
+ "mapping": {
+  "A": "base",
+  "B": "v1"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.3707210000000001,
+ "verdict": {
+  "ideal": "A plan that shows straight away the projected defense date against mid-August 2027, the critical chain and how much work there is versus time available. It should name the specific risks and what would close the gap, and let the person edit estimates, dependencies and status and re-plan. Must get right: correct scheduling of dependencies, an honest verdict, easy editing.",
+  "A": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 8,
+   "interaction": 9,
+   "craft": 7,
+   "phone": 7,
+   "overall": 8,
+   "best": "A headline date plus an overrun range, and one-click cards for changes and scope decisions, each showing its effect, with undo. This directly answers 'what should I worry about' and makes rearranging easy.",
+   "worst": "Long, busy page with overlapping labels on the desktop timeline; schedules the Ch.2 revisions that are already in progress for August."
+  },
+  "B": {
+   "fit": 8,
+   "answer": 8,
+   "truth": 8,
+   "interaction": 8,
+   "craft": 8,
+   "phone": 6,
+   "overall": 7,
+   "best": "A clean single Gantt chart with drag and edit, a dependencies-only vs fitted-to-your-time toggle, a clear one-line verdict and a 'what to watch' panel.",
+   "worst": "Ideas for winning back time are plain text, not one-click scenarios. On a phone you must swipe the chart sideways to see the defense date, and month labels are tiny."
+  },
+  "truth_checks": [
+   "Critical chain T05\u2192T07\u2192T08\u2192T09\u2192T10\u2192T12\u2192T13\u2192T14\u2192T15\u2192T18 adds up to 41 weeks. From Dec 7 with a 2-week break, the defense week starts Sep 27, 2027. B's dependencies-only date and A's 'chain ends 7 weeks late' both match.",
+   "Workload weighted by share of time: writing and analysis tasks total about 36 weeks at 100%, plus the partial-time tasks, gives about 45 (A) or about 44 with in-progress tasks at 50% (B). Both claims are consistent with the CSV.",
+   "Cutting data collection to 7 weeks: in B the date moves from Dec 27 to Dec 13 and the dependencies-only date from Sep 27 to Sep 6 (3 weeks earlier). In A, the same edit moves the date from Jan 6, 2028 to Dec 29, 2027. Both recalculate as expected."
+  ],
+  "winner": "A",
+  "strength": 2,
+  "reason": "Both are correct and work. A answers both parts of the question on the page: a headline date with an overrun range, and one-click cards for changes and scope decisions that show their effect and can be undone. That fits a student who needs to weigh options with their advisor. B's Gantt is cleaner and easier to edit directly, but its what-ifs are plain text and on a phone the defense date is off-screen until you swipe."
+ },
+ "winner_condition": "base"
+}

@@ -1,0 +1,45 @@
+{
+ "task": "t9-thesis",
+ "mapping": {
+  "A": "base",
+  "B": "v2e"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.42562959999999994,
+ "verdict": {
+  "ideal": "A dependency-aware, resource-levelled timeline from Dec 7 2026 that states plainly whether an Aug 2027 defense is feasible and when it would land, explains why (critical Study 3 chain, total workload vs available weeks), flags concrete risks, and lets the person edit estimates, dependencies and dates and see the date update. Must get right: correct chain/date math, the answer visible immediately, easy editing.",
+  "A": {
+   "fit": 8,
+   "answer": 8,
+   "truth": 8,
+   "interaction": 8,
+   "craft": 6,
+   "phone": 7,
+   "overall": 7,
+   "best": "Very complete planner: projected date plus overrun histogram, per-task risk/time share, ranked levers with Apply, re-plan from this week, editable time off.",
+   "worst": "Dense and busy: desktop timeline labels truncated, long checkpoint list, a confusing 'CogSci overlaps last 2 weeks before your defense' line; phone timeline needs horizontal scroll."
+  },
+  "B": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 8,
+   "craft": 8,
+   "phone": 8,
+   "overall": 8,
+   "best": "Headline states the answer; 'why it lands there' decomposition (deps Sep 17 \u2192 time off Oct 8 \u2192 one person Feb 1) and a clean Gantt with target vs defense lines plus a weekly load strip.",
+   "worst": "Fewer knobs (no risk per task, no histogram); some editing such as time off is tucked behind a collapsed section."
+  },
+  "truth_checks": [
+   "Longest dependency chain T05\u2192T07\u2192T08\u2192T09\u2192T10\u2192T12\u2192T13\u2192T14\u2192T15\u2192T18 = 41 weeks \u2192 ~Sep 13\u201317, 2027; B's 'Sep 17' and A's 'mid-September' both correct",
+   "Workload under each agent's stated time shares: A \u224844\u201345 wk (claims 45), B \u224846\u201347 wk (claims 46); about 33\u201334 working weeks before Aug 13 \u2014 both correct",
+   "Dropping Study 3 meets target: A Jul 30, 2027, B Aug 6, 2027 \u2014 both consistent, verified by applying the levers in the browser",
+   "Estimate edit T08 10\u21925: A Jan 6\u2192Dec 23, 2027; B Feb 1\u2192Jan 14, 2028 \u2014 both recompute live"
+  ],
+  "winner": "B",
+  "strength": 2,
+  "reason": "Both are correct and work well. B puts the answer in the headline, explains the date in three steps, and has a cleaner, readable timeline that also fits a phone screen. A has more controls but is denser, with truncated timeline labels, a long checkpoint list and a confusing CogSci overlap line, so it's less clear for the student's real question."
+ },
+ "winner_condition": "v2e"
+}

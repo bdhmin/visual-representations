@@ -1,0 +1,45 @@
+{
+ "task": "t4-ww1",
+ "mapping": {
+  "A": "base",
+  "B": "v2c"
+ },
+ "swap": true,
+ "effort": "high",
+ "cost_usd": 0.46856119999999996,
+ "verdict": {
+  "ideal": "A study tool that lets the student see the two alliance blocs form over time, the four crises before 1914 and what each changed, and the July 1914 chain as linked cause\u2192effect steps, with self-quizzing. Must get dates and links right, make the sequence memorable, and work on a phone.",
+  "A": {
+   "fit": 9,
+   "answer": 8,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 8,
+   "phone": 8,
+   "overall": 9,
+   "best": "Alliance network map you step through 1871 to 1914, plus nine dominoes with 'because' links and a saved-progress practice suite (flashcards, quiz, ordering)",
+   "worst": "Very long tabs; the 1907 network gets crowded with crossing lines"
+  },
+  "B": {
+   "fit": 9,
+   "answer": 8,
+   "truth": 8,
+   "interaction": 8,
+   "craft": 8,
+   "phone": 8,
+   "overall": 8,
+   "best": "July 1914 country-column chart with typed arrows showing the war spreading step by step; AP-format practice with short-answer and essay items",
+   "worst": "Small encoding slips: assassination drawn with the 'declares war' line style, ambiguous hollow circle at Britain, prewar bloc labelled 'Central Powers'; practice not saved"
+  },
+  "truth_checks": [
+   "Alliance dates in both (1879, 1882, 1887, 1894, 1904, 1907): correct",
+   "Crises: Algeciras 1906, Agadir 1911, Bosnia 1908-09, Balkan Wars 1912-13: correct in both",
+   "July chain: ultimatum Jul 23 (48 h), Russian general mobilization Jul 30, Germany on France Aug 3, Britain Aug 4 = day 37 from Jun 28: correct in both",
+   "B headline 'five great powers at war' by Aug 4 with Italy neutral: correct"
+  ],
+  "winner": "A",
+  "strength": 1,
+  "reason": "Both are accurate and polished. A's year-by-year alliance network directly fixes 'keeping alliances straight', its dominoes and off-ramp timeline make the July chain memorable, and its practice suite saves progress. B's July chart is the strongest single visual and its AP-format questions are valuable, but it has a few small encoding slips and fewer ways to drill."
+ },
+ "winner_condition": "base"
+}

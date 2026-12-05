@@ -1,0 +1,1 @@
+I'm planning the last year of my PhD, starting Monday December 7, 2026. These are my remaining tasks with rough estimates in weeks and what depends on what (thesis-tasks.csv). Help me plan it: I need to see whether I can realistically defend by mid-August 2027 and what I should be worried about. I'll want to move things around and change estimates as I go.

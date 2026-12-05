@@ -1,0 +1,45 @@
+{
+ "task": "t6-fix",
+ "mapping": {
+  "A": "base",
+  "B": "v2a"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.2679024,
+ "verdict": {
+  "ideal": "A readable, working dashboard where the team instantly sees which regions \u00d7 product lines are behind target and by how much, with working region/line/period filters. Must get right: correct computed gaps/percentages, a clear behind/ahead encoding, controls that work on desktop and phone.",
+  "A": {
+   "fit": 8,
+   "answer": 8,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 8,
+   "phone": 7,
+   "overall": 8,
+   "best": "Complete, faithful dashboard repair: working filter buttons, region\u00d7line heatmap, ranked shortfall list, properly-axed monthly sales-vs-target chart, shareable URL state, flagged SKU data issue.",
+   "worst": "Long and somewhat redundant (tiles, grid and shortfall list repeat the same story); grid text cramped at 390px; no headline stating the finding."
+  },
+  "B": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 8,
+   "craft": 9,
+   "phone": 8,
+   "overall": 9,
+   "best": "Dynamic headline that states the finding and recomputes per period, plus a worst-first sorted heatmap with inline annotations, all on one calm screen.",
+   "worst": "Monthly mini-bar chart has no scale beyond a 100% line; region/line filters highlight rather than filter the grid; SKU and full tables are tucked away as collapsed disclosures."
+  },
+  "truth_checks": [
+   "Company total: sales 35,974.2k vs target 36,745.1k = 97.9%, \u2212$771k: both correct",
+   "Central 89.7% / \u2212$607k and West Kitchen 86.7% / \u2212$237k, Central Outdoor \u2212$237k: both correct",
+   "B's claims Central 95%\u219285% H1\u2192H2, West Kitchen 94%\u219280%, other 15 combos +$72k: all verified",
+   "SKU shares sum to 124.6%: both flag correctly; B's Nov view (\u2212$133k company, Central \u2212$92k) matches data"
+  ],
+  "winner": "B",
+  "strength": 1,
+  "reason": "Both are accurate and fully working. B puts the answer in a recomputed headline, sorts worst first and annotates the two problem areas on one compact screen, which suits the monthly 'who is behind' check. A is a thorough, well-built dashboard with a better monthly chart, but it is longer, partly redundant, and leaves the reader to find the finding."
+ },
+ "winner_condition": "v2a"
+}

@@ -1,0 +1,46 @@
+{
+ "task": "t7-states",
+ "mapping": {
+  "A": "v2b",
+  "B": "base"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.3324614,
+ "verdict": {
+  "ideal": "A ranked dumbbell/diverging chart of each state's 2019\u21922024 change in percentage points, with a correct headline finding, a fast find-your-state control (search or picker) that highlights the state with a plain-language summary, and a layout that reads cleanly at 390px with no horizontal scroll. Must get right: correct counts/extremes, easy state lookup on a phone, clear units and encodings.",
+  "A": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 8,
+   "phone": 8,
+   "overall": 9,
+   "best": "Rich but purposeful: All-states benchmark row, grouped bands, region filter, detail panel with rank/region context, and a noise caveat for \u00b10.2 changes.",
+   "worst": "Phone view is a bit busy with many controls; search auto-jumps to the first alphabetical match (\"new\" \u2192 New Hampshire)."
+  },
+  "B": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 8,
+   "craft": 8,
+   "phone": 9,
+   "overall": 8,
+   "best": "Clean, calm layout with a native state picker (ideal on phones), well-written sentence summaries, 2019/2024 number columns on desktop, and shareable #state links.",
+   "worst": "No national benchmark or context beyond rank, no dark mode, and 'Source: TK' is left on the page."
+  },
+  "truth_checks": [
+   "Counts: 31 rose (30 states + DC), 2 unchanged, 18 fell; 7 rose \u22651pt; both headlines correct",
+   "Extremes: NV +1.7, DC +1.6, AR \u22120.8, NH \u22120.7; both correct",
+   "Ohio 2.8\u21922.2, tied 3rd-largest fall (MS/OH/OK at \u22120.6), 3rd-lowest 2024 rate; both summaries correct",
+   "A's weighted all-states rate 3.58\u21924.00 (shown 3.6\u21924.0, +0.4) and 75% of labor force where the rate rose: correct; 20 changes of \u22640.2pt: correct",
+   "A's Midwest: 8 rose, 4 fell, correct; +0.5 comes from rounded weighted rates 3.3\u21923.8 (unrounded change 0.42), defensible"
+  ],
+  "winner": "A",
+  "strength": 1,
+  "reason": "Both are accurate, well-made dumbbell charts with working state lookup and good phone layouts. A adds useful story context (a national benchmark row, a region filter that suits a local outlet, and a caveat on small changes) without breaking anything. B is calmer, with a better native picker and nicer summary sentences, but offers less context. Slight edge to A."
+ },
+ "winner_condition": "v2b"
+}

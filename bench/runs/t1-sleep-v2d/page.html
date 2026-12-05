@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sleep and GPA: it matters most for students who work 15+ hours a week</title>
+<style>
+:root{
+  --bg:#f6f6f3;--panel:#fff;--ink:#16181c;--ink2:#4a505a;--ink3:#61676f;--rule:#e2e3de;--grid:#ecece8;
+  --base:#9aa1ab;--lo:#878e98;--accent:#1f6fd1;--sel:#16181c;
+  --wg-none:#1f6fb2;--wg-mid:#11806a;--wg-high:#c4510f;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--r:12px;--topH:52px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#111315;--panel:#181b1e;--ink:#eceef1;--ink2:#b4bac3;--ink3:#9aa1ab;--rule:#2b2f34;--grid:#23272b;
+  --base:#5d646e;--lo:#7d848e;--accent:#5aa0f2;--sel:#eceef1;
+  --wg-none:#6cb2ee;--wg-mid:#45c39b;--wg-high:#ff8d4f;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--font);-webkit-text-size-adjust:100%}
+.top{height:var(--topH);display:flex;align-items:center;gap:12px;justify-content:space-between;max-width:1200px;margin:0 auto;padding:0 20px}
+.kicker{margin:0;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--ink3);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topctl{display:flex;gap:8px;align-items:center}
+main{max-width:1200px;margin:0 auto;padding:0 20px}
+h1{margin:0;font-size:clamp(21px,2.6vw,31px);line-height:1.18;font-weight:700;text-wrap:balance;max-width:40ch}
+#etitle{max-width:56ch;font-size:clamp(20px,2.2vw,27px)}
+.dek{margin:6px 0 0;color:var(--ink2);max-width:80ch}
+.legend{margin:6px 0 0;color:var(--ink2);font-size:14px;display:flex;flex-wrap:wrap;gap:4px 16px}
+.legend b{font-weight:600}
+.k-none{color:var(--wg-none)}.k-mid{color:var(--wg-mid)}.k-high{color:var(--wg-high)}.k-lo{color:var(--ink2)}.k-ink{color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;border-right:1px solid var(--rule);background:transparent;padding:0 12px;min-height:34px;font:inherit;font-size:14px;color:var(--ink2);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.btn{min-height:34px;padding:0 14px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* ---------- Present mode: one slide fills the screen ---------- */
+#present{display:flex;flex-direction:column;height:calc(100svh - var(--topH) - 2px);padding-bottom:10px}
+.slide{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:18px 22px 10px}
+.snum{margin:0 0 4px;font-size:13px;color:var(--ink3);font-weight:600}
+.s-chart{position:relative;flex:1 1 0;min-height:240px;margin:8px 0 0}
+.s-chart svg,.e-chart svg{display:block;overflow:visible}
+.s-chart svg{position:absolute;left:0;top:0}
+.say{margin:6px 0 0;color:var(--ink2);font-size:14.5px;max-width:110ch}
+.say b{color:var(--ink)}
+.deck{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px}
+.count{color:var(--ink3);font-size:14px;font-variant-numeric:tabular-nums}
+.stext{flex:1 1 auto;overflow:auto;margin-top:12px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 28px;align-content:start}
+.stext .bottom{grid-column:1/-1;border-left:4px solid var(--wg-high);padding:6px 0 6px 14px;font-size:clamp(16px,1.6vw,19px);line-height:1.4;margin:0;max-width:95ch}
+.stext h2{margin:0 0 6px;font-size:16px}
+.stext ul{margin:0;padding-left:18px}.stext li{margin:0 0 6px}
+.stext .method{color:var(--ink2);font-size:14px;margin:0 0 10px}
+/* ---------- Explore mode ---------- */
+#explore{padding-bottom:40px}
+.frame{margin-top:14px;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r)}
+.zone{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--rule)}
+.zone .lab{font-size:13px;color:var(--ink3);margin-right:-6px}
+.zone label{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--ink2)}
+.search{min-height:34px;padding:0 10px;border:1px solid var(--rule);border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:14px;width:150px}
+.chip{min-height:32px;padding:0 12px;border:1px solid var(--rule);border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chip[aria-pressed="false"]{color:var(--ink3);text-decoration:line-through;opacity:.8}
+.chip .g{font-size:15px}
+.chip small{color:var(--ink3);font-size:13px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 290px}
+.e-chart{position:relative;min-width:0;margin:0;padding:10px 6px 10px 10px}
+.panel{border-left:1px solid var(--rule);padding:14px 16px}
+.panel h2{margin:0 0 2px;font-size:18px}.panel .sub{margin:0 0 10px;color:var(--ink3);font-size:13.5px}
+.panel dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:0;font-size:14px}
+.panel dt{color:var(--ink3)}.panel dd{margin:0;font-variant-numeric:tabular-nums}
+.panel .empty,.panel .flag{color:var(--ink2);font-size:14px;margin:0 0 8px}
+.panel .flag{margin-top:10px;padding:8px 10px;background:var(--bg);border-radius:8px}
+.notes{margin:12px 2px 0;color:var(--ink3);font-size:13.5px;max-width:95ch}
+details.mirror{margin-top:12px;font-size:14px}details.mirror summary{cursor:pointer;color:var(--ink2);min-height:36px;display:flex;align-items:center}
+.tscroll{overflow-x:auto;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:5px 10px;border-top:1px solid var(--rule);white-space:nowrap}td.n,th.n{text-align:right}
+th{font-weight:600;color:var(--ink2);border-top:0}
+td .idb{border:0;background:none;color:var(--accent);font:inherit;padding:4px 0;cursor:pointer;text-decoration:underline}
+tr.on td{background:var(--bg)}
+/* ---------- Chart text and marks: real pixel sizes ---------- */
+.axis text{font-size:13px;fill:var(--ink3)}.axis .ttl{fill:var(--ink2);font-weight:600}
+.grid line{stroke:var(--grid)}.zero{stroke:var(--ink3);stroke-dasharray:3 3}
+.lbl{font-size:14px;fill:var(--ink)}.lbl .sub,.subt{fill:var(--ink3);font-size:12.5px}
+.val{font-size:14px;fill:var(--ink2);font-variant-numeric:tabular-nums}
+.hdr{font-size:12.5px;font-weight:700;fill:var(--ink3);letter-spacing:.04em;text-transform:uppercase}
+.big .lbl,.big .val{font-size:15px}.big .axis text{font-size:14px}
+.f-none{fill:var(--wg-none)}.f-mid{fill:var(--wg-mid)}.f-high{fill:var(--wg-high)}.f-lo{fill:var(--lo)}.f-ink{fill:var(--ink)}.f-base{fill:var(--base)}
+.s-none{stroke:var(--wg-none)}.s-mid{stroke:var(--wg-mid)}.s-high{stroke:var(--wg-high)}.s-lo{stroke:var(--lo)}.s-ink{stroke:var(--ink)}.s-base{stroke:var(--base)}
+.tx-none{fill:var(--wg-none)}.tx-mid{fill:var(--wg-mid)}.tx-high{fill:var(--wg-high)}.tx-lo{fill:var(--ink2)}.tx-ink{fill:var(--ink)}.tx-base{fill:var(--ink2)}
+.hollow{fill:var(--panel);stroke-width:2}
+.fitl{fill:none;stroke-linecap:round}
+.ovr{fill:none;stroke:var(--ink3);stroke-dasharray:5 4;stroke-width:1.5}
+.lead{stroke:var(--ink3);stroke-width:1;fill:none}
+.mark{cursor:pointer;outline:none}.mark:focus-visible .ring{stroke:var(--accent);stroke-width:3;opacity:1}
+.ring{fill:none;stroke:var(--sel);stroke-width:2.5;opacity:0}
+.mark.sel .ring{opacity:1}.dimpt{opacity:.38}
+@media (prefers-color-scheme:dark){.dimpt{opacity:.55}}
+.note text{fill:var(--ink)}.note .em{font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+[hidden]{display:none!important}
+body.full{--topH:0px}body.full .top{display:none}
+.mark .pe{pointer-events:none}.hit{fill:transparent;stroke:none}
+@media (max-width:760px),(max-height:560px){
+  #present{height:auto;min-height:calc(100svh - var(--topH))}
+  .slide{flex:none}.s-chart{flex:none;min-height:0}
+}
+@media (max-width:760px){
+  :root{--topH:56px}
+  .top,main{padding:0 12px}
+  .kicker{font-size:12px;white-space:normal;line-height:1.25}
+  .slide{padding:14px 12px 10px}
+  .stext{grid-template-columns:1fr}
+  .stage{grid-template-columns:1fr}.panel{border-left:0;border-top:1px solid var(--rule)}
+  .seg button,.btn,.search,.chip{min-height:44px}
+  .search{width:130px}
+  .say{font-size:14px}
+  .e-chart{padding:8px 4px 8px 6px}
+  .k-long,#fullB{display:none}
+}
+</style></head><body>
+<header class="top">
+ <p class="kicker"><span class="k-long">Psych stats project · </span>sleep survey of 80 classmates</p>
+ <div class="topctl">
+  <span class="seg" aria-label="Mode"><button data-action="mode" data-arg="present">Present</button><button data-action="mode" data-arg="explore">Explore</button></span>
+ </div>
+</header>
+<main>
+ <section id="present" aria-roledescription="slide deck" aria-label="Presentation">
+  <div class="slide" id="slide">
+   <p class="snum" id="snum"></p>
+   <h1 id="stitle"></h1>
+   <p class="dek" id="sdek"></p>
+   <p class="legend" id="slegend"></p>
+   <figure class="s-chart" id="schart"></figure>
+   <div class="stext" id="stext" hidden></div>
+   <p class="say" id="ssay"></p>
+  </div>
+  <nav class="deck" aria-label="Slides">
+   <button class="btn" data-action="prevSlide" id="prevB">‹ Back</button>
+   <span class="count" id="count"></span>
+   <span class="topctl"><button class="btn" data-action="full" id="fullB" title="Full screen (F)">Full screen</button><button class="btn primary" data-action="nextSlide" id="nextB">Next ›</button></span>
+  </nav>
+ </section>
+
+ <section id="explore" hidden aria-label="Explore the data">
+  <h1 id="etitle"></h1>
+  <p class="dek" id="edek"></p>
+  <div class="frame">
+   <div class="zone" role="toolbar" aria-label="View">
+    <span class="lab">Across</span>
+    <span class="seg" aria-label="Horizontal axis"><button data-action="xvar" data-arg="sleep">Sleep</button><button data-action="xvar" data-arg="bed">Bedtime</button><button data-action="xvar" data-arg="caf">Caffeine</button><button data-action="xvar" data-arg="work">Work</button></span>
+    <span class="lab">Panels</span>
+    <span class="seg" aria-label="Split into panels"><button data-action="split" data-arg="together">One</button><button data-action="split" data-arg="work">By work</button><button data-action="split" data-arg="year">By year</button><button data-action="split" data-arg="major">By major</button></span>
+    <label>Find <input class="search" id="find" type="search" list="ids" placeholder="e.g. S038" data-change="find" autocomplete="off"></label>
+    <datalist id="ids"></datalist>
+   </div>
+   <div class="zone" id="chips" aria-label="Paid-work groups: tap to show or hide"></div>
+   <div class="stage">
+    <figure class="e-chart" id="echart"></figure>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+   </div>
+  </div>
+  <p class="notes" id="enotes"></p>
+  <details class="mirror"><summary>All 80 students as a table</summary><div class="tscroll"><table id="table"></table></div></details>
+ </section>
+ <div class="sr" id="say" aria-live="polite"></div>
+</main>
+<script>
+(function(){
+/* ---------- Data and statistics: computed by analysis/build.py from sleep.csv ---------- */
+const DATA=[{"id":"S001","year":"Junior","major":"Arts","sleep":7.6,"bed":"23:50","bedH":-0.1667,"caf":77,"work":0,"gpa":3.29,"wg":"none"},{"id":"S002","year":"First-year","major":"STEM","sleep":7.4,"bed":"22:34","bedH":-1.4333,"caf":143,"work":0,"gpa":2.96,"wg":"none"},{"id":"S003","year":"First-year","major":"Social science","sleep":6.9,"bed":"23:44","bedH":-0.2667,"caf":388,"work":16,"gpa":3.12,"wg":"high"},{"id":"S004","year":"First-year","major":"Social science","sleep":7.0,"bed":"23:35","bedH":-0.4167,"caf":111,"work":7,"gpa":3.13,"wg":"mid"},{"id":"S005","year":"First-year","major":"Humanities","sleep":8.0,"bed":"22:56","bedH":-1.0667,"caf":0,"work":28,"gpa":3.5,"wg":"high"},{"id":"S006","year":"Sophomore","major":"Humanities","sleep":7.8,"bed":"23:13","bedH":-0.7833,"caf":0,"work":8,"gpa":3.03,"wg":"mid"},{"id":"S007","year":"First-year","major":"STEM","sleep":7.7,"bed":"23:55","bedH":-0.0833,"caf":253,"work":20,"gpa":3.35,"wg":"high"},{"id":"S008","year":"Junior","major":"STEM","sleep":8.6,"bed":"23:14","bedH":-0.7667,"caf":0,"work":10,"gpa":3.18,"wg":"mid"},{"id":"S009","year":"First-year","major":"STEM","sleep":8.8,"bed":"23:08","bedH":-0.8667,"caf":56,"work":0,"gpa":3.31,"wg":"none"},{"id":"S010","year":"Sophomore","major":"Humanities","sleep":9.0,"bed":"21:49","bedH":-2.1833,"caf":138,"work":0,"gpa":3.58,"wg":"none"},{"id":"S011","year":"Senior","major":"STEM","sleep":5.6,"bed":"00:46","bedH":0.7667,"caf":331,"work":12,"gpa":2.92,"wg":"mid"},{"id":"S012","year":"Senior","major":"Arts","sleep":7.8,"bed":"23:19","bedH":-0.6833,"caf":215,"work":0,"gpa":3.46,"wg":"none"},{"id":"S013","year":"Sophomore","major":"STEM","sleep":8.6,"bed":"23:24","bedH":-0.6,"caf":83,"work":5,"gpa":3.16,"wg":"mid"},{"id":"S014","year":"First-year","major":"Social science","sleep":7.7,"bed":"23:28","bedH":-0.5333,"caf":304,"work":0,"gpa":3.23,"wg":"none"},{"id":"S015","year":"Sophomore","major":"Social science","sleep":7.6,"bed":"22:23","bedH":-1.6167,"caf":293,"work":6,"gpa":3.07,"wg":"mid"},{"id":"S016","year":"First-year","major":"STEM","sleep":8.2,"bed":"22:53","bedH":-1.1167,"caf":178,"work":0,"gpa":3.32,"wg":"none"},{"id":"S017","year":"Senior","major":"Arts","sleep":7.4,"bed":"23:19","bedH":-0.6833,"caf":223,"work":12,"gpa":3.32,"wg":"mid"},{"id":"S018","year":"Sophomore","major":"Social science","sleep":7.4,"bed":"22:21","bedH":-1.65,"caf":155,"work":0,"gpa":3.07,"wg":"none"},{"id":"S019","year":"First-year","major":"Humanities","sleep":7.6,"bed":"22:54","bedH":-1.1,"caf":131,"work":26,"gpa":3.17,"wg":"high"},{"id":"S020","year":"Sophomore","major":"Humanities","sleep":6.4,"bed":"23:41","bedH":-0.3167,"caf":174,"work":22,"gpa":2.8,"wg":"high"},{"id":"S021","year":"First-year","major":"Arts","sleep":5.7,"bed":"23:33","bedH":-0.45,"caf":82,"work":0,"gpa":3.23,"wg":"none"},{"id":"S022","year":"Junior","major":"Arts","sleep":7.9,"bed":"23:22","bedH":-0.6333,"caf":190,"work":0,"gpa":3.51,"wg":"none"},{"id":"S023","year":"First-year","major":"Social science","sleep":7.5,"bed":"23:22","bedH":-0.6333,"caf":259,"work":17,"gpa":3.06,"wg":"high"},{"id":"S024","year":"Sophomore","major":"Social science","sleep":6.6,"bed":"23:08","bedH":-0.8667,"caf":288,"work":17,"gpa":3.2,"wg":"high"},{"id":"S025","year":"Sophomore","major":"STEM","sleep":5.8,"bed":"00:54","bedH":0.9,"caf":344,"work":0,"gpa":3.39,"wg":"none"},{"id":"S026","year":"Senior","major":"Humanities","sleep":7.5,"bed":"00:02","bedH":0.0333,"caf":192,"work":10,"gpa":3.13,"wg":"mid"},{"id":"S027","year":"Sophomore","major":"Social science","sleep":8.3,"bed":"23:00","bedH":-1.0,"caf":210,"work":0,"gpa":3.05,"wg":"none"},{"id":"S028","year":"Senior","major":"Arts","sleep":5.9,"bed":"23:35","bedH":-0.4167,"caf":74,"work":26,"gpa":2.61,"wg":"high"},{"id":"S029","year":"Sophomore","major":"Social science","sleep":6.4,"bed":"00:13","bedH":0.2167,"caf":32,"work":29,"gpa":2.92,"wg":"high"},{"id":"S030","year":"First-year","major":"Social science","sleep":7.1,"bed":"23:40","bedH":-0.3333,"caf":290,"work":30,"gpa":3.24,"wg":"high"},{"id":"S031","year":"First-year","major":"Social science","sleep":7.1,"bed":"23:02","bedH":-0.9667,"caf":80,"work":5,"gpa":3.13,"wg":"mid"},{"id":"S032","year":"Senior","major":"Social science","sleep":5.1,"bed":"00:48","bedH":0.8,"caf":367,"work":12,"gpa":3.3,"wg":"mid"},{"id":"S033","year":"Sophomore","major":"Arts","sleep":7.7,"bed":"23:20","bedH":-0.6667,"caf":140,"work":0,"gpa":3.28,"wg":"none"},{"id":"S034","year":"Junior","major":"Humanities","sleep":5.0,"bed":"01:05","bedH":1.0833,"caf":393,"work":0,"gpa":3.54,"wg":"none"},{"id":"S035","year":"Senior","major":"Arts","sleep":8.3,"bed":"22:49","bedH":-1.1833,"caf":59,"work":0,"gpa":3.36,"wg":"none"},{"id":"S036","year":"Junior","major":"STEM","sleep":8.4,"bed":"22:32","bedH":-1.4667,"caf":14,"work":0,"gpa":3.42,"wg":"none"},{"id":"S037","year":"Junior","major":"Social science","sleep":4.5,"bed":"01:27","bedH":1.45,"caf":250,"work":18,"gpa":2.29,"wg":"high"},{"id":"S038","year":"First-year","major":"Arts","sleep":5.1,"bed":"00:23","bedH":0.3833,"caf":270,"work":23,"gpa":1.91,"wg":"high"},{"id":"S039","year":"Senior","major":"STEM","sleep":7.3,"bed":"23:24","bedH":-0.6,"caf":337,"work":0,"gpa":3.21,"wg":"none"},{"id":"S040","year":"First-year","major":"Humanities","sleep":8.0,"bed":"23:11","bedH":-0.8167,"caf":194,"work":9,"gpa":3.24,"wg":"mid"},{"id":"S041","year":"Senior","major":"Arts","sleep":5.6,"bed":"00:52","bedH":0.8667,"caf":114,"work":0,"gpa":3.02,"wg":"none"},{"id":"S042","year":"Sophomore","major":"STEM","sleep":8.2,"bed":"22:52","bedH":-1.1333,"caf":212,"work":9,"gpa":3.08,"wg":"mid"},{"id":"S043","year":"First-year","major":"Arts","sleep":8.0,"bed":"22:50","bedH":-1.1667,"caf":0,"work":0,"gpa":3.21,"wg":"none"},{"id":"S044","year":"Senior","major":"STEM","sleep":4.9,"bed":"00:51","bedH":0.85,"caf":403,"work":11,"gpa":3.15,"wg":"mid"},{"id":"S045","year":"Sophomore","major":"STEM","sleep":5.9,"bed":"00:57","bedH":0.95,"caf":388,"work":27,"gpa":2.68,"wg":"high"},{"id":"S046","year":"Junior","major":"Social science","sleep":8.5,"bed":"23:24","bedH":-0.6,"caf":84,"work":5,"gpa":3.2,"wg":"mid"},{"id":"S047","year":"Junior","major":"STEM","sleep":7.0,"bed":"23:09","bedH":-0.85,"caf":284,"work":0,"gpa":3.71,"wg":"none"},{"id":"S048","year":"Junior","major":"STEM","sleep":7.0,"bed":"23:14","bedH":-0.7667,"caf":287,"work":0,"gpa":3.19,"wg":"none"},{"id":"S049","year":"Sophomore","major":"STEM","sleep":7.5,"bed":"23:31","bedH":-0.4833,"caf":273,"work":0,"gpa":3.2,"wg":"none"},{"id":"S050","year":"Junior","major":"Humanities","sleep":5.8,"bed":"00:08","bedH":0.1333,"caf":132,"work":6,"gpa":3.19,"wg":"mid"},{"id":"S051","year":"Senior","major":"STEM","sleep":6.3,"bed":"23:33","bedH":-0.45,"caf":151,"work":16,"gpa":2.94,"wg":"high"},{"id":"S052","year":"Sophomore","major":"Arts","sleep":7.1,"bed":"00:04","bedH":0.0667,"caf":331,"work":0,"gpa":3.1,"wg":"none"},{"id":"S053","year":"Senior","major":"Social science","sleep":6.6,"bed":"23:57","bedH":-0.05,"caf":376,"work":5,"gpa":2.86,"wg":"mid"},{"id":"S054","year":"First-year","major":"Humanities","sleep":7.4,"bed":"23:27","bedH":-0.55,"caf":257,"work":0,"gpa":3.03,"wg":"none"},{"id":"S055","year":"Senior","major":"Social science","sleep":6.3,"bed":"23:41","bedH":-0.3167,"caf":104,"work":11,"gpa":2.89,"wg":"mid"},{"id":"S056","year":"First-year","major":"Social science","sleep":6.4,"bed":"00:24","bedH":0.4,"caf":126,"work":10,"gpa":3.3,"wg":"mid"},{"id":"S057","year":"Senior","major":"STEM","sleep":8.6,"bed":"22:20","bedH":-1.6667,"caf":146,"work":6,"gpa":3.32,"wg":"mid"},{"id":"S058","year":"First-year","major":"Arts","sleep":6.8,"bed":"23:06","bedH":-0.9,"caf":199,"work":24,"gpa":3.07,"wg":"high"},{"id":"S059","year":"Senior","major":"Arts","sleep":6.8,"bed":"00:25","bedH":0.4167,"caf":219,"work":21,"gpa":3.16,"wg":"high"},{"id":"S060","year":"Junior","major":"Arts","sleep":6.5,"bed":"00:24","bedH":0.4,"caf":156,"work":23,"gpa":2.71,"wg":"high"},{"id":"S061","year":"First-year","major":"STEM","sleep":6.5,"bed":"23:52","bedH":-0.1333,"caf":163,"work":12,"gpa":3.19,"wg":"mid"},{"id":"S062","year":"Junior","major":"STEM","sleep":6.1,"bed":"00:32","bedH":0.5333,"caf":335,"work":0,"gpa":2.98,"wg":"none"},{"id":"S063","year":"Junior","major":"STEM","sleep":8.0,"bed":"23:20","bedH":-0.6667,"caf":100,"work":0,"gpa":3.25,"wg":"none"},{"id":"S064","year":"Junior","major":"Humanities","sleep":7.7,"bed":"23:25","bedH":-0.5833,"caf":91,"work":22,"gpa":2.89,"wg":"high"},{"id":"S065","year":"Senior","major":"Arts","sleep":6.8,"bed":"23:11","bedH":-0.8167,"caf":350,"work":21,"gpa":3.07,"wg":"high"},{"id":"S066","year":"Junior","major":"Social science","sleep":8.2,"bed":"22:57","bedH":-1.05,"caf":128,"work":7,"gpa":2.63,"wg":"mid"},{"id":"S067","year":"Junior","major":"Social science","sleep":7.1,"bed":"23:34","bedH":-0.4333,"caf":152,"work":8,"gpa":3.09,"wg":"mid"},{"id":"S068","year":"Senior","major":"Social science","sleep":7.3,"bed":"23:37","bedH":-0.3833,"caf":122,"work":25,"gpa":3.22,"wg":"high"},{"id":"S069","year":"Junior","major":"Social science","sleep":6.7,"bed":"00:44","bedH":0.7333,"caf":206,"work":0,"gpa":3.18,"wg":"none"},{"id":"S070","year":"Senior","major":"Social science","sleep":6.3,"bed":"23:47","bedH":-0.2167,"caf":181,"work":0,"gpa":3.01,"wg":"none"},{"id":"S071","year":"Sophomore","major":"STEM","sleep":8.9,"bed":"23:07","bedH":-0.8833,"caf":0,"work":0,"gpa":2.92,"wg":"none"},{"id":"S072","year":"First-year","major":"STEM","sleep":7.0,"bed":"00:35","bedH":0.5833,"caf":137,"work":30,"gpa":2.82,"wg":"high"},{"id":"S073","year":"Senior","major":"Arts","sleep":8.7,"bed":"23:20","bedH":-0.6667,"caf":349,"work":0,"gpa":3.53,"wg":"none"},{"id":"S074","year":"Senior","major":"STEM","sleep":9.2,"bed":"22:14","bedH":-1.7667,"caf":207,"work":15,"gpa":3.63,"wg":"high"},{"id":"S075","year":"Sophomore","major":"Humanities","sleep":9.6,"bed":"22:19","bedH":-1.6833,"caf":97,"work":0,"gpa":3.49,"wg":"none"},{"id":"S076","year":"First-year","major":"STEM","sleep":9.3,"bed":"22:24","bedH":-1.6,"caf":94,"work":0,"gpa":3.58,"wg":"none"},{"id":"S077","year":"Sophomore","major":"STEM","sleep":8.8,"bed":"22:34","bedH":-1.4333,"caf":258,"work":0,"gpa":3.2,"wg":"none"},{"id":"S078","year":"Sophomore","major":"Humanities","sleep":6.3,"bed":"23:52","bedH":-0.1333,"caf":121,"work":10,"gpa":3.27,"wg":"mid"},{"id":"S079","year":"First-year","major":"Humanities","sleep":8.6,"bed":"22:57","bedH":-1.05,"caf":237,"work":6,"gpa":3.49,"wg":"mid"},{"id":"S080","year":"Junior","major":"Humanities","sleep":7.5,"bed":"23:30","bedH":-0.5,"caf":109,"work":18,"gpa":3.43,"wg":"high"}];
+const S={"n":80,"overall":{"n":80,"a":2.24912,"b":0.12401,"lo":0.07392,"hi":0.17411,"p":0.0,"r":0.4873,"rlo":0.29966,"rhi":0.63864,"r2":0.23746,"xmin":4.5,"xmax":9.6,"mean":3.14838,"pred5":2.86919,"pred9":3.36524},"spearman":0.4486,"groups":[{"n":33,"a":2.91511,"b":0.04639,"lo":-0.01846,"hi":0.11124,"p":0.15462,"r":0.25349,"rlo":-0.09838,"rhi":0.54902,"r2":0.06426,"xmin":5.0,"xmax":9.6,"mean":3.26697,"key":"none","label":"No paid work","short":{"n":7,"mean":3.19286},"long":{"n":26,"mean":3.28692},"gap":0.09407},{"n":24,"a":3.04232,"b":0.01308,"lo":-0.05629,"hi":0.08246,"p":0.69945,"r":0.0831,"rlo":-0.3314,"rhi":0.47072,"r2":0.00691,"xmin":4.9,"xmax":8.6,"mean":3.13625,"key":"mid","label":"1\u201314 h/week","short":{"n":9,"mean":3.11889},"long":{"n":15,"mean":3.14667},"gap":0.02778},{"n":23,"a":0.64499,"b":0.34257,"lo":0.25409,"hi":0.43106,"p":0.0,"r":0.86908,"rlo":0.71192,"rhi":0.94334,"r2":0.7553,"xmin":4.5,"xmax":9.2,"mean":2.99087,"key":"high","label":"15+ h/week","short":{"n":13,"mean":2.80615},"long":{"n":10,"mean":3.231},"gap":0.42485}],"under15":{"n":57,"a":2.90603,"b":0.04126,"lo":-0.00585,"hi":0.08837,"p":0.0848,"r":0.2303,"rlo":-0.03219,"rhi":0.46308,"r2":0.05304,"xmin":4.9,"xmax":9.6,"mean":3.21193},"gap_high_drop2":0.29645,"gap_high_drop2_n":[11,10],"sub":[{"kind":"All students","group":"All students","n":80,"lo15":{"n":57,"a":2.90603,"b":0.04126,"lo":-0.00585,"hi":0.08837,"p":0.0848,"r":0.2303,"rlo":-0.03219,"rhi":0.46308,"r2":0.05304,"xmin":4.9,"xmax":9.6,"mean":3.21193},"hi15":{"n":23,"a":0.64499,"b":0.34257,"lo":0.25409,"hi":0.43106,"p":0.0,"r":0.86908,"rlo":0.71192,"rhi":0.94334,"r2":0.7553,"xmin":4.5,"xmax":9.2,"mean":2.99087},"nWork":23},{"kind":"Class year","group":"First-year","n":23,"lo15":{"n":14,"a":2.55659,"b":0.09008,"lo":0.00484,"hi":0.17532,"p":0.04001,"r":0.55356,"rlo":0.03254,"rhi":0.83801,"r2":0.30643,"xmin":5.7,"xmax":9.3,"mean":3.23929},"hi15":{"n":9,"a":-0.59836,"b":0.51217,"lo":0.34637,"hi":0.67797,"p":0.00016,"r":0.94022,"rlo":0.73513,"rhi":0.98764,"r2":0.88402,"xmin":5.1,"xmax":8.0,"mean":3.02667},"nWork":9},{"kind":"Class year","group":"Sophomore","n":19,"lo15":{"n":15,"a":3.09564,"b":0.01227,"lo":-0.09361,"hi":0.11815,"p":0.80621,"r":0.06928,"rlo":-0.45929,"rhi":0.56161,"r2":0.0048,"xmin":5.8,"xmax":9.6,"mean":3.19267},"hi15":{"n":4,"a":-1.11963,"b":0.63551,"lo":-0.55214,"hi":1.82317,"p":0.14791,"r":0.85209,"rlo":-0.60197,"rhi":0.99684,"r2":0.72606,"xmin":5.9,"xmax":6.6,"mean":2.9},"nWork":4},{"kind":"Class year","group":"Junior","n":18,"lo15":{"n":14,"a":3.54522,"b":-0.04193,"lo":-0.19003,"hi":0.10616,"p":0.5488,"r":-0.17534,"rlo":-0.64583,"rhi":0.39168,"r2":0.03074,"xmin":5.0,"xmax":8.6,"mean":3.24},"hi15":{"n":4,"a":1.0453,"b":0.27247,"lo":-0.25357,"hi":0.79852,"p":0.15565,"r":0.84435,"rlo":-0.61928,"rhi":0.99666,"r2":0.71292,"xmin":4.5,"xmax":7.7,"mean":2.83},"nWork":4},{"kind":"Class year","group":"Senior","n":20,"lo15":{"n":14,"a":2.46642,"b":0.10365,"lo":0.01994,"hi":0.18736,"p":0.01939,"r":0.61443,"rlo":0.12441,"rhi":0.8635,"r2":0.37752,"xmin":4.9,"xmax":8.7,"mean":3.17714},"hi15":{"n":6,"a":1.16164,"b":0.27565,"lo":0.14798,"hi":0.40333,"p":0.0039,"r":0.94859,"rlo":0.59538,"rhi":0.99453,"r2":0.89983,"xmin":5.9,"xmax":9.2,"mean":3.105},"nWork":6},{"kind":"Major","group":"STEM","n":26,"lo15":{"n":21,"a":2.94722,"b":0.03604,"lo":-0.03961,"hi":0.11169,"p":0.33121,"r":0.22301,"rlo":-0.23091,"rhi":0.5972,"r2":0.04973,"xmin":4.9,"xmax":9.3,"mean":3.22095},"hi15":{"n":5,"a":1.02841,"b":0.28471,"lo":0.09509,"hi":0.47433,"p":0.01742,"r":0.94014,"rlo":0.33937,"rhi":0.99615,"r2":0.88387,"xmin":5.9,"xmax":9.2,"mean":3.084},"nWork":5},{"kind":"Major","group":"Social science","n":22,"lo15":{"n":15,"a":3.44755,"b":-0.05243,"lo":-0.16557,"hi":0.06071,"p":0.33505,"r":-0.26753,"rlo":-0.68581,"rhi":0.28359,"r2":0.07157,"xmin":5.1,"xmax":8.5,"mean":3.076},"hi15":{"n":7,"a":0.97537,"b":0.30718,"lo":0.16012,"hi":0.45424,"p":0.00302,"r":0.92315,"rlo":0.55804,"rhi":0.98881,"r2":0.85221,"xmin":4.5,"xmax":7.5,"mean":3.00714},"nWork":7},{"kind":"Major","group":"Arts","n":17,"lo15":{"n":11,"a":2.4163,"b":0.11896,"lo":0.03378,"hi":0.20414,"p":0.01156,"r":0.72515,"rlo":0.22172,"rhi":0.92336,"r2":0.52584,"xmin":5.6,"xmax":8.7,"mean":3.30091},"hi15":{"n":6,"a":-1.42511,"b":0.66176,"lo":0.45371,"hi":0.8698,"p":0.00091,"r":0.9753,"rlo":0.7854,"rhi":0.9974,"r2":0.95122,"xmin":5.1,"xmax":6.8,"mean":2.755},"nWork":6},{"kind":"Major","group":"Humanities","n":15,"lo15":{"n":10,"a":3.0728,"b":0.03016,"lo":-0.08612,"hi":0.14644,"p":0.5663,"r":0.2069,"rlo":-0.48605,"rhi":0.74011,"r2":0.04281,"xmin":5.0,"xmax":9.6,"mean":3.299},"hi15":{"n":5,"a":0.60287,"b":0.34343,"lo":-0.35423,"hi":1.04109,"p":0.21519,"r":0.6708,"rlo":-0.51808,"rhi":0.97565,"r2":0.44997,"xmin":6.4,"xmax":8.0,"mean":3.158},"nWork":5}],"partial":[{"key":"sleep","label":"Sleep hours","r":0.4873,"rlo":0.29966,"rhi":0.63864,"pr":0.29399,"plo":0.07494,"phi":0.48597,"p":0.00946},{"key":"work","label":"Paid work hours","r":-0.40465,"rlo":-0.57339,"rhi":-0.20299,"pr":-0.28679,"plo":-0.47994,"phi":-0.06712,"p":0.01145},{"key":"bed","label":"Bedtime (later \u2192)","r":-0.39978,"rlo":-0.56947,"rhi":-0.1974,"pr":-0.01717,"plo":-0.24023,"phi":0.2076,"p":0.88216},{"key":"caf","label":"Caffeine (mg/day)","r":-0.0478,"rlo":-0.26473,"rhi":0.17375,"pr":0.15841,"plo":-0.06798,"phi":0.36929,"p":0.16881}],"full_r2":0.32599,"sanity":{"bed_sleep":-0.81092,"caf_sleep":-0.40882,"work_sleep":-0.30982,"caf_gpa":-0.0478,"gpa_min":1.91,"gpa_max":3.71,"missing":0,"n":80,"bed_partial_sleep":-0.00903},"robust":[{"label":"All 80 students","n":80,"lo15":{"n":57,"a":2.90603,"b":0.04126,"lo":-0.00585,"hi":0.08837,"p":0.0848,"r":0.2303,"rlo":-0.03219,"rhi":0.46308,"r2":0.05304,"xmin":4.9,"xmax":9.6,"mean":3.21193},"hi15":{"n":23,"a":0.64499,"b":0.34257,"lo":0.25409,"hi":0.43106,"p":0.0,"r":0.86908,"rlo":0.71192,"rhi":0.94334,"r2":0.7553,"xmin":4.5,"xmax":9.2,"mean":2.99087},"inter":{"b":0.01261,"lo":0.00728,"hi":0.01794,"p":1e-05,"r2":0.46485,"at0":{"b":0.00854,"lo":-0.05112,"hi":0.0682},"at20":{"b":0.26066,"lo":0.17998,"hi":0.34134},"n":80}},{"label":"Without the lowest GPA (1.91)","n":79,"lo15":{"n":57,"a":2.90603,"b":0.04126,"lo":-0.00585,"hi":0.08837,"p":0.0848,"r":0.2303,"rlo":-0.03219,"rhi":0.46308,"r2":0.05304,"xmin":4.9,"xmax":9.6,"mean":3.21193},"hi15":{"n":22,"a":1.00437,"b":0.29386,"lo":0.21453,"hi":0.37318,"p":0.0,"r":0.8655,"rlo":0.69893,"rhi":0.943,"r2":0.74909,"xmin":4.5,"xmax":9.2,"mean":3.04},"inter":{"b":0.00965,"lo":0.00424,"hi":0.01506,"p":0.00066,"r2":0.37366,"at0":{"b":0.01786,"lo":-0.03909,"hi":0.07481},"at20":{"b":0.21087,"lo":0.12774,"hi":0.29401},"n":79}},{"label":"Without the two lowest (1.91, 2.29)","n":78,"lo15":{"n":57,"a":2.90603,"b":0.04126,"lo":-0.00585,"hi":0.08837,"p":0.0848,"r":0.2303,"rlo":-0.03219,"rhi":0.46308,"r2":0.05304,"xmin":4.9,"xmax":9.6,"mean":3.21193},"hi15":{"n":21,"a":1.06135,"b":0.28602,"lo":0.1856,"hi":0.38643,"p":1e-05,"r":0.80725,"rlo":0.57643,"rhi":0.91876,"r2":0.65165,"xmin":5.9,"xmax":9.2,"mean":3.07571},"inter":{"b":0.00771,"lo":0.00197,"hi":0.01344,"p":0.00911,"r2":0.28855,"at0":{"b":0.01949,"lo":-0.03663,"hi":0.0756},"at20":{"b":0.17363,"lo":0.08229,"hi":0.26496},"n":78}}],"arts":{"p_all":0.00406,"p_drop":0.14114}};
+
+/* ---------- Helpers ---------- */
+const $=s=>document.querySelector(s),NS="http://www.w3.org/2000/svg",M="−";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sg=(x,d=2)=>(x>=0?"+":M)+Math.abs(x).toFixed(d);
+const nm=(x,d=2)=>(x<0?M:"")+Math.abs(x).toFixed(d);
+const pv=p=>p<0.001?"p < 0.001":"p = "+p.toFixed(3);
+function el(tag,attrs,parent,text){const n=document.createElementNS(NS,tag);for(const k in attrs)if(attrs[k]!=null)n.setAttribute(k,attrs[k]);if(text!=null)n.textContent=text;if(parent)parent.appendChild(n);return n}
+const linear=(d0,d1,r0,r1)=>x=>r0+(x-d0)/(d1-d0||1)*(r1-r0);
+function ticks(lo,hi,n){const step0=(hi-lo)/Math.max(1,n),p=Math.pow(10,Math.floor(Math.log10(step0))),e=step0/p,step=(e>=5?10:e>=2?5:e>=1?2:1)*p,out=[];for(let t=Math.ceil(lo/step)*step;t<=hi+1e-9;t+=step)out.push(+t.toFixed(10));return out}
+const cx2d=document.createElement("canvas").getContext("2d");
+function textW(s,px,weight){cx2d.font=`${weight||400} ${px}px ${getComputedStyle(document.body).fontFamily}`;return cx2d.measureText(s).width}
+const clock=h=>{let m=Math.round((24+h)*60)%1440;const hh=Math.floor(m/60),mm=m%60,ap=hh>=12?"pm":"am",h12=hh%12||12;return mm?`${h12}:${String(mm).padStart(2,"0")} ${ap}`:`${h12} ${ap}`};
+const bedStr=s=>{const[h,m]=s.split(":").map(Number);return `${h%12||12}:${String(m).padStart(2,"0")} ${h>=12?"pm":"am"}`};
+const word=r=>{const a=Math.abs(r);return a<.1?"no clear link":a<.3?"a weak link":a<.5?"a moderate link":"a strong link"};
+function fitXY(rows,k){const n=rows.length;if(n<3)return null;let mx=0,my=0;rows.forEach(d=>{mx+=d[k];my+=d.gpa});mx/=n;my/=n;let sxx=0,sxy=0,syy=0;
+ rows.forEach(d=>{const a=d[k]-mx,b=d.gpa-my;sxx+=a*a;sxy+=a*b;syy+=b*b});if(!sxx)return null;const b=sxy/sxx;
+ return{n,a:my-b*mx,b,r:sxy/Math.sqrt(sxx*syy),xmin:Math.min(...rows.map(d=>d[k])),xmax:Math.max(...rows.map(d=>d[k])),my}}
+const WG={none:{label:"No paid work",short:"No work",who:"students with no paid work",glyph:"○"},
+ mid:{label:"1–14 h/week",short:"1–14 h",who:"students working 1–14 h/week",glyph:"■"},
+ high:{label:"15+ h/week",short:"15+ h",who:"students working 15+ h/week",glyph:"●"}};
+const WGK=["none","mid","high"];
+const G=Object.fromEntries(S.groups.map(g=>[g.key,g]));
+const narrowW=()=>window.innerWidth<760;
+const deskFit=()=>window.innerWidth>=760&&window.innerHeight>=560;
+
+/* Draw one student's dot: shape and color both say the work group. */
+function dot(g,x,y,wg,r,extra){
+ if(wg==="mid")return el("rect",Object.assign({x:x-r*.88,y:y-r*.88,width:r*1.76,height:r*1.76,class:"f-mid"},extra||{}),g);
+ if(wg==="none")return el("circle",Object.assign({cx:x,cy:y,r:r-1,class:"hollow s-none"},extra||{}),g);
+ return el("circle",Object.assign({cx:x,cy:y,r:r,class:"f-high"},extra||{}),g);
+}
+/* Push labels apart vertically so none overlap, keeping them inside [lo, hi]. */
+function spread(items,gap,lo,hi){items.sort((a,b)=>a.y-b.y);for(let i=1;i<items.length;i++)if(items[i].y<items[i-1].y+gap)items[i].y=items[i-1].y+gap;
+ if(items.length&&items[items.length-1].y>hi){items[items.length-1].y=hi;for(let i=items.length-2;i>=0;i--)if(items[i].y>items[i+1].y-gap)items[i].y=items[i+1].y-gap}
+ items.forEach(it=>{if(it.y<lo)it.y=lo});return items}
+/* First candidate box that clears every obstacle (points and line samples). */
+function findSpot(w,h,cands,obs,pad){for(const c of cands){const b={l:c.x,t:c.y,r:c.x+w,b:c.y+h};if(!obs.some(o=>o.x>b.l-pad&&o.x<b.r+pad&&o.y>b.t-pad&&o.y<b.b+pad))return c}return null}
+
+/* Size a chart host: on a desktop screen fill the space the slide gives it; on a phone use the chart's own height. */
+function sizeHost(host,phoneH,fill){
+ const W=Math.max(280,Math.floor(host.clientWidth));let H;
+ if(fill&&deskFit()){host.style.height="";H=Math.max(240,Math.floor(host.clientHeight))}
+ else{H=phoneH;host.style.height=H+"px"}
+ return{W,H};
+}
+
+/* ---------- Scatter panel: GPA against one measure ---------- */
+const XV={
+ sleep:{key:"sleep",short:"Sleep",title:"Average sleep per night (hours)",dom:[4.3,9.9],tk:v=>v+" h",per:1,unit:"per extra hour of sleep",u:"/h",n:6},
+ bed:{key:"bedH",short:"Bedtime",title:"Usual bedtime",dom:[-2.45,1.7],tk:clock,per:1,unit:"per hour later to bed",u:"/h later",n:4},
+ caf:{key:"caf",short:"Caffeine",title:"Caffeine per day (mg)",dom:[-14,425],tk:v=>v+" mg",per:100,unit:"per 100 mg of caffeine",u:"/100 mg",n:4},
+ work:{key:"work",short:"Paid work",title:"Paid work per week (hours)",dom:[-1.6,31],tk:v=>v+" h",per:10,unit:"per 10 h of paid work",u:"/10 h",n:6}};
+const YD=[1.8,3.85];
+/* Students at exactly 0 h of work or 0 mg caffeine are nudged sideways a little so the dots do not sit on top of each other. */
+const jit=(d,i)=>((i*37)%17/16-.5);
+function px(d,xk){const i=DATA.indexOf(d);if(xk==="work"&&d.work===0)return jit(d,i)*1.4;if(xk==="caf"&&d.caf===0)return jit(d,i)*14;return d[XV[xk].key]}
+
+/* Each student's tap area is the part of a small disc that is closer to them than to any other student (a clipped Voronoi cell),
+   so marks that overlap can still each be tapped. */
+function cell(P,i,R){const p=P[i];let poly=[];for(let k=0;k<14;k++){const a=k/14*Math.PI*2;poly.push([p.cx+R*Math.cos(a),p.cy+R*Math.sin(a)])}
+ P.forEach((q,j)=>{if(j===i)return;const dx=q.cx-p.cx,dy=q.cy-p.cy;if(dx*dx+dy*dy>4*R*R)return;const mx=(p.cx+q.cx)/2,my=(p.cy+q.cy)/2;
+  const side=v=>(v[0]-mx)*dx+(v[1]-my)*dy,out=[];
+  for(let k=0;k<poly.length;k++){const A=poly[k],B=poly[(k+1)%poly.length],sa=side(A),sb=side(B);if(sa<=0)out.push(A);
+   if((sa<0&&sb>0)||(sa>0&&sb<0)){const t=sa/(sa-sb);out.push([A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t])}}poly=out});
+ return poly.length>2?"M"+poly.map(v=>v[0].toFixed(1)+","+v[1].toFixed(1)).join("L")+"Z":""}
+function scatterPanel(svg,box,xk,rows,o){
+ const X=XV[xk],x=linear(X.dom[0],X.dom[1],box.l,box.l+box.w),y=linear(YD[0],YD[1],box.t+box.h,box.t);
+ const gg=el("g",{class:"grid"},svg),ax=el("g",{class:"axis","aria-hidden":"true"},svg);
+ [2,2.5,3,3.5].forEach(t=>{el("line",{x1:box.l,x2:box.l+box.w,y1:y(t),y2:y(t)},gg);if(o.yAxis)el("text",{x:box.l-8,y:y(t)+4.5,"text-anchor":"end"},ax,t.toFixed(1))});
+ const xt=xk==="bed"?[-2,-1,0,1]:ticks(Math.max(0,X.dom[0]),X.dom[1],box.w<180?3:X.n);
+ xt.forEach(t=>{el("line",{x1:x(t),x2:x(t),y1:box.t,y2:box.t+box.h},gg);if(o.xAxis)el("text",{x:x(t),y:box.t+box.h+18,"text-anchor":"middle"},ax,X.tk(t))});
+ if(o.xTitle)el("text",{class:"ttl",x:box.l+box.w/2,y:box.t+box.h+38,"text-anchor":"middle"},ax,X.title);
+ if(o.yTitle)el("text",{class:"ttl",x:box.l-8,y:box.t-10,"text-anchor":"end"},ax,"GPA");
+ const pts=[],r=o.r||5;
+ // lines first, so dots sit on top
+ (o.lines||[]).forEach(L=>{if(!L.fit)return;const f=L.fit,x0=f.xmin,x1=f.xmax;
+  const p=el("line",{x1:x(x0),y1:y(f.a+f.b*x0),x2:x(x1),y2:y(f.a+f.b*x1),class:L.cls,"stroke-width":L.w||2},svg);if(L.dash)p.setAttribute("stroke-dasharray",L.dash);
+  L.end={x:x(x1),y:y(f.a+f.b*x1)};
+  for(let t=0;t<=1;t+=.05)pts.push({x:x(x0+(x1-x0)*t),y:y(f.a+f.b*(x0+(x1-x0)*t))})});
+ const layer=el("g",{},svg),order=[...rows].sort((a,b)=>(a.wg==="high")-(b.wg==="high"));
+ const P=order.map(d=>({d,cx:x(px(d,xk)),cy:y(d.gpa)}));
+ P.forEach((p,i)=>{for(let j=0;j<i;j++)if(Math.abs(P[j].cx-p.cx)<.6&&Math.abs(P[j].cy-p.cy)<.6)p.cx+=1.4});
+ P.forEach((p,i)=>{const d=p.d,cx=p.cx,cy=p.cy,dim=o.dim&&o.dim(d);pts.push({x:cx,y:cy});
+  if(o.interactive){const sel=d.id===o.sel;
+   const m=el("g",{class:"mark"+(sel?" sel":""),"data-action":"select","data-arg":d.id,"aria-pressed":String(sel),role:"button",tabindex:sel||(!o.sel&&d===o.first)?"0":"-1",
+    "aria-label":`${d.id}: GPA ${d.gpa.toFixed(2)}, ${X.short.toLowerCase()} ${xk==="bed"?bedStr(d.bed):d[X.key]+(xk==="caf"?" mg":" h")}, ${WG[d.wg].label}`},layer);
+   el("path",{class:"hit",d:cell(P,i,r+9)},m);
+   const n=dot(m,cx,cy,d.wg,r);n.classList.add("pe");if(dim)n.classList.add("dimpt");
+   el("circle",{class:"ring pe",cx,cy,r:r+4},m)}
+  else{const n=dot(layer,cx,cy,d.wg,r);if(dim)n.classList.add("dimpt")}});
+ if(o.sel){const s=layer.querySelector(".mark.sel");if(s)layer.appendChild(s)}
+ return{x,y,pts};
+}
+
+/* ---------- Generic rows chart: forest (two estimates per row) and dumbbell ---------- */
+function rowChart(host,c){
+ const{W,H}=sizeHost(host,c.phoneH,true),narrow=W<560,big=!narrow&&deskFit();
+ const fs=narrow?13:big?15:14,sfs=narrow?12:12.5;
+ const svg=el("svg",{width:W,height:H,role:"img","aria-label":c.aria,class:big?"big":""});
+ const labs=c.rows.filter(r=>!r.header);
+ labs.forEach(r=>{if(narrow&&r.subN)r.sub=r.subN});
+ const stack=narrow,labH=stack?20:0;   /* phone: each row's label sits above its row, so the plot gets the full width */
+ const labW=stack?0:Math.min(Math.max(...labs.map(r=>Math.max(textW(r.label,fs,600),r.sub?textW(r.sub,sfs):0)))+14,W*.3);
+ const cols=c.cols(narrow),colW=cols.map(cl=>Math.max(textW(cl.head.toUpperCase(),sfs,700)*1.08+6,...labs.map(r=>textW(cl.text(r,narrow),fs,cl.bold?700:400)))+14);
+ const valW=colW.reduce((a,b)=>a+b,0);
+ const x0=(stack?10:labW+6)+(c.dotLabels?textW("0.00",fs)+14:0),x1=W-valW-10-(c.dotLabels?textW("0.00",fs)+14:0),top=30,axH=c.axisTitle?46:28;
+ const nH=c.rows.filter(r=>r.header).length,unit=(H-top-axH)/(labs.length+nH*.62);
+ const x=linear(c.dom[0],c.dom[1],x0,x1);
+ const gg=el("g",{class:"grid"},svg),ax=el("g",{class:"axis","aria-hidden":"true"},svg);
+ const bottom=H-axH+6;
+ const tw=Math.max(...c.ticks.map(t=>textW(c.tk(t),fs)))+8,z0=Math.max(0,c.ticks.indexOf(0)),gap1=x(c.ticks[1])-x(c.ticks[0]);const stp=[1,2,4,8].find(k=>gap1*k>=tw)||8;
+ c.ticks.filter((t,i)=>(i-z0)%stp===0).forEach(t=>{el("line",{x1:x(t),x2:x(t),y1:top-4,y2:bottom},gg);el("text",{x:x(t),y:bottom+17,"text-anchor":"middle"},ax,c.tk(t))});
+ if(c.axisTitle)el("text",{class:"ttl",x:(x0+x1)/2,y:bottom+37,"text-anchor":"middle"},ax,c.axisTitle);
+ if(c.zero!=null)el("line",{class:"zero",x1:x(c.zero),x2:x(c.zero),y1:top-4,y2:bottom},svg);
+ let cx=W-valW;cols.forEach((cl,i)=>{el("text",{class:"hdr "+(cl.tone?"tx-"+cl.tone:""),x:cx+colW[i]-6,y:top-12,"text-anchor":"end"},svg,cl.head);cl.x=cx+colW[i]-6;cx+=colW[i]});
+ let yy=top;
+ c.rows.forEach(r=>{
+  if(r.header){el("text",{class:"hdr",x:0,y:yy+unit*.62-7},svg,r.label);yy+=unit*.62;return}
+  const cy=yy+labH+(unit-labH)/2,g=el("g",{},svg);
+  if(stack){const t=el("text",{class:"lbl",x:0,y:yy+15,"font-weight":r.em?700:600},g,r.label);if(r.sub)el("tspan",{class:"subt","font-weight":400,dx:8},t,r.sub)}
+  else{el("text",{class:"lbl",x:labW-6,y:r.sub?cy-2:cy+5,"text-anchor":"end","font-weight":r.em?700:600},g,r.label);
+   if(r.sub)el("text",{class:"subt",x:labW-6,y:cy+14,"text-anchor":"end"},g,r.sub)}
+  const off=c.mode==="pair"?Math.min(8,unit*.2):0,ests=r.est;
+  if(c.mode==="dumbbell"&&ests.length>1)el("line",{x1:x(ests[0].b),x2:x(ests[1].b),y1:cy,y2:cy,class:"s-base","stroke-width":2.5},g);
+  ests.forEach((e,i)=>{const ey=c.mode==="pair"?cy+(i?off:-off):cy;
+   if(e.lo!=null){const lo=Math.max(c.dom[0],e.lo),hi=Math.min(c.dom[1],e.hi);
+    el("line",{x1:x(lo),x2:x(hi),y1:ey,y2:ey,class:"s-"+e.tone,"stroke-width":2.5,"stroke-linecap":"round"},g);
+    if(e.hi>c.dom[1])el("path",{d:`M${x(c.dom[1])+7},${ey} l-8,-5 l0,10 z`,class:"f-"+e.tone},g);
+    if(e.lo<c.dom[0])el("path",{d:`M${x(c.dom[0])-7},${ey} l8,-5 l0,10 z`,class:"f-"+e.tone},g)}
+   const rr=narrow?5:6;
+   if(e.hollow)el("circle",{cx:x(e.b),cy:ey,r:rr,class:"hollow s-"+e.tone},g);else el("circle",{cx:x(e.b),cy:ey,r:rr,class:"f-"+e.tone},g);
+   if(c.dotLabels){const left=i===0?ests[0].b<=ests[1].b:ests[1].b<ests[0].b;el("text",{class:"val",x:x(e.b)+(left?-12:12),y:ey+5,"text-anchor":left?"end":"start"},g,e.b.toFixed(2))}});
+  cols.forEach(cl=>el("text",{class:"val "+(cl.tone?"tx-"+cl.tone:""),x:cl.x,y:cy+5,"text-anchor":"end","font-weight":cl.bold?700:400},g,cl.text(r,narrow)));
+  yy+=unit});
+ host.replaceChildren(svg);
+}
+
+/* ---------- Slides: each states its own finding ---------- */
+const hi=G.high,u15=S.under15,O=S.overall,P=Object.fromEntries(S.partial.map(p=>[p.key,p])),SA=S.sanity,R=S.robust;
+const SLIDES=[
+ {id:"answer",
+  title:`Sleep goes with higher GPA — mostly for classmates who work 15+ hours a week`,
+  dek:`Each mark is one student (n = ${S.n}). Lines are least-squares fits for each paid-work group; labels give GPA points per extra hour of sleep.`,
+  legend:()=>WGK.map(k=>`<span class="k-${k}"><b>${WG[k].glyph} ${WG[k].label}</b> (${G[k].n})</span>`).join(""),
+  say:`<b>15+ h/week: ${sg(hi.b)} GPA per hour of sleep</b> (95% CI ${hi.lo.toFixed(2)} to ${hi.hi.toFixed(2)}, r = ${hi.r.toFixed(2)}). Everyone else: ${sg(u15.b)} (${nm(u15.lo)} to ${nm(u15.hi)}), close to zero.`,
+  draw:drawAnswer},
+ {id:"gap",
+  title:`Among students working 15+ hours, those who sleep 7+ hours average ${hi.gap.toFixed(2)} GPA points higher`,
+  dek:`Mean GPA of students sleeping under 7 hours vs. 7 hours or more (the usual adult recommendation), within each paid-work group.`,
+  legend:()=>`<span class="k-ink"><b>○ under 7 h of sleep</b></span><span class="k-ink"><b>● 7 h or more</b></span>`,
+  say:`For the other groups the gap is only ${sg(G.none.gap)} and ${sg(G.mid.gap)}. The 15+ gap is <b>${sg(S.gap_high_drop2)}</b> without the two lowest GPAs (both heavy workers who sleep little), so it is not just two students.`,
+  draw:host=>rowChart(host,{phoneH:280,mode:"dumbbell",dom:[2.55,3.45],ticks:[2.6,2.7,2.8,2.9,3,3.1,3.2,3.3,3.4],tk:t=>t.toFixed(1),axisTitle:"Mean GPA",dotLabels:true,aria:"Dumbbell chart of mean GPA by sleep, within paid-work groups",
+   rows:WGK.map(k=>({label:WG[k].label,sub:`${G[k].short.n} under 7 h · ${G[k].long.n} at 7 h+`,em:k==="high",est:[{b:G[k].short.mean,tone:k,hollow:true},{b:G[k].long.mean,tone:k}]})),
+   cols:()=>[{head:"Gap",bold:true,text:r=>sg(r.est[1].b-r.est[0].b),tone:null}]})},
+ {id:"groups",
+  title:`Same direction in each class year and major: sleep tracks GPA more for heavy workers`,
+  dek:`Slope: GPA points per extra hour of sleep, with 95% intervals, for students working under 15 vs. 15+ hours a week. Right: slope (number of students).`,
+  legend:()=>`<span class="k-lo"><b>● under 15 h/week</b></span><span class="k-high"><b>● 15+ h/week</b></span><span>Arrows: interval runs off the scale</span>`,
+  say:`Only 4–9 heavy workers per year or major, so read this as a consistent direction, not proof for each group. Arts majors look steepest, but that rests on two students (test of a major difference: p = ${S.arts.p_all.toFixed(3)}; ${S.arts.p_drop.toFixed(2)} without them).`,
+  draw:host=>{const rows=[];let last="";S.sub.forEach(s=>{if(s.kind!==last&&s.kind!=="All students")rows.push({header:true,label:s.kind});last=s.kind;
+    rows.push({label:s.group,em:s.kind==="All students",est:[{b:s.lo15.b,lo:s.lo15.lo,hi:s.lo15.hi,n:s.lo15.n,tone:"lo"},{b:s.hi15.b,lo:s.hi15.lo,hi:s.hi15.hi,n:s.hi15.n,tone:"high"}]})});
+   rowChart(host,{phoneH:560,mode:"pair",dom:[-0.3,1],ticks:[-0.25,0,0.25,0.5,0.75,1],tk:t=>t===0?"0":sg(t),zero:0,axisTitle:"GPA points per extra hour of sleep",aria:"Forest plot of sleep slopes by class year and major",rows,
+    cols:n=>[{head:n?"<15 h":"Under 15 h",tone:"lo",text:(r,n)=>sg(r.est[0].b)+(n?"":` (${r.est[0].n})`)},{head:"15+ h",tone:"high",bold:true,text:(r,n)=>sg(r.est[1].b)+(n?"":` (${r.est[1].n})`)}]})}},
+ {id:"others",
+  title:`Paid work matters on its own; bedtime and caffeine add nothing once sleep is known`,
+  dek:`Correlation with GPA on its own (○) and holding the other three measures fixed (●, partial correlation with 95% interval).`,
+  legend:()=>`<span class="k-lo"><b>○ on its own</b></span><span class="k-ink"><b>● holding the others fixed</b></span>`,
+  say:`Later bedtimes simply mean less sleep (r = ${nm(SA.bed_sleep)}), so bedtime carries no extra information. Heavy caffeine users sleep less (r = ${nm(SA.caf_sleep)}), but caffeine itself doesn't track GPA (r = ${nm(SA.caf_gpa)}). Together the four measures account for ${Math.round(S.full_r2*100)}% of the spread in GPA.`,
+  draw:host=>rowChart(host,{phoneH:300,mode:"dumbbell",dom:[-0.6,0.6],ticks:[-0.6,-0.4,-0.2,0,0.2,0.4,0.6],tk:t=>t===0?"0":sg(t,1),zero:0,axisTitle:"Correlation with GPA (r)",aria:"Correlations with GPA alone and holding other measures fixed",
+   rows:S.partial.map(p=>({label:p.label,em:false,est:[{b:p.r,tone:"lo",hollow:true},{b:p.pr,lo:p.plo,hi:p.phi,tone:"ink"}]})),
+   cols:n=>[{head:n?"alone → fixed":"On its own → fixed",text:r=>`${nm(r.est[0].b)} → ${nm(r.est[1].b)}`,tone:null}]})},
+ {id:"robust",
+  title:`The pattern survives removing the two lowest GPAs and dropping the 15-hour cutoff`,
+  dek:`Slope: GPA points per extra hour of sleep, with 95% intervals. Bottom row uses work hours as a number (no cutoff) and reads the slope at 0 h and at 20 h of work.`,
+  legend:()=>`<span class="k-lo"><b>● under 15 h/week</b> (0 h in the bottom row)</span><span class="k-high"><b>● 15+ h/week</b> (20 h in the bottom row)</span>`,
+  say:`Sleep × work-hours interaction: <b>${pv(R[0].inter.p)}</b> with everyone, ${pv(R[2].inter.p)} without the two lowest GPAs. Sanity checks: no missing answers; GPAs run ${SA.gpa_min.toFixed(2)}–${SA.gpa_max.toFixed(2)}; later bedtimes go with less sleep (r = ${nm(SA.bed_sleep)}), as they should.`,
+  draw:host=>{const rows=R.map((r,i)=>({label:["All 80 students","Without lowest GPA","Without two lowest"][i],sub:["",`drops ${"S038"} (GPA 1.91)`,"also drops S037 (2.29)"][i]||null,
+     est:[{b:r.lo15.b,lo:r.lo15.lo,hi:r.lo15.hi,n:r.lo15.n,tone:"lo"},{b:r.hi15.b,lo:r.hi15.lo,hi:r.hi15.hi,n:r.hi15.n,tone:"high"}]}));
+   const I=R[0].inter;rows.push({label:"No 15-h cutoff",sub:"model: 0 h vs 20 h of work",est:[{b:I.at0.b,lo:I.at0.lo,hi:I.at0.hi,n:80,tone:"lo"},{b:I.at20.b,lo:I.at20.lo,hi:I.at20.hi,n:80,tone:"high"}]});
+   rowChart(host,{phoneH:340,mode:"pair",dom:[-0.1,0.5],ticks:[-0.1,0,0.1,0.2,0.3,0.4,0.5],tk:t=>t===0?"0":sg(t,1),zero:0,axisTitle:"GPA points per extra hour of sleep",aria:"Robustness checks of the sleep slope",rows,
+    cols:n=>[{head:n?"<15 h":"Under 15 h",tone:"lo",text:r=>sg(r.est[0].b)},{head:"15+ h",tone:"high",bold:true,text:r=>sg(r.est[1].b)}]})}},
+ {id:"limits",
+  title:`What this survey can and can't tell us`,
+  dek:`The finding, how far it goes, and how it was computed.`,
+  legend:()=>"",
+  say:``,
+  html:()=>`<p class="bottom"><b>Bottom line:</b> in this class, sleep tracks grades mainly for students juggling 15+ hours of paid work — about ${sg(hi.b)} GPA points per extra hour of sleep (${sg(R[2].hi15.b)} without the two lowest GPAs). For everyone else the link is close to zero.</p>
+   <div><h2>Limits</h2><ul>
+    <li><b>Correlation, not cause.</b> Heavy workers who sleep little may also differ in stress, course load or health, and falling grades could cost sleep (late-night catch-up) rather than the reverse.</li>
+    <li><b>Self-report.</b> Sleep, caffeine and GPA are what students wrote down, not measured.</li>
+    <li><b>Who answered.</b> 80 classmates from one course, not a random sample of students.</li>
+    <li><b>Small groups.</b> ${hi.n} heavy workers in all, 4–9 per year or major.</li>
+    <li><b>Cutoffs are mine.</b> 15 h and 7 h were chosen for clarity; the no-cutoff model (slide 5) gives the same answer.</li></ul></div>
+   <div><h2>How it was computed</h2>
+    <p class="method">Least-squares lines; 95% intervals (t for slopes, Fisher z for correlations); partial correlations from a four-measure regression. Bedtimes after midnight count as later, not earlier. All code: <code>analysis/build.py</code>.</p>
+    <h2>A better next study</h2>
+    <p class="method">Two weeks of sleep diaries (or phone data) plus course load and stress, so sleep can be compared within the same student over time.</p>
+    <p><button class="btn primary" data-action="mode" data-arg="explore">Explore the data yourself</button></p></div>`}
+];
+
+function drawAnswer(host){
+ const{W,H}=sizeHost(host,420,true),narrow=W<560,big=!narrow&&deskFit(),fs=narrow?13:big?15:14;
+ const svg=el("svg",{width:W,height:H,role:"img","aria-label":"Scatterplot of GPA against sleep with a fitted line for each paid-work group",class:big?"big":""});
+ const labs=WGK.map(k=>({k,l1:narrow?WG[k].short:WG[k].label,l2:sg(G[k].b)+(narrow?"/h":" per hour")}));
+ const rm=Math.min(Math.max(...labs.map(l=>Math.max(textW(l.l1,fs,700),textW(l.l2,fs))))+22,W*.32);
+ const box={l:narrow?38:44,t:26,w:W-(narrow?38:44)-rm,h:H-26-50};
+ const lines=WGK.map(k=>({k,fit:G[k],cls:"fitl s-"+k,w:k==="high"?4:2.5}));
+ const sp=scatterPanel(svg,box,"sleep",DATA,{xAxis:true,yAxis:true,xTitle:true,yTitle:true,lines,r:narrow?4.5:5.5,dim:d=>d.wg!=="high"});
+ const items=lines.map(L=>({k:L.k,y:L.end.y,ex:L.end.x,lab:labs.find(l=>l.k===L.k)}));
+ spread(items,fs*2.5,box.t+fs,box.t+box.h-fs);
+ items.forEach(it=>{const lx=box.l+box.w+12;
+  el("path",{class:"lead",d:`M${it.ex+4},${sp.y(G[it.k].a+G[it.k].b*G[it.k].xmax)} L${lx-4},${it.y}`},svg);
+  const t=el("text",{class:"lbl",x:lx,y:it.y-3},svg);el("tspan",{class:"tx-"+it.k,"font-weight":700},t,it.lab.l1);
+  el("text",{class:"val",x:lx,y:it.y+fs+1},svg,it.lab.l2)});
+ // the overall number, placed where it covers no dot or line
+ const t1="All 80 together:",t2=`${sg(O.b)} per hour, r = ${O.r.toFixed(2)}`,w=Math.max(textW(t1,fs,700),textW(t2,fs))+4,h=fs*2.6;
+ const cands=[];for(let fx=.95;fx>=.3;fx-=.05)for(const fy of [.97,.9,.82])cands.push({x:box.l+box.w*fx-w,y:box.t+box.h*fy-h});
+ const spot=findSpot(w,h,cands,sp.pts,10);
+ if(spot){const g=el("g",{class:"note"},svg);el("text",{class:"em",x:spot.x,y:spot.y+fs,style:`font-size:${fs}px`},g,t1);el("text",{x:spot.x,y:spot.y+fs*2.25,style:`font-size:${fs}px`},g,t2)}
+ host.replaceChildren(svg);
+}
+
+/* ---------- One state object; every view renders from it ---------- */
+let state={mode:"present",full:false,slide:0,x:"sleep",split:"together",hide:{none:false,mid:false,high:false},sel:null,find:""};
+const byId=id=>DATA.find(d=>d.id===id);
+const shown=()=>DATA.filter(d=>!state.hide[d.wg]);
+function step(dir){const k=XV[state.x].key,r=[...shown()].sort((a,b)=>a[k]-b[k]||a.gpa-b.gpa);if(!r.length)return;const i=r.findIndex(d=>d.id===state.sel);
+ state.sel=r[i<0?(dir>0?0:r.length-1):(i+dir+r.length)%r.length].id;render(true);say(state.sel+" selected")}
+function say(t){$("#say").textContent=t}
+
+/* ---------- The action table: every control and key names one of these ---------- */
+const ACTIONS={
+ mode:{label:"Switch between presenting and exploring",run(m){state.mode=m||(state.mode==="present"?"explore":"present");render();window.scrollTo(0,0)}},
+ nextSlide:{label:"Next slide",keys:["ArrowRight","PageDown"],when:()=>state.mode==="present"&&state.slide<SLIDES.length-1,run(){state.slide++;render()}},
+ prevSlide:{label:"Previous slide",keys:["ArrowLeft","PageUp"],setup:[["nextSlide"]],when:()=>state.mode==="present"&&state.slide>0,run(){state.slide--;render()}},
+ firstSlide:{label:"Back to the first slide",keys:["Home"],setup:[["nextSlide"],["nextSlide"]],when:()=>state.mode==="present"&&state.slide>0,run(){state.slide=0;render()}},
+ full:{label:"Full screen for presenting: hides the page header",keys:["f"],when:()=>state.mode==="present",run(){const d=document;state.full=!state.full;
+  if(state.full){const p=d.documentElement.requestFullscreen&&d.documentElement.requestFullscreen();p&&p.catch&&p.catch(()=>{})}else if(d.fullscreenElement&&d.exitFullscreen)d.exitFullscreen().catch(()=>{});render()}},
+ exitFull:{label:"Leave full screen",keys:["Escape"],setup:[["full"]],when:()=>state.full&&state.mode==="present",run(){state.full=false;if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});render()}},
+ xvar:{label:"Measure on the horizontal axis",run(k){state.x=XV[k]?k:"sleep";render()}},
+ split:{label:"Split into panels by group",run(k){state.split=k||"together";render()}},
+ toggle:{label:"Show or hide a paid-work group",run(k){state.hide[k]=!state.hide[k];if(state.sel&&state.hide[byId(state.sel).wg])state.sel=null;render()}},
+ select:{label:"Select a student",run(id){if(!byId(id))return;state.mode="explore";if(state.hide[byId(id).wg])state.hide[byId(id).wg]=false;state.sel=id===state.sel?null:id;render();if(state.sel)say(id+" selected")}},
+ nextStudent:{label:"Next student along the axis",keys:["ArrowRight"],setup:[["mode","explore"]],when:()=>state.mode==="explore",run(){step(1)}},
+ prevStudent:{label:"Previous student along the axis",keys:["ArrowLeft"],setup:[["mode","explore"]],when:()=>state.mode==="explore",run(){step(-1)}},
+ clear:{label:"Clear the selection",keys:["Escape"],setup:[["select","S038"]],when:()=>state.sel!=null,run(){state.sel=null;render()}},
+ find:{label:"Find a student by ID",run(q){state.find=q||"";let t=state.find.trim().toUpperCase();if(/^\d+$/.test(t))t="S"+t.padStart(3,"0");const m=t&&(byId(t)||(t.length>=3&&DATA.find(d=>d.id.startsWith(t))));if(m){state.sel=m.id;if(state.hide[m.wg])state.hide[m.wg]=false}render()}}
+};
+function act(name,arg){const a=ACTIONS[name];if(!a)throw new Error("Unknown action "+name);if(a.when&&!a.when())return;a.run(arg)}
+
+/* ---------- Present mode ---------- */
+const shost=$("#schart"),ehost=$("#echart");let lastS="",lastE="";
+function renderSlide(){
+ const s=SLIDES[state.slide];
+ $("#snum").textContent=`${state.slide+1} / ${SLIDES.length}`;$("#count").textContent=`Slide ${state.slide+1} of ${SLIDES.length}`;
+ $("#stitle").textContent=s.title;$("#sdek").textContent=s.dek;
+ const lg=s.legend();$("#slegend").innerHTML=lg;$("#slegend").hidden=!lg;
+ $("#ssay").innerHTML=s.say;$("#ssay").hidden=!s.say;
+ $("#prevB").disabled=state.slide===0;$("#nextB").disabled=state.slide===SLIDES.length-1;
+ if(s.html){shost.hidden=true;shost.replaceChildren();$("#stext").hidden=false;$("#stext").innerHTML=s.html()}
+ else{$("#stext").hidden=true;shost.hidden=false;s.draw(shost)}
+ lastS=shost.clientWidth+"x"+shost.clientHeight;
+}
+
+/* ---------- Explore mode ---------- */
+function exploreTitle(rows){return exploreTitle0(rows).replace(/r = /g,"r\u00a0=\u00a0")}
+function exploreTitle0(rows){
+ const X=XV[state.x],k=X.key;if(!rows.length)return"No students shown — tap a work group above to bring it back";
+ const all=fitXY(rows,k);if(!all)return`${X.short} and GPA`;
+ const key=state.split==="year"?"year":state.split==="major"?"major":"wg";
+ const groups=[...new Set(rows.map(d=>d[key]))].map(g=>({g,f:fitXY(rows.filter(d=>d[key]===g),k)})).filter(o=>o.f&&o.f.n>=5);
+ const nameOf=g=>key==="wg"?WG[g].who:key==="year"?(g==="First-year"?"first-years":g.toLowerCase()+"s"):g+" majors";
+ const dir=all.r<0?-1:1;
+ if(groups.length>=2){groups.sort((a,b)=>dir*(b.f.r-a.f.r));const top=groups[0],bot=groups[groups.length-1];
+  const shortOf=g=>key==="wg"?(g==="none"?"no paid work":WG[g].label):nameOf(g);
+  if(Math.abs(top.f.r-bot.f.r)>=.3)return`${X.short} tracks GPA most for ${nameOf(top.g)} (r = ${nm(top.f.r)}); least for ${shortOf(bot.g)} (r = ${nm(bot.f.r)})`;
+  return`${X.short} and GPA: ${word(all.r)} (r = ${nm(all.r)}), similar across ${key==="wg"?"work groups":key==="year"?"class years":"majors"}`}
+ return`${X.short} and GPA: ${word(all.r)} (r = ${nm(all.r)}, ${all.n} students)`;
+}
+function drawExplore(focus){
+ const X=XV[state.x],k=X.key,rows=shown(),W=Math.max(280,Math.floor(ehost.clientWidth)-16),narrow=W<520;
+ const sp=state.split,key=sp==="year"?"year":sp==="major"?"major":sp==="work"?"wg":null;
+ const groups=key==="year"?["First-year","Sophomore","Junior","Senior"]:key==="major"?["STEM","Social science","Arts","Humanities"]:key==="wg"?WGK.filter(g=>!state.hide[g]):[null];
+ const first=[...rows].sort((a,b)=>a[k]-b[k])[0],r=narrow?4.5:5,all=fitXY(rows,k);
+ let svg;
+ if(!key){
+  const H=narrow?400:Math.round(Math.min(540,Math.max(380,W*.62))),fs=narrow?13:14;
+  const vis=WGK.filter(g=>!state.hide[g]),fits=Object.fromEntries(vis.map(g=>[g,fitXY(rows.filter(d=>d.wg===g),k)]));
+  const labs=vis.filter(g=>fits[g]).map(g=>({k:g,l1:narrow?WG[g].short:WG[g].label,l2:sg(fits[g].b*X.per)+X.u}));
+  const rm=labs.length?Math.min(Math.max(...labs.map(l=>Math.max(textW(l.l1,fs,700),textW(l.l2,fs))))+22,W*.32):12;
+  svg=el("svg",{width:W,height:H,role:"group","aria-label":`GPA against ${X.title}`});
+  const box={l:narrow?38:44,t:26,w:W-(narrow?38:44)-rm,h:H-26-50};
+  const lines=vis.filter(g=>fits[g]).map(g=>({k:g,fit:fits[g],cls:"fitl s-"+g,w:3}));
+  const s=scatterPanel(svg,box,state.x,rows,{xAxis:true,yAxis:true,xTitle:true,yTitle:true,lines,r,interactive:true,sel:state.sel,first});
+  const items=lines.map(L=>({k:L.k,y:L.end.y,ex:L.end.x,lab:labs.find(l=>l.k===L.k)}));spread(items,fs*2.5,box.t+fs,box.t+box.h-fs);
+  items.forEach(it=>{const lx=box.l+box.w+12;el("path",{class:"lead",d:`M${it.ex+4},${lines.find(L=>L.k===it.k).end.y} L${lx-4},${it.y}`},svg);
+   const t=el("text",{class:"lbl",x:lx,y:it.y-3},svg);el("tspan",{class:"tx-"+it.k,"font-weight":700},t,it.lab.l1);el("text",{class:"val",x:lx,y:it.y+fs+1},svg,it.lab.l2)});
+  ehost.removeAttribute("data-facets");
+ }else{
+  const n=groups.length,cols=narrow?1:(n===3?3:2),rowsN=Math.ceil(n/cols),gap=narrow?0:18,hd=44,ph=narrow?220:(n===3?300:230);
+  const pw=(W-gap*(cols-1))/cols,H=rowsN*(ph+hd+44)+(narrow?22:4);
+  svg=el("svg",{width:W,height:H,role:"group","aria-label":`GPA against ${X.title}, one panel per group`});
+  groups.forEach((g,i)=>{const cx=(i%cols)*(pw+gap),cy=Math.floor(i/cols)*(ph+hd+44);const sub=rows.filter(d=>d[key]===g),f=fitXY(sub,k);
+   const lft=cols>1&&i%cols?24:40,box={l:cx+lft,t:cy+hd,w:pw-lft-10,h:ph};
+   const lines=[];if(all)lines.push({fit:all,cls:"ovr",w:1.5,dash:"5 4"});if(f)lines.push({fit:f,cls:"fitl s-"+(key==="wg"?g:"ink"),w:3});
+   scatterPanel(svg,box,state.x,sub,{xAxis:true,yAxis:i%cols===0,xTitle:false,yTitle:false,lines,r:narrow?4.5:4.5,interactive:true,sel:state.sel,first});
+   const nmG=key==="wg"?WG[g].label:g;
+   const t=el("text",{class:"lbl",x:cx+lft,y:cy+16,"font-weight":700},svg);el("tspan",{class:key==="wg"?"tx-"+g:"tx-ink"},t,nmG);el("tspan",{class:"subt","font-weight":400,dx:6},t,`${sub.length} students`);
+   el("text",{class:"val",x:cx+lft,y:cy+34},svg,f?`r = ${nm(f.r)} · slope ${sg(f.b*X.per)}${X.u}${f.n<10?" · small group":""}`:"too few students")});
+  const ax=el("g",{class:"axis"},svg);
+  if(narrow){el("text",{class:"ttl",x:W/2,y:H-22,"text-anchor":"middle"},ax,X.title);if(all)el("text",{x:W/2,y:H-4,"text-anchor":"middle"},ax,"Dashed line: all students shown")}
+  else el("text",{class:"ttl",x:W/2,y:H-6,"text-anchor":"middle"},ax,X.title+(all?" · dashed line: all students shown":""));
+  ehost.setAttribute("data-facets","");
+ }
+ ehost.replaceChildren(svg);
+ if(focus){const f=ehost.querySelector('.mark[tabindex="0"]');f&&f.focus({preventScroll:false})}
+ lastE=ehost.clientWidth+"";
+}
+function panelHTML(){
+ const s=state.sel&&byId(state.sel),rows=shown(),X=XV[state.x],f=fitXY(rows,X.key);
+ if(!s)return`<p class="empty">Tap or click a mark to see that student's answers, or type an ID (S001–S080) in Find. Arrow keys step through students.</p>`+
+  (f?`<p class="empty">In this view: <b>${rows.length}</b> students, r = ${nm(f.r)}, slope ${sg(f.b*X.per)} GPA ${X.unit}.</p>`:"");
+ const rank=[...DATA].sort((a,b)=>b.gpa-a.gpa).findIndex(d=>d.id===s.id)+1;
+ const rk=rank===DATA.length?"lowest of 80":rank===1?"highest of 80":`rank ${rank} of 80`;
+ const flag=s.id==="S038"||s.id==="S037"?`<p class="flag">One of the two lowest GPAs. Slide 5 checks that the finding holds without this student.</p>`:"";
+ return`<h2>${s.id}</h2><p class="sub">${esc(s.year)} · ${esc(s.major)} · <span class="k-${s.wg}">${WG[s.wg].glyph} ${WG[s.wg].label}</span></p>
+  <dl><dt>GPA</dt><dd>${s.gpa.toFixed(2)} (${rk})</dd><dt>Sleep</dt><dd>${s.sleep.toFixed(1)} h a night</dd><dt>Bedtime</dt><dd>${bedStr(s.bed)}</dd>
+  <dt>Caffeine</dt><dd>${s.caf} mg a day</dd><dt>Paid work</dt><dd>${s.work} h a week</dd></dl>${flag}
+  <p style="margin:12px 0 0"><button class="btn" data-action="clear">Clear</button></p>`;
+}
+function renderExplore(focus){
+ const rows=shown(),X=XV[state.x];
+ $("#etitle").textContent=exploreTitle(rows);
+ $("#edek").textContent=`GPA against ${X.title.toLowerCase()}, ${rows.length} of ${DATA.length} students shown. Shape and color show paid work; lines are least-squares fits${state.split!=="together"?", one per panel":", one per work group"}.`;
+ $("#chips").innerHTML=`<span class="lab">Paid work</span>`+WGK.map(g=>`<button class="chip" data-action="toggle" data-arg="${g}" aria-pressed="${!state.hide[g]}"><span class="g k-${g}">${WG[g].glyph}</span>${WG[g].label}<small>${G[g].n}</small></button>`).join("");
+ document.querySelectorAll('[data-action="xvar"]').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.arg===state.x)));
+ document.querySelectorAll('[data-action="split"]').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.arg===state.split)));
+ drawExplore(focus);
+ $("#panel").innerHTML=panelHTML();
+ if($("#find")!==document.activeElement)$("#find").value=state.find;
+ $("#enotes").innerHTML=`Source: class survey (sleep.csv), ${DATA.length} students, self-reported. Slopes are GPA points ${X.unit}. ${state.x==="work"?"Students with no paid work are spread sideways slightly so their marks don't overlap. ":state.x==="caf"?"Students with no caffeine are spread sideways slightly so their marks don't overlap. ":""}Groups under 10 students are flagged as small: treat their lines as rough. Correlation is not cause.`;
+ $("#table").innerHTML=`<thead><tr><th>ID</th><th>Year</th><th>Major</th><th class="n">Sleep (h)</th><th>Bedtime</th><th class="n">Caffeine (mg)</th><th class="n">Work (h/wk)</th><th class="n">GPA</th></tr></thead><tbody>`+
+  DATA.map(d=>`<tr${d.id===state.sel?' class="on"':""}><td><button class="idb" data-action="select" data-arg="${d.id}" aria-pressed="${d.id===state.sel}">${d.id}</button></td><td>${esc(d.year)}</td><td>${esc(d.major)}</td><td class="n">${d.sleep.toFixed(1)}</td><td>${bedStr(d.bed)}</td><td class="n">${d.caf}</td><td class="n">${d.work}</td><td class="n">${d.gpa.toFixed(2)}</td></tr>`).join("")+"</tbody>";
+}
+
+function render(focus){
+ document.body.classList.toggle("full",state.full&&state.mode==="present");$("#fullB").textContent=state.full?"Exit full screen":"Full screen";$("#fullB").setAttribute("aria-pressed",String(state.full));
+ $("#present").hidden=state.mode!=="present";$("#explore").hidden=state.mode!=="explore";
+ document.querySelectorAll('[data-action="mode"]').forEach(b=>{if(b.closest(".seg"))b.setAttribute("aria-pressed",String(b.dataset.arg===state.mode))});
+ if(state.mode==="present")renderSlide();else renderExplore(focus);
+}
+$("#ids").innerHTML=DATA.map(d=>`<option value="${d.id}">`).join("");
+
+/* ---------- One dispatcher each for clicks, field changes and keys ---------- */
+document.addEventListener("click",e=>{const t=e.target.closest("[data-action]");if(t&&!t.disabled)act(t.dataset.action,t.dataset.arg)});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.change)act(t.dataset.change,t.value)});
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset&&t.dataset.change)act(t.dataset.change,t.value)});
+document.addEventListener("keydown",e=>{
+ if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ if((e.key==="Enter"||e.key===" ")&&e.target.closest&&e.target.closest(".mark")){e.preventDefault();act("select",e.target.closest(".mark").dataset.arg);return}
+ for(const[name,a]of Object.entries(ACTIONS))if((a.keys||[]).includes(e.key)&&(!a.when||a.when())){e.preventDefault();act(name);return}});
+new ResizeObserver(()=>{if(state.mode==="present"&&!shost.hidden){const k=shost.clientWidth+"x"+shost.clientHeight;if(k!==lastS&&shost.clientWidth)renderSlide()}}).observe(shost);
+new ResizeObserver(()=>{if(state.mode==="explore"&&Math.abs(ehost.clientWidth-(+lastE||0))>1&&ehost.clientWidth)drawExplore()}).observe(ehost);
+window.addEventListener("resize",()=>{if(state.mode==="present")renderSlide()});
+let wasFull=false;document.addEventListener("fullscreenchange",()=>{if(document.fullscreenElement){wasFull=true;return}if(wasFull&&state.full){wasFull=false;state.full=false;render()}});
+
+/* ---------- The contract scripts/verify_ui.py checks ---------- */
+const ex=[["mode","explore"]];
+window.__viz={actions:ACTIONS,act,state:()=>state,
+ reveal:[
+  {field:"gpa",at:"rest",expect:"per hour"},
+  {field:"avg_sleep_hours",at:"rest",expect:"Average sleep per night"},
+  {field:"work_hours_per_week",at:"rest",expect:"15+ h/week"},
+  {field:"student_id",at:"select",setup:[["select","S038"]],expect:"lowest of 80"},
+  {field:"class_year",at:"select",setup:[["select","S038"]],expect:"First-year"},
+  {field:"major_area",at:"select",setup:[["select","S038"]],expect:"Arts"},
+  {field:"usual_bedtime",at:"select",setup:[["select","S038"]],expect:"12:23 am"},
+  {field:"caffeine_mg_per_day",at:"select",setup:[["select","S038"]],expect:"270 mg a day"},
+  {field:"avg_sleep_hours (one student)",at:"select",setup:[["select","S034"]],expect:"5.0 h a night"},
+  {field:"bedtime as an axis",at:"detail",setup:[...ex,["xvar","bed"]],expect:"Usual bedtime"},
+  {field:"major split",at:"detail",setup:[...ex,["split","major"]],expect:"Humanities"}],
+ stress:[
+  {name:"slide 2 gap",setup:[["nextSlide"]]},
+  {name:"slide 3 groups",setup:[["nextSlide"],["nextSlide"]]},
+  {name:"slide 4 other measures",setup:[["nextSlide"],["nextSlide"],["nextSlide"]]},
+  {name:"slide 5 robustness",setup:[["nextSlide"],["nextSlide"],["nextSlide"],["nextSlide"]]},
+  {name:"slide 6 limits",setup:[["nextSlide"],["nextSlide"],["nextSlide"],["nextSlide"],["nextSlide"]]},
+  {name:"explore, one student selected",setup:[["select","S038"]]},
+  {name:"explore by major, bedtime",setup:[...ex,["split","major"],["xvar","bed"],["select","S037"]]},
+  {name:"explore by year, work hours",setup:[...ex,["split","year"],["xvar","work"]]},
+  {name:"explore by work, caffeine, one group hidden",setup:[...ex,["split","work"],["xvar","caf"],["toggle","mid"]]},
+  {name:"explore, caffeine",setup:[...ex,["xvar","caf"]]}]};
+render();
+})();
+</script></body></html>

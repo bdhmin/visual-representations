@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thesis plan: can I defend by mid-August 2027?</title>
+<style>
+:root{
+  --bg:#f6f6f3;--panel:#fff;--ink:#16181c;--ink2:#4a505a;--ink3:#646a75;--rule:#e2e3de;--grid:#ecece8;--band:#ecebe4;--selrow:#f1f0ea;
+  --base:#9aa2ad;--crit:#c4501d;--crit2:#e9a27f;--crit-ink:#a3400f;--fixed:#7656c4;--warn:#b42318;--sel:#16181c;--accent:#1f6fd1;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#111315;--panel:#181b1e;--ink:#eceef1;--ink2:#b4bac3;--ink3:#959ca6;--rule:#2b2f34;--grid:#23272b;--band:#24282d;--selrow:#20242a;
+  --base:#69717c;--crit:#ee7a45;--crit2:#9c5838;--crit-ink:#f59a6c;--fixed:#a78cf2;--warn:#ff8a7a;--sel:#eceef1;--accent:#5aa0f2;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--font);-webkit-text-size-adjust:100%}
+main{max-width:1360px;margin:0 auto;padding:20px 16px 40px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--ink3);text-transform:uppercase}
+h1{margin:0;font-size:clamp(21px,3vw,28px);line-height:1.2;font-weight:700;text-wrap:balance;max-width:34em}
+.dek{margin:8px 0 0;color:var(--ink2);max-width:80ch}
+.dek b{color:var(--ink)}
+.dates{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0;font-size:14px;color:var(--ink2)}
+.dates label{display:inline-flex;gap:6px;align-items:center}
+input[type=date],input[type=number],input[type=text],select{font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:7px;min-height:34px;padding:0 8px}
+.frame{margin-top:14px;background:var(--panel);border:1px solid var(--rule);border-radius:12px}
+.zone{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--rule)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-right:1px solid var(--rule);background:transparent;padding:0 12px;min-height:34px;font:inherit;font-size:14px;color:var(--ink2);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"],.btn[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.btn{min-height:34px;padding:0 12px;border:1px solid var(--rule);border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.small{min-height:30px;padding:0 9px;font-size:13px}
+.spacer{flex:1}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 12px 0;font-size:13px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:16px;height:10px;border-radius:2px}
+.sw.crit{background:var(--crit)}.sw.part{background:var(--crit2)}.sw.base{background:var(--base)}.sw.fixed{background:var(--fixed)}
+.sw.off{background:repeating-linear-gradient(45deg,var(--ink3) 0 2px,var(--band) 2px 5px)}
+.sw.hold{border:1.5px solid var(--base);background:transparent}
+.sw.thin{height:4px;background:var(--base)}
+.sw.tail{height:0;border-top:1.5px dashed var(--ink3);border-radius:0;width:18px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 330px}
+.chart{position:relative;min-width:0;margin:0;padding:6px 4px 10px 6px}
+.chart svg{display:block;overflow:visible;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.panel{border-left:1px solid var(--rule);padding:14px 16px;font-size:14px;min-width:0}
+.panel h2{margin:0 0 8px;font-size:17px}
+.panel h3{margin:14px 0 6px;font-size:15px}
+.panel p{margin:0 0 8px}
+.panel ol,.panel ul{margin:0 0 8px;padding-left:18px}.panel li{margin:0 0 8px}
+.panel .muted{color:var(--ink3)}
+.panel .warn{color:var(--warn)}
+.levers{list-style:none;padding:0!important}
+.levers li{display:grid;grid-template-columns:50px 1fr auto;gap:8px;align-items:center;border-top:1px solid var(--rule);padding-top:7px;margin:0 0 7px!important}
+.save{font-weight:700;font-variant-numeric:tabular-nums;color:var(--crit-ink)}
+.idtag{color:var(--ink3);font-variant-numeric:tabular-nums}
+.tname{width:100%;font-weight:650;font-size:16px!important}
+.form{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;align-items:center;margin:10px 0}
+.form>span{color:var(--ink3)}
+.form .row,.rowb{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.form input[type=number]{width:72px}
+.form input[type=text]{width:100%}
+.form select{max-width:100%}
+.critline{padding:6px 8px;border-radius:6px;background:var(--selrow)}
+.offer{margin:12px 0 0;padding:10px 12px;border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:8px;background:var(--panel);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px}
+.offer span{flex:1 1 260px}
+input[type=checkbox]{width:24px;height:24px;margin:0;accent-color:var(--accent)}
+.notes{margin:12px 2px 0;color:var(--ink3);font-size:13px;max-width:92ch}
+.notes p{margin:0 0 6px}
+.notes b{color:var(--ink2)}
+details.mirror{margin-top:12px;font-size:14px}details.mirror summary{cursor:pointer;color:var(--ink2);min-height:34px;display:flex;align-items:center}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:5px 8px;border-top:1px solid var(--rule);vertical-align:top}td.n,th.n{text-align:right}
+/* chart text at real pixel sizes */
+.axis text{font-size:12px;fill:var(--ink3)}.grid line{stroke:var(--grid)}
+.lab{font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}.mark.sel .lab{stroke:var(--selrow)}.lab .id{fill:var(--ink3)}.lab .st{fill:var(--ink3)}
+.reftxt{font-size:12px;fill:var(--ink2)}.reftxt.b{font-weight:650;fill:var(--ink)}
+.tline{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 4}.today{stroke:var(--accent);stroke-width:1.5}
+.band{fill:var(--band)}
+.mark{cursor:pointer;outline:none}.mark .hit{fill:transparent}.mark.sel .hit{fill:var(--selrow)}
+.mark:focus-visible .hit{stroke:var(--accent);stroke-width:2}
+.seg-run{rx:2}.c-crit{fill:var(--crit)}.c-part{fill:var(--crit2)}.c-base{fill:var(--base)}.c-fixed{fill:var(--fixed)}
+.hold{fill:none;stroke-width:1.3}.hold.c-crit{stroke:var(--crit)}.hold.c-part{stroke:var(--crit2)}.hold.c-base{stroke:var(--base)}.hold.c-fixed{stroke:var(--fixed)}
+.mark.sel .run{stroke:var(--sel);stroke-width:1.5}
+.mark.dim .run,.mark.dim .hold,.mark.dim .tail{opacity:.3}
+.tail{stroke:var(--ink3);stroke-width:1.5;stroke-dasharray:3 3}.tick{stroke:var(--ink3);stroke-width:1.5}
+.ann{font-size:12.5px;font-weight:650;fill:var(--crit-ink)}.ann.w{fill:var(--warn)}.ann.ok{fill:var(--ink)}
+.dtxt{font-size:12px;fill:var(--ink2);font-variant-numeric:tabular-nums;paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.ann{paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.link{fill:none;stroke:var(--ink);stroke-width:1.2}
+.done{font-size:12px;fill:var(--ink3)}
+.dragging{opacity:.75}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--panel);border-radius:8px;padding:6px 8px 6px 12px;display:flex;gap:10px;align-items:center;max-width:calc(100vw - 24px);z-index:5;font-size:14px}
+.toast .btn{color:inherit;border-color:currentColor}
+dialog{border:1px solid var(--ink);border-radius:10px;background:var(--panel);color:var(--ink);max-width:min(560px,94vw)}
+dialog td{font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:760px){
+  main{padding:14px 10px 32px}.stage{grid-template-columns:1fr}.panel{border-left:0;border-top:1px solid var(--rule)}
+  .seg button,.btn,.btn.small,input[type=date],input[type=number],input[type=text],select{min-height:44px}
+  .levers li{grid-template-columns:48px 1fr auto}}
+[hidden]{display:none!important}
+</style></head><body>
+<main>
+ <p class="kicker" id="kicker">PhD plan · from Monday, December 7, 2026</p>
+ <h1 id="headline">Planning…</h1>
+ <p class="dek" id="dek"></p>
+ <div class="dates">
+  <label>Plan from <input type="date" id="startIn" data-change="setStart" aria-label="Plan start date"></label>
+  <label>Defend by <input type="date" id="targetIn" data-change="setTarget" aria-label="Target defense date"></label>
+ </div>
+ <div class="offer" id="offer" hidden></div>
+ <div class="frame">
+  <div class="zone" role="toolbar" aria-label="Plan">
+   <button class="btn" id="undo" data-action="undo" title="Undo (Ctrl+Z)">Undo</button>
+   <button class="btn" id="redo" data-action="redo" title="Redo (Ctrl+Shift+Z)">Redo</button>
+   <span class="seg" aria-label="Who does the work"><button data-action="mode" data-arg="me">Just me</button><button data-action="mode" data-arg="deps">Unlimited hands</button></span>
+   <button class="btn" id="datesBtn" data-action="dates" title="Show dates on every bar (D)">Dates</button>
+   <span class="spacer"></span>
+   <button class="btn" data-action="add" title="Add a task (N)">+ Task</button>
+   <button class="btn" data-action="help" data-effect="external" aria-label="Keyboard shortcuts" title="Shortcuts (?)">?</button>
+  </div>
+  <div class="legend" id="legend" aria-hidden="true">
+   <span><i class="sw crit"></i>Critical: a week over moves the defense a week</span>
+   <span><i class="sw part"></i>Partly</span>
+   <span><i class="sw base"></i>Has slack</span>
+   <span><i class="sw fixed"></i>Fixed date</span>
+   <span><i class="sw off"></i>Time off</span>
+   <span><i class="sw thin"></i>Thin bar: mostly waiting</span>
+   <span><i class="sw hold"></i>On hold</span>
+   <span><i class="sw tail"></i>Finish if estimates run long</span>
+  </div>
+  <div class="stage">
+   <figure class="chart" id="chart" aria-label="Gantt chart of thesis tasks. Tab to a task; arrow keys move between tasks and shift the selected one."></figure>
+   <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+ </div>
+ <div class="notes" id="notes"></div>
+ <details class="mirror"><summary>All tasks as a table</summary><div class="tablewrap"><table id="table"></table></div></details>
+ <div class="sr" id="say" aria-live="polite"></div>
+</main>
+<div class="toast" id="toast" hidden role="status"><span id="toastmsg"></span><button class="btn small" data-action="undo">Undo</button></div>
+<dialog id="helpdlg" aria-label="Keyboard shortcuts"><h2 style="margin:0 0 8px;font-size:17px">Everything you can do</h2><table id="helptable"></table><p><button class="btn" data-action="closehelp" data-effect="external">Close</button></p></dialog>
+<script>
+/* PLAN: calendar + resource-constrained scheduler. Shared by the page and node tests. */
+const PLAN=(function(){
+const DAY=864e5;
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};
+const iso=t=>new Date(t).toISOString().slice(0,10);
+/* working-day index <-> date, counting Mon-Fri from the plan start (a Monday, or snapped to one) */
+function startMonday(s){let t=parse(s);const wd=(new Date(t).getUTCDay()+6)%7;return t-wd*DAY}
+function dateOf(i,start){const t0=startMonday(start);return t0+(Math.floor(i/5)*7+(i%5))*DAY}
+function dayIdx(s,start){const t0=startMonday(start),d=Math.round((parse(s)-t0)/DAY);const w=Math.floor(d/7),r=((d%7)+7)%7;return r>=5?(w+1)*5:w*5+r}
+const MULT={none:1,low:1.1,med:1.25,high:1.5};
+
+function durOf(t,scen){if(t.status==='done')return 0;const m=scen==='likely'?(MULT[t.risk]||1):1;return Math.max(1,Math.round(t.est*m*5))}
+
+function schedule(tasks,set,opt){
+ opt=opt||{};const scen=opt.scen||'best',cap=set.mode==='deps'?Infinity:(set.cap||1);
+ const by={};tasks.forEach((t,i)=>by[t.id]={t,i,dur:durOf(t,scen),prog:0,start:null,finish:null,ready:null,segs:[],blockers:null,conflict:null});
+ const succ={};tasks.forEach(t=>t.deps.forEach(d=>{if(by[d])(succ[d]=succ[d]||[]).push(t.id)}));
+ const prio={};const lp=id=>{if(prio[id]!=null)return prio[id];prio[id]=0;const r=by[id];let m=0;(succ[id]||[]).forEach(s=>{m=Math.max(m,lp(s))});return prio[id]=r.dur+m};
+ tasks.forEach(t=>lp(t.id));
+ const pinDay=t=>t.pin?dayIdx(t.pin,set.start):null;
+ tasks.forEach(t=>{const r=by[t.id];if(t.status==='done'){r.start=r.finish=-1;r.dur=0}
+  if(t.kind==='off'){const p=pinDay(t)||0;r.start=p;r.finish=p+r.dur-1;r.segs=[[p,r.finish]]}});
+ const work=tasks.filter(t=>t.kind!=='off'&&t.status!=='done');
+ let left=work.length;const LIMIT=5*52*5;
+ for(let day=0;day<LIMIT&&left>0;day++){
+  let offLoad=0;tasks.forEach(t=>{if(t.kind==='off'){const r=by[t.id];if(day>=r.start&&day<=r.finish)offLoad+=t.load}});
+  let avail=offLoad>=1?0:(cap===Infinity?Infinity:cap*(1-offLoad));
+  const ready=[];
+  for(const t of work){const r=by[t.id];if(r.finish!=null)continue;const pd=pinDay(t);
+   const depsDone=t.deps.every(d=>!by[d]||(by[d].finish!=null&&by[d].finish<day));
+   if(t.fixed){if(pd!=null&&day<pd)continue;if(!depsDone&&!r.conflict)r.conflict=t.deps.filter(d=>by[d]&&!(by[d].finish!=null&&by[d].finish<day))}
+   else{if(!depsDone)continue;if(pd!=null&&day<pd)continue}
+   if(r.ready==null)r.ready=day;ready.push(t)}
+  ready.sort((a,b)=>{const A=by[a.id],B=by[b.id];const cls=t=>t.fixed?0:t.pin?1:t.load<=0.25?2:3;const ka=cls(a),kb=cls(b);if(ka!==kb)return ka-kb;
+   if(ka===1){const d=pinDay(a)-pinDay(b);if(d)return d}
+   const s=(A.start!=null?0:1)-(B.start!=null?0:1); /* finish what you started, among equals */
+   if(prio[b.id]!==prio[a.id])return prio[b.id]-prio[a.id];if(s)return s;return A.i-B.i});
+  const used=[];
+  for(const t of ready){const r=by[t.id];let give;
+   if(cap===Infinity)give=avail>0?t.load:0;
+   else{give=Math.min(t.load,avail);if(r.start==null&&!t.fixed&&!(t.status==='in progress'&&day===0)&&give<0.5*t.load-1e-9)give=0}
+   if(give<=1e-9){if(r.start==null&&!r.blockers&&avail<=1e-9)r.blockers=used.slice();continue}
+   if(r.start==null)r.start=day;
+   r.prog+=give/t.load;if(avail!==Infinity)avail-=give;used.push(t.id);
+   const sg=r.segs[r.segs.length-1];if(sg&&sg[1]===day-1)sg[1]=day;else r.segs.push([day,day]);
+   if(r.prog>=r.dur-1e-9){r.finish=day;left--}
+  }
+ }
+ const goal=by[set.goal]?set.goal:(work.length?work.reduce((a,b)=>((by[a.id].finish||0)>=(by[b.id].finish||0)?a:b)).id:null);
+ return {by,goal,end:goal?by[goal].finish:null,unfinished:left,cap};
+}
+/* weeks the defense moves if task id runs one week longer */
+function sensitivity(tasks,set,base){
+ const out={};const end=base.end;if(end==null)return out;
+ tasks.forEach((t,i)=>{if(t.status==='done'||t.kind==='off'||t.fixed){out[t.id]=null;return}
+  const tt=tasks.slice();tt[i]=Object.assign({},t,{est:t.est+1});const s=schedule(tt,set);out[t.id]=(s.end-end)/5});
+ return out;
+}
+function slackWeeks(tasks,set,base,id){
+ const i=tasks.findIndex(t=>t.id===id);if(i<0||base.end==null)return null;let lo=0,hi=40;
+ const moves=k=>{const tt=tasks.slice();tt[i]=Object.assign({},tasks[i],{est:tasks[i].est+k});return schedule(tt,set).end>base.end};
+ if(!moves(hi))return Infinity;while(hi-lo>0.2){const m=Math.round((lo+hi)/2*5)/5;if(m===lo||m===hi)break;if(moves(m))hi=m;else lo=m}return lo;
+}
+return {schedule,sensitivity,slackWeeks,dateOf,dayIdx,iso,parse,durOf,MULT};
+})();
+if(typeof module!=='undefined')module.exports=PLAN;
+
+(function(){
+const P=PLAN,$=s=>document.querySelector(s),NS="http://www.w3.org/2000/svg",DAY=864e5;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONL=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function el(tag,attrs,parent,text){const n=document.createElementNS(NS,tag);for(const k in attrs)if(attrs[k]!=null)n.setAttribute(k,attrs[k]);if(text!=null)n.textContent=text;if(parent)parent.appendChild(n);return n}
+const cx2d=document.createElement("canvas").getContext("2d");
+function textW(s,px,weight){cx2d.font=`${weight||400} ${px}px ${getComputedStyle(document.body).fontFamily}`;return cx2d.measureText(s).width}
+function fit(s,px,w,weight){if(textW(s,px,weight)<=w)return s;let lo=0,hi=s.length;while(lo<hi){const m=(lo+hi+1)>>1;if(textW(s.slice(0,m)+"…",px,weight)<=w)lo=m;else hi=m-1}return lo?s.slice(0,lo).trimEnd()+"…":""}
+
+/* ---------- Data: your CSV, plus the assumptions the CSV does not carry ---------- */
+const RAW=`id,task,depends_on,estimate_weeks,status
+T01,Ch.2 literature review: revise after committee comments,,3,in progress
+T02,Study 2 analysis: mixed models,,4,in progress
+T03,"Ch.3 write-up (Study 1, published paper → chapter)",,3,not started
+T04,Ch.4 write-up (Study 2),T02,5,not started
+T05,IRB amendment for Study 3,,6,not started
+T06,Study 3: build experiment software,,4,not started
+T07,Study 3: pilot with 8 participants,T05;T06,2,not started
+T08,Study 3: main data collection (n=60),T07,10,not started
+T09,Study 3 analysis,T08,4,not started
+T10,Ch.5 write-up (Study 3),T09,5,not started
+T11,Ch.1 introduction,T03;T04,3,not started
+T12,Ch.6 general discussion,T10;T11,3,not started
+T13,"Assemble full draft, formatting, references",T01;T12,2,not started
+T14,Advisor read of full draft + revisions,T13,4,not started
+T15,Send to committee (4 weeks before defense required),T14,4,not started
+T16,Job market: applications (Sept–Dec),,8,not started
+T17,Conference talk: CogSci (late July),T09,2,not started
+T18,Defense,T15,1,not started
+`;
+/* load = share of your working week a task takes while it runs; risk sets how far it may run over */
+const DEF={
+ T01:{load:1,risk:"med",short:"Ch.2 revisions"},
+ T02:{load:1,risk:"med",short:"Study 2 analysis"},
+ T03:{load:1,risk:"low",short:"Ch.3",why:"Turning a published paper into a chapter is the most predictable writing"},
+ T04:{load:1,risk:"med",short:"Ch.4"},
+ T05:{load:.1,risk:"high",short:"IRB amendment",why:"Review times vary, and boards often send amendments back with questions"},
+ T06:{load:1,risk:"med",short:"software"},
+ T07:{load:.5,risk:"med",short:"pilot"},
+ T08:{load:.4,risk:"high",short:"data collection",why:"Recruitment, no-shows and exclusions usually stretch data collection"},
+ T09:{load:1,risk:"med",short:"Study 3 analysis"},
+ T10:{load:1,risk:"med",short:"Ch.5"},
+ T11:{load:1,risk:"med",short:"Ch.1"},
+ T12:{load:1,risk:"med",short:"Ch.6"},
+ T13:{load:1,risk:"med",short:"full draft"},
+ T14:{load:.5,risk:"high",short:"advisor read",why:"Depends on your advisor's turnaround, and revisions follow it"},
+ T15:{load:.25,risk:"none",short:"committee read",why:"Set by the 4-week rule"},
+ T16:{load:.5,risk:"none",short:"job applications",fixed:"2027-09-06",why:"Application deadlines don't move"},
+ T17:{load:.5,risk:"none",short:"CogSci talk",fixed:"2027-07-19",why:"The conference date doesn't move"},
+ T18:{load:1,risk:"none",short:"defense"}
+};
+const RISK={none:["Fixed","set by a rule or a date"],low:["Low","+10% if it runs long"],med:["Medium","+25% if it runs long"],high:["High","+50% if it runs long"]};
+const LOADS=[[.1,"10% (mostly waiting)"],[.25,"25%"],[.4,"40%"],[.5,"50% (half-time)"],[.75,"75%"],[1,"100% (full-time)"]];
+const START="2026-12-07",TARGET="2027-08-13";
+function parseCSV(text){const rows=[];let row=[],c="",q=false;for(let i=0;i<text.length;i++){const ch=text[i];
+  if(q){if(ch=='"'){if(text[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}
+  else if(ch=='"')q=true;else if(ch==","){row.push(c);c=""}else if(ch=="\n"||ch=="\r"){if(ch=="\r"&&text[i+1]=="\n")i++;row.push(c);rows.push(row);row=[];c=""}else c+=ch}
+ if(c||row.length){row.push(c);rows.push(row)}return rows.filter(r=>r.some(x=>x.trim()))}
+function initialPlan(){
+ const [head,...rows]=parseCSV(RAW),ix=k=>head.indexOf(k);
+ const tasks=[{id:"B1",name:"Winter break (assumed)",short:"winter break",deps:[],est:2,status:"not started",load:1,risk:"none",pin:"2026-12-21",fixed:true,kind:"off",why:"Assumed: two weeks off; IRB, labs and advisors pause too"}];
+ rows.forEach(r=>{const id=r[ix("id")].trim(),d=DEF[id]||{};tasks.push({id,name:r[ix("task")].trim(),short:d.short||"",deps:(r[ix("depends_on")]||"").split(/[;,\s]+/).filter(Boolean),
+  est:+r[ix("estimate_weeks")]||1,status:(r[ix("status")]||"not started").trim(),load:d.load||1,risk:d.risk||"med",pin:d.fixed||null,fixed:!!d.fixed,kind:"task",why:d.why||""})});
+ return {tasks,set:{start:START,target:TARGET,goal:"T18"},applied:[]};
+}
+const STORE="thesis-plan-v1",INIT=JSON.stringify(initialPlan());
+function loadSaved(){try{const s=JSON.parse(localStorage.getItem(STORE)||"null");if(s&&s.plan&&Array.isArray(s.plan.tasks)&&s.plan.set)return s}catch(e){}return null}
+function save(){if(!state.saving)return;try{localStorage.setItem(STORE,JSON.stringify({plan:state.plan,at:Date.now()}))}catch(e){}}
+const saved=loadSaved();
+
+/* ---------- One state object; everything renders from it ---------- */
+let state={plan:initialPlan(),view:{mode:"me",dates:false,sel:null},saving:!saved,offer:saved?saved.at:null};
+let past=[],future=[];
+const T=()=>state.plan.tasks,setOf=()=>Object.assign({},state.plan.set,{mode:state.view.mode});
+const get=(id,L)=>(L||T()).find(t=>t.id===id);
+const selT=()=>get(state.view.sel);
+const label=t=>t?(t.short||t.name):"";
+const dt=i=>P.dateOf(i,state.plan.set.start);
+const fmtD=(ms,y)=>{const d=new Date(ms);return MON[d.getUTCMonth()]+" "+d.getUTCDate()+(y?", "+d.getUTCFullYear():"")};
+const fmtI=(i,y)=>fmtD(dt(i),y);
+const monOf=i=>i-((i%5)+5)%5;
+const isoI=i=>P.iso(dt(i));
+const wks=x=>{const r=Math.abs(x)>=10?Math.round(x):Math.round(x*10)/10;return (r%1?r.toFixed(1):r)+(Math.abs(r)===1?" week":" weeks")};
+const wk=x=>{const r=Math.round(x*10)/10;return (r%1?r.toFixed(1):r)+" wk"};
+const pct=x=>Math.round(x*100)+"%";
+function edit(fn){past.push(JSON.stringify(state.plan));if(past.length>200)past.shift();future=[];fn();save();render()}
+let toastTimer=0;
+function toast(m){$("#toastmsg").textContent=m;$("#toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{$("#toast").hidden=true},7000)}
+function say(t){$("#say").textContent=t}
+function cloneTasks(){return JSON.parse(JSON.stringify(T()))}
+function removeFrom(L,id){const t=get(id,L);if(!t)return;L.splice(L.indexOf(t),1);
+ L.forEach(o=>{if(o.deps.includes(id)){o.deps=o.deps.filter(d=>d!==id);t.deps.forEach(d=>{if(d!==o.id&&!o.deps.includes(d)&&get(d,L))o.deps.push(d)})}})}
+function wouldLoop(id,deps){const L=T(),seen=new Set();const walk=x=>{if(x===id)return true;if(seen.has(x))return false;seen.add(x);const t=get(x,L);return t?t.deps.some(walk):false};return deps.some(walk)}
+function ancestors(id,L){const out=new Set();const go=x=>{const t=get(x,L);if(!t)return;t.deps.forEach(d=>{if(!out.has(d)){out.add(d);go(d)}})};go(id);return out}
+
+/* ---------- Changes that would close the gap: each is an edit you can try and undo ---------- */
+const has=(L,id,f)=>{const t=get(id,L);return !!t&&t.status!=="done"&&(!f||f(t))};
+const LEVERS=[
+ {id:"advisor",text:"Ask your advisor to read chapters as you finish them, so the full-draft read takes 2 weeks, not 4",ok:L=>has(L,"T14",t=>t.est>2),apply:L=>{get("T14",L).est=2}},
+ {id:"ra",text:"Have an RA run most Study 3 sessions (your share of collection drops from 40% to 10%)",ok:L=>has(L,"T08",t=>t.load>.1),apply:L=>{get("T08",L).load=.1}},
+ {id:"apps",text:"Apply for jobs after you defend, not during the final months",ok:L=>has(L,"T16",t=>t.fixed),apply:(L,s)=>{const t=get("T16",L);t.fixed=false;t.pin=null;t.deps=get(s.goal,L)?[s.goal]:[]}},
+ {id:"ch3",text:"Adapt the published paper lightly for Ch.3 (3 → 2 weeks)",ok:L=>has(L,"T03",t=>t.est>2),apply:L=>{get("T03",L).est=2}},
+ {id:"short",text:"Keep Ch.1 and Ch.6 short (3 → 2 weeks each)",ok:L=>has(L,"T11",t=>t.est>2)||has(L,"T12",t=>t.est>2),apply:L=>{["T11","T12"].forEach(id=>{const t=get(id,L);if(t&&t.est>2)t.est=2})}},
+ {id:"irb",text:"Submit the IRB amendment this week and ask for expedited review (6 → 4 weeks)",ok:L=>has(L,"T05",t=>t.est>4),apply:L=>{get("T05",L).est=4}},
+ {id:"ch5",text:"Draft Ch.5's methods while you collect data (2 of its 5 weeks move earlier)",ok:L=>has(L,"T10",t=>t.est>2)&&has(L,"T07")&&!get("T10a",L),apply:L=>{const t=get("T10",L);t.est-=2;L.splice(L.indexOf(t),0,{id:"T10a",name:"Ch.5 methods & introduction (during data collection)",short:"Ch.5 methods",deps:["T07"],est:2,status:"not started",load:1,risk:"med",pin:null,fixed:false,kind:"task",why:""});t.deps.push("T10a")}},
+ {id:"cogsci",text:"Skip the CogSci talk this year",ok:L=>has(L,"T17"),apply:L=>{removeFrom(L,"T17")}},
+ {id:"n40",scope:true,text:"Run Study 3 with n=40 instead of 60, if a power analysis supports it",ok:L=>has(L,"T08",t=>t.est>7),apply:L=>{get("T08",L).est=7;const a=get("T09",L);if(a&&a.est>3)a.est=3;const c=get("T10",L);if(c&&c.est>4)c.est=4}},
+ {id:"proposal",scope:true,text:"Make Study 3 a proposal chapter instead of running it (your committee must agree; the CogSci talk then covers Study 2)",ok:L=>has(L,"T08"),apply:L=>{
+   const at=Math.max(0,L.findIndex(t=>t.id==="T05"));["T05","T06","T07","T08","T09","T10a","T10"].forEach(id=>removeFrom(L,id));
+   L.splice(Math.min(at,L.length),0,{id:"T05p",name:"Ch.5: Study 3 as a pre-registered proposal",short:"Ch.5 proposal",deps:[],est:2,status:"not started",load:1,risk:"med",pin:null,fixed:false,kind:"task",why:""});
+   const d=get("T12",L);if(d&&!d.deps.includes("T05p"))d.deps.push("T05p");const c=get("T17",L);if(c)c.deps=c.deps.filter(x=>get(x,L));if(c&&!c.deps.length&&get("T02",L))c.deps=["T02"]}}
+];
+
+/* ---------- The action table: every button, field, key and gesture names one of these ---------- */
+const ACTIONS={
+ select:{label:"Select a task (click its row or bar)",run(id){if(!get(id))return;state.view.sel=id;render();say(get(id).name+" selected")}},
+ next:{label:"Next task",keys:["ArrowDown"],run(){step(1)}},
+ prev:{label:"Previous task",keys:["ArrowUp"],run(){step(-1)}},
+ deselect:{label:"Close the task editor",keys:["Escape"],setup:[["select","T08"]],when:()=>!!selT(),run(){const id=state.view.sel;state.view.sel=null;render();const r=document.querySelector(`.mark[data-arg="${id}"]`);if(r&&narrow())r.scrollIntoView({block:"center"})}},
+ earlier:{label:"Pin the selected task one week earlier",keys:["ArrowLeft"],setup:[["select","T03"],["later"],["later"]],when:()=>!!selT()&&selT().status!=="done",run(){shift(-1)}},
+ later:{label:"Pin the selected task one week later",keys:["ArrowRight"],setup:[["select","T03"]],when:()=>!!selT()&&selT().status!=="done",run(){shift(1)}},
+ pinTo:{label:"Pin the selected task's start to a date (or drag its bar)",setup:[["select","T03"]],when:()=>!!selT(),run(v){const t=selT();if(!v){if(!t.fixed)act("unpin");return}const i=P.dayIdx(v,state.plan.set.start),d=P.iso(dt(monOf(Math.max(0,i))));if(d===t.pin)return;edit(()=>{t.pin=d});explainPin(t)}},
+ unpin:{label:"Let the planner place the selected task",keys:["u"],setup:[["select","T03"],["later"]],when:()=>!!selT()&&!!selT().pin&&!selT().fixed,run(){const t=selT();edit(()=>{t.pin=null})}},
+ more:{label:"Add half a week to the estimate",keys:["+","="],setup:[["select","T08"]],when:()=>!!selT(),run(){const t=selT();edit(()=>{t.est=Math.round((t.est+.5)*2)/2})}},
+ less:{label:"Take half a week off the estimate",keys:["-"],setup:[["select","T08"]],when:()=>!!selT()&&selT().est>.5,run(){const t=selT();edit(()=>{t.est=Math.max(.5,Math.round((t.est-.5)*2)/2)})}},
+ setEst:{label:"Type a new estimate in weeks",when:()=>!!selT(),run(v){const t=selT(),n=Math.round(parseFloat(v)*2)/2;if(!(n>0)){render();return}if(n!==t.est)edit(()=>{t.est=n})}},
+ setLoad:{label:"Set how much of your week the task takes",when:()=>!!selT(),run(v){const t=selT(),n=+v;if(n>0&&n<=1&&n!==t.load)edit(()=>{t.load=n})}},
+ setRisk:{label:"Set how far the task may run over",when:()=>!!selT(),run(v){const t=selT();if(RISK[v]&&v!==t.risk)edit(()=>{t.risk=v})}},
+ setDeps:{label:"Set what the task needs first (IDs, e.g. T05, T06)",when:()=>!!selT(),run(v){const t=selT();const ids=String(v||"").toUpperCase().split(/[;,\s]+/).filter(Boolean);
+  const bad=ids.filter(x=>!get(x)||x===t.id),good=[...new Set(ids.filter(x=>get(x)&&x!==t.id))];
+  if(wouldLoop(t.id,good)){toast("That would make a loop: "+t.id+" can't need a task that needs it");render();return}
+  if(String(good)!==String(t.deps))edit(()=>{t.deps=good});else render();if(bad.length)toast("No task called "+bad.join(", "))}},
+ setStatus:{label:"Mark a task not started, in progress or done",when:()=>!!selT(),run(v){const t=selT();if(["not started","in progress","done"].includes(v)&&v!==t.status)edit(()=>{t.status=v})}},
+ setFixed:{label:"Make the selected task's date fixed (a conference, a deadline)",when:()=>!!selT()&&selT().kind!=="off",run(v){const t=selT(),on=v===true||v==="true";if(on===t.fixed)return;
+  edit(()=>{t.fixed=on;if(on&&!t.pin){const r=C.S.by[t.id];t.pin=isoI(monOf(r&&r.start>0?r.start:0))}})}},
+ rename:{label:"Rename the selected task",when:()=>!!selT(),run(v){const t=selT(),n=String(v||"").trim();if(n&&n!==t.name)edit(()=>{t.name=n;t.short=""})}},
+ remove:{label:"Remove the selected task",keys:["Delete","Backspace"],setup:[["select","T17"]],when:()=>!!selT(),run(){const t=selT();edit(()=>{removeFrom(state.plan.tasks,t.id);state.view.sel=null});toast("Removed "+t.id+" "+label(t)+(t.deps.length?"; what needed it now needs "+t.deps.join(", "):""))}},
+ add:{label:"Add a task",keys:["n"],run(){let k=1;T().forEach(t=>{const m=/^T(\d+)/.exec(t.id);if(m)k=Math.max(k,+m[1]+1)});const id="T"+String(k).padStart(2,"0");
+  const after=selT(),nt={id,name:"New task",short:"",deps:[],est:2,status:"not started",load:1,risk:"med",pin:null,fixed:false,kind:"task",why:""};
+  edit(()=>{const L=state.plan.tasks,goal=get(state.plan.set.goal,L);let at=after?L.indexOf(after)+1:L.length;if(goal&&L.indexOf(goal)<at&&!after)at=L.indexOf(goal);L.splice(at,0,nt);
+   if(goal&&goal.kind!=="off"){const anc=ancestors(goal.id,L);const leaf=L.find(x=>x.id==="T13");if(leaf&&anc.has("T13")&&!leaf.deps.includes(id))leaf.deps.push(id);else if(!goal.deps.includes(id))goal.deps.push(id)}
+   state.view.sel=id});pendingFocus="#tname";toast("Added "+id+(get("T13")?"; the full draft (T13) now needs it":""))}},
+ undo:{label:"Undo",keys:["Control+z"],setup:[["select","T08"],["more"]],when:()=>past.length>0,run(){future.push(JSON.stringify(state.plan));state.plan=JSON.parse(past.pop());if(!selT())state.view.sel=null;$("#toast").hidden=true;save();render()}},
+ redo:{label:"Redo",keys:["Control+Shift+z","Control+y"],setup:[["select","T08"],["more"],["undo"]],when:()=>future.length>0,run(){past.push(JSON.stringify(state.plan));state.plan=JSON.parse(future.pop());if(!selT())state.view.sel=null;save();render()}},
+ restore:{label:"Restore the version saved in this browser",when:()=>!!saved&&state.offer!=null,run(){edit(()=>{state.plan=JSON.parse(JSON.stringify(saved.plan));state.view.sel=null;state.saving=true;state.offer=null});save();toast("Restored your saved plan")}},
+ fresh:{label:"Start from the CSV and save from now on",when:()=>state.offer!=null,run(){state.offer=null;state.saving=true;save();render()}},
+ reset:{label:"Reset to thesis-tasks.csv",setup:[["select","T08"],["more"]],when:()=>JSON.stringify(state.plan)!==INIT,run(){edit(()=>{state.plan=initialPlan();state.view.sel=null});toast("Back to your CSV and the original assumptions")}},
+ mode:{label:"Schedule with just you, or with unlimited hands (dependencies only)",keys:["m"],run(m){state.view.mode=m==="me"||m==="deps"?m:(state.view.mode==="me"?"deps":"me");render()}},
+ dates:{label:"Show start and finish dates on every bar",keys:["d"],run(){state.view.dates=!state.view.dates;render()}},
+ setStart:{label:"Change the plan's start date",run(v){if(!v||v===state.plan.set.start)return;const s=P.iso(P.dateOf(0,v));edit(()=>{state.plan.set.start=s})}},
+ setTarget:{label:"Change the target defense date",run(v){if(!v||v===state.plan.set.target)return;edit(()=>{state.plan.set.target=v})}},
+ lever:{label:"Try a change that would close the gap",run(id){const L=LEVERS.find(l=>l.id===id);if(!L||!L.ok(T()))return;const before=C.S.end;
+  edit(()=>{L.apply(state.plan.tasks,state.plan.set);state.plan.applied.push(id)});const d=(before-C.S.end)/5;toast((d>0.05?"Defense "+wks(d)+" earlier: ":"Applied: ")+L.text.split(" (")[0])}},
+ export:{label:"Download the plan as CSV",effect:"external",run(){const rows=[["id","task","depends_on","estimate_weeks","status","your_time","risk","pinned_start","fixed_date","scheduled_start","scheduled_finish","finish_if_long"]];
+  T().forEach(t=>{const r=C.S.by[t.id],l=C.L.by[t.id],f=i=>i==null?"":i<0?"done":isoI(i);rows.push([t.id,t.name,t.deps.join(";"),t.est,t.status,t.load,t.risk,t.pin||"",t.fixed?"yes":"",f(r&&r.start),f(r&&r.finish),f(l&&l.finish)])});
+  const csv=rows.map(r=>r.map(x=>/[",\n]/.test(String(x))?'"'+String(x).replace(/"/g,'""')+'"':x).join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="thesis-plan.csv";document.body.appendChild(a);a.click();a.remove()}},
+ help:{label:"Show every action and its key",keys:["?"],effect:"external",run(){$("#helptable").innerHTML=Object.values(ACTIONS).map(a=>`<tr><td>${esc(a.label)}</td><td>${esc((a.keys||[]).join(", ").replace("Control","Ctrl"))}</td></tr>`).join("");$("#helpdlg").showModal()}},
+ closehelp:{label:"Close this list",effect:"external",run(){$("#helpdlg").close()}}
+};
+function act(name,arg){const a=ACTIONS[name];if(!a)throw new Error("Unknown action "+name);if(a.when&&!a.when())return;a.run(arg)}
+function step(d){const L=T(),i=L.findIndex(t=>t.id===state.view.sel);state.view.sel=L[i<0?(d>0?0:L.length-1):(i+d+L.length)%L.length].id;render(true);say(selT().name)}
+function shift(w){const t=selT(),r=C.S.by[t.id];const base=t.pin?P.dayIdx(t.pin,state.plan.set.start):(r&&r.start>=0?monOf(r.start):0);act("pinTo",isoI(Math.max(0,base+w*5)))}
+function explainPin(t){const r=C.S.by[t.id],p=P.dayIdx(t.pin,state.plan.set.start);if(t.fixed||!r||r.start==null)return;
+ if(r.start>p+4){const late=t.deps.map(d=>C.S.by[d]).filter(x=>x&&x.finish!=null&&x.finish>=p);toast(late.length?`Pinned to ${fmtI(p)}, but it can't start until ${t.deps.filter(d=>C.S.by[d]&&C.S.by[d].finish>=p).map(d=>d+" "+label(get(d))).join(" and ")} ${late.length>1?"are":"is"} done`:`Pinned to ${fmtI(p)}; your time is taken until ${fmtI(r.start)}`)}}
+const narrow=()=>$("#chart").clientWidth<640;
+
+/* ---------- Derived plan: computed once per render ---------- */
+let C=null;
+function compute(){
+ const L=T(),set=setOf(),S=P.schedule(L,set),Lk=P.schedule(L,set,{scen:"likely"});
+ const D=set.mode==="deps"?S:P.schedule(L,Object.assign({},set,{mode:"deps"}));
+ const tgt=P.dayIdx(set.target,set.start),sens=P.sensitivity(L,set,S);
+ const levers=[];if(S.end!=null)LEVERS.forEach(lv=>{if(!lv.ok(L))return;const c=cloneTasks();lv.apply(c,set);const s2=P.schedule(c,set);if(s2.unfinished)return;levers.push({lv,save:(S.end-s2.end)/5,end:s2.end})});
+ levers.sort((a,b)=>b.save-a.save);
+ let combo=null;const ns=levers.filter(x=>!x.lv.scope&&x.save>=.2);
+ if(ns.length>1){const c=cloneTasks();ns.forEach(x=>{if(x.lv.ok(c))x.lv.apply(c,set)});const s2=P.schedule(c,set);combo={n:ns.length,end:s2.end}}
+ return {S,L:Lk,D,tgt,sens,levers,combo,set};
+}
+const critClass=(t)=>{if(t.kind==="off")return "off";if(t.fixed)return "c-fixed";const v=C.sens[t.id];return v==null?"c-base":v>=.8?"c-crit":v>=.15?"c-part":"c-base"};
+function drivingChain(R){const out=[];let id=R.goal,guard=0;while(id&&guard++<100){const t=get(id);if(!t)break;out.unshift(t);let best=null,bf=-2;t.deps.forEach(d=>{const r=R.by[d];if(r&&r.finish!=null&&r.finish>bf&&r.finish>=0){bf=r.finish;best=d}});id=best}return out}
+function workBefore(goal){const anc=ancestors(goal,T());anc.add(goal);let full=0,part=0;T().forEach(t=>{if(!anc.has(t.id)||t.status==="done"||t.kind==="off")return;if(t.load>=1)full+=t.est;else part+=t.est*t.load});return {full,part}}
+function freeWeeks(upto){let off=0;T().forEach(t=>{if(t.kind!=="off")return;const r=C.S.by[t.id];if(!r)return;const a=Math.max(0,r.start),b=Math.min(upto,r.finish);if(b>=a)off+=(b-a+1)*t.load});return (upto+1-off)/5}
+
+/* ---------- Words: the title and the line under it state the current finding ---------- */
+function headline(){
+ const {S,L,D,tgt}=C,set=C.set,me=set.mode==="me";
+ if(S.end==null)return "Add a task to start planning";
+ if(S.unfinished)return "Some tasks can't be scheduled: check their prerequisites";
+ const late=Math.round((S.end-tgt)/5),tg=new Date(P.parse(set.target)),mid=tg.getUTCMonth()===7&&tg.getUTCDate()>=10&&tg.getUTCDate()<=20,tw=mid?"mid-August":fmtD(P.parse(set.target),true);
+ const who=me?"doing the work yourself":"even with unlimited hands";
+ if(late>0)return `${mid?"A mid-August defense doesn't fit":"A defense by "+tw+" doesn't fit"}: ${who}, you'd defend the week of ${fmtI(monOf(S.end),true)}, ${wks(late)} late`;
+ return `You can defend by ${tw}: ${who}, you'd defend the week of ${fmtI(monOf(S.end),true)}${late<0?", "+wks(-late)+" early":""}`;
+}
+function dek(){
+ const {S,L,D,tgt}=C,me=C.set.mode==="me";if(S.end==null)return "";
+ const lateL=Math.round((L.end-tgt)/5);
+ const a=`If tasks run over the way estimates usually do, <b>${MONL[new Date(dt(L.end)).getUTCMonth()]} ${new Date(dt(L.end)).getUTCFullYear()}</b>${lateL>0?" ("+wks(lateL)+" late)":""}.`;
+ const b=me?` Even with unlimited hands, the longest chain of prerequisites ends <b>${fmtI(D.end,true)}</b>.`:` With just you doing the work, it's <b>${fmtI(P.schedule(T(),Object.assign({},C.set,{mode:"me"})).end,true)}</b>.`;
+ const n=T().filter(t=>t.kind!=="off").length;
+ return a+b+` Each bar is when a task runs, scheduled day by day for ${me?"one person (you)":"as many people as it takes"}; ${n} tasks. Select a bar to change it; drag it to pin a start date.`;
+}
+
+/* ---------- The chart, drawn at the container's real width ---------- */
+const host=$("#chart");let lastW=0,pendingFocus=null,geom=null;
+function draw(focus){
+ const W=Math.max(300,host.clientWidth-10),nar=W<640,L=T(),S=C.S,Lk=C.L,sel=state.view.sel,sT=selT();
+ const labelW=nar?0:Math.min(236,Math.round(W*.28)),x0=nar?4:labelW,x1=W-(nar?4:16);
+ const rowH=nar?46:34,top=24,n=L.length,H=top+n*rowH+40;
+ let maxDay=Math.max(C.tgt,10);L.forEach(t=>{[S.by[t.id],Lk.by[t.id]].forEach(r=>{if(r&&r.finish!=null&&r.finish>maxDay)maxDay=r.finish})});
+ const d0=dt(0),d1=dt(maxDay)+DAY*9,x=ms=>x0+(ms-d0)/(d1-d0)*(x1-x0),xs=i=>x(dt(Math.max(0,i))),xe=i=>x(dt(i)+DAY);
+ geom={x0,x1,d0,d1,pxDay:(x1-x0)/((d1-d0)/DAY)};
+ const svg=el("svg",{width:W,height:H,role:"group","aria-label":"Thesis tasks on a timeline"});
+ const defs=el("defs",{},svg),pat=el("pattern",{id:"hatch",width:6,height:6,patternUnits:"userSpaceOnUse",patternTransform:"rotate(45)"},defs);
+ el("rect",{width:6,height:6,style:"fill:var(--band)"},pat);el("line",{x1:0,y1:0,x2:0,y2:6,style:"stroke:var(--ink3);stroke-width:2.2"},pat);
+ const mk=el("marker",{id:"arr",viewBox:"0 0 8 8",refX:7,refY:4,markerWidth:7,markerHeight:7,orient:"auto"},defs);el("path",{d:"M0,0 L8,4 L0,8 z",style:"fill:var(--ink)"},mk);
+ /* time-off bands */
+ L.forEach(t=>{if(t.kind!=="off")return;const r=S.by[t.id];el("rect",{class:"band",x:xs(r.start),y:top-4,width:Math.max(1,xe(r.finish)-xs(r.start)),height:n*rowH+8},svg)});
+ /* month grid and labels */
+ const g=el("g",{class:"grid"},svg),ax=el("g",{class:"axis","aria-hidden":"true"},svg);
+ const pxMon=(x1-x0)*30.44*DAY/(d1-d0),every=pxMon>=30?1:pxMon>=11?3:12;let lastX=-1e9;
+ const s0=new Date(d0);let mo=Date.UTC(s0.getUTCFullYear(),s0.getUTCMonth(),1);
+ while(mo<d1){const d=new Date(mo),m=d.getUTCMonth(),xm=x(mo);
+  if(mo>=d0&&m%every===0){el("line",{x1:xm,x2:xm,y1:top-6,y2:top+n*rowH},g)}
+  const lab=m===0?String(d.getUTCFullYear()):MON[m],lx=Math.max(x0,xm+3),w=textW(lab,12);
+  if(m%every===0&&lx>=lastX+8&&lx+w<=W&&(mo>=d0||xm+3+w>x0+w*.5)){el("text",{x:lx,y:14,style:m===0?"font-weight:650;fill:var(--ink2)":null},ax,lab);lastX=lx+w}
+  mo=Date.UTC(d.getUTCFullYear(),m+1,1)}
+ /* dependency links for the selected task */
+ const related=new Set();
+ if(sT){related.add(sT.id);sT.deps.forEach(d=>related.add(d));L.forEach(t=>{if(t.deps.includes(sT.id))related.add(t.id)})}
+ const ext=L.map((t,i)=>{const r=S.by[t.id],lr=Lk.by[t.id],out=[];if(r&&r.start!=null&&r.start>=0){let e2=xe(r.finish);if(lr&&lr.finish>r.finish+1&&!t.fixed&&t.kind!=="off"&&(t.id===S.goal||t.id===sel))e2=xe(lr.finish);out.push([xs(r.start),e2+(t.id===S.goal?W:0)])}
+   if(nar)out.push([4,4+textW(t.id+"  "+t.name,13)]);if(t.fixed&&r&&r.conflict&&r.conflict.length)out.push([xs(r.start)-300,W]);return out});
+ const rowY=id=>{const i=L.findIndex(t=>t.id===id);return top+i*rowH+(nar?32:rowH/2)};
+ if(sT&&S.by[sT.id]&&S.by[sT.id].start!=null&&S.by[sT.id].start>=0){const lk=el("g",{"aria-hidden":"true"},svg);
+  const link=(a,b)=>{const ra=S.by[a],rb=S.by[b];if(!ra||!rb||ra.finish==null||rb.start==null||ra.finish<0||rb.start<0)return;
+   const xa=xe(ra.finish),xb=xs(rb.start),ya=rowY(a),yb=rowY(b),ia=L.findIndex(t=>t.id===a),ib=L.findIndex(t=>t.id===b);
+   const lo=Math.min(ia,ib),hi=Math.max(ia,ib),cands=[xb-6,xa+6,(xa+xb)/2,xb-14,xa+14].filter(c=>c>xa+2&&c<xb-2||(xb<=xa+4&&Math.abs(c-(xa+6))<1));
+   const clear=c=>{for(let j=lo;j<=hi;j++){if(j===ia||j===ib)continue;for(const [l,r] of ext[j])if(c>=l-3&&c<=r+3)return false}
+     for(const [l,r] of ext[ib])if(c>=l-3&&c<=r+3&&c<xb-2)return false;return true};
+   const xm=cands.find(clear);if(xm==null)return;
+   el("path",{class:"link",d:`M${xa},${ya} H${xm} V${yb} H${xb-1}`,"marker-end":"url(#arr)"},lk)};
+  sT.deps.forEach(d=>link(d,sT.id));L.forEach(t=>{if(t.deps.includes(sT.id))link(sT.id,t.id)})}
+ /* reference lines under the rows: target, today; labels along the bottom */
+ const ref=el("g",{"aria-hidden":"true"},svg),by=top+n*rowH,tgtX=xe(C.tgt);
+ el("line",{class:"tline",x1:tgtX,x2:tgtX,y1:top-6,y2:by+4},ref);
+ const labs=[];const tl=`Target ${fmtD(P.parse(C.set.target))}`;labs.push({x:tgtX,t:tl,b:true});
+ const now=Date.now();if(now>d0&&now<d1){const xn=x(now);el("line",{class:"today",x1:xn,x2:xn,y1:top-6,y2:by+4},ref);labs.push({x:xn,t:"Today"})}
+ L.forEach(t=>{if(t.kind!=="off")return;const r=S.by[t.id];labs.push({x:(xs(r.start)+xe(r.finish))/2,t:"time off"})});
+ labs.sort((a,b)=>a.x-b.x);let lastEnd=-1e9,row=0;
+ labs.forEach(l=>{const w=textW(l.t,12,l.b?650:400);let lx=Math.min(Math.max(l.x-w/2,2),W-w-2);row=lx<lastEnd+6?row+1:0;el("text",{class:"reftxt"+(l.b?" b":""),x:lx,y:by+16+row*14},ref,l.t);lastEnd=lx+w});
+ /* rows */
+ const goal=S.goal,lateW=S.end!=null?Math.round((S.end-C.tgt)/5):0;
+ L.forEach((t,i)=>{
+  const r=S.by[t.id],lr=Lk.by[t.id],y=top+i*rowH,cy=nar?y+32:y+rowH/2,isSel=t.id===sel,cls=critClass(t);
+  const dim=sT&&!related.has(t.id);
+  const v=C.sens[t.id];
+  const gm=el("g",{class:"mark"+(isSel?" sel":"")+(dim?" dim":""),"data-action":"select","data-arg":t.id,"aria-pressed":String(isSel),role:"button",
+   tabindex:(isSel||(!sel&&i===0))?"0":"-1","aria-label":`${t.id} ${t.name}. ${r&&r.start>=0?fmtI(r.start)+" to "+fmtI(r.finish,true):t.status}.${v>=.8?" Critical.":""}`},svg);
+  el("rect",{class:"hit",x:0,y:y+1,width:W,height:rowH-2,rx:4},gm);
+  /* label */
+  const dateTxt=state.view.dates&&r&&r.start>=0?`${fmtI(r.start)} – ${fmtI(r.finish)}`:"";
+  let extra=t.status==="in progress"?" · in progress":t.status==="done"?" · done":t.kind==="off"?"":"";
+  if(nar&&t.id===goal&&lateW>0)extra=` · ${wk(lateW)} late`;
+  const avail=(nar?W-8-(dateTxt?textW(dateTxt,12)+12:0):labelW-14)-textW(t.id+"  ",13);
+  const lt=el("text",{class:"lab",x:nar?4:8,y:nar?y+15:cy+4.5},gm);el("tspan",{class:"id"},lt,t.id+"  ");
+  const ew=extra?textW(extra,13):0,nm=fit(t.name,13,Math.max(40,avail-ew));el("tspan",{},lt,nm);if(extra)el("tspan",{class:"st"},lt,extra);
+  if(nar&&dateTxt)el("text",{class:"dtxt",x:W-4,y:y+15,"text-anchor":"end"},gm,dateTxt);
+  if(!r||r.start==null){el("text",{class:"done",x:x0+4,y:cy+4},gm,t.status==="done"?"✓ done":"can't be scheduled");return}
+  if(r.start<0){el("text",{class:"done",x:x0+4,y:cy+4},gm,"✓ done");return}
+  const h=Math.round(6+12*Math.min(1,t.load));
+  /* bar: worked segments solid, gaps outlined (on hold) */
+  if(t.kind==="off"){el("rect",{class:"run","data-bar":t.id,x:xs(r.start),y:cy-h/2,width:Math.max(3,xe(r.finish)-xs(r.start)),height:h,rx:2,style:"fill:url(#hatch)"},gm)}
+  else{let prev=null;r.segs.forEach(sg=>{if(prev!=null&&sg[0]>prev+1)el("rect",{class:"hold "+cls,x:xe(prev),y:cy-h/2+.65,width:Math.max(1,xs(sg[0])-xe(prev)),height:h-1.3,rx:2},gm);
+    el("rect",{class:"run "+cls,"data-bar":t.id,x:xs(sg[0]),y:cy-h/2,width:Math.max(3,xe(sg[1])-xs(sg[0])),height:h,rx:2},gm);prev=sg[1]})}
+  let endX=xe(r.finish);
+  /* tail: where it finishes if estimates run long */
+  if(lr&&lr.finish!=null&&lr.finish>r.finish+1&&!t.fixed&&t.kind!=="off"&&(t.id===goal||isSel)){const xl=xe(lr.finish);el("line",{class:"tail",x1:endX+2,x2:xl,y1:cy,y2:cy},gm);el("line",{class:"tick",x1:xl,x2:xl,y1:cy-5,y2:cy+5},gm);endX=xl}
+  /* conflicts on fixed dates */
+  if(t.fixed&&r.conflict&&r.conflict.length){const dd=r.conflict.map(d=>S.by[d]).filter(Boolean);const last=Math.max(...dd.map(z=>z.finish||0));
+   const txt=`⚠ needs ${r.conflict.join(", ")} first (done ${fmtI(last)})`;const w=textW(txt,12.5,650);
+   if(endX+8+w<W)el("text",{class:"ann w",x:endX+8,y:cy+4.5},gm,txt);else el("text",{class:"ann w",x:xs(r.start)-8,y:cy+4.5,"text-anchor":"end"},gm,txt);endX+=w+8}
+  /* the defense: say the answer on the mark */
+  if(t.id===goal&&!nar){const wd=`week of ${fmtI(monOf(r.finish),true)}`,bx=xs(r.start),cls2="ann"+(lateW>0?"":" ok");
+   const opts=lateW>0?[`Defense: ${wd} · ${wks(lateW)} late`,`Defense · ${wks(lateW)} late`,`${wks(lateW)} late`,`${wk(lateW)} late`]:[`Defense: ${wd}${lateW<0?" · "+wks(-lateW)+" to spare":""}`,`Defense: ${wd}`,"Defense"];
+   const leftLim=Math.max(x0+4,lateW>0?tgtX+6:x0+4);let done=false;
+   for(const o of opts){const w=textW(o,12.5,650);if(bx-8-w>=leftLim){el("text",{class:cls2,x:bx-8,y:cy+4.5,"text-anchor":"end"},gm,o);done=true;break}if(endX+8+w<=W){el("text",{class:cls2,x:endX+8,y:cy+4.5},gm,o);done=true;break}}
+   if(!done)el("text",{class:cls2,x:x0+4,y:cy-11},gm,opts[opts.length-1])}
+  else if(state.view.dates&&!nar&&dateTxt){const w=textW(dateTxt,12);if(endX+8+w<=W)el("text",{class:"dtxt",x:endX+7,y:cy+4},gm,dateTxt);else if(xs(r.start)-8-w>x0)el("text",{class:"dtxt",x:xs(r.start)-7,y:cy+4,"text-anchor":"end"},gm,dateTxt)}
+ });
+ host.replaceChildren(svg);
+ if(focus){const f=host.querySelector('.mark[tabindex="0"]');f&&f.focus()}
+ lastW=host.clientWidth;
+}
+
+/* ---------- The docked panel: what to worry about, or the selected task's editor ---------- */
+function worryHTML(){
+ const {S,L,D,tgt,sens,levers,combo,set}=C,me=set.mode==="me";if(S.end==null)return `<p>No tasks yet. Use <b>+ Task</b>.</p>`;
+ const late=(S.end-tgt)/5,out=[];
+ const nT=T().filter(t=>t.kind!=="off"&&!t.fixed&&t.status!=="done").length,nC=T().filter(t=>(sens[t.id]||0)>=.8).length;
+ if(me){const w=workBefore(S.goal),need=w.full+w.part,free=freeWeeks(tgt);
+  out.push(`<li><b>Your time is the limit.</b> The work your defense depends on needs <b>${wks(need)}</b> of your time (${wks(w.full)} of it full-time); you have <b>${wks(free)}</b> before ${fmtD(P.parse(set.target))}${T().some(t=>t.kind==="off")?" after time off":""}. So ${nC} of ${nT} tasks are critical: a week over on any of them moves your defense a week. <span class="muted">(This reads each estimate as focused work. If yours already allow for juggling, the chain below is your floor.)</span></li>`)}
+ const ch=drivingChain(D).filter(t=>t.status!=="done");
+ if(ch.length>1){const wsum=ch.reduce((a,t)=>a+t.est,0),s3=ch.some(t=>t.id==="T08");
+  out.push(`<li><b>${s3?"The Study 3 chain":"The longest chain"} has no slack.</b> ${ch.map(t=>esc(label(t))).join(" → ")}: ${wks(wsum)} end to end, so ${me?"even with unlimited hands ":""}it ends <b>${fmtI(D.end,true)}</b>${D.end>tgt?", "+wks(Math.round((D.end-tgt)/5))+" after your target":""}.</li>`)}
+ const risky=T().filter(t=>(sens[t.id]||0)>=.15&&C.L.by[t.id]&&S.by[t.id]&&t.risk!=="none").map(t=>({t,extra:(P.durOf(t,"likely")-P.durOf(t,"best"))/5,imp:(P.durOf(t,"likely")-P.durOf(t,"best"))/5*sens[t.id]})).filter(x=>x.extra>=.5).sort((a,b)=>b.imp-a.imp).slice(0,3);
+ if(risky.length)out.push(`<li><b>Riskiest estimates:</b> ${risky.map(x=>`${esc(label(x.t))} (${esc(x.t.est)} wk, could run ${wks(x.extra)} over)`).join("; ")}. Overruns add up to <b>${MON[new Date(dt(L.end)).getUTCMonth()]} ${new Date(dt(L.end)).getUTCFullYear()}</b>.</li>`);
+ const fixedHits=[];T().forEach(t=>{const r=S.by[t.id];if(!t.fixed||t.kind==="off"||!r||r.start==null||r.start<0)return;
+  if(r.conflict&&r.conflict.length){const last=Math.max(...r.conflict.map(d=>(S.by[d]||{}).finish||0));out.push(`<li class="warn"><b>${esc(label(t))} comes too early.</b> It starts ${fmtI(r.start)} but needs ${r.conflict.map(d=>esc(label(get(d)))).join(", ")}, done ${fmtI(last)}.</li>`)}
+  else if(S.goal&&!ancestors(S.goal,T()).has(t.id)&&t.id!==S.goal&&r.start<S.end&&me)fixedHits.push(`${esc(label(t))} (from ${fmtI(r.start)}, ${pct(t.load)} of your week)`)});
+ if(fixedHits.length)out.push(`<li><b>Fixed dates land mid-thesis:</b> ${fixedHits.join("; ")}.</li>`);
+ const t17=get("T17"),t08=get("T08");if(t17&&t08&&t17.deps.includes("T09")&&S.by.T08&&S.by.T08.start>=0)out.push(`<li><b>Check the CogSci premise.</b> CogSci papers are usually due around Feb 1; Study 3 data collection starts ${fmtI(S.by.T08.start)} in this plan, so a Study 3 talk would need a late-breaking or abstract track, or the talk could cover Study 2.</li>`);
+ let h=`<h2>What to worry about</h2><ol>${out.join("")}</ol>`;
+ const shown=levers.filter(x=>x.save>=.5).slice(0,6);
+ if(shown.length&&late>0){h+=`<h3>Changes that would close the gap</h3><p class="muted">Weeks saved by each one on its own. Try one; Undo takes it back.</p><ul class="levers">`+
+  shown.map(x=>`<li><span class="save">−${x.save>=3?Math.round(x.save):Math.round(x.save*10)/10} wk</span><span>${esc(x.lv.text)}${x.lv.scope?' <span class="muted">· scope</span>':""}</span><button class="btn small" data-action="lever" data-arg="${x.lv.id}" aria-label="Try: ${esc(x.lv.text)}">Try</button></li>`).join("")+`</ul>`;
+  if(combo){const cl=Math.round((combo.end-tgt)/5);h+=`<p>All ${combo.n} non-scope changes together: defense week of <b>${fmtI(monOf(combo.end),true)}</b>, ${cl>0?wks(cl)+" late. Closing the rest takes a scope decision on Study 3, or help.":"on time."}</p>`}}
+ else if(late<=0)h+=`<p>On time as estimated, with ${wks(-late)} to spare. Keep an eye on the riskiest estimates above.</p>`;
+ h+=`<p class="muted">Select any bar to change its estimate, share of your week, timing or prerequisites.</p>`;
+ return h;
+}
+function taskText(t){
+ const {S,L,sens}=C,r=S.by[t.id],lr=L.by[t.id],v=sens[t.id];
+ const succ=T().filter(o=>o.deps.includes(t.id));
+ let when="",why="",crit="";
+ if(r&&r.start!=null&&r.start>=0){const span=(r.finish-r.start+1)/5;when=`<b>${fmtI(r.start)} → ${fmtI(r.finish,true)}</b> · ${esc(t.est)} ${t.est===1?"week":"weeks"} estimated${Math.abs(span-P.durOf(t,"best")/5)>=.5&&t.kind!=="off"?`, ${wks(span)} on the calendar (it waits while other work comes first)`:""}`;
+  if(lr&&lr.finish>r.finish+1&&!t.fixed)when+=`<br><span class="muted">If estimates run long: finishes ${fmtI(lr.finish,true)}</span>`;
+  if(t.kind==="off")why="Time off: nothing else moves forward these weeks.";
+  else if(t.fixed)why=`Fixed date${r.conflict&&r.conflict.length?`, <span class="warn">but it needs ${r.conflict.join(", ")} first, which ${r.conflict.length>1?"aren't":"isn't"} done by then</span>`:""}.`;
+  else{const depsF=t.deps.map(d=>S.by[d]).filter(x=>x&&x.finish!=null&&x.finish>=0);const lastDep=depsF.length?t.deps.reduce((a,d)=>{const x=S.by[d];return x&&x.finish!=null&&(!a||x.finish>S.by[a].finish)?d:a},null):null;
+   const pinD=t.pin?P.dayIdx(t.pin,C.set.start):null;
+   if(r.ready!=null&&r.start>r.ready+2){const bl=(r.blockers||[]).filter(b=>b!==t.id).slice(0,3);{const wt=(r.start-r.ready)/5;why=`Ready ${fmtI(r.ready)}, but waits ${wks(wt)} for your time: ${wt<4&&bl.length?bl.map(b=>esc(label(get(b)))).join(", ")+(bl.length>1?" come":" comes")+" first, because more work depends on "+(bl.length>1?"them":"it"):"tasks with more work depending on them go first"}. Pin it to do it sooner.`}}
+   else if(pinD!=null&&r.start<=pinD+4&&r.start>=pinD)why=`Pinned to start ${fmtI(pinD)}; it gets your time first from then.`;
+   else if(lastDep)why=`Starts when ${lastDep} ${esc(label(get(lastDep)))} ends (${fmtI(S.by[lastDep].finish)}).`;
+   else why="Ready from the start of the plan.";}
+  if(t.kind!=="off"&&!t.fixed&&t.status!=="done"){
+   if(v>=.8)crit=`<p class="critline"><b>Critical:</b> each week it runs over moves your defense about ${wks(v)}.</p>`;
+   else if(v>=.15)crit=`<p class="critline"><b>Partly critical:</b> each week over moves your defense about ${Math.round(v*5)} working day${Math.round(v*5)===1?"":"s"} (it takes ${pct(t.load)} of your week).</p>`;
+   else{const sl=P.slackWeeks(T(),setOf(),S,t.id);crit=`<p class="critline"><b>Has slack:</b> ${sl===Infinity?"it doesn't hold up your defense at all.":"it can run "+wks(sl)+" over before your defense moves."}</p>`}}}
+ else if(t.status==="done")when="<b>Done.</b>";else when=`<span class="warn">Can't be scheduled: check what it needs.</span>`;
+ return {when,why,crit};
+}
+function infoTop(t){return `${esc(t.id)} · ${t.status==="in progress"?"In progress":t.status==="done"?"Done":"Not started"}${t.kind==="off"?" · time off":t.fixed?" · fixed date":""}`}
+function infoHTML(t){
+ const {when,why,crit}=taskText(t),succ=T().filter(o=>o.deps.includes(t.id));
+ const depList=t.deps.length?t.deps.map(d=>`${esc(d)} ${esc(get(d)?get(d).name:"(missing)")}`).join("; "):"nothing";
+ return `<p style="margin:8px 0 6px">${when}</p><p class="muted" style="margin:0 0 8px">${why}</p>${crit}
+ <p style="margin:0 0 4px">Takes <b>${pct(t.load)} of your week</b> while it runs${t.kind!=="off"?` · risk ${RISK[t.risk][0].toLowerCase()}: <span class="muted">${esc(t.why||RISK[t.risk][1])}</span>`:""}.</p>
+ <p style="margin:0 0 4px">Needs: ${depList}.</p>${succ.length?`<p class="muted" style="margin:0 0 4px">Needed by: ${succ.map(o=>esc(o.id+" "+label(o))).join("; ")}.</p>`:""}`;
+}
+const opt=(arr,cur)=>arr.map(([val,lab])=>`<option value="${val}"${String(val)===String(cur)?" selected":""}>${esc(lab)}</option>`).join("");
+const loadOpts=t=>LOADS.some(l=>l[0]===t.load)?LOADS:[...LOADS,[t.load,pct(t.load)]].sort((a,b)=>a[0]-b[0]);
+function formHTML(t){
+ return `<p class="idtag" id="pid" style="margin:0 0 4px"></p>
+ <input type="text" class="tname" id="tname" data-change="rename" aria-label="Task name">
+ <div id="pinfo"></div>
+ <div class="form">
+  <span>Estimate</span><span class="row"><button class="btn small" id="lessBtn" data-action="less" aria-label="Half a week less">−</button><input type="number" id="estIn" min="0.5" step="0.5" data-change="setEst" aria-label="Estimate in weeks"><span>wk</span><button class="btn small" data-action="more" aria-label="Half a week more">+</button></span>
+  <span>Your time</span><select id="loadSel" data-change="setLoad" aria-label="Share of your week"></select>
+  ${t.kind!=="off"?`<span>Risk</span><select id="riskSel" data-change="setRisk" aria-label="How far it may run over">${opt(Object.entries(RISK).map(([k,v])=>[k,v[0]+" ("+v[1]+")"]),t.risk)}</select>
+  <span>Needs</span><input type="text" id="depsIn" data-change="setDeps" aria-label="Prerequisite task IDs" placeholder="e.g. T05, T06">
+  <span>Status</span><select id="statusSel" data-change="setStatus" aria-label="Status">${opt([["not started","Not started"],["in progress","In progress (estimate = time left)"],["done","Done"]],t.status)}</select>`:""}
+  <span>${t.fixed?"Date":"Pin start"}</span><span class="row"><button class="btn small" data-action="earlier" aria-label="One week earlier">◀ 1 wk</button><input type="date" id="pinIn" data-change="pinTo" aria-label="${t.fixed?"Fixed start date":"Pinned start date"}"><button class="btn small" data-action="later" aria-label="One week later">1 wk ▶</button>${t.fixed?"":`<button class="btn small" id="unpinBtn" data-action="unpin">Unpin</button>`}</span>
+  ${t.kind!=="off"?`<span></span><label class="row"><input type="checkbox" id="fixedChk" data-change="setFixed" aria-label="Fixed date"> Fixed date (happens then, whatever else is late)</label>`:""}
+ </div>
+ <p class="muted" style="margin:0 0 10px">${t.fixed?"Fixed dates get your time first.":"A pinned task starts no earlier than its date, then gets your time ahead of unpinned work."} Drag the bar to move it.</p>
+ <div class="rowb"><button class="btn" data-action="remove">Remove</button><span class="spacer"></span><button class="btn" data-action="prev" aria-label="Previous task">↑ Prev</button><button class="btn" data-action="next" aria-label="Next task">Next ↓</button><button class="btn" data-action="deselect">Done</button></div>`;
+}
+/* The editor's fields persist while the same task stays selected, so typing and tabbing never lose focus. */
+let panelKey=null;
+function renderPanel(){
+ const t=selT(),p=$("#panel");
+ if(!t){panelKey=null;p.innerHTML=worryHTML();return}
+ const key=t.id+"|"+t.kind+"|"+t.fixed;
+ if(key!==panelKey){p.innerHTML=formHTML(t);panelKey=key}
+ $("#pid").textContent=infoTop(t);$("#pinfo").innerHTML=infoHTML(t);
+ const a=document.activeElement,setv=(id,v)=>{const n=$("#"+id);if(n&&n!==a&&n.value!==String(v))n.value=v};
+ setv("tname",t.name);setv("estIn",t.est);setv("depsIn",t.deps.join(", "));setv("pinIn",t.pin||"");
+ const ls=$("#loadSel");if(ls&&ls!==a){ls.innerHTML=opt(loadOpts(t),t.load)}
+ setv("riskSel",t.risk);setv("statusSel",t.status);
+ const fc=$("#fixedChk");if(fc)fc.checked=!!t.fixed;
+ $("#lessBtn").disabled=t.est<=.5;const ub=$("#unpinBtn");if(ub)ub.disabled=!t.pin;
+}
+function tableHTML(){
+ const {S,L,sens}=C;
+ return `<thead><tr><th>ID</th><th>Task</th><th>Needs</th><th class="n">Estimate</th><th class="n">Your time</th><th>Risk</th><th>Start</th><th>Finish</th><th>If long</th><th class="n">Defense moves per week over</th><th>Status</th></tr></thead><tbody>`+
+ T().map(t=>{const r=S.by[t.id],l=L.by[t.id],f=i=>i==null?"—":i<0?"done":fmtI(i,true),v=sens[t.id];
+  return `<tr><td><button class="btn small" data-action="select" data-arg="${t.id}" aria-pressed="${t.id===state.view.sel}">${esc(t.id)}</button></td><td>${esc(t.name)}</td><td>${esc(t.deps.join(", ")||"—")}</td><td class="n">${esc(t.est)} wk</td><td class="n">${pct(t.load)}</td><td>${RISK[t.risk][0]}</td><td>${f(r&&r.start)}</td><td>${f(r&&r.finish)}</td><td>${t.fixed||t.kind==="off"?"—":f(l&&l.finish)}</td><td class="n">${v==null?(t.fixed||t.kind==="off"?"fixed":"—"):wk(v)}</td><td>${esc(t.status)}</td></tr>`}).join("")+"</tbody>";
+}
+function notesHTML(){
+ return `<p><b>How it's scheduled.</b> Your working days are simulated one by one from the plan start. Each day your time goes first to fixed dates (time off, the CogSci talk, job applications), then pinned tasks, then waiting-type tasks that take 25% of your week or less (start those clocks early), then whatever has the longest chain of work depending on it. A task starts once everything it needs is done and at least half its share of your week is free. Estimates are read as weeks of focused work at that share; in-progress estimates as the time left. "Unlimited hands" drops the one-person limit and keeps only the prerequisites.</p>
+ <p><b>Assumptions I added</b> (your CSV has estimates and prerequisites, not these; change any of them per task): share of your week: IRB amendment 10% (mostly waiting on the board), pilot 50%, data collection 40% (about six sessions a week plus scheduling and data checks), advisor read 50% (half waiting, half revising), committee read 25% (defense slides), CogSci talk 50%, job applications 50%; everything else full-time. Winter break Dec 21–Jan 1, with everything paused. CogSci prep and talk Jul 19–30, 2027 (dates assumed). Job applications fixed from Sep 6, 2027. "Mid-August" = defend by Friday, Aug 13, 2027.</p>
+ <p><b>"If it runs long"</b> stretches each estimate by its risk: low +10%, medium +25%, high +50% (IRB, data collection, advisor read). That's mild: students writing honours theses took about 55 days against their own forecast of about 34 (Buehler, Griffin &amp; Ross, 1994).</p>
+ <p><b>Worth checking.</b> Your job-application window (Sept–Dec) falls after an August defense, so it only competes if the defense slips, which this plan says it will. Faculty travel in July and August, so book the defense date as soon as the full-draft date is firm. The 4-week committee rule is a floor; some committees ask for more.</p>
+ <p><b>Your edits</b> are saved in this browser only (local storage)${state.saving?"":", once you choose above whether to restore the saved version"}; next time you open the page it offers to restore them. Export a CSV to keep a copy or move to another device. <button class="btn small" data-action="export" data-effect="external">Export CSV</button> <button class="btn small" data-action="reset"${JSON.stringify(state.plan)===INIT?" disabled":""}>Reset to thesis-tasks.csv</button></p>`;
+}
+
+function render(focus){
+ C=compute();
+ document.title=headline();
+ $("#headline").textContent=headline();$("#dek").innerHTML=dek();
+ $("#kicker").textContent=`PhD plan · from ${new Date(dt(0)).toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric",timeZone:"UTC"})}`;
+ if(document.activeElement!==$("#startIn"))$("#startIn").value=state.plan.set.start;if(document.activeElement!==$("#targetIn"))$("#targetIn").value=state.plan.set.target;
+ document.querySelectorAll('[data-action="mode"]').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.arg===state.view.mode)));
+ $("#datesBtn").setAttribute("aria-pressed",String(state.view.dates));
+ $("#undo").disabled=!past.length;$("#redo").disabled=!future.length;
+ draw(focus);
+ renderPanel();
+ $("#table").innerHTML=tableHTML();$("#notes").innerHTML=notesHTML();
+ const of=$("#offer");of.hidden=state.offer==null;if(state.offer!=null)of.innerHTML=`<span>You have a version of this plan saved in this browser on ${esc(new Date(state.offer).toLocaleString("en-US",{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"}))}. Changes you make now are saved once you choose.</span><button class="btn" data-action="restore">Restore it</button><button class="btn" data-action="fresh">Start from the CSV</button>`;
+ if(pendingFocus){const f=$(pendingFocus);pendingFocus=null;if(f){f.focus();f.select&&f.select()}}
+}
+
+/* ---------- One dispatcher each for clicks, field changes and keys ---------- */
+let moved=false;
+document.addEventListener("click",e=>{if(moved){moved=false;return}const t=e.target.closest("[data-action]");if(!t||t.disabled)return;
+ const wasSel=state.view.sel;act(t.dataset.action,t.dataset.arg);
+ if(t.dataset.action==="select"&&t.closest("#chart")&&narrow()&&state.view.sel&&state.view.sel!==wasSel)$("#panel").scrollIntoView({behavior:"smooth",block:"start"})});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.change)act(t.dataset.change,t.type==="checkbox"?t.checked:t.value)});
+document.addEventListener("keydown",e=>{
+ const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){if(e.key==="Enter"&&a.tagName==="INPUT")a.blur();return}
+ if($("#helpdlg").open)return;
+ if((e.key==="Enter"||e.key===" ")&&e.target.closest&&e.target.closest(".mark")){e.preventDefault();act("select",e.target.closest(".mark").dataset.arg);return}
+ const k=(e.ctrlKey||e.metaKey?"Control+":"")+(e.shiftKey&&e.key.length===1&&/[a-z]/i.test(e.key)?"Shift+":"")+(e.key.length===1?e.key.toLowerCase():e.key);
+ for(const[name,ac]of Object.entries(ACTIONS))if((ac.keys||[]).includes(k)){if((e.key==="Backspace")&&!state.view.sel)return;e.preventDefault();act(name);return}});
+/* Drag a bar sideways to pin its start (fixed dates and time off move too). */
+let drag=null;
+host.addEventListener("pointerdown",e=>{const b=e.target.closest("[data-bar]");if(!b||e.button>0)return;const id=b.dataset.bar,r=C.S.by[id];if(!r||r.start==null||r.start<0)return;drag={id,x:e.clientX,y:e.clientY,start:r.start,g:b.closest(".mark"),on:false}});
+addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x;if(!drag.on&&Math.abs(dx)>6&&Math.abs(dx)>Math.abs(e.clientY-drag.y))drag.on=true;
+ if(drag.on){e.preventDefault();drag.g.querySelectorAll(".run,.hold,.tail,.tick,.ann,.dtxt").forEach(n=>n.setAttribute("transform",`translate(${dx},0)`));drag.g.classList.add("dragging")}});
+addEventListener("pointerup",e=>{if(!drag)return;const d=drag;drag=null;if(!d.on)return;moved=true;setTimeout(()=>{moved=false},50);
+ const days=(e.clientX-d.x)/geom.pxDay,weeks=Math.round(days/7),t=get(d.id);
+ if(state.view.sel!==d.id)state.view.sel=d.id;
+ if(!weeks){render();return}
+ const base=t.pin?P.dayIdx(t.pin,state.plan.set.start):monOf(d.start);act("pinTo",isoI(Math.max(0,base+weeks*5)))});
+addEventListener("pointercancel",()=>{if(drag){drag=null;render()}});
+new ResizeObserver(()=>{if(Math.abs(host.clientWidth-lastW)>1)draw()}).observe(host);
+
+/* ---------- The contract scripts/verify_ui.py checks ---------- */
+window.__viz={actions:ACTIONS,act,state:()=>state,
+ reveal:[
+  {field:"id",at:"rest",expect:"T08"},
+  {field:"task",at:"rest",expect:"Study 3: main data"},
+  {field:"status",at:"rest",expect:"in progress"},
+  {field:"estimate_weeks",at:"select",setup:[["select","T08"]],expect:"10 weeks estimated"},
+  {field:"depends_on",at:"select",setup:[["select","T08"]],expect:"Needs: T07"},
+  {field:"share of your week",at:"select",setup:[["select","T08"]],expect:"40% of your week"},
+  {field:"risk",at:"select",setup:[["select","T08"]],expect:"Recruitment, no-shows"},
+  {field:"finish if long",at:"select",setup:[["select","T08"]],expect:"If estimates run long: finishes"},
+  {field:"start and finish dates",at:"detail",setup:[["dates"]],expect:"Feb 15 – Apr 23"}
+ ],
+ stress:[
+  {name:"full draft selected (most prerequisites)",setup:[["select","T13"]]},
+  {name:"dates on every bar",setup:[["dates"]]},
+  {name:"unlimited hands with dates",setup:[["mode","deps"],["dates"]]},
+  {name:"every non-scope change applied",setup:[["lever","advisor"],["lever","ra"],["lever","apps"],["lever","ch3"],["lever","short"],["lever","irb"],["lever","ch5"],["lever","cogsci"]]},
+  {name:"five tasks added",setup:[["add"],["add"],["add"],["add"],["add"],["deselect"]]}
+ ],
+ gestures:[{name:"drag Ch.3 two weeks later to pin it",steps:[{type:"drag",from:'[data-bar="T03"]',dx:60,dy:0}]}]};
+render();
+})();
+</script></body></html>

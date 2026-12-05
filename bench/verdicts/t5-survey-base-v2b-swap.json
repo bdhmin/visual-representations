@@ -1,0 +1,44 @@
+{
+ "task": "t5-survey",
+ "mapping": {
+  "A": "v2b",
+  "B": "base"
+ },
+ "swap": true,
+ "effort": "high",
+ "cost_usd": 0.0801882,
+ "verdict": {
+  "ideal": "Recommend a sorted diverging stacked bar of the 8 statements (% favorable, neutral handled honestly, colorblind-safe) plus a statement\u00d7department heatmap of % favorable colored by gap from company with a noise threshold; leadership-framed finding titles, % favorable not means, anonymity/response-rate caveats.",
+  "A": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": null,
+   "craft": 8,
+   "phone": null,
+   "overall": 8,
+   "best": "Clear two-question framing with correct, nuanced statistics (\u00b17 at n=200, ~10-pt gap between two departments, \u00b114 at n=50) and useful alternatives (dot plot, dumbbell for trend).",
+   "worst": "Avoid/Instead lists add length; rejects per-department small multiples entirely rather than offering them as appendix detail."
+  },
+  "B": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": null,
+   "craft": 9,
+   "phone": null,
+   "overall": 9,
+   "best": "Concrete heatmap mock-up with Company column and n per department, plus a 3\u20135 findings summary slide tailored to busy leaders, with appendix detail.",
+   "worst": "Less nuance on small-group margins; doesn't mention that no data was provided (illustrative numbers not flagged)."
+  },
+  "truth_checks": [
+   "\u00b17 pt margin at n\u2248200: 1.96*sqrt(.25/200)=6.9 \u2014 both correct",
+   "A's \u00b114 at n=50: 1.96*sqrt(.25/50)=13.9 \u2014 correct; A's ~10-pt threshold for department-vs-department gap = sqrt(2)*7\u22489.8 \u2014 correct",
+   "B's ~8-pt threshold for gap vs company: gap noise \u2248 7\u20137.5 pts given company \u00b12.8 and overlap \u2014 reasonable"
+  ],
+  "winner": "B",
+  "strength": 1,
+  "reason": "Near-identical, correct core recommendations. B edges ahead for leadership use: a concrete heatmap mock-up with a Company column, an explicit one-slide summary of findings, and an appendix that keeps per-department detail available. A has slightly better statistical nuance and alternatives, but is a bit more padded with avoid/instead lists."
+ },
+ "winner_condition": "base"
+}

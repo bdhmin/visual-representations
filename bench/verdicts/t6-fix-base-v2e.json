@@ -1,0 +1,45 @@
+{
+ "task": "t6-fix",
+ "mapping": {
+  "A": "base",
+  "B": "v2e"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.29833740000000003,
+ "verdict": {
+  "ideal": "A fixed, readable dashboard where every filter works and the region \u00d7 product-line performance vs target is visible at a glance (YTD and single month), with misleading parts (hard-coded YoY, SKU pie summing past 100%) fixed or flagged.",
+  "A": {
+   "fit": 9,
+   "answer": 8,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 9,
+   "phone": 8,
+   "overall": 8,
+   "best": "Clean one-page dashboard: % of target heatmap grid plus a 'behind target, biggest gap first' list, every filter working, hard-coded YoY removed.",
+   "worst": "Doesn't state the finding; at YTD the coarse colour bands make most cells look alike, so you have to read the numbers to find the pattern."
+  },
+  "B": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 8,
+   "interaction": 9,
+   "craft": 9,
+   "phone": 8,
+   "overall": 9,
+   "best": "Title states the answer and updates with the period; worst-first sorting and dashed outlines on the shortfall drivers answer 'who's behind' instantly; tabs give a clear month view and SKU warning.",
+   "worst": "Keeps the unverifiable YoY +4.2% (labelled as unchecked); 'account for all of the shortfall' is loose wording; content split across tabs; dense grid on phone."
+  },
+  "truth_checks": [
+   "Totals: sales 35,974.2k, target 36,745.1k, 97.9%, gap \u2212770.9k, 393,894 units \u2014 both correct",
+   "Central \u2212607k (89.7%), West Kitchen 86.7% / \u2212236.6k, Central Outdoor \u2212237k (88.5%) \u2014 A's ranked list and B's grid both match",
+   "B's claim: 5 combinations \u22125.4% in Jan\u2013Jun \u2192 \u221216.0% in Jul\u2013Dec, Dec overall \u22124.8% \u2014 verified",
+   "SKU shares sum to 124.6% \u2014 both flag it correctly"
+  ],
+  "winner": "B",
+  "strength": 1,
+  "reason": "Both fixed every filter, are accurate and work on a phone. B answers the monthly 'who's falling behind' question more directly: a title that states the answer and updates with the period, worst-first sorting and outlined shortfall drivers. A is a clean dashboard and handles YoY more honestly by removing it, but leaves you to read the pattern yourself."
+ },
+ "winner_condition": "v2e"
+}

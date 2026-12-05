@@ -1,0 +1,13 @@
+{"form": "Annotated trend", "devices": ["mouse", "touch", "keyboard"], "frame": [900, 420],
+ "functions": [
+  {"name": "Read a value", "intent": "inspect", "target": "mark", "frequency": "high"},
+  {"name": "Add an annotation", "intent": "create", "target": "mark", "value": "text", "frequency": "medium", "choices": "few"},
+  {"name": "Edit annotation text", "intent": "annotate", "target": "mark", "value": "text", "frequency": "medium"},
+  {"name": "Remove an annotation", "intent": "delete", "target": "mark", "frequency": "low", "risk": "reversible"},
+  {"name": "Limit the date range", "intent": "filter", "target": "scale", "value": "continuous", "frequency": "medium"},
+  {"name": "Set a target line", "intent": "modify", "target": "parameter", "value": "continuous", "frequency": "low"},
+  {"name": "Undo", "intent": "history", "target": "view", "frequency": "medium"}],
+ "texts": [
+  {"name": "Annotation labels", "importance": "answer", "count": 6},
+  {"name": "Axis ticks", "importance": "answer", "count": 12},
+  {"name": "Exact values", "importance": "exact", "count": 120}]}

@@ -1,0 +1,45 @@
+{
+ "task": "t4-ww1",
+ "mapping": {
+  "A": "v2e",
+  "B": "base"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.5886474,
+ "verdict": {
+  "ideal": "Let the student see the two alliance blocs form, put the 1905\u201313 crises in order with why each mattered, and follow the July 1914 chain step by step with the causal links, then test themselves. Must get dates and facts right, make cause-and-effect visible, and give AP-style practice.",
+  "A": {
+   "fit": 8,
+   "answer": 8,
+   "truth": 8,
+   "interaction": 8,
+   "craft": 6,
+   "phone": 7,
+   "overall": 7,
+   "best": "Timeline chart with a column per country, so the blocs and the July cascade sit in one view; tapping an event shows what led to it and what it led to",
+   "worst": "Five 'undefined' cells in the Mix-ups tables, and a dense chart that needs a key of about 12 symbols"
+  },
+  "B": {
+   "fit": 9,
+   "answer": 8,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 8,
+   "phone": 7,
+   "overall": 8,
+   "best": "Tabs that match the request (alliance map you step through, crises, nine dominoes plus a mobilization grid and day-by-day account with 'could it have stopped here?' notes) and a full practice section",
+   "worst": "Very long and text-heavy, especially on a phone"
+  },
+  "truth_checks": [
+   "37 days from 28 June to 4 Aug 1914: correct in both",
+   "A: five crises 1905\u20131913, Italy joining in May 1915, Russia's partial mobilization 29 Jul and general 30 Jul, ten-demand ultimatum: all correct",
+   "B: mobilization grid (Serbia 25 Jul, Russia partial 29/general 30, Germany and France 1 Aug, Germany declares on France 3 Aug, Britain 4 Aug) and later declarations (Austria-Hungary on Russia 6 Aug, Japan 23 Aug): correct",
+   "A renders the literal text 'undefined' in 5 Mix-ups cells (DOM text search); B has none"
+  ],
+  "winner": "B",
+  "strength": 2,
+  "reason": "Both are accurate and work. B's structure follows the student's exact confusions: an alliance map you step through, crises with lessons learned, and July as dominoes with 'because' links, a mobilization grid and off-ramps, plus solid practice. A's per-country timeline is clever but dense and needs a large key, and it shows 'undefined' cells in its Mix-ups tables, a polish failure in a study tool."
+ },
+ "winner_condition": "base"
+}

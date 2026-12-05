@@ -1,0 +1,6 @@
+source,target,value
+Visit,Signup,400
+Visit,Leave,600
+Signup,Trial,250
+Signup,Leave,150
+Trial,Paid,90

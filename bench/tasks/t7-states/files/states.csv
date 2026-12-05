@@ -1,0 +1,52 @@
+state,abbr,census_region,unemployment_rate_2019,unemployment_rate_2024,labor_force_2024_millions
+Alabama,AL,South,4.9,4.7,2.3
+Alaska,AK,West,3.0,3.7,0.4
+Arizona,AZ,West,4.1,4.0,3.7
+Arkansas,AR,South,3.9,3.1,1.4
+California,CA,West,3.9,4.8,19.4
+Colorado,CO,West,4.3,4.5,3.2
+Connecticut,CT,Northeast,3.6,4.3,1.9
+Delaware,DE,South,4.1,4.0,0.5
+District of Columbia,DC,South,3.9,5.5,0.4
+Florida,FL,South,3.5,3.8,11.0
+Georgia,GA,South,3.8,3.6,5.4
+Hawaii,HI,West,3.2,3.0,0.7
+Idaho,ID,West,4.3,4.5,1.0
+Illinois,IL,Midwest,3.4,4.7,6.5
+Indiana,IN,Midwest,2.8,2.9,3.4
+Iowa,IA,Midwest,3.0,3.6,1.7
+Kansas,KS,Midwest,3.7,3.9,1.5
+Kentucky,KY,South,2.8,4.0,2.1
+Louisiana,LA,South,3.4,3.5,2.1
+Maine,ME,Northeast,3.8,4.3,0.7
+Maryland,MD,South,3.8,3.8,3.3
+Massachusetts,MA,Northeast,3.8,4.2,3.8
+Michigan,MI,Midwest,3.9,5.2,5.0
+Minnesota,MN,Midwest,3.5,3.9,3.1
+Mississippi,MS,South,3.1,2.5,1.3
+Missouri,MO,Midwest,3.3,3.8,3.1
+Montana,MT,West,3.8,3.6,0.6
+Nebraska,NE,Midwest,3.4,3.8,1.0
+Nevada,NV,West,3.9,5.6,1.6
+New Hampshire,NH,Northeast,2.7,2.0,0.8
+New Jersey,NJ,Northeast,2.3,3.7,4.8
+New Mexico,NM,West,3.3,3.7,1.0
+New York,NY,Northeast,3.5,3.9,9.9
+North Carolina,NC,South,3.6,3.8,5.3
+North Dakota,ND,Midwest,3.5,3.2,0.4
+Ohio,OH,Midwest,2.8,2.2,5.9
+Oklahoma,OK,South,4.1,3.5,1.9
+Oregon,OR,West,2.1,2.1,2.2
+Pennsylvania,PA,Northeast,3.6,3.5,6.6
+Rhode Island,RI,Northeast,4.2,4.4,0.6
+South Carolina,SC,South,3.7,4.1,2.5
+South Dakota,SD,Midwest,3.0,2.8,0.5
+Tennessee,TN,South,3.7,4.2,3.5
+Texas,TX,South,3.5,4.1,15.3
+Utah,UT,West,4.1,4.6,1.8
+Vermont,VT,Northeast,4.3,4.1,0.35
+Virginia,VA,South,3.6,4.2,4.5
+Washington,WA,West,4.2,5.2,4.1
+West Virginia,WV,South,3.2,3.0,0.8
+Wisconsin,WI,Midwest,3.9,3.5,3.1
+Wyoming,WY,West,3.5,3.4,0.3

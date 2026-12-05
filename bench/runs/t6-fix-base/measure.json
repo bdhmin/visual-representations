@@ -1,0 +1,67 @@
+{
+ "run": "t6-fix-base",
+ "page": "out/index.html",
+ "cost_usd": 1.7684464000000002,
+ "minutes": 7.5,
+ "turns": 26,
+ "finished": "success",
+ "files": [
+  "index.html"
+ ],
+ "page_kb": 56.4,
+ "desk": {
+  "texts": 240,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 45,
+  "small_targets": 0,
+  "overflow_px": 0,
+  "page_height": 2344,
+  "svg": 1,
+  "canvas": 0,
+  "title": "Sales vs target \u00b7 FY2026",
+  "h1": "Sales vs target Confidential",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "desk_dark": {
+  "tiny": 0,
+  "overlaps": 0,
+  "errors": []
+ },
+ "phone": {
+  "texts": 211,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 45,
+  "small_targets": 0,
+  "overflow_px": 0,
+  "page_height": 3770,
+  "svg": 1,
+  "canvas": 0,
+  "title": "Sales vs target \u00b7 FY2026",
+  "h1": "Sales vs target Confidential",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "controls": {
+  "1280x800": {
+   "checked": 27,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  },
+  "390x844": {
+   "checked": 27,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  }
+ }
+}

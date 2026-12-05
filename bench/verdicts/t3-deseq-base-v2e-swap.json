@@ -1,0 +1,45 @@
+{
+ "task": "t3-deseq",
+ "mapping": {
+  "A": "v2e",
+  "B": "base"
+ },
+ "swap": true,
+ "effort": "high",
+ "cost_usd": 0.43190059999999997,
+ "verdict": {
+  "ideal": "Open on a volcano plot plus a ranked, searchable gene list with the top genes labelled, add a check that TGF-\u03b2 worked, and flag the traps: untested genes, the 1e-300 p floor, and any oddity such as the jump in significance below a mean count of 30. It must get the counts right, keep the untested genes out of the headline, and be readable when projected.",
+  "A": {
+   "fit": 8,
+   "answer": 9,
+   "truth": 6,
+   "interaction": 9,
+   "craft": 9,
+   "phone": 8,
+   "overall": 7,
+   "best": "Compact layout for the meeting: headline, labelled volcano plot and ranked list all on the first screen, with a polished gene panel and keyboard stepping.",
+   "worst": "Misses the sharp low-count significance step; 136 of its 223 headline genes are suspicious low-count hits shown without a warning (e.g. KIAA318 at #15)."
+  },
+  "B": {
+   "fit": 8,
+   "answer": 8,
+   "truth": 9,
+   "interaction": 8,
+   "craft": 7,
+   "phone": 7,
+   "overall": 8,
+   "best": "Finds and shows the real low-count anomaly (58% significant below a mean count of 30 vs 2\u20134% just above), separates those genes into their own group, and gives a well-grounded set of 87 headline genes.",
+   "worst": "Long page (about 7,200 px) with the volcano plot in section 2; some chart text is tiny; the 'Locate in plot' button does nothing."
+  },
+  "truth_checks": [
+   "Recomputed tested/untested 1662/341, FDR 5% = 649 (351 up), and \u22652-fold = 223 (124 up, 99 down): both pages correct",
+   "B's 87 headline genes (52 up) with mean count \u2265 30: correct",
+   "Significance rate by expression bin: 47\u201363% below a mean count of 30 vs 2% at 30\u201340; B's anomaly is real and A never mentions it",
+   "11 genes at p = 1e-300, COMP 86\u00d7, IGFBP3 down 3.3\u00d7: correct on both"
+  ],
+  "winner": "B",
+  "strength": 2,
+  "reason": "Both are accurate and work well. A is the tighter, more presentable layout for the meeting, but B found a real, important artefact in the data: the jump in significance below a mean count of 30. It also kept those suspicious genes out of the headline list. A's headline counts include them without a warning. For a PI asking which genes matter, B's honesty about this outweighs A's polish."
+ },
+ "winner_condition": "base"
+}

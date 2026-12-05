@@ -1,0 +1,79 @@
+{
+ "run": "t4-ww1-base",
+ "page": "out/index.html",
+ "cost_usd": 6.481064999999998,
+ "minutes": 29.5,
+ "turns": 48,
+ "finished": "success",
+ "files": [
+  "index.html"
+ ],
+ "page_kb": 153.1,
+ "desk": {
+  "texts": 225,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 24,
+  "small_targets": 0,
+  "overflow_px": 0,
+  "page_height": 5055,
+  "svg": 13,
+  "canvas": 0,
+  "title": "Road to 1914 \u2014 Causes of World War I study kit",
+  "h1": "Road to 1914",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "desk_dark": {
+  "tiny": 0,
+  "overlaps": 0,
+  "errors": []
+ },
+ "phone": {
+  "texts": 225,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 24,
+  "small_targets": 0,
+  "overflow_px": 0,
+  "page_height": 10559,
+  "svg": 13,
+  "canvas": 0,
+  "title": "Road to 1914 \u2014 Causes of World War I study kit",
+  "h1": "Road to 1914",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "controls": {
+  "1280x800": {
+   "checked": 144,
+   "fails": 3,
+   "fail_kinds": [
+    "DEAD"
+   ],
+   "examples": [
+    "DEAD: 1871 (clicking it changed nothing)",
+    "DEAD: Domino 1: Sarajevo (clicking it changed nothing)",
+    "DEAD: Reset (clicking it changed nothing)"
+   ]
+  },
+  "390x844": {
+   "checked": 144,
+   "fails": 3,
+   "fail_kinds": [
+    "DEAD"
+   ],
+   "examples": [
+    "DEAD: 1871 (clicking it changed nothing)",
+    "DEAD: Domino 1: Sarajevo (clicking it changed nothing)",
+    "DEAD: Reset (clicking it changed nothing)"
+   ]
+  }
+ }
+}

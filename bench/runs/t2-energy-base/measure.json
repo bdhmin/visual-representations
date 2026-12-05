@@ -1,0 +1,81 @@
+{
+ "run": "t2-energy-base",
+ "page": "out/index.html",
+ "cost_usd": 1.1269618000000001,
+ "minutes": 5.3,
+ "turns": 29,
+ "finished": "success",
+ "files": [
+  "index.html"
+ ],
+ "page_kb": 28.3,
+ "desk": {
+  "texts": 157,
+  "tiny": 43,
+  "tiny_examples": [
+   "$0",
+   "$500",
+   "$1,000",
+   "$1,500",
+   "$2,000",
+   "$2,500"
+  ],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 1,
+  "small_targets": 1,
+  "overflow_px": 0,
+  "page_height": 4389,
+  "svg": 4,
+  "canvas": 0,
+  "title": "What's driving our electricity bills",
+  "h1": "Our electricity bills: what's driving them, and where to cut",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "desk_dark": {
+  "tiny": 43,
+  "overlaps": 0,
+  "errors": []
+ },
+ "phone": {
+  "texts": 158,
+  "tiny": 58,
+  "tiny_examples": [
+   "$0",
+   "$500",
+   "$1,000",
+   "$1,500",
+   "$2,000",
+   "$2,500"
+  ],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 1,
+  "small_targets": 1,
+  "overflow_px": 0,
+  "page_height": 6832,
+  "svg": 4,
+  "canvas": 0,
+  "title": "What's driving our electricity bills",
+  "h1": "Our electricity bills: what's driving them, and where to cut",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "controls": {
+  "1280x800": {
+   "checked": 1,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  },
+  "390x844": {
+   "checked": 1,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  }
+ }
+}

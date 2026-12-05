@@ -1,0 +1,45 @@
+{
+ "task": "t3-deseq",
+ "mapping": {
+  "A": "base",
+  "B": "v2b"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.5835978,
+ "verdict": {
+  "ideal": "Lets the PI and lab see at once which genes TGF-\u03b2 changes most (named top up and down genes, how many are significant), look up any gene and change the cutoffs together, and see that the treatment worked. It must get right: counts that match the file, keeping untested genes and the p = 1e-300 floor from misleading anyone, and flagging the odd excess of significant low-count genes. Every number must be correct and it must be legible when projected.",
+  "A": {
+   "fit": 7,
+   "answer": 8,
+   "truth": 9,
+   "interaction": 8,
+   "craft": 7,
+   "phone": 7,
+   "overall": 8,
+   "best": "Very thorough: a linked volcano or MA plot plus a full table with 95% confidence intervals, stars and CSV export, a check that the treatment worked, and a clear 'before we cite' section with good catches (the low-count step, the IGFBP3 direction).",
+   "worst": "A long scrolling page (7,000 px on desktop) that is dense with text; some text is tiny and the star buttons are small; it reads more like a report than something to project and talk through."
+  },
+  "B": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 9,
+   "phone": 8,
+   "overall": 9,
+   "best": "Four slides made for the lab meeting: each headline states the finding and rewrites itself live when cutoffs change; volcano and ranked list are linked with arrow-key stepping; the programs slide shows coherent biology at a glance; the caveats slide has a table of hit counts at other cutoffs that you can tap to apply.",
+   "worst": "The default 'hits' count (223) includes the low-count genes (shown as open rings rather than kept separate); the full gene table sits behind a link below the fold."
+  },
+  "truth_checks": [
+   "649 significant at FDR < 5% (351 up), 223 at \u22652-fold (124 up), 87 well-expressed (52 up), 136 low-count: all match the CSV for both pages (no hit has a mean count between 28.7 and 56.2, so the 30 and 50 thresholds give the same split)",
+   "COMP 86\u00d7, POSTN 63\u00d7, SERPINE1 33\u00d7, APOD 10.7\u00d7, PI16 9.6\u00d7, IGFBP3 down 3.3\u00d7 (padj 1.7e-39): all correct",
+   "B at the 4\u00d7 cutoff: 87 hits, 52 with mean count under 50; mean count 8\u201320 bin: 114 of 194 at padj < 0.05: matches the page",
+   "11 genes at p \u2264 1e-300 and 341 untested genes (CSN1S1 +8.4, padj NA): correct on both pages"
+  ],
+  "winner": "B",
+  "strength": 1,
+  "reason": "Both are accurate and flag the same key caveats well. B's slide format, with headlines that state the finding and update live, compact linked views and the programs slide, suits looking through it together in lab meeting better. A has a richer table, stars and export, but is a long, dense scrolling page with tiny text, which is harder to present."
+ },
+ "winner_condition": "v2b"
+}

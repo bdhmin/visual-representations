@@ -1,0 +1,44 @@
+{
+ "task": "t6-fix",
+ "mapping": {
+  "A": "base",
+  "B": "v1"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.27033660000000004,
+ "verdict": {
+  "ideal": "A fixed, readable monthly dashboard where region/line/period filters work and the person instantly sees which region \u00d7 product-line combinations are behind target, by how much (% and $), with correct numbers and honest handling of the broken YoY/SKU items.",
+  "A": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 8,
+   "phone": 8,
+   "overall": 9,
+   "best": "Region \u00d7 line grid with % of target and $ gap, plus ranked shortfall list and working filters \u2014 answers the monthly question at a glance",
+   "worst": "Long page on phone; month chart and SKU section add length"
+  },
+  "B": {
+   "fit": 8,
+   "answer": 8,
+   "truth": 8,
+   "interaction": 9,
+   "craft": 8,
+   "phone": 7,
+   "overall": 8,
+   "best": "Heatmap shows when each row went red, with a plain-language headline sentence naming the worst region, line and row",
+   "worst": "Dollar gaps hidden behind clicks; redefines 'behind' as \u22652% under so slight shortfalls show as on target; dense small cells on phone"
+  },
+  "truth_checks": [
+   "Totals: sales 35,974k vs target 36,745k = 97.9%, \u2212771k; units 393,894; avg price $91.33 \u2014 both match",
+   "West\u00b7Kitchen 86.7% (\u2212237k) worst; Central 89.7% (\u2212607k); Kitchen line 96.0% \u2014 both correct; A ranks Central\u00b7Outdoor (\u2212237.0k) just above West\u00b7Kitchen (\u2212236.6k), correct",
+   "B Nov YTD \u2212633k/\u22121.9% and company Dec \u22124.8% in the 2\u20135% band \u2014 correct; SKU shares sum to 124.6%, flagged by both"
+  ],
+  "winner": "A",
+  "strength": 1,
+  "reason": "Both fix the bugs correctly and verify against the data. A keeps a dashboard form the team can read in a monthly review: a region\u00d7line grid with % and $ gap, a ranked shortfall list and filters that work. B's heatmap adds trend insight but is denser, hides dollar gaps until you click, and changes what 'behind' means (\u22652% under target)."
+ },
+ "winner_condition": "base"
+}

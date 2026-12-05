@@ -1,0 +1,45 @@
+{
+ "task": "t1-sleep",
+ "mapping": {
+  "A": "v2e",
+  "B": "base"
+ },
+ "swap": true,
+ "effort": "high",
+ "cost_usd": 0.538431,
+ "verdict": {
+  "ideal": "Show a sleep-vs-GPA scatter with the overall link and the moderation by paid work hours ('for whom'). It should have a clean slide or present mode with one finding per slide and an explore mode. It must state correlation not causation, the small n, and the influential outliers, and the numbers must be correct.",
+  "A": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 8,
+   "craft": 9,
+   "phone": 8,
+   "overall": 9,
+   "best": "Five-step deck where each chart's title states its finding; the step 5 chart of the slope at every cutoff shows the 15h split isn't cherry-picked; all controls and present mode work.",
+   "worst": "Explorer always plots GPA on the y-axis, and changing the view rewrites the step-1 'answer' headline."
+  },
+  "B": {
+   "fit": 8,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 7,
+   "phone": 7,
+   "overall": 8,
+   "best": "Opening screen states the answer with three headline numbers; full explorer with any axes, filters, outlier toggle and live stats; the S038 toggle shows the major effect vanish.",
+   "worst": "Very long page; meaningless rainbow colours on the year/major chart; tiny n labels; '15h threshold' wording next to a 16+ group is confusing."
+  },
+  "truth_checks": [
+   "Overall r=0.487, slope +0.124: both correct",
+   "A: 15+ h slope +0.343 r=0.87 n=23 vs +0.041 n=57: correct",
+   "B: 16+ h slope +0.369 r=0.86 n=22 vs +0.049 n=58: correct",
+   "A 2x2: 3.23 (n=10), 2.81 (n=13), 3.24 for light workers sleeping 7+; B's 3.15 for short sleepers with light jobs (n=16): correct"
+  ],
+  "winner": "A",
+  "strength": 1,
+  "reason": "Both are accurate, honest and presentable. A's five-step deck is tighter and more coherent, each chart's title states its finding, and its cutoff-robustness chart answers the 'for whom' question convincingly. B's explorer is more flexible and its opening screen is strong, but the page is long and has small craft issues: meaningless colours, tiny labels and slightly confusing cutoff wording."
+ },
+ "winner_condition": "v2e"
+}

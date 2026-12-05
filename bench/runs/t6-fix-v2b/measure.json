@@ -1,0 +1,67 @@
+{
+ "run": "t6-fix-v2b",
+ "page": "out/index.html",
+ "cost_usd": 2.6847290000000004,
+ "minutes": 13.2,
+ "turns": 32,
+ "finished": "success",
+ "files": [
+  "index.html"
+ ],
+ "page_kb": 61.8,
+ "desk": {
+  "texts": 112,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 40,
+  "small_targets": 0,
+  "overflow_px": 0,
+  "page_height": 1433,
+  "svg": 1,
+  "canvas": 0,
+  "title": "Central and West Kitchen account for the whole $771k shortfall against target \u00b7 Sales vs target FY2026",
+  "h1": "Central and West Kitchen account for the whole $771k shortfall against target",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "desk_dark": {
+  "tiny": 0,
+  "overlaps": 0,
+  "errors": []
+ },
+ "phone": {
+  "texts": 134,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 40,
+  "small_targets": 0,
+  "overflow_px": 0,
+  "page_height": 2734,
+  "svg": 1,
+  "canvas": 0,
+  "title": "Central and West Kitchen account for the whole $771k shortfall against target \u00b7 Sales vs target FY2026",
+  "h1": "Central and West Kitchen account for the whole $771k shortfall against target",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "controls": {
+  "1280x800": {
+   "checked": 29,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  },
+  "390x844": {
+   "checked": 29,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  }
+ }
+}

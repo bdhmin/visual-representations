@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your 2024 electricity bills rose $1,280: the EV and a price rise, not the rest of the house</title>
+<style>
+:root{
+  --bg:#f6f6f3;--panel:#fff;--ink:#16181c;--ink2:#4a505a;--ink3:#646a75;--rule:#e2e3de;--grid:#ecece8;
+  --base:#a3a9b2;--accent:#1f6fd1;--accent-ink:#1659ad;--on-accent:#fff;--sel:#16181c;
+  --ev:#1f6fd1;--ev-ink:#1659ad;--price:#e08a2e;--price-ink:#9a5410;--rest:#b3b8bf;--rest-ink:#4a505a;
+  --save:#1d7f4e;--save-ink:#17693f;--warn-bg:#fff6e5;--warn-rule:#efd29c;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--r:12px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#111315;--panel:#181b1e;--ink:#eceef1;--ink2:#b4bac3;--ink3:#959ca6;--rule:#2b2f34;--grid:#23272b;
+  --base:#5d646e;--accent:#5aa0f2;--accent-ink:#8cbcf6;--on-accent:#0d1114;--sel:#eceef1;
+  --ev:#4f97ec;--ev-ink:#8cbcf6;--price:#e39a4c;--price-ink:#f2b77a;--rest:#565d66;--rest-ink:#b4bac3;
+  --save:#4fbf85;--save-ink:#74d3a1;--warn-bg:#2a2214;--warn-rule:#5c4620;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--font);-webkit-text-size-adjust:100%}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 40px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--ink3);text-transform:uppercase}
+h1{margin:0;font-size:clamp(21px,3.2vw,28px);line-height:1.2;font-weight:700;text-wrap:balance}
+h2.sec{margin:0;font-size:clamp(19px,2.6vw,24px);line-height:1.25;font-weight:700;text-wrap:balance}
+.dek{margin:6px 0 0;color:var(--ink2);max-width:72ch}
+section+section{margin-top:44px;padding-top:28px;border-top:1px solid var(--rule)}
+.frame{margin-top:16px;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r)}
+.zone{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--rule);font-size:14px;color:var(--ink2)}
+.btn{min-height:34px;padding:0 12px;border:1px solid var(--rule);border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.key{display:inline-flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.zone label{display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap}
+.zone input[type=range]{width:180px;accent-color:var(--save)}
+.zone output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);min-width:3.2em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 290px}
+.chart{position:relative;min-width:0;margin:0;padding:8px 4px 12px 8px}
+.chart svg{display:block;overflow:visible}
+.panel{border-left:1px solid var(--rule);padding:14px 16px;font-size:14px}
+.panel h3{margin:0 0 2px;font-size:17px}.panel .sub{margin:0 0 10px;color:var(--ink2);font-size:14px}
+.panel h4{margin:12px 0 4px;font-size:13px;color:var(--ink3);font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+.panel dl{display:grid;grid-template-columns:1fr auto;gap:3px 12px;margin:0}
+.panel dt{color:var(--ink2)}.panel dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}
+.panel dd.tot,.panel dt.tot{font-weight:700;color:var(--ink);border-top:1px solid var(--rule);padding-top:3px}
+.panel p{margin:8px 0 0;color:var(--ink2)}
+.panel .lead{margin:0 0 8px;color:var(--ink)}
+.chip{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+.callout{margin:14px 0 0;padding:12px 14px;background:var(--warn-bg);border:1px solid var(--warn-rule);border-radius:10px;max-width:84ch;font-size:14.5px}
+.callout b{color:var(--ink)}
+.notes{margin:12px 2px 0;color:var(--ink3);font-size:13px;max-width:84ch}
+.notes p{margin:0 0 6px}
+details.mirror{margin-top:28px;font-size:14px}details.mirror summary{cursor:pointer;color:var(--ink2);min-height:32px;display:flex;align-items:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13px}th,td{text-align:left;padding:5px 7px;border-top:1px solid var(--rule);white-space:nowrap}td.n,th.n{text-align:right}
+/* Chart text and marks: real pixel sizes, never scaled. */
+.axis text{font-size:12px;fill:var(--ink3)}.grid line{stroke:var(--grid)}.axis line{stroke:var(--rule)}
+.mlab{font-size:12px;fill:var(--ink3)}.mlab.on{fill:var(--ink);font-weight:700}
+.ylab{font-size:12.5px;fill:var(--ink2);font-weight:600}
+.band line{stroke:var(--ink3)}.band text{font-size:12px;fill:var(--ink2);font-variant-numeric:tabular-nums}
+.val{font-size:12px;fill:var(--ink2);font-variant-numeric:tabular-nums}.val.key{fill:var(--ink);font-weight:600}
+.name{font-size:13.5px;fill:var(--ink)}.lnote{font-size:12.5px;fill:var(--ink3)}
+.lay-ev{fill:var(--ev)}.lay-price{fill:var(--price)}.lay-rest{fill:var(--rest)}
+.lab-ev{font-size:13px;fill:var(--ev-ink);font-weight:600}.lab-price{font-size:13px;fill:var(--price-ink);font-weight:600}.lab-rest{font-size:13px;fill:var(--rest-ink);font-weight:600}
+.mark{cursor:pointer;outline:none}
+.mark .ring{fill:none;stroke:none}.mark.sel .ring{stroke:var(--sel);stroke-width:2}.mark.cmp .ring{stroke:var(--ink3);stroke-width:1.5;stroke-dasharray:3 3}
+.mark:focus-visible .ring{stroke:var(--accent);stroke-width:3}
+.mark .lbar{fill:var(--rest)}.mark.ev .lbar{fill:var(--ev)}.mark.fixed .lbar{fill:var(--grid);stroke:var(--base);stroke-dasharray:3 2}
+.mark.dim .lbar,.mark.dim .seg{opacity:.45}
+.note text{font-size:13px;fill:var(--ev-ink);font-weight:600}.note path{stroke:var(--ev-ink);fill:none}
+.save{font-size:13px;fill:var(--save-ink);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:760px){
+  main{padding:14px 12px 32px}.stage{grid-template-columns:1fr}.panel{border-left:0;border-top:1px solid var(--rule)}
+  .btn{min-height:44px}.zone input[type=range]{width:100%;min-height:44px}.zone label{width:100%}}
+[hidden]{display:none!important}
+</style></head><body>
+<main>
+<section id="s1">
+ <p class="kicker">Household electricity · Jan 2023 – Dec 2024</p>
+ <h1 id="headline">Your 2024 bills rose $1,280. Charging the EV cost $981 and a price rise added $337; the rest of the house used slightly less</h1>
+ <p class="dek">Each month's bill, split into what drove it. The rate went from $0.24 per kWh in 2023 to $0.26 in January 2024 and $0.31 in July 2024. Tap or click a month to see its full breakdown.</p>
+ <div class="frame">
+  <div class="zone" role="toolbar" aria-label="Bill chart">
+   <span class="key" aria-hidden="true"><span><i class="sw" style="background:var(--rest)"></i>Rest of house at the 2023 price</span><span><i class="sw" style="background:var(--price)"></i>Extra from the price rise</span><span><i class="sw" style="background:var(--ev)"></i>EV charging</span></span>
+   <button class="btn" data-action="values" aria-pressed="false" title="Shortcut: V">Every month's bill</button>
+  </div>
+  <div class="stage">
+   <figure class="chart" id="chart1" aria-label="Stacked columns of the monthly bill. Tab to the chart, then use the arrow keys to move between months."></figure>
+   <aside class="panel" id="panel1" aria-live="polite"></aside>
+  </div>
+ </div>
+ <div class="notes" id="notes1"></div>
+</section>
+
+<section id="s2">
+ <h2 class="sec" id="h2">Where to cut: moving EV charging off-peak would save about $440 a year, but only if your bill really charges by time of day</h2>
+ <p class="dek" id="dek2"></p>
+ <div class="callout" id="tou"></div>
+ <div class="frame">
+  <div class="zone" role="toolbar" aria-label="What-if">
+   <label for="peak">Share of EV charging done at peak, after the change <input id="peak" type="range" min="0" max="100" step="5" value="0" data-change="peak" aria-describedby="peaknow"><output id="peakout">0%</output><span id="peaknow">now 70%</span></label>
+  </div>
+  <div class="stage">
+   <figure class="chart" id="chart2" aria-label="Bars of what each appliance would cost over a year. Tab to the chart, then use the arrow keys."></figure>
+   <aside class="panel" id="panel2" aria-live="polite"></aside>
+  </div>
+ </div>
+ <div class="notes" id="notes2"></div>
+</section>
+
+<details class="mirror"><summary>All 24 months as a table</summary><div class="scroll"><table id="table"></table></div></details>
+<div class="sr" id="say" aria-live="polite"></div>
+</main>
+<script>
+(function(){
+/* ---------- Data: home-energy.csv, all 24 rows, every column ---------- */
+const RAW=`2023-01,342,0,203,54,51,0,0,282,27.5,0.24,236.18
+2023-02,307,0,199,53,57,0,0,205,33.4,0.24,209.54
+2023-03,138,0,190,50,53,0,0,273,40.2,0.24,181.46
+2023-04,36,0,165,49,44,0,0,242,52.0,0.24,141.14
+2023-05,0,0,156,51,53,0,0,239,63.1,0.24,132.26
+2023-06,0,71,145,48,56,0,0,239,70.8,0.24,146.66
+2023-07,0,106,148,47,57,0,0,236,72.1,0.24,155.06
+2023-08,0,108,143,47,53,0,0,230,72.8,0.24,151.94
+2023-09,0,0,159,52,52,0,0,222,62.4,0.24,128.9
+2023-10,0,0,166,54,56,0,0,222,51.9,0.24,132.02
+2023-11,230,0,180,54,58,0,0,230,40.8,0.24,192.98
+2023-12,260,0,191,51,48,0,0,252,35.4,0.24,204.98
+2024-01,269,0,185,53,41,0,0,239,34.8,0.26,217.12
+2024-02,287,0,195,47,52,0,0,199,34.1,0.26,215.3
+2024-03,204,0,181,54,48,349,0.79,222,39.6,0.26,287.58
+2024-04,49,0,179,52,40,407,0.61,279,52.0,0.26,274.06
+2024-05,0,0,159,54,52,293,0.72,224,62.9,0.26,215.82
+2024-06,0,95,136,51,36,314,0.73,224,73.1,0.26,235.06
+2024-07,0,87,141,51,44,356,0.77,230,72.6,0.31,294.29
+2024-08,0,131,139,44,59,328,0.74,215,74.5,0.31,296.46
+2024-09,0,0,163,51,37,371,0.62,235,60.3,0.31,278.17
+2024-10,23,0,171,53,55,360,0.69,225,53.6,0.31,287.47
+2024-11,158,0,180,57,50,289,0.67,226,42.5,0.31,310.1
+2024-12,322,0,195,53,47,316,0.68,257,33.3,0.31,381.4`;
+const MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const FIXED=12.5, BASE=0.24, CUR=0.31, OFF=0.5;           /* fixed monthly charge (derived), 2023 price, latest price, off-peak ÷ peak (as you told us) */
+const M=RAW.split("\n").map(l=>{const v=l.split(","),n=v.slice(1).map(Number);
+ const d={id:v[0],y:+v[0].slice(0,4),mi:+v[0].slice(5)-1,heat:n[0],cool:n[1],wh:n[2],fridge:n[3],laundry:n[4],ev:n[5],evPeak:n[6],other:n[7],temp:n[8],rate:n[9],bill:n[10]};
+ d.tot=d.heat+d.cool+d.wh+d.fridge+d.laundry+d.ev+d.other;d.nonev=d.tot-d.ev;
+ d.rest=d.nonev*BASE+FIXED;d.price=d.nonev*(d.rate-BASE);d.evc=d.ev*d.rate;d.calc=d.rest+d.price+d.evc;return d});
+const Y23=M.filter(d=>d.y===2023),Y24=M.filter(d=>d.y===2024),sum=(a,f)=>a.reduce((s,d)=>s+f(d),0);
+const B23=sum(Y23,d=>d.bill),B24=sum(Y24,d=>d.bill),EV24=sum(Y24,d=>d.evc),PR24=sum(Y24,d=>d.price),USE=BASE*(sum(Y24,d=>d.nonev)-sum(Y23,d=>d.nonev));
+const KWHDIFF=sum(Y24,d=>d.nonev)-sum(Y23,d=>d.nonev);
+const EVM=Y24.filter(d=>d.ev>0),EVKWH=sum(EVM,d=>d.ev),PEAK=sum(EVM,d=>d.ev*d.evPeak)/EVKWH,EVYR=EVKWH/EVM.length*12;
+const maxErr=Math.max(...M.map(d=>Math.abs(d.calc-d.bill)));
+/* Loads for "where to cut": a full year at the latest price, 2024 use (EV scaled from its 10 months to 12). */
+const LOADS=[
+ {id:"ev",name:"EV charging",kwh:EVYR,k23:0,k24:EVKWH,cls:"ev"},
+ {id:"other",name:"Everything else",kwh:sum(Y24,d=>d.other),k23:sum(Y23,d=>d.other),k24:sum(Y24,d=>d.other),note:"lights, electronics, cooking: steady all year"},
+ {id:"wh",name:"Water heater",kwh:sum(Y24,d=>d.wh),k23:sum(Y23,d=>d.wh),k24:sum(Y24,d=>d.wh),note:"could heat off-peak on a timer"},
+ {id:"heat",name:"Heating",kwh:sum(Y24,d=>d.heat),k23:sum(Y23,d=>d.heat),k24:sum(Y24,d=>d.heat),note:"follows the cold"},
+ {id:"fridge",name:"Refrigerator",kwh:sum(Y24,d=>d.fridge),k23:sum(Y23,d=>d.fridge),k24:sum(Y24,d=>d.fridge),note:"steady, as it should be"},
+ {id:"laundry",name:"Laundry",kwh:sum(Y24,d=>d.laundry),k23:sum(Y23,d=>d.laundry),k24:sum(Y24,d=>d.laundry),note:"could run off-peak"},
+ {id:"fixed",name:"Fixed charge",kwh:0,usd:FIXED*12,cls:"fixed",note:"$12.50 a month; can't cut"},
+ {id:"cool",name:"Cooling",kwh:sum(Y24,d=>d.cool),k23:sum(Y23,d=>d.cool),k24:sum(Y24,d=>d.cool),note:"small"}];
+LOADS.forEach(l=>{if(l.usd==null)l.usd=l.kwh*CUR});
+const YEAR_NOW=sum(LOADS,l=>l.usd);
+/* Statistics quoted on the page, computed here from the rows. */
+function corr(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxy=0,sx=0,sy=0;for(let i=0;i<n;i++){sxy+=(x[i]-mx)*(y[i]-my);sx+=(x[i]-mx)**2;sy+=(y[i]-my)**2}return sxy/Math.sqrt(sx*sy)}
+function slope(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxy=0,sx=0;for(let i=0;i<n;i++){sxy+=(x[i]-mx)*(y[i]-my);sx+=(x[i]-mx)**2}return sxy/sx}
+const cold=M.map(d=>Math.max(0,55-d.temp)),R_HEAT=corr(cold,M.map(d=>d.heat)),K_HEAT=slope(cold,M.map(d=>d.heat)),R_WH=corr(M.map(d=>d.temp),M.map(d=>d.wh));
+const T23=sum(Y23,d=>d.temp)/12,T24=sum(Y24,d=>d.temp)/12;
+const fr=M.map(d=>d.fridge),FR_LO=Math.min(...fr),FR_HI=Math.max(...fr);
+const oth=M.map(d=>d.other),OT_LO=Math.min(...oth),OT_HI=Math.max(...oth);
+const H2_23=sum(Y23.slice(6),d=>d.bill),H2_24noEV=sum(Y24.slice(6),d=>d.bill-d.evc);
+const ALT_EV=sum(Y24,d=>d.ev*BASE),ALT_PR=sum(Y24,d=>d.tot*(d.rate-BASE));
+const RATES=[[0,11,0.24],[12,17,0.26],[18,23,0.31]];
+
+/* ---------- Helpers ---------- */
+const $=s=>document.querySelector(s),NS="http://www.w3.org/2000/svg";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const usd=(x,dp)=>(x<0?"−":"")+"$"+Math.abs(x).toLocaleString("en-US",{minimumFractionDigits:dp||0,maximumFractionDigits:dp||0});
+const sgnUsd=(x,dp)=>(x>0?"+":x<0?"−":"")+"$"+Math.abs(x).toLocaleString("en-US",{minimumFractionDigits:dp||0,maximumFractionDigits:dp||0});
+const kwh=x=>Math.round(x).toLocaleString("en-US")+" kWh",pct=x=>Math.round(x*100)+"%";
+const mShort=d=>MN[d.mi].slice(0,3)+" ’"+String(d.y).slice(2),mLong=d=>MN[d.mi]+" "+d.y;
+function el(tag,attrs,parent,text){const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(text!=null)n.textContent=text;if(parent)parent.appendChild(n);return n}
+const linear=(d0,d1,r0,r1)=>x=>r0+(x-d0)/(d1-d0||1)*(r1-r0);
+const cx2d=document.createElement("canvas").getContext("2d");
+function textW(s,px,weight){cx2d.font=`${weight||400} ${px}px ${getComputedStyle(document.body).fontFamily}`;return cx2d.measureText(s).width}
+const byM=id=>M.find(d=>d.id===id),byL=id=>LOADS.find(l=>l.id===id);
+const saving=()=>EVYR*(PEAK-state.peak/100)*CUR*(1-OFF);
+
+/* ---------- One state object; every view renders from it ---------- */
+let state={values:false,sel:null,load:null,peak:0,focus:"months"};
+const KEYM=new Set(["2024-12"]);
+
+/* ---------- The action table ---------- */
+const ACTIONS={
+ values:{label:"Show every month's bill on its column",keys:["v"],run(){state.values=!state.values;render()}},
+ select:{label:"Select a month",run(id){state.focus="months";state.sel=id===state.sel?null:id;render();if(state.sel)say(mLong(byM(state.sel))+" selected")}},
+ pick:{label:"Select an appliance",run(id){state.focus="loads";state.load=id===state.load?null:id;render();if(state.load)say(byL(state.load).name+" selected")}},
+ next:{label:"Next month or appliance",keys:["ArrowRight","ArrowDown"],run(w){step(1,w)}},
+ prev:{label:"Previous month or appliance",keys:["ArrowLeft","ArrowUp"],setup:[["select","2024-03"]],run(w){step(-1,w)}},
+ clear:{label:"Clear the selection",keys:["Escape"],setup:[["select","2024-03"]],when:()=>state.sel!=null||state.load!=null,run(w){if(w==="months")state.sel=null;else if(w==="loads")state.load=null;else if(state.focus==="loads"&&state.load)state.load=null;else if(state.sel)state.sel=null;else state.load=null;render()}},
+ peak:{label:"Set the share of EV charging done at peak",run(v){const n=Math.max(0,Math.min(100,Math.round(+v)));if(!isNaN(n))state.peak=n;render()}}
+};
+function act(name,arg){const a=ACTIONS[name];if(!a)throw new Error("Unknown action "+name);if(a.when&&!a.when())return;a.run(arg)}
+function step(d,which){
+ if(which==="months"||which==="loads")state.focus=which;
+ if(state.focus==="loads"){const i=LOADS.findIndex(l=>l.id===state.load);state.load=LOADS[i<0?(d>0?0:LOADS.length-1):(i+d+LOADS.length)%LOADS.length].id;render("loads");say(byL(state.load).name);return}
+ const i=M.findIndex(m=>m.id===state.sel);state.sel=M[i<0?(d>0?0:M.length-1):(i+d+M.length)%M.length].id;render("months");say(mLong(byM(state.sel)))}
+function say(t){$("#say").textContent=t}
+const pairOf=id=>{if(!id)return null;const d=byM(id);return d.y===2024?Y23[d.mi].id:Y24[d.mi].id};
+
+/* ---------- Chart 1: the monthly bill, split by driver ---------- */
+const host1=$("#chart1");let lastW1=0;
+function draw1(focus){
+ const W=Math.max(280,host1.clientWidth-12),narrow=W<560;
+ const svg=narrow?drawMonthsRows(W):drawMonthsCols(W);
+ host1.replaceChildren(svg);
+ if(focus){const f=host1.querySelector('.mark[tabindex="0"]');f&&f.focus()}
+ lastW1=host1.clientWidth;
+}
+function monthMark(svg,d,i,label){
+ const sel=d.id===state.sel,cmp=state.sel&&d.id===pairOf(state.sel);
+ const tab=sel||(!state.sel&&i===14)?"0":"-1";
+ return el("g",{class:"mark"+(sel?" sel":"")+(cmp?" cmp":""),"data-action":"select","data-arg":d.id,"aria-pressed":String(sel),role:"button",tabindex:tab,
+  "aria-label":`${mLong(d)}: bill ${usd(d.bill,2)}${d.ev?`, of which EV charging ${usd(d.evc,2)}`:""}${d.price?`, price rise ${usd(d.price,2)}`:""}`},svg);
+}
+function drawMonthsCols(W){
+ const left=48,right=Math.ceil(Math.max(textW("Rest of house",13,600),textW("Higher price",13,600),textW("EV charging",13,600)))+16,top=50,ph=300,bottom=48,H=top+ph+bottom;
+ const pitch=(W-left-right)/24,bw=Math.max(6,pitch*.72),yMax=400,y=linear(0,yMax,top+ph,top),cx=i=>left+i*pitch+pitch/2;
+ const svg=el("svg",{width:W,height:H,role:"group","aria-label":"Monthly bills, January 2023 to December 2024"});
+ const g=el("g",{class:"grid"},svg),ax=el("g",{class:"axis","aria-hidden":"true"},svg);
+ for(let t=0;t<=yMax;t+=100){el("line",{x1:left-4,x2:W-right+4,y1:y(t),y2:y(t)},g);el("text",{x:left-8,y:y(t)+4,"text-anchor":"end"},ax,"$"+t)}
+ /* price band: which rate applied, labelled over the months it covers */
+ const band=el("g",{class:"band","aria-hidden":"true"},svg);
+ RATES.forEach(([a,b,r])=>{const x0=left+a*pitch+3,x1=left+(b+1)*pitch-3,yy=top-14;
+  el("line",{x1:x0,x2:x1,y1:yy,y2:yy},band);el("line",{x1:x0,x2:x0,y1:yy,y2:yy+5},band);el("line",{x1:x1,x2:x1,y1:yy,y2:yy+5},band);
+  el("text",{x:(x0+x1)/2,y:yy-6,"text-anchor":"middle"},band,`$${r.toFixed(2)} per kWh`)});
+ const showAll=state.values,vfmt=textW("$381",12)+3<pitch?(d=>usd(d.bill)):(d=>String(Math.round(d.bill)));
+ M.forEach((d,i)=>{
+  const m=monthMark(svg,d,i),x0=cx(i)-bw/2;
+  el("rect",{x:left+i*pitch,y:top-4,width:pitch,height:ph+4+22,fill:"transparent"},m);
+  let acc=0;[["rest",d.rest],["price",d.price],["ev",d.evc]].forEach(([k,v])=>{if(v<=0)return;el("rect",{class:"seg lay-"+k,x:x0,y:y(acc+v),width:bw,height:Math.max(0,y(acc)-y(acc+v))},m);acc+=v});
+  el("rect",{class:"ring",x:x0-2.5,y:y(d.bill)-2.5,width:bw+5,height:y(0)-y(d.bill)+5,rx:2},m);
+  const kv=KEYM.has(d.id)||d.id===state.sel;
+  if(showAll||kv)el("text",{class:"val"+(kv?" key":""),x:cx(i),y:y(d.bill)-7,"text-anchor":"middle"},m,kv&&!showAll?usd(d.bill):vfmt(d));
+  const si=state.sel?M.findIndex(q=>q.id===state.sel):-99;
+  if((d.mi%3===0&&Math.abs(i-si)>1)||d.id===state.sel)el("text",{class:"mlab"+(d.id===state.sel?" on":""),x:cx(i),y:top+ph+16,"text-anchor":"middle"},m,MN[d.mi].slice(0,3));
+ });
+ /* year totals under the axis */
+ [[0,11,`2023 · ${usd(B23)} for the year`],[12,23,`2024 · ${usd(B24)} for the year (+${Math.round((B24/B23-1)*100)}%)`]].forEach(([a,b,t])=>{
+  const x0=left+a*pitch,x1=left+(b+1)*pitch;el("line",{x1:x0+2,x2:x1-2,y1:top+ph+24,y2:top+ph+24,stroke:"var(--rule)"},ax);el("text",{class:"ylab",x:(x0+x1)/2,y:top+ph+40,"text-anchor":"middle"},ax,t)});
+ /* direct labels for the three layers, beside the last column */
+ const L=M[23],lx=cx(23)+bw/2+8;
+ [["rest",L.rest/2,"Rest of house"],["price",L.rest+L.price/2,"Higher price"],["ev",L.rest+L.price+L.evc/2,"EV charging"]].forEach(([k,v,t])=>el("text",{class:"lab-"+k,x:lx,y:y(v)+4.5},svg,t));
+ /* the finding, on the mark it is about */
+ const mar=M[14],n=el("g",{class:"note","aria-hidden":"true"},svg),tx=cx(14)-bw/2-10,ty=y(352);
+ const evAvg=EV24/EVM.length;
+ el("text",{x:tx,y:ty,"text-anchor":"end"},n,"EV arrives in March 2024");
+ el("text",{x:tx,y:ty+17,"text-anchor":"end",style:"font-weight:400"},n,`charging adds ${usd(evAvg)} a month`);
+ el("path",{d:`M${tx+4},${ty+4} L${cx(14)},${ty+4} L${cx(14)},${y(mar.bill)-(state.values||state.sel==="2024-03"?20:4)}`},n);
+ return svg;
+}
+function drawMonthsRows(W){
+ const labW=Math.ceil(textW("Sep ’24",12.5))+12,rowH=26,hdrH=30,top=24,valRoom=Math.max(110,W*.34);
+ const x0=labW,x1=W-valRoom,xMax=400,x=linear(0,xMax,x0,x1);
+ const groups=[[`2023 · ${usd(B23)} total`,`$0.24 per kWh`,0,11],[`2024 · ${usd(B24)} total (+${Math.round((B24/B23-1)*100)}%)`,`$0.26 per kWh`,12,17],[`From July 2024`,`$0.31 per kWh`,18,23]];
+ const H=top+groups.length*hdrH+24*rowH+8;
+ const svg=el("svg",{width:W,height:H,role:"group","aria-label":"Monthly bills, January 2023 to December 2024"});
+ const g=el("g",{class:"grid"},svg),ax=el("g",{class:"axis","aria-hidden":"true"},svg);
+ [0,200,400].forEach(t=>{el("line",{x1:x(t),x2:x(t),y1:top-4,y2:H-4},g);el("text",{x:x(t),y:top-10,"text-anchor":t===0?"start":"middle"},ax,"$"+t)});
+ let yy=top;
+ groups.forEach(([t,r,a,b])=>{
+  const hg=el("g",{class:"band","aria-hidden":"true"},svg);
+  el("text",{class:"ylab",x:0,y:yy+20},hg,t);el("text",{x:W,y:yy+20,"text-anchor":"end"},hg,r);
+  yy+=hdrH;
+  for(let i=a;i<=b;i++){
+   const d=M[i],m=monthMark(svg,d,i),cy=yy+rowH/2,bh=14;
+   el("rect",{x:0,y:yy,width:W,height:rowH,fill:"transparent"},m);
+   el("text",{class:"mlab"+(d.id===state.sel?" on":""),x:0,y:cy+4.5},m,mShort(d));
+   let acc=0;[["rest",d.rest],["price",d.price],["ev",d.evc]].forEach(([k,v])=>{if(v<=0)return;el("rect",{class:"seg lay-"+k,x:x(acc),y:cy-bh/2,width:Math.max(0,x(acc+v)-x(acc)),height:bh},m);acc+=v});
+   el("rect",{class:"ring",x:x0-2.5,y:cy-bh/2-2.5,width:x(d.bill)-x0+5,height:bh+5,rx:2},m);
+   const keyed=KEYM.has(d.id)||d.id===state.sel||d.id==="2024-03";
+   let vx=x(d.bill)+6;
+   if(state.values||keyed){el("text",{class:"val"+(keyed?" key":""),x:vx,y:cy+4.5},m,usd(d.bill));vx+=textW(usd(d.bill),12,600)+6}
+   if(d.id==="2024-03"){const n=el("g",{class:"note","aria-hidden":"true"},svg);el("text",{x:vx,y:cy+4.5,style:"font-size:12.5px"},n,"← EV arrives")}
+   yy+=rowH;
+  }
+ });
+ return svg;
+}
+
+/* ---------- Chart 2: a full year at the latest price, by appliance ---------- */
+const host2=$("#chart2");let lastW2=0;
+function draw2(focus){
+ const W=Math.max(280,host2.clientWidth-12),narrow=W<560,s=saving();
+ const nameW=Math.ceil(Math.max(...LOADS.map(l=>textW(l.name,13.5))))+14,rowH=narrow?40:36,evRowH=narrow?62:36,top=26;
+ const noteRoom=narrow?Math.max(64,textW("$1,258",13,600)+12):Math.min(330,W*.42),x0=nameW,x1=W-noteRoom,max=Math.max(...LOADS.map(l=>l.usd)),x=linear(0,max,x0,x1);
+ const H=top+evRowH+(LOADS.length-1)*rowH+6;
+ const svg=el("svg",{width:W,height:H,role:"group","aria-label":"Yearly cost by appliance at $0.31 per kWh"});
+ const defs=el("defs",{},svg),pat=el("pattern",{id:"hatch",patternUnits:"userSpaceOnUse",width:6,height:6,patternTransform:"rotate(45)"},defs);
+ el("rect",{width:6,height:6,style:"fill:var(--panel)"},pat);el("rect",{width:2.6,height:6,style:"fill:var(--save)"},pat);
+ const g=el("g",{class:"grid"},svg),ax=el("g",{class:"axis","aria-hidden":"true"},svg);
+ const tk=narrow?[0,500,1000]:[0,250,500,750,1000,1250];tk.filter(t=>t<=max*1.02).forEach(t=>{el("line",{x1:x(t),x2:x(t),y1:top-4,y2:H-4},g);el("text",{x:x(t),y:top-10,"text-anchor":t===0?"start":"middle"},ax,usd(t))});
+ let yy=top;
+ LOADS.forEach((l,i)=>{
+  const h=l.id==="ev"?evRowH:rowH,sel=l.id===state.load,bh=16,cy=yy+(narrow&&l.id==="ev"?18:h/2);
+  const m=el("g",{class:"mark"+(l.cls?" "+l.cls:"")+(sel?" sel":""),"data-action":"pick","data-arg":l.id,"aria-pressed":String(sel),role:"button",
+   tabindex:(sel||(!state.load&&i===0))?"0":"-1","aria-label":`${l.name}: ${usd(l.usd)} a year`},svg);
+  el("rect",{x:0,y:yy,width:W,height:h,fill:"transparent"},m);
+  el("text",{class:"name",x:x0-10,y:cy+4.5,"text-anchor":"end"},m,l.name);
+  el("rect",{class:"lbar",x:x0,y:cy-bh/2,width:Math.max(2,x(l.usd)-x0),height:bh,rx:2},m);
+  if(l.id==="ev"&&s>0.5){const sx=x(l.usd-s);el("rect",{x:sx,y:cy-bh/2,width:x(l.usd)-sx,height:bh,style:"fill:url(#hatch)"},m);el("line",{x1:sx,x2:sx,y1:cy-bh/2-3,y2:cy+bh/2+3,style:"stroke:var(--save);stroke-width:2"},m)}
+  el("rect",{class:"ring",x:x0-2.5,y:cy-bh/2-2.5,width:x(l.usd)-x0+5,height:bh+5,rx:2},m);
+  const vt=usd(l.usd),vx=x(l.usd)+7;el("text",{class:"val key",x:vx,y:cy+4.5,style:"font-size:13px"},m,vt);
+  const nx=vx+textW(vt,13,600)+8;
+  if(l.id==="ev"){
+   const t=s>0.5?`save ${usd(s)} a year off-peak`:s<-0.5?`${usd(-s)} a year more than now`:"no change from now";
+   if(narrow)el("text",{class:"save",x:x0,y:cy+bh/2+17,style:s<-0.5?"fill:var(--price-ink)":""},m,t);
+   else el("text",{class:"save",x:nx,y:cy+4.5,style:s<-0.5?"fill:var(--price-ink)":""},m,t);
+  }else if(!narrow&&l.note)el("text",{class:"lnote",x:nx,y:cy+4.5},m,l.note);
+  yy+=h;
+ });
+ host2.replaceChildren(svg);
+ if(focus){const f=host2.querySelector('.mark[tabindex="0"]');f&&f.focus()}
+ lastW2=host2.clientWidth;
+}
+
+/* ---------- Panels ---------- */
+function chip(k){return `<i class="chip" style="background:var(--${k})"></i>`}
+function panel1(){
+ const d=byM(state.sel);
+ if(!d)return `<h3>2023 → 2024</h3><p class="sub">What added up to the higher bills</p>
+  <dl><dt>2023 bills</dt><dd>${usd(B23)}</dd>
+  <dt>${chip("ev")}EV charging</dt><dd>${sgnUsd(EV24)}</dd>
+  <dt>${chip("price")}Price rise on the rest of the house</dt><dd>${sgnUsd(PR24)}</dd>
+  <dt>${chip("rest")}Rest of house used ${Math.abs(Math.round(KWHDIFF))} kWh less</dt><dd>${sgnUsd(USE)}</dd>
+  <dt class="tot">2024 bills</dt><dd class="tot">${usd(B24)}</dd></dl>
+  <p>Even without the EV, July–December 2024 bills would have been ${Math.round((H2_24noEV/H2_23-1)*100)}% higher than a year earlier, because of the price rise alone.</p>
+  <p>Select a month for its full breakdown.</p>`;
+ const p=byM(pairOf(d.id)),i=M.indexOf(d);
+ const sub=d.y===2024?`Bill ${usd(d.bill,2)} · ${sgnUsd(d.bill-p.bill,2)} vs ${mLong(p)}`:`Bill ${usd(d.bill,2)} · a year later: ${usd(p.bill,2)} (${sgnUsd(p.bill-d.bill,2)})`;
+ return `<h3>${mLong(d)}</h3><p class="sub">${sub}</p>
+  <dl>${d.ev?`<dt>${chip("ev")}EV charging</dt><dd>${usd(d.evc,2)}</dd>`:""}
+  ${d.price>0?`<dt>${chip("price")}Price rise</dt><dd>${usd(d.price,2)}</dd>`:""}
+  <dt>${chip("rest")}Rest of house, at $0.24</dt><dd>${usd(d.rest-FIXED,2)}</dd>
+  <dt>Fixed charge</dt><dd>${usd(FIXED,2)}</dd></dl>
+  <h4>Use</h4><dl>
+  <dt>EV charging</dt><dd>${d.ev?kwh(d.ev):"none yet"}</dd>${d.ev?`<dt>EV charged at peak</dt><dd>${pct(d.evPeak)} at peak</dd>`:""}
+  <dt>Heating</dt><dd>${kwh(d.heat)}</dd><dt>Cooling</dt><dd>${kwh(d.cool)}</dd><dt>Water heater</dt><dd>${kwh(d.wh)}</dd>
+  <dt>Refrigerator</dt><dd>${kwh(d.fridge)}</dd><dt>Laundry</dt><dd>${kwh(d.laundry)}</dd><dt>Everything else</dt><dd>${kwh(d.other)}</dd>
+  <dt class="tot">Total</dt><dd class="tot">${kwh(d.tot)}</dd></dl>
+  <h4>Conditions</h4><dl><dt>Outdoor average</dt><dd>${d.temp.toFixed(1)}°F</dd><dt>${MN[p.mi].slice(0,3)} ${p.y}</dt><dd>${p.temp.toFixed(1)}°F</dd><dt>Price</dt><dd>$${d.rate.toFixed(2)}/kWh</dd></dl>
+  <p style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" data-action="prev" data-arg="months" aria-label="Previous month">← ${mShort(M[(i+23)%24])}</button><button class="btn" data-action="next" data-arg="months" aria-label="Next month">${mShort(M[(i+1)%24])} →</button><button class="btn" data-action="clear" data-arg="months">Back to the year</button></p>`;
+}
+function panel2(){
+ const l=byL(state.load),s=saving();
+ if(!l)return `<h3>A full year at $0.31/kWh</h3><p class="sub">If you use as much as in 2024, with the EV all year</p>
+  <dl><dt>As things are</dt><dd>${usd(YEAR_NOW)}</dd><dt>EV charged ${state.peak}% at peak</dt><dd>${usd(YEAR_NOW-s)}</dd><dt>2023, before the EV</dt><dd>${usd(B23)}</dd></dl>
+  <p>Select an appliance to see what drives it and what you could do about it.</p>`;
+ const ch=l.k24!=null&&l.k23?`<dt>2023 → 2024</dt><dd>${kwh(l.k23)} → ${Math.round(l.k24).toLocaleString("en-US")}</dd>`:"";
+ const per100=100*CUR*(1-OFF);
+ const body={
+  ev:`<p class="lead">${pct(PEAK)} of charging happened at peak in 2024 (${pct(Math.min(...EVM.map(d=>d.evPeak)))}–${pct(Math.max(...EVM.map(d=>d.evPeak)))} by month). Moving it to off-peak, at half the price, saves ${usd(CUR*(1-OFF),3)} on every kWh moved.</p>
+   <dl><dt>Charged per year</dt><dd>${kwh(EVYR)}</dd><dt>Of which at peak now</dt><dd>${kwh(EVYR*PEAK)}</dd><dt>${s<-0.5?"Extra cost":"Saving"} at ${state.peak}% peak</dt><dd>${usd(Math.abs(s))} a year</dd></dl>
+   <p>Set a scheduled charge start after the peak window ends, in the car or the charger app. Assumes $0.31 is the peak price and off-peak is half that. If your bill already gives off-peak kWh half price, charging costs about ${usd(EVYR*(PEAK*CUR+(1-PEAK)*CUR*OFF))} a year now and ${usd(EVYR*CUR*OFF)} fully off-peak: the same ${usd(EVYR*PEAK*CUR*(1-OFF))} difference.</p>`,
+  other:`<p class="lead">Everything without its own meter: lights, electronics, cooking, small appliances. The biggest cost after the EV, and steady all year (${OT_LO}–${OT_HI} kWh a month).</p><p>Because it never drops in mild months, part of it is always-on. A walk-round for devices left on or on standby is the place to start. This data can't say how much of it you could cut.</p>`,
+  wh:`<p class="lead">Uses more in winter, when incoming water is colder (r = ${R_WH.toFixed(2)} with outdoor temperature). Flat year to year.</p><p>Your data doesn't record when it heats. If it can be set to heat off-peak on a timer, every 100 kWh moved saves ${usd(per100,2)}: up to ${usd(l.kwh*CUR*(1-OFF))} a year if all of it currently runs at peak.</p>`,
+  heat:`<p class="lead">Follows the cold closely (r = ${R_HEAT.toFixed(2)}): about ${Math.round(K_HEAT)} kWh for each °F a month averages below 55°F. 2024 used the same as 2023, so heating didn't drive the jump.</p><p>Thermostat setbacks or draught-proofing are the levers. This data can't size them.</p>`,
+  fridge:`<p class="lead">Steady at ${FR_LO}–${FR_HI} kWh every month, as a refrigerator should be. Little to gain here unless it's old.</p>`,
+  laundry:`<p class="lead">Down ${Math.round((1-l.k24/l.k23)*100)}% from 2023.</p><p>Running loads off-peak saves ${usd(per100,2)} per 100 kWh moved: up to ${usd(l.kwh*CUR*(1-OFF))} a year if every load now runs at peak.</p>`,
+  fixed:`<p class="lead">${usd(FIXED,2)} a month whatever you use. It's the difference between each bill and kWh × price, to the cent, in all 24 months.</p>`,
+  cool:`<p class="lead">Summer only, and the smallest cost here. 2024's summer was a little warmer.</p>`
+ }[l.id];
+ return `<h3>${esc(l.name)}</h3><p class="sub">${usd(l.usd)} a year${l.kwh?` · ${kwh(l.kwh)}`:""}</p>${body}${ch?`<dl style="margin-top:8px">${ch}</dl>`:""}<p style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" data-action="prev" data-arg="loads" aria-label="Previous appliance">←</button><button class="btn" data-action="next" data-arg="loads" aria-label="Next appliance">→</button><button class="btn" data-action="clear" data-arg="loads">Back to all appliances</button></p>`;
+}
+
+function render(focus){
+ draw1(focus==="months");draw2(focus==="loads");
+ document.querySelectorAll('[data-action="values"]').forEach(b=>b.setAttribute("aria-pressed",String(state.values)));
+ $("#panel1").innerHTML=panel1();$("#panel2").innerHTML=panel2();
+ if($("#peak")!==document.activeElement)$("#peak").value=state.peak;
+ $("#peakout").textContent=state.peak+"%";
+}
+
+/* ---------- Static text, filled from the computed numbers ---------- */
+$("#peaknow").textContent=`(now ${pct(PEAK)})`;
+$("#dek2").textContent=`What each appliance would cost over a full year at $0.31 per kWh (your price since July 2024), using 2024's use. EV charging is scaled from its 10 months to 12. Tap or click an appliance to see what drives it and what you could do.`;
+$("#tou").innerHTML=`<b>Check this first: your recorded bills don't show time-of-use pricing.</b> In all 24 months, the bill equals total kWh × that month's single rate + $12.50, to the cent. So in this data, a kWh at peak cost the same as one at night, and the ${pct(PEAK)} of EV charging done at peak cost nothing extra. Look at a recent bill for separate peak and off-peak lines. If they're there, the saving below applies. If not, timing won't save anything until you're billed by time of day, so ask your utility about a time-of-use or EV plan.`;
+$("#notes1").innerHTML=`<p><b>How the split works.</b> Every bill equals kWh × that month's price + a $12.50 fixed charge (largest error across 24 months: ${usd(maxErr,2)}). <span style="color:var(--rest-ink)">Rest of house</span> = everything but the EV at 2023's $0.24, plus the fixed charge. <span style="color:var(--price-ink)">Price rise</span> = the same kWh × (that month's price − $0.24). <span style="color:var(--ev-ink)">EV charging</span> = EV kWh × the price paid. The three add up to each bill exactly. Split the other way, with the EV at 2023's price and the price rise counted on all use, it's ${usd(ALT_EV)} for the EV and ${usd(ALT_PR)} for prices. The EV is the bigger driver either way.</p>
+ <p><b>Checks.</b> The refrigerator, which shouldn't change, stays at ${FR_LO}–${FR_HI} kWh every month. Heating tracks outdoor temperature (r = ${R_HEAT.toFixed(2)}) and used the same kWh in both years. 2024 averaged ${(T24-T23).toFixed(1)}°F warmer than 2023, so weather didn't cause the jump. December 2024 was the exception: ${(Y23[11].temp-Y24[11].temp).toFixed(1)}°F colder than the year before, with ${Y24[11].heat-Y23[11].heat} more kWh of heating. Source: home-energy.csv, Jan 2023 – Dec 2024.</p>`;
+$("#notes2").innerHTML=`<p>Savings assume $0.31 is the peak price and off-peak costs half, as you described your plan. EV charging happened at peak ${pct(PEAK)} of the time (weighted by kWh), and it would use about ${kwh(EVYR)} over a full year. A different year's weather will move heating and the water heater. Prices after December 2024 aren't in the data. The water heater and laundry savings are ceilings, because the data doesn't record when they run.</p>`;
+$("#table").innerHTML=`<thead><tr><th>Month</th><th class="n">Bill</th><th class="n">$/kWh</th><th class="n">Total kWh</th><th class="n">EV</th><th class="n">EV at peak</th><th class="n">Heating</th><th class="n">Cooling</th><th class="n">Water heater</th><th class="n">Fridge</th><th class="n">Laundry</th><th class="n">Other</th><th class="n">Outdoor °F</th></tr></thead><tbody>`+
+ M.map(d=>`<tr><td>${mShort(d)}</td><td class="n">${usd(d.bill,2)}</td><td class="n">${d.rate.toFixed(2)}</td><td class="n">${d.tot}</td><td class="n">${d.ev}</td><td class="n">${d.ev?pct(d.evPeak):"—"}</td><td class="n">${d.heat}</td><td class="n">${d.cool}</td><td class="n">${d.wh}</td><td class="n">${d.fridge}</td><td class="n">${d.laundry}</td><td class="n">${d.other}</td><td class="n">${d.temp.toFixed(1)}</td></tr>`).join("")+"</tbody>";
+
+/* ---------- One dispatcher each for clicks, field changes and keys ---------- */
+document.addEventListener("click",e=>{const t=e.target.closest("[data-action]");if(t&&!t.disabled)act(t.dataset.action,t.dataset.arg)});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset.change)act(t.dataset.change,t.value)});
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset.change)act(t.dataset.change,t.value)});
+document.addEventListener("keydown",e=>{
+ if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+ const mk=e.target.closest&&e.target.closest(".mark");
+ if((e.key==="Enter"||e.key===" ")&&mk){e.preventDefault();act(mk.dataset.action,mk.dataset.arg);return}
+ if(mk)state.focus=mk.dataset.action==="pick"?"loads":"months";
+ for(const[name,a]of Object.entries(ACTIONS))if((a.keys||[]).includes(e.key)){e.preventDefault();act(name);return}});
+new ResizeObserver(()=>{if(Math.abs(host1.clientWidth-lastW1)>1)draw1()}).observe(host1);
+new ResizeObserver(()=>{if(Math.abs(host2.clientWidth-lastW2)>1)draw2()}).observe(host2);
+
+/* ---------- The contract scripts/verify_ui.py checks ---------- */
+window.__viz={actions:ACTIONS,act,state:()=>state,
+ reveal:[
+  {field:"month",at:"rest",expect:"Apr"},
+  {field:"rate_usd_per_kwh",at:"rest",expect:"$0.31 per kWh"},
+  {field:"bill_usd",at:"select",setup:[["select","2023-05"]],expect:"$132.26"},
+  {field:"heating_kwh",at:"select",setup:[["select","2023-01"]],expect:"342 kWh"},
+  {field:"cooling_kwh",at:"select",setup:[["select","2024-08"]],expect:"131 kWh"},
+  {field:"water_heater_kwh",at:"select",setup:[["select","2023-01"]],expect:"203 kWh"},
+  {field:"refrigerator_kwh",at:"select",setup:[["select","2023-01"]],expect:"54 kWh"},
+  {field:"laundry_kwh",at:"select",setup:[["select","2023-01"]],expect:"51 kWh"},
+  {field:"ev_charging_kwh",at:"select",setup:[["select","2024-03"]],expect:"349 kWh"},
+  {field:"ev_share_charged_at_peak",at:"select",setup:[["select","2024-03"]],expect:"79% at peak"},
+  {field:"other_kwh",at:"select",setup:[["select","2023-01"]],expect:"282 kWh"},
+  {field:"avg_outdoor_temp_f",at:"select",setup:[["select","2023-01"]],expect:"27.5°F"},
+  {field:"annual cost by appliance",at:"rest",expect:"$627"},
+  {field:"EV saving detail",at:"select",setup:[["pick","ev"]],expect:"Of which at peak now"}],
+ stress:[
+  {name:"every bill shown, December 2024 selected",setup:[["values"],["select","2024-12"]]},
+  {name:"every bill shown, March 2024 selected",setup:[["values"],["select","2024-03"]]},
+  {name:"EV selected, all charging at peak",setup:[["pick","ev"],["peak","100"]]},
+  {name:"water heater selected",setup:[["pick","wh"]]}],
+ gestures:[]};
+render();
+})();
+</script></body></html>

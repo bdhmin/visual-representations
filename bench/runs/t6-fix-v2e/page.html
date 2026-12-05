@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales vs target, FY2026: which regions and product lines are behind</title>
+<style>
+:root{
+  --bg:#f6f6f3;--panel:#fff;--ink:#16181c;--ink2:#4a505a;--ink3:#646a75;--rule:#e2e3de;--grid:#ecece8;--band:#f1f0ea;
+  --base:#a3a9b2;--neg:#b4362d;--pos:#2166ac;--sel:#16181c;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--r:12px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#111315;--panel:#181b1e;--ink:#eceef1;--ink2:#b4bac3;--ink3:#959ca6;--rule:#2b2f34;--grid:#23272b;--band:#202428;
+  --base:#5d646e;--neg:#f07b70;--pos:#6aa8ee;--sel:#eceef1;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--font);-webkit-text-size-adjust:100%}
+main{max-width:1160px;margin:0 auto;padding:20px 16px 40px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--ink3);text-transform:uppercase}
+h1{margin:0;font-size:clamp(21px,3.2vw,28px);line-height:1.2;font-weight:700;text-wrap:balance;max-width:34ch}
+.dek{margin:6px 0 0;color:var(--ink2);max-width:72ch}
+.frame{margin-top:16px;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r)}
+.zone{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--rule)}
+.grp{display:inline-flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.lab{font-size:13px;color:var(--ink3)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-right:1px solid var(--rule);background:transparent;padding:0 11px;min-height:34px;font:inherit;font-size:14px;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.seg button:disabled,select:disabled{opacity:.45;cursor:default}
+.seg button.step{font-size:20px;line-height:1;min-width:40px;padding:0 8px;color:var(--ink)}
+.seg select{border:0;border-right:1px solid var(--rule);border-radius:0}
+select{min-height:34px;padding:0 8px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;font-size:14px}
+.btn{min-height:34px;padding:0 12px;border:1px solid var(--rule);border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--pos);outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 330px}
+.chart{position:relative;min-width:0;margin:0;padding:10px 8px 12px 12px}
+.chart svg{display:block;overflow:visible}
+.panel{border-left:1px solid var(--rule);padding:14px 16px}
+.panel .pk{margin:0;font-size:12px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--ink3)}
+.panel h2{margin:2px 0 0;font-size:18px;line-height:1.25}.panel .sub{margin:0 0 8px;color:var(--ink3);font-size:13px}
+.panel .big{margin:0 0 10px;font-size:15px;color:var(--ink2)}.panel .big b{font-size:24px;font-variant-numeric:tabular-nums}
+.panel dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:0;font-size:14px}
+.panel dt{color:var(--ink3)}.panel dd{margin:0;font-variant-numeric:tabular-nums}
+.panel .sl{margin:12px 0 0;font-size:13px;color:var(--ink3)}
+.panel .tr{margin:2px 0 0;font-size:14px}
+.panel .ctx{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--rule)}.panel .q{display:block;font-size:12.5px;color:var(--ink3)}
+.panel .acts{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.panel p.warn{margin:0 0 10px;font-size:14px}
+.down{color:var(--neg)}.up{color:var(--pos)}
+#spark{margin-top:2px}#spark svg{display:block}
+.notes{margin:12px 2px 0;color:var(--ink3);font-size:13px;max-width:92ch}.notes p{margin:0 0 6px}
+details.mirror{margin-top:12px;font-size:14px}details.mirror summary{cursor:pointer;color:var(--ink2);min-height:32px;display:flex;align-items:center}
+.tables{overflow-x:auto}.tables h3{font-size:14px;margin:14px 0 4px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13.5px}th,td{text-align:left;padding:4px 8px;border-top:1px solid var(--rule);white-space:nowrap}td.n,th.n{text-align:right}tr.tot td{font-weight:600}
+/* Chart text and marks: real pixel sizes, never scaled */
+.axis text{font-size:12px;fill:var(--ink3)}.gridl line{stroke:var(--grid)}
+.hd{font-size:13px;fill:var(--ink2)}.hd.on,.rl.on{font-weight:700;fill:var(--ink)}
+.rl{font-size:13.5px;fill:var(--ink)}.rl.tot,.hd.tot{font-weight:600}
+.cv{font-weight:700;font-variant-numeric:tabular-nums}.cg{font-variant-numeric:tabular-nums}
+.on-dark{fill:#fff}.on-light{fill:#16181c}
+.mark{cursor:pointer;outline:none}.mark:focus-visible .hit{stroke:var(--pos);stroke-width:3}
+.keyo{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 3;pointer-events:none}
+.selo{fill:none;stroke:var(--sel);stroke-width:3;pointer-events:none}
+.ann{font-size:13px;fill:var(--ink2)}.ann.b{fill:var(--ink);font-weight:600}
+.leg text{font-size:12px;fill:var(--ink3)}
+.ft{font-size:12.5px;fill:var(--ink2);font-weight:600}.axis-l{font-size:12px;fill:var(--ink3)}
+.sales{fill:none;stroke:var(--ink);stroke-width:2.25}.target{fill:none;stroke:var(--ink3);stroke-width:1.6;stroke-dasharray:5 4}
+.dot{fill:var(--ink)}.stick.neg{stroke:var(--neg)}.stick.pos{stroke:var(--pos)}.stick{stroke-width:4;stroke-linecap:butt}
+.gl{font-size:12px;font-variant-numeric:tabular-nums}.gl.neg{fill:var(--neg)}.gl.pos{fill:var(--pos)}
+.endl{font-size:12.5px;fill:var(--ink)}.endl.t{fill:var(--ink3)}
+.ub{fill:var(--base)}.ub.in{fill:var(--ink3)}.uval{font-size:12px;fill:var(--ink2);font-variant-numeric:tabular-nums}
+.band{fill:var(--band)}
+.sb{fill:var(--base)}.sb.on{fill:var(--ink)}.sn{font-size:13px;fill:var(--ink)}.sv{font-size:12.5px;fill:var(--ink2);font-variant-numeric:tabular-nums}
+.bar.neg{fill:var(--neg)}.bar.pos{fill:var(--pos)}.bar.out{opacity:.3}.zero{stroke:var(--ink3)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:820px){
+  main{padding:14px 12px 32px}.stage{grid-template-columns:1fr}.panel{border-left:0;border-top:1px solid var(--rule)}
+  .chart{padding:10px 6px 12px 6px}
+  .seg button,.btn,select{min-height:44px}.zone{gap:8px 10px}
+  .lab{display:none}
+  .seg button{padding:0 9px}.seg button.step{min-width:34px;padding:0 6px}#month{padding:0 2px}}
+[hidden]{display:none!important}
+</style></head><body>
+<main>
+ <p class="kicker">Sales vs target · FY2026 · Confidential</p>
+ <h1 id="headline">Sales vs target</h1>
+ <p class="dek" id="dek"></p>
+ <div class="frame">
+  <div class="zone" role="toolbar" aria-label="View, period and filters">
+   <span class="grp"><span class="lab">View</span><span class="seg" aria-label="View"><button data-action="view" data-arg="grid">Region × line</button><button data-action="view" data-arg="month">By month</button><button data-action="view" data-arg="sku">SKU mix</button></span></span>
+   <span class="grp"><span class="lab">Period</span><span class="seg" aria-label="Period"><button data-action="scope" data-arg="ytd">Year to date</button><button data-action="scope" data-arg="month">Month only</button></span>
+    <span class="seg" aria-label="Step month"><button class="step" data-action="prevMonth" aria-label="Previous month">‹</button><select id="month" data-change="setMonth" aria-label="Month to review"></select><button class="step" data-action="nextMonth" aria-label="Next month">›</button></span></span>
+   <span class="grp"><span class="lab">Region</span><span class="seg" id="regions" aria-label="Region"></span></span>
+   <span class="grp"><label class="lab" for="line">Product line</label><select id="line" data-change="line" aria-label="Product line"></select></span>
+   <button class="btn" data-action="reset">Reset</button>
+  </div>
+  <div class="stage">
+   <figure class="chart" id="chart"></figure>
+   <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+ </div>
+ <div class="notes" id="notes"></div>
+ <details class="mirror"><summary>All figures as tables</summary><div class="tables" id="tables"></div></details>
+ <div class="sr" id="say" aria-live="polite"></div>
+</main>
+<script>
+(function(){
+/* ---------- Data: copied unchanged from the team's dashboard.html ---------- */
+const DATA = [{"region": "North", "line": "Outdoor", "month": "Jan", "sales_k": 130.3, "target_k": 125.4, "units": 1587}, {"region": "North", "line": "Outdoor", "month": "Feb", "sales_k": 141.7, "target_k": 132.3, "units": 1694}, {"region": "North", "line": "Outdoor", "month": "Mar", "sales_k": 159.3, "target_k": 149.2, "units": 1452}, {"region": "North", "line": "Outdoor", "month": "Apr", "sales_k": 171.3, "target_k": 172.2, "units": 2188}, {"region": "North", "line": "Outdoor", "month": "May", "sales_k": 200.3, "target_k": 195.6, "units": 2524}, {"region": "North", "line": "Outdoor", "month": "Jun", "sales_k": 200.4, "target_k": 213.6, "units": 2179}, {"region": "North", "line": "Outdoor", "month": "Jul", "sales_k": 212.5, "target_k": 221.5, "units": 2374}, {"region": "North", "line": "Outdoor", "month": "Aug", "sales_k": 220.2, "target_k": 217.6, "units": 1993}, {"region": "North", "line": "Outdoor", "month": "Sep", "sales_k": 194.0, "target_k": 203.2, "units": 1962}, {"region": "North", "line": "Outdoor", "month": "Oct", "sales_k": 194.4, "target_k": 182.3, "units": 2345}, {"region": "North", "line": "Outdoor", "month": "Nov", "sales_k": 152.1, "target_k": 160.9, "units": 1853}, {"region": "North", "line": "Outdoor", "month": "Dec", "sales_k": 137.0, "target_k": 145.4, "units": 1571}, {"region": "North", "line": "Kitchen", "month": "Jan", "sales_k": 89.9, "target_k": 97.7, "units": 1122}, {"region": "North", "line": "Kitchen", "month": "Feb", "sales_k": 94.1, "target_k": 98.7, "units": 928}, {"region": "North", "line": "Kitchen", "month": "Mar", "sales_k": 107.4, "target_k": 99.7, "units": 1341}, {"region": "North", "line": "Kitchen", "month": "Apr", "sales_k": 97.3, "target_k": 100.7, "units": 1249}, {"region": "North", "line": "Kitchen", "month": "May", "sales_k": 102.2, "target_k": 101.6, "units": 1196}, {"region": "North", "line": "Kitchen", "month": "Jun", "sales_k": 97.8, "target_k": 102.6, "units": 1248}, {"region": "North", "line": "Kitchen", "month": "Jul", "sales_k": 106.8, "target_k": 103.6, "units": 1374}, {"region": "North", "line": "Kitchen", "month": "Aug", "sales_k": 111.2, "target_k": 104.6, "units": 1133}, {"region": "North", "line": "Kitchen", "month": "Sep", "sales_k": 103.3, "target_k": 105.6, "units": 998}, {"region": "North", "line": "Kitchen", "month": "Oct", "sales_k": 100.5, "target_k": 106.5, "units": 930}, {"region": "North", "line": "Kitchen", "month": "Nov", "sales_k": 104.1, "target_k": 107.5, "units": 1188}, {"region": "North", "line": "Kitchen", "month": "Dec", "sales_k": 99.9, "target_k": 108.5, "units": 1170}, {"region": "North", "line": "Garden", "month": "Jan", "sales_k": 92.6, "target_k": 95.5, "units": 1136}, {"region": "North", "line": "Garden", "month": "Feb", "sales_k": 100.4, "target_k": 100.7, "units": 1030}, {"region": "North", "line": "Garden", "month": "Mar", "sales_k": 113.3, "target_k": 113.6, "units": 1339}, {"region": "North", "line": "Garden", "month": "Apr", "sales_k": 121.8, "target_k": 131.1, "units": 1571}, {"region": "North", "line": "Garden", "month": "May", "sales_k": 137.5, "target_k": 148.9, "units": 1649}, {"region": "North", "line": "Garden", "month": "Jun", "sales_k": 171.6, "target_k": 162.6, "units": 1556}, {"region": "North", "line": "Garden", "month": "Jul", "sales_k": 176.5, "target_k": 168.7, "units": 1847}, {"region": "North", "line": "Garden", "month": "Aug", "sales_k": 167.8, "target_k": 165.7, "units": 1516}, {"region": "North", "line": "Garden", "month": "Sep", "sales_k": 143.5, "target_k": 154.7, "units": 1395}, {"region": "North", "line": "Garden", "month": "Oct", "sales_k": 148.9, "target_k": 138.8, "units": 1457}, {"region": "North", "line": "Garden", "month": "Nov", "sales_k": 127.5, "target_k": 122.5, "units": 1621}, {"region": "North", "line": "Garden", "month": "Dec", "sales_k": 118.5, "target_k": 110.7, "units": 1229}, {"region": "North", "line": "Lighting", "month": "Jan", "sales_k": 130.2, "target_k": 129.7, "units": 1575}, {"region": "North", "line": "Lighting", "month": "Feb", "sales_k": 122.8, "target_k": 131.0, "units": 1472}, {"region": "North", "line": "Lighting", "month": "Mar", "sales_k": 138.6, "target_k": 132.3, "units": 1724}, {"region": "North", "line": "Lighting", "month": "Apr", "sales_k": 123.7, "target_k": 133.6, "units": 1581}, {"region": "North", "line": "Lighting", "month": "May", "sales_k": 126.1, "target_k": 134.9, "units": 1306}, {"region": "North", "line": "Lighting", "month": "Jun", "sales_k": 138.6, "target_k": 136.2, "units": 1756}, {"region": "North", "line": "Lighting", "month": "Jul", "sales_k": 134.0, "target_k": 137.5, "units": 1701}, {"region": "North", "line": "Lighting", "month": "Aug", "sales_k": 139.7, "target_k": 138.7, "units": 1431}, {"region": "North", "line": "Lighting", "month": "Sep", "sales_k": 135.9, "target_k": 140.0, "units": 1319}, {"region": "North", "line": "Lighting", "month": "Oct", "sales_k": 131.8, "target_k": 141.3, "units": 1264}, {"region": "North", "line": "Lighting", "month": "Nov", "sales_k": 146.9, "target_k": 142.6, "units": 1907}, {"region": "North", "line": "Lighting", "month": "Dec", "sales_k": 136.1, "target_k": 143.9, "units": 1251}, {"region": "South", "line": "Outdoor", "month": "Jan", "sales_k": 164.5, "target_k": 163.6, "units": 1747}, {"region": "South", "line": "Outdoor", "month": "Feb", "sales_k": 165.3, "target_k": 172.6, "units": 1880}, {"region": "South", "line": "Outdoor", "month": "Mar", "sales_k": 204.9, "target_k": 194.7, "units": 2217}, {"region": "South", "line": "Outdoor", "month": "Apr", "sales_k": 221.9, "target_k": 224.7, "units": 2046}, {"region": "South", "line": "Outdoor", "month": "May", "sales_k": 272.2, "target_k": 255.2, "units": 2485}, {"region": "South", "line": "Outdoor", "month": "Jun", "sales_k": 278.3, "target_k": 278.6, "units": 3438}, {"region": "South", "line": "Outdoor", "month": "Jul", "sales_k": 271.9, "target_k": 289.0, "units": 3242}, {"region": "South", "line": "Outdoor", "month": "Aug", "sales_k": 304.3, "target_k": 283.9, "units": 3506}, {"region": "South", "line": "Outdoor", "month": "Sep", "sales_k": 277.2, "target_k": 265.0, "units": 2613}, {"region": "South", "line": "Outdoor", "month": "Oct", "sales_k": 235.3, "target_k": 237.8, "units": 2258}, {"region": "South", "line": "Outdoor", "month": "Nov", "sales_k": 221.6, "target_k": 210.0, "units": 2255}, {"region": "South", "line": "Outdoor", "month": "Dec", "sales_k": 188.3, "target_k": 189.7, "units": 2447}, {"region": "South", "line": "Kitchen", "month": "Jan", "sales_k": 214.5, "target_k": 199.3, "units": 2319}, {"region": "South", "line": "Kitchen", "month": "Feb", "sales_k": 200.9, "target_k": 201.3, "units": 2394}, {"region": "South", "line": "Kitchen", "month": "Mar", "sales_k": 202.6, "target_k": 203.3, "units": 2059}, {"region": "South", "line": "Kitchen", "month": "Apr", "sales_k": 202.1, "target_k": 205.3, "units": 1937}, {"region": "South", "line": "Kitchen", "month": "May", "sales_k": 203.2, "target_k": 207.3, "units": 2632}, {"region": "South", "line": "Kitchen", "month": "Jun", "sales_k": 224.7, "target_k": 209.3, "units": 2585}, {"region": "South", "line": "Kitchen", "month": "Jul", "sales_k": 211.3, "target_k": 211.3, "units": 2187}, {"region": "South", "line": "Kitchen", "month": "Aug", "sales_k": 199.3, "target_k": 213.3, "units": 2010}, {"region": "South", "line": "Kitchen", "month": "Sep", "sales_k": 225.0, "target_k": 215.3, "units": 2805}, {"region": "South", "line": "Kitchen", "month": "Oct", "sales_k": 212.5, "target_k": 217.3, "units": 2580}, {"region": "South", "line": "Kitchen", "month": "Nov", "sales_k": 228.8, "target_k": 219.2, "units": 2694}, {"region": "South", "line": "Kitchen", "month": "Dec", "sales_k": 227.0, "target_k": 221.2, "units": 2732}, {"region": "South", "line": "Garden", "month": "Jan", "sales_k": 101.4, "target_k": 98.2, "units": 1026}, {"region": "South", "line": "Garden", "month": "Feb", "sales_k": 103.4, "target_k": 103.6, "units": 1248}, {"region": "South", "line": "Garden", "month": "Mar", "sales_k": 120.4, "target_k": 116.8, "units": 1225}, {"region": "South", "line": "Garden", "month": "Apr", "sales_k": 144.4, "target_k": 134.8, "units": 1674}, {"region": "South", "line": "Garden", "month": "May", "sales_k": 155.1, "target_k": 153.1, "units": 1403}, {"region": "South", "line": "Garden", "month": "Jun", "sales_k": 168.5, "target_k": 167.2, "units": 1685}, {"region": "South", "line": "Garden", "month": "Jul", "sales_k": 178.2, "target_k": 173.4, "units": 1933}, {"region": "South", "line": "Garden", "month": "Aug", "sales_k": 179.0, "target_k": 170.4, "units": 2074}, {"region": "South", "line": "Garden", "month": "Sep", "sales_k": 166.6, "target_k": 159.0, "units": 1731}, {"region": "South", "line": "Garden", "month": "Oct", "sales_k": 146.0, "target_k": 142.7, "units": 1744}, {"region": "South", "line": "Garden", "month": "Nov", "sales_k": 132.6, "target_k": 126.0, "units": 1379}, {"region": "South", "line": "Garden", "month": "Dec", "sales_k": 120.0, "target_k": 113.8, "units": 1497}, {"region": "South", "line": "Lighting", "month": "Jan", "sales_k": 189.8, "target_k": 176.4, "units": 2434}, {"region": "South", "line": "Lighting", "month": "Feb", "sales_k": 178.6, "target_k": 178.1, "units": 1985}, {"region": "South", "line": "Lighting", "month": "Mar", "sales_k": 170.3, "target_k": 179.9, "units": 2102}, {"region": "South", "line": "Lighting", "month": "Apr", "sales_k": 194.4, "target_k": 181.7, "units": 2120}, {"region": "South", "line": "Lighting", "month": "May", "sales_k": 189.0, "target_k": 183.4, "units": 2245}, {"region": "South", "line": "Lighting", "month": "Jun", "sales_k": 192.0, "target_k": 185.2, "units": 1859}, {"region": "South", "line": "Lighting", "month": "Jul", "sales_k": 195.3, "target_k": 186.9, "units": 2211}, {"region": "South", "line": "Lighting", "month": "Aug", "sales_k": 193.7, "target_k": 188.7, "units": 2069}, {"region": "South", "line": "Lighting", "month": "Sep", "sales_k": 194.3, "target_k": 190.5, "units": 2350}, {"region": "South", "line": "Lighting", "month": "Oct", "sales_k": 196.4, "target_k": 192.2, "units": 2333}, {"region": "South", "line": "Lighting", "month": "Nov", "sales_k": 179.3, "target_k": 194.0, "units": 1728}, {"region": "South", "line": "Lighting", "month": "Dec", "sales_k": 194.0, "target_k": 195.8, "units": 2250}, {"region": "East", "line": "Outdoor", "month": "Jan", "sales_k": 85.5, "target_k": 83.0, "units": 985}, {"region": "East", "line": "Outdoor", "month": "Feb", "sales_k": 81.2, "target_k": 87.6, "units": 883}, {"region": "East", "line": "Outdoor", "month": "Mar", "sales_k": 94.5, "target_k": 98.8, "units": 870}, {"region": "East", "line": "Outdoor", "month": "Apr", "sales_k": 107.3, "target_k": 114.0, "units": 1101}, {"region": "East", "line": "Outdoor", "month": "May", "sales_k": 122.9, "target_k": 129.5, "units": 1201}, {"region": "East", "line": "Outdoor", "month": "Jun", "sales_k": 130.9, "target_k": 141.4, "units": 1421}, {"region": "East", "line": "Outdoor", "month": "Jul", "sales_k": 143.8, "target_k": 146.6, "units": 1646}, {"region": "East", "line": "Outdoor", "month": "Aug", "sales_k": 146.1, "target_k": 144.0, "units": 1453}, {"region": "East", "line": "Outdoor", "month": "Sep", "sales_k": 143.2, "target_k": 134.5, "units": 1289}, {"region": "East", "line": "Outdoor", "month": "Oct", "sales_k": 118.8, "target_k": 120.6, "units": 1201}, {"region": "East", "line": "Outdoor", "month": "Nov", "sales_k": 105.0, "target_k": 106.5, "units": 993}, {"region": "East", "line": "Outdoor", "month": "Dec", "sales_k": 101.3, "target_k": 96.2, "units": 1063}, {"region": "East", "line": "Kitchen", "month": "Jan", "sales_k": 86.5, "target_k": 85.0, "units": 811}, {"region": "East", "line": "Kitchen", "month": "Feb", "sales_k": 86.5, "target_k": 85.9, "units": 895}, {"region": "East", "line": "Kitchen", "month": "Mar", "sales_k": 87.8, "target_k": 86.7, "units": 1126}, {"region": "East", "line": "Kitchen", "month": "Apr", "sales_k": 92.1, "target_k": 87.6, "units": 983}, {"region": "East", "line": "Kitchen", "month": "May", "sales_k": 92.9, "target_k": 88.5, "units": 1074}, {"region": "East", "line": "Kitchen", "month": "Jun", "sales_k": 87.4, "target_k": 89.3, "units": 836}, {"region": "East", "line": "Kitchen", "month": "Jul", "sales_k": 91.6, "target_k": 90.2, "units": 1030}, {"region": "East", "line": "Kitchen", "month": "Aug", "sales_k": 97.7, "target_k": 91.0, "units": 1257}, {"region": "East", "line": "Kitchen", "month": "Sep", "sales_k": 93.5, "target_k": 91.9, "units": 972}, {"region": "East", "line": "Kitchen", "month": "Oct", "sales_k": 98.5, "target_k": 92.7, "units": 886}, {"region": "East", "line": "Kitchen", "month": "Nov", "sales_k": 87.7, "target_k": 93.6, "units": 987}, {"region": "East", "line": "Kitchen", "month": "Dec", "sales_k": 96.1, "target_k": 94.4, "units": 918}, {"region": "East", "line": "Garden", "month": "Jan", "sales_k": 134.0, "target_k": 126.1, "units": 1407}, {"region": "East", "line": "Garden", "month": "Feb", "sales_k": 131.5, "target_k": 133.0, "units": 1302}, {"region": "East", "line": "Garden", "month": "Mar", "sales_k": 145.1, "target_k": 150.1, "units": 1870}, {"region": "East", "line": "Garden", "month": "Apr", "sales_k": 169.9, "target_k": 173.2, "units": 2182}, {"region": "East", "line": "Garden", "month": "May", "sales_k": 209.7, "target_k": 196.7, "units": 2387}, {"region": "East", "line": "Garden", "month": "Jun", "sales_k": 206.4, "target_k": 214.7, "units": 2667}, {"region": "East", "line": "Garden", "month": "Jul", "sales_k": 222.7, "target_k": 222.8, "units": 2374}, {"region": "East", "line": "Garden", "month": "Aug", "sales_k": 212.5, "target_k": 218.8, "units": 2749}, {"region": "East", "line": "Garden", "month": "Sep", "sales_k": 204.0, "target_k": 204.3, "units": 2069}, {"region": "East", "line": "Garden", "month": "Oct", "sales_k": 182.6, "target_k": 183.3, "units": 1732}, {"region": "East", "line": "Garden", "month": "Nov", "sales_k": 165.0, "target_k": 161.8, "units": 1777}, {"region": "East", "line": "Garden", "month": "Dec", "sales_k": 141.4, "target_k": 146.2, "units": 1714}, {"region": "East", "line": "Lighting", "month": "Jan", "sales_k": 180.5, "target_k": 195.8, "units": 2009}, {"region": "East", "line": "Lighting", "month": "Feb", "sales_k": 190.5, "target_k": 197.7, "units": 2427}, {"region": "East", "line": "Lighting", "month": "Mar", "sales_k": 208.7, "target_k": 199.7, "units": 2083}, {"region": "East", "line": "Lighting", "month": "Apr", "sales_k": 194.1, "target_k": 201.6, "units": 1867}, {"region": "East", "line": "Lighting", "month": "May", "sales_k": 219.5, "target_k": 203.6, "units": 2232}, {"region": "East", "line": "Lighting", "month": "Jun", "sales_k": 209.1, "target_k": 205.5, "units": 2278}, {"region": "East", "line": "Lighting", "month": "Jul", "sales_k": 212.3, "target_k": 207.5, "units": 2423}, {"region": "East", "line": "Lighting", "month": "Aug", "sales_k": 217.7, "target_k": 209.5, "units": 2062}, {"region": "East", "line": "Lighting", "month": "Sep", "sales_k": 220.2, "target_k": 211.4, "units": 2246}, {"region": "East", "line": "Lighting", "month": "Oct", "sales_k": 214.5, "target_k": 213.4, "units": 2218}, {"region": "East", "line": "Lighting", "month": "Nov", "sales_k": 208.3, "target_k": 215.3, "units": 2316}, {"region": "East", "line": "Lighting", "month": "Dec", "sales_k": 216.1, "target_k": 217.3, "units": 2256}, {"region": "West", "line": "Outdoor", "month": "Jan", "sales_k": 140.2, "target_k": 138.2, "units": 1282}, {"region": "West", "line": "Outdoor", "month": "Feb", "sales_k": 140.0, "target_k": 145.8, "units": 1515}, {"region": "West", "line": "Outdoor", "month": "Mar", "sales_k": 175.5, "target_k": 164.5, "units": 2202}, {"region": "West", "line": "Outdoor", "month": "Apr", "sales_k": 191.2, "target_k": 189.8, "units": 1731}, {"region": "West", "line": "Outdoor", "month": "May", "sales_k": 225.2, "target_k": 215.6, "units": 2412}, {"region": "West", "line": "Outdoor", "month": "Jun", "sales_k": 238.2, "target_k": 235.4, "units": 2818}, {"region": "West", "line": "Outdoor", "month": "Jul", "sales_k": 249.4, "target_k": 244.2, "units": 2725}, {"region": "West", "line": "Outdoor", "month": "Aug", "sales_k": 255.7, "target_k": 239.9, "units": 2695}, {"region": "West", "line": "Outdoor", "month": "Sep", "sales_k": 220.0, "target_k": 223.9, "units": 2729}, {"region": "West", "line": "Outdoor", "month": "Oct", "sales_k": 191.1, "target_k": 200.9, "units": 1946}, {"region": "West", "line": "Outdoor", "month": "Nov", "sales_k": 186.8, "target_k": 177.4, "units": 1730}, {"region": "West", "line": "Outdoor", "month": "Dec", "sales_k": 168.9, "target_k": 160.3, "units": 1989}, {"region": "West", "line": "Kitchen", "month": "Jan", "sales_k": 135.8, "target_k": 140.6, "units": 1646}, {"region": "West", "line": "Kitchen", "month": "Feb", "sales_k": 147.5, "target_k": 142.0, "units": 1411}, {"region": "West", "line": "Kitchen", "month": "Mar", "sales_k": 135.8, "target_k": 143.4, "units": 1520}, {"region": "West", "line": "Kitchen", "month": "Apr", "sales_k": 133.9, "target_k": 144.8, "units": 1382}, {"region": "West", "line": "Kitchen", "month": "May", "sales_k": 124.3, "target_k": 146.2, "units": 1409}, {"region": "West", "line": "Kitchen", "month": "Jun", "sales_k": 135.6, "target_k": 147.6, "units": 1257}, {"region": "West", "line": "Kitchen", "month": "Jul", "sales_k": 121.2, "target_k": 149.0, "units": 1488}, {"region": "West", "line": "Kitchen", "month": "Aug", "sales_k": 129.9, "target_k": 150.4, "units": 1513}, {"region": "West", "line": "Kitchen", "month": "Sep", "sales_k": 112.2, "target_k": 151.8, "units": 1334}, {"region": "West", "line": "Kitchen", "month": "Oct", "sales_k": 127.8, "target_k": 153.2, "units": 1660}, {"region": "West", "line": "Kitchen", "month": "Nov", "sales_k": 119.8, "target_k": 154.7, "units": 1101}, {"region": "West", "line": "Kitchen", "month": "Dec", "sales_k": 119.4, "target_k": 156.1, "units": 1179}, {"region": "West", "line": "Garden", "month": "Jan", "sales_k": 137.0, "target_k": 127.8, "units": 1623}, {"region": "West", "line": "Garden", "month": "Feb", "sales_k": 126.9, "target_k": 134.8, "units": 1290}, {"region": "West", "line": "Garden", "month": "Mar", "sales_k": 162.3, "target_k": 152.1, "units": 1557}, {"region": "West", "line": "Garden", "month": "Apr", "sales_k": 178.6, "target_k": 175.5, "units": 1903}, {"region": "West", "line": "Garden", "month": "May", "sales_k": 188.6, "target_k": 199.4, "units": 2166}, {"region": "West", "line": "Garden", "month": "Jun", "sales_k": 201.8, "target_k": 217.7, "units": 1903}, {"region": "West", "line": "Garden", "month": "Jul", "sales_k": 221.4, "target_k": 225.8, "units": 2056}, {"region": "West", "line": "Garden", "month": "Aug", "sales_k": 206.1, "target_k": 221.8, "units": 2329}, {"region": "West", "line": "Garden", "month": "Sep", "sales_k": 215.0, "target_k": 207.0, "units": 2690}, {"region": "West", "line": "Garden", "month": "Oct", "sales_k": 174.8, "target_k": 185.7, "units": 1875}, {"region": "West", "line": "Garden", "month": "Nov", "sales_k": 159.1, "target_k": 164.0, "units": 1813}, {"region": "West", "line": "Garden", "month": "Dec", "sales_k": 148.0, "target_k": 148.2, "units": 1887}, {"region": "West", "line": "Lighting", "month": "Jan", "sales_k": 123.0, "target_k": 132.4, "units": 1450}, {"region": "West", "line": "Lighting", "month": "Feb", "sales_k": 126.2, "target_k": 133.7, "units": 1454}, {"region": "West", "line": "Lighting", "month": "Mar", "sales_k": 135.1, "target_k": 135.0, "units": 1707}, {"region": "West", "line": "Lighting", "month": "Apr", "sales_k": 137.6, "target_k": 136.4, "units": 1580}, {"region": "West", "line": "Lighting", "month": "May", "sales_k": 132.5, "target_k": 137.7, "units": 1484}, {"region": "West", "line": "Lighting", "month": "Jun", "sales_k": 133.5, "target_k": 139.0, "units": 1602}, {"region": "West", "line": "Lighting", "month": "Jul", "sales_k": 140.7, "target_k": 140.3, "units": 1341}, {"region": "West", "line": "Lighting", "month": "Aug", "sales_k": 135.7, "target_k": 141.7, "units": 1422}, {"region": "West", "line": "Lighting", "month": "Sep", "sales_k": 148.4, "target_k": 143.0, "units": 1442}, {"region": "West", "line": "Lighting", "month": "Oct", "sales_k": 149.2, "target_k": 144.3, "units": 1733}, {"region": "West", "line": "Lighting", "month": "Nov", "sales_k": 135.9, "target_k": 145.6, "units": 1586}, {"region": "West", "line": "Lighting", "month": "Dec", "sales_k": 137.4, "target_k": 147.0, "units": 1305}, {"region": "Central", "line": "Outdoor", "month": "Jan", "sales_k": 117.3, "target_k": 122.4, "units": 1467}, {"region": "Central", "line": "Outdoor", "month": "Feb", "sales_k": 126.4, "target_k": 129.1, "units": 1301}, {"region": "Central", "line": "Outdoor", "month": "Mar", "sales_k": 147.0, "target_k": 145.6, "units": 1340}, {"region": "Central", "line": "Outdoor", "month": "Apr", "sales_k": 164.7, "target_k": 168.1, "units": 1517}, {"region": "Central", "line": "Outdoor", "month": "May", "sales_k": 167.3, "target_k": 190.9, "units": 2142}, {"region": "Central", "line": "Outdoor", "month": "Jun", "sales_k": 195.1, "target_k": 208.4, "units": 1929}, {"region": "Central", "line": "Outdoor", "month": "Jul", "sales_k": 181.0, "target_k": 216.2, "units": 2333}, {"region": "Central", "line": "Outdoor", "month": "Aug", "sales_k": 190.5, "target_k": 212.4, "units": 2339}, {"region": "Central", "line": "Outdoor", "month": "Sep", "sales_k": 159.9, "target_k": 198.2, "units": 1838}, {"region": "Central", "line": "Outdoor", "month": "Oct", "sales_k": 145.5, "target_k": 177.8, "units": 1446}, {"region": "Central", "line": "Outdoor", "month": "Nov", "sales_k": 125.3, "target_k": 157.0, "units": 1435}, {"region": "Central", "line": "Outdoor", "month": "Dec", "sales_k": 111.0, "target_k": 141.9, "units": 1170}, {"region": "Central", "line": "Kitchen", "month": "Jan", "sales_k": 104.3, "target_k": 99.1, "units": 1208}, {"region": "Central", "line": "Kitchen", "month": "Feb", "sales_k": 103.1, "target_k": 100.1, "units": 1106}, {"region": "Central", "line": "Kitchen", "month": "Mar", "sales_k": 102.9, "target_k": 101.1, "units": 1139}, {"region": "Central", "line": "Kitchen", "month": "Apr", "sales_k": 98.0, "target_k": 102.1, "units": 1106}, {"region": "Central", "line": "Kitchen", "month": "May", "sales_k": 99.4, "target_k": 103.1, "units": 1051}, {"region": "Central", "line": "Kitchen", "month": "Jun", "sales_k": 88.6, "target_k": 104.1, "units": 809}, {"region": "Central", "line": "Kitchen", "month": "Jul", "sales_k": 89.2, "target_k": 105.0, "units": 816}, {"region": "Central", "line": "Kitchen", "month": "Aug", "sales_k": 98.4, "target_k": 106.0, "units": 1074}, {"region": "Central", "line": "Kitchen", "month": "Sep", "sales_k": 95.4, "target_k": 107.0, "units": 858}, {"region": "Central", "line": "Kitchen", "month": "Oct", "sales_k": 90.1, "target_k": 108.0, "units": 1131}, {"region": "Central", "line": "Kitchen", "month": "Nov", "sales_k": 91.1, "target_k": 109.0, "units": 976}, {"region": "Central", "line": "Kitchen", "month": "Dec", "sales_k": 87.7, "target_k": 110.0, "units": 824}, {"region": "Central", "line": "Garden", "month": "Jan", "sales_k": 72.0, "target_k": 76.2, "units": 755}, {"region": "Central", "line": "Garden", "month": "Feb", "sales_k": 77.5, "target_k": 80.4, "units": 970}, {"region": "Central", "line": "Garden", "month": "Mar", "sales_k": 82.6, "target_k": 90.7, "units": 827}, {"region": "Central", "line": "Garden", "month": "Apr", "sales_k": 95.5, "target_k": 104.7, "units": 921}, {"region": "Central", "line": "Garden", "month": "May", "sales_k": 106.6, "target_k": 118.9, "units": 1059}, {"region": "Central", "line": "Garden", "month": "Jun", "sales_k": 117.8, "target_k": 129.8, "units": 1075}, {"region": "Central", "line": "Garden", "month": "Jul", "sales_k": 128.3, "target_k": 134.7, "units": 1344}, {"region": "Central", "line": "Garden", "month": "Aug", "sales_k": 123.7, "target_k": 132.3, "units": 1453}, {"region": "Central", "line": "Garden", "month": "Sep", "sales_k": 108.7, "target_k": 123.5, "units": 1183}, {"region": "Central", "line": "Garden", "month": "Oct", "sales_k": 99.5, "target_k": 110.8, "units": 942}, {"region": "Central", "line": "Garden", "month": "Nov", "sales_k": 82.4, "target_k": 97.8, "units": 837}, {"region": "Central", "line": "Garden", "month": "Dec", "sales_k": 72.9, "target_k": 88.4, "units": 868}, {"region": "Central", "line": "Lighting", "month": "Jan", "sales_k": 98.0, "target_k": 102.9, "units": 891}, {"region": "Central", "line": "Lighting", "month": "Feb", "sales_k": 97.6, "target_k": 103.9, "units": 908}, {"region": "Central", "line": "Lighting", "month": "Mar", "sales_k": 99.5, "target_k": 104.9, "units": 1282}, {"region": "Central", "line": "Lighting", "month": "Apr", "sales_k": 98.0, "target_k": 105.9, "units": 1004}, {"region": "Central", "line": "Lighting", "month": "May", "sales_k": 98.8, "target_k": 107.0, "units": 1001}, {"region": "Central", "line": "Lighting", "month": "Jun", "sales_k": 101.9, "target_k": 108.0, "units": 1209}, {"region": "Central", "line": "Lighting", "month": "Jul", "sales_k": 92.0, "target_k": 109.0, "units": 916}, {"region": "Central", "line": "Lighting", "month": "Aug", "sales_k": 98.9, "target_k": 110.1, "units": 1262}, {"region": "Central", "line": "Lighting", "month": "Sep", "sales_k": 97.3, "target_k": 111.1, "units": 1043}, {"region": "Central", "line": "Lighting", "month": "Oct", "sales_k": 101.1, "target_k": 112.1, "units": 912}, {"region": "Central", "line": "Lighting", "month": "Nov", "sales_k": 86.2, "target_k": 113.1, "units": 1044}, {"region": "Central", "line": "Lighting", "month": "Dec", "sales_k": 90.3, "target_k": 114.2, "units": 828}];
+const SKUS = ["SKU-9985", "SKU-9502", "SKU-6734", "SKU-2537", "SKU-2166", "SKU-4882", "SKU-9047", "SKU-2506", "SKU-8721", "SKU-1880", "SKU-4988", "SKU-1826", "SKU-9149", "SKU-7509", "SKU-1985", "SKU-1784", "SKU-5184", "SKU-7676"], SHARE = [5.9, 8.0, 10.6, 11.5, 3.1, 8.7, 8.0, 3.1, 3.6, 11.2, 9.7, 2.0, 11.8, 2.8, 1.8, 9.0, 7.9, 5.9];
+const YOY = "+4.2%";   /* typed into the old page; there is no prior-year data to compute it from */
+
+const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONTH_FULL=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const REGIONS=["North","South","East","West","Central"];      /* the old button order */
+const LINES=["Outdoor","Kitchen","Garden","Lighting"];         /* the old menu order */
+const IX={};DATA.forEach(d=>{d.m=MONTHS.indexOf(d.month);(IX[d.region+"|"+d.line]=IX[d.region+"|"+d.line]||[])[d.m]=d});
+
+/* ---------- Helpers ---------- */
+const $=s=>document.querySelector(s),NS="http://www.w3.org/2000/svg";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const range=(a,b)=>Array.from({length:b-a},(_,i)=>a+i);
+const MINUS="−";
+const sgn=(x,d)=>{const r=+x.toFixed(d);return (r>0?"+":r<0?MINUS:"")+Math.abs(r).toFixed(d)};
+const pctS=x=>sgn(x,1)+"%";
+const money=k=>{const a=Math.abs(k);return a>=999.5?"$"+(a/1000).toFixed(2)+"M":a<9.95?"$"+a.toFixed(1)+"k":"$"+Math.round(a)+"k"};
+const moneyS=k=>{const r=Math.abs(k)<9.95?+k.toFixed(1):Math.round(k);return (r>0?"+":r<0?MINUS:"")+money(k)};
+const int=n=>Math.round(n).toLocaleString("en-US");
+const k1=n=>n.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1});
+const listJoin=a=>a.length<2?(a[0]||""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+function el(tag,attrs,parent,text){const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(text!=null)n.textContent=text;if(parent)parent.appendChild(n);return n}
+const linear=(d0,d1,r0,r1)=>x=>r0+(x-d0)/(d1-d0||1)*(r1-r0);
+function ticks(lo,hi,n){const step0=(hi-lo)/Math.max(1,n),p=Math.pow(10,Math.floor(Math.log10(step0))),e=step0/p,step=(e>=5?10:e>=2?5:e>=1?2:1)*p,out=[];for(let t=Math.ceil(lo/step)*step;t<=hi+1e-9;t+=step)out.push(+t.toFixed(10));return out}
+const cx2d=document.createElement("canvas").getContext("2d");
+function textW(s,px,weight){cx2d.font=`${weight||400} ${px}px ${getComputedStyle(document.body).fontFamily}`;return cx2d.measureText(s).width}
+function wrap(str,px,weight,maxW){const out=[];let cur="";for(const w of str.split(" ")){const t=cur?cur+" "+w:w;if(cur&&textW(t,px,weight)>maxW){out.push(cur);cur=w}else cur=t}if(cur)out.push(cur);return out}
+
+/* Sum sales, target and units for a region (null = all), a line ("All" = all) and a list of months */
+function sum(region,line,ms){let s=0,t=0,u=0;for(const r of region?[region]:REGIONS)for(const l of (line&&line!=="All")?[line]:LINES)for(const m of ms){const d=IX[r+"|"+l][m];s+=d.sales_k;t+=d.target_k;u+=d.units}return {s,t,u,gap:s-t,pct:t?100*(s/t-1):0}}
+function sumCells(cells,ms){let s=0,t=0;for(const c of cells)for(const m of ms){const d=IX[c.r+"|"+c.l][m];s+=d.sales_k;t+=d.target_k}return {s,t,gap:s-t,pct:t?100*(s/t-1):0}}
+const span=ms=>ms.length===1?MONTHS[ms[0]]:MONTHS[ms[0]]+"–"+MONTHS[ms[ms.length-1]];
+
+/* Sanity check on load: regions, lines and months each add up to the company total */
+const ALL12=range(0,12),TOTAL=sum(null,"All",ALL12);
+const CHECK_OK=[REGIONS.reduce((a,r)=>a+sum(r,"All",ALL12).s,0),LINES.reduce((a,l)=>a+sum(null,l,ALL12).s,0),ALL12.reduce((a,m)=>a+sum(null,"All",[m]).s,0)].every(v=>Math.abs(v-TOTAL.s)<0.01);
+const SHARE_SUM=SHARE.reduce((a,b)=>a+b,0);
+
+/* ---------- One state object; every view renders from it ---------- */
+let state={view:"grid",scope:"ytd",month:11,region:null,line:"All",sku:null};
+const DEFAULT=JSON.stringify(state);
+const isDefault=()=>JSON.stringify(state)===DEFAULT;
+const periodMonths=()=>state.scope==="ytd"?range(0,state.month+1):[state.month];
+function periodLong(){const m=state.month;if(state.scope==="month")return MONTH_FULL[m]+" 2026 only";if(m===0)return "January 2026";return m===11?"January–December 2026 (full year)":"January–"+MONTH_FULL[m]+" 2026 (year to date)"}
+function periodPhrase(){const m=state.month;if(state.scope==="month"||m===0)return "in "+MONTH_FULL[m];return m===11?"in FY2026":"in FY2026 so far (Jan–"+MONTHS[m]+")"}
+const sortedRegions=ms=>[...REGIONS].sort((a,b)=>sum(a,"All",ms).pct-sum(b,"All",ms).pct);
+const sortedLines=ms=>[...LINES].sort((a,b)=>sum(null,a,ms).pct-sum(null,b,ms).pct);
+function scopeName(r=state.region,l=state.line){if(!r&&l==="All")return "All regions and lines";if(!r)return l+" (all regions)";if(l==="All")return r+" (all lines)";return r+" "+l}
+const scopeCells=()=>{const out=[];for(const r of state.region?[state.region]:REGIONS)for(const l of state.line!=="All"?[state.line]:LINES)out.push({r,l});return out};
+
+/* The finding for the period: which region–line cells account for the whole shortfall */
+function finding(ms){
+ const tot=sum(null,"All",ms),cells=[];
+ for(const r of REGIONS)for(const l of LINES)cells.push(Object.assign({r,l},sum(r,l,ms)));
+ cells.sort((a,b)=>a.gap-b.gap);
+ const behind=cells.filter(c=>c.gap<0).length;let S=[],acc=0;
+ if(tot.gap<0)for(const c of cells){if(c.gap>=0)break;S.push(c);acc+=c.gap;if(acc<=tot.gap)break}
+ const by={};S.forEach(c=>(by[c.r]=by[c.r]||[]).push(c));
+ const parts=[];for(const r in by){if(by[r].length===LINES.length)parts.push({name:r,long:"all 4 "+r+" lines",gap:by[r].reduce((a,c)=>a+c.gap,0)});else by[r].forEach(c=>parts.push({name:c.r+" "+c.l,long:c.r+" "+c.l,gap:c.gap}))}
+ parts.sort((a,b)=>a.gap-b.gap);
+ const small=tot.gap<0&&parts.length<=3&&S.length<=6;
+ let key;
+ if(small)key=S;else if(tot.gap<0)key=cells.slice(0,2).filter(c=>c.gap<0);else key=cells.filter(c=>c.pct<=-3).slice(0,3);
+ return {tot,cells,S,parts,small,key,behind};
+}
+function trendFor(cells,ms){
+ if(state.scope==="ytd"){if(ms.length<4)return null;const h=Math.floor(ms.length/2),a=ms.slice(0,h),b=ms.slice(h);return {a:sumCells(cells,a).pct,b:sumCells(cells,b).pct,la:span(a),lb:span(b)}}
+ if(state.month===0)return null;const a=range(0,state.month);return {a:sumCells(cells,a).pct,b:sumCells(cells,[state.month]).pct,la:span(a),lb:MONTHS[state.month]};
+}
+function verdict(a,b){const d=b-a;if(d<-2)return b<0?(a>=0?"falling behind":"falling further behind"):"losing ground";if(d>2)return b>=0?(a<0?"back above target":"moving further ahead"):"closing the gap";return Math.abs(b)<1.5?"close to target":(b<0?"steadily behind":"steadily ahead")}
+
+/* Diverging colour for % vs target: red below, blue above; saturates at ±15% */
+const DARK=matchMedia("(prefers-color-scheme: dark)");
+function cellRGB(p){const c=DARK.matches?{n:[44,48,53],neg:[214,88,76],pos:[78,140,214]}:{n:[241,241,237],neg:[183,49,40],pos:[38,104,178]};
+ const t=Math.pow(Math.min(1,Math.abs(p)/15),.85),e=p<0?c.neg:c.pos;return c.n.map((v,i)=>Math.round(v+(e[i]-v)*t))}
+const lum=rgb=>{const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(rgb[0])+.7152*f(rgb[1])+.0722*f(rgb[2])};
+const textOn=rgb=>{const L=lum(rgb);return 1.05/(L+.05)>(L+.05)/(lum([22,24,28])+.05)?"on-dark":"on-light"};
+const rgbS=a=>`rgb(${a.join(",")})`;
+
+/* ---------- The action table: every control and key names one of these ---------- */
+const notSku=()=>state.view!=="sku";
+function moveGrid(dr,dc){const ms=periodMonths(),R=[...sortedRegions(ms),null],C=[...sortedLines(ms),"All"];
+ let ri=R.indexOf(state.region),ci=C.indexOf(state.line);ri=(ri+dr+R.length)%R.length;ci=(ci+dc+C.length)%C.length;state.region=R[ri];state.line=C[ci];render(true);say(scopeName())}
+function moveSku(d){const o=skuOrder(),i=o.findIndex(s=>s.id===state.sku);state.sku=o[i<0?(d>0?0:o.length-1):(i+d+o.length)%o.length].id;render(true);say(state.sku)}
+function moveMonth(d){state.scope="month";state.month=(state.month+d+12)%12;render(true);say(MONTH_FULL[state.month])}
+const ACTIONS={
+ view:{label:"Switch view: region × line, by month, SKU mix",run(v){state.view=["grid","month","sku"].includes(v)?v:"grid";render();say(state.view)}},
+ cycleView:{label:"Next view",keys:["v"],run(){const o=["grid","month","sku"];state.view=o[(o.indexOf(state.view)+1)%3];render()}},
+ scope:{label:"Year to date, or one month only",when:notSku,run(s){state.scope=s==="month"?"month":"ytd";render()}},
+ setMonth:{label:"Choose the month to review",when:notSku,run(m){const v=Math.round(+m);state.month=v>=0&&v<12?v:11;render()}},
+ prevMonth:{label:"Previous month",keys:["["],when:()=>notSku()&&state.month>0,run(){state.month--;render()}},
+ nextMonth:{label:"Next month",keys:["]"],setup:[["setMonth","5"]],when:()=>notSku()&&state.month<11,run(){state.month++;render()}},
+ region:{label:"Filter to one region",when:notSku,run(r){state.region=REGIONS.includes(r)?r:null;render();say(scopeName())}},
+ line:{label:"Filter to one product line",when:notSku,run(l){state.line=LINES.includes(l)?l:"All";render();say(scopeName())}},
+ select:{label:"Select a cell, a region row or a product-line column",run(arg){const p=String(arg||"All|All").split("|"),r=REGIONS.includes(p[0])?p[0]:null,l=LINES.includes(p[1])?p[1]:"All";
+  if(r===state.region&&l===state.line){state.region=null;state.line="All"}else{state.region=r;state.line=l}render();say(scopeName())}},
+ pickMonth:{label:"Review one month (again for year to date)",run(m){m=Math.max(0,Math.min(11,Math.round(+m)||0));if(state.scope==="month"&&state.month===m)state.scope="ytd";else{state.scope="month";state.month=m}render();say(periodLong())}},
+ selectSku:{label:"Select a SKU",run(id){state.sku=state.sku===id?null:(SKUS.includes(id)?id:null);render()}},
+ up:{label:"Move up",keys:["ArrowUp"],run(){if(state.view==="grid")moveGrid(-1,0);else if(state.view==="sku")moveSku(-1)}},
+ down:{label:"Move down",keys:["ArrowDown"],run(){if(state.view==="grid")moveGrid(1,0);else if(state.view==="sku")moveSku(1)}},
+ left:{label:"Move left (previous month in By month)",keys:["ArrowLeft"],run(){if(state.view==="grid")moveGrid(0,-1);else if(state.view==="month")moveMonth(-1)}},
+ right:{label:"Move right (next month in By month)",keys:["ArrowRight"],run(){if(state.view==="grid")moveGrid(0,1);else if(state.view==="month")moveMonth(1)}},
+ clear:{label:"Clear the selection",keys:["Escape"],setup:[["select","West|Kitchen"]],when:()=>!!(state.region||state.line!=="All"||state.sku),run(){state.region=null;state.line="All";state.sku=null;render()}},
+ reset:{label:"Reset view, period and filters",when:()=>!isDefault(),run(){state=JSON.parse(DEFAULT);render()}}
+};
+function act(name,arg){const a=ACTIONS[name];if(!a)throw new Error("Unknown action "+name);if(a.when&&!a.when())return;a.run(arg)}
+function say(t){$("#say").textContent=t}
+
+/* ---------- View 1: region × product line grid ---------- */
+const host=$("#chart");let lastW=0;
+function drawGrid(W){
+ const narrow=W<560,ms=periodMonths(),F=finding(ms),R=[...sortedRegions(ms),null],C=[...sortedLines(ms),"All"];
+ const TOT=narrow?"Total":null,labelW=narrow?Math.ceil(Math.max(...REGIONS.map(r=>textW(r,13.5)),textW("Total",13.5,600)))+12:118,sep=narrow?6:8,headH=40,cellH=narrow?54:62,pad=2,colW=(W-labelW-sep)/C.length;
+ const fit=(str,fs,wt)=>{const room=colW-2*pad-6,w=textW(str,fs,wt);return w>room?Math.max(12,fs*room/w):fs};
+ const gx=i=>labelW+i*colW+(i===C.length-1?sep:0),gy=j=>headH+j*cellH+(j===R.length-1?sep:0),gridBottom=gy(R.length-1)+cellH;
+ const keySet=new Set(F.key.map(c=>c.r+"|"+c.l));
+ /* annotation text: the finding, on the graphic */
+ const paras=[];
+ if(F.small){const g=sumCells(F.S,ms),others=F.cells.filter(c=>!F.S.includes(c)),go=sumCells(others,ms),tr=trendFor(F.S,ms);
+  paras.push({b:true,t:`Dashed: ${listJoin(F.parts.map(p=>p.long))}, ${moneyS(g.gap)} together (${pctS(g.pct)}).`});
+  if(tr)paras.push({t:`${F.S.length>1?"They went":"It went"} from ${pctS(tr.a)} in ${tr.la} to ${pctS(tr.b)} in ${tr.lb}.`});
+  paras.push({t:`The other ${others.length} combinations: ${moneyS(go.gap)} (${pctS(go.pct)}).`});
+ }else if(F.key.length){paras.push({b:true,t:F.tot.gap<0?`Dashed: the largest dollar gaps, ${listJoin(F.key.map(c=>`${c.r} ${c.l} (${pctS(c.pct)})`))}.`:`Dashed: more than 3% behind, ${listJoin(F.key.map(c=>`${c.r} ${c.l} (${pctS(c.pct)})`))}.`});
+  paras.push({t:`${F.behind} of 20 combinations were below target; overall ${moneyS(F.tot.gap)} (${pctS(F.tot.pct)}).`});
+ }else paras.push({b:true,t:`No combination was more than 3% behind; ${F.behind} of 20 were below target.`});
+ const lines=[];paras.forEach(p=>wrap(p.t,13,p.b?600:400,W-8).forEach(t=>lines.push({t,b:p.b})));
+ const annTop=gridBottom+24,lh=19,legTop=annTop+(lines.length-1)*lh+26,H=legTop+38;
+ const svg=el("svg",{width:W,height:H,role:"group","aria-label":"Percent above or below target by region and product line"});
+ const selR=state.region,selL=state.line;
+ /* column headers: product lines, then All lines */
+ C.forEach((l,i)=>{const on=selL===l&&!selR,x=gx(i),m=el("g",{class:"mark","data-action":"select","data-arg":"All|"+l,role:"button",tabindex:"-1","aria-pressed":String(on),"aria-label":(l==="All"?"All regions and lines":l+", all regions")},svg);
+  el("rect",{class:"hit",x:x+pad,y:4,width:colW-2*pad,height:headH-8,rx:6,fill:"transparent"},m);
+  const ht=l==="All"?(TOT||"All lines"):l;el("text",{class:"hd"+(l==="All"?" tot":"")+(selL===l?" on":""),x:x+colW/2,y:headH/2+5,"text-anchor":"middle","font-size":fit(ht,13,l==="All"?600:400)},m,ht)});
+ /* rows: regions worst first, then All regions */
+ R.forEach((r,j)=>{const y=gy(j),rn=r||"All",on=selR===r&&selL==="All"&&r!==null;
+  const lm=el("g",{class:"mark","data-action":"select","data-arg":rn+"|All",role:"button",tabindex:"-1","aria-pressed":String(on),"aria-label":(r?r+", all lines":"All regions and lines")},svg);
+  el("rect",{class:"hit",x:0,y:y+pad,width:labelW-6,height:cellH-2*pad,rx:6,fill:"transparent"},lm);
+  el("text",{class:"rl"+(r?"":" tot")+(selR===r&&r?" on":""),x:labelW-10,y:y+cellH/2+5,"text-anchor":"end"},lm,r||TOT||"All regions");
+  C.forEach((l,i)=>{const a=sum(r,l,ms),x=gx(i),rgb=cellRGB(a.pct),tc=textOn(rgb),sel=(selR===r)&&(selL===l),k=r&&l!=="All"&&keySet.has(r+"|"+l);
+   const m=el("g",{class:"mark cell","data-action":"select","data-arg":rn+"|"+l,role:"button",tabindex:sel?"0":"-1","aria-pressed":String(sel),
+    "aria-label":`${scopeName(r,l)}: ${pctS(a.pct)} vs target, ${moneyS(a.gap)}`},svg);
+   el("rect",{class:"hit",x:x+pad,y:y+pad,width:colW-2*pad,height:cellH-2*pad,rx:5,fill:rgbS(rgb)},m);
+   el("text",{class:"cv "+tc,x:x+colW/2,y:y+cellH/2-(narrow?2:3),"text-anchor":"middle","font-size":fit(pctS(a.pct),narrow?13.5:16,700)},m,pctS(a.pct));
+   el("text",{class:"cg "+tc,x:x+colW/2,y:y+cellH/2+(narrow?14:17),"text-anchor":"middle","font-size":fit(moneyS(a.gap),12.5,400)},m,moneyS(a.gap));
+   if(k)el("rect",{class:"keyo",x:x+pad+1.5,y:y+pad+1.5,width:colW-2*pad-3,height:cellH-2*pad-3,rx:4},svg);
+   if(sel)el("rect",{class:"selo",x:x+pad-1,y:y+pad-1,width:colW-2*pad+2,height:cellH-2*pad+2,rx:6},svg);
+  })});
+ /* annotation */
+ const ag=el("g",{},svg);lines.forEach((ln,i)=>el("text",{class:"ann"+(ln.b?" b":""),x:4,y:annTop+i*lh},ag,ln.t));
+ /* colour key */
+ const lg=el("g",{class:"leg","aria-hidden":"true"},svg),sw=narrow?30:34,lx=4,steps=[-15,-7.5,0,7.5,15];
+ steps.forEach((p,i)=>el("rect",{x:lx+i*sw,y:legTop,width:sw-2,height:12,rx:2,fill:rgbS(cellRGB(p))},lg));
+ el("text",{x:lx,y:legTop+28},lg,MINUS+"15%");el("text",{x:lx+2.5*sw-1,y:legTop+28,"text-anchor":"middle"},lg,"0");el("text",{x:lx+5*sw-2,y:legTop+28,"text-anchor":"end"},lg,"+15%");
+ el("text",{x:lx+5*sw+12,y:legTop+11},lg,"below target ← → above");
+ return svg;
+}
+
+/* ---------- View 2: month by month for the selection (sales vs target, units below; one x-axis) ---------- */
+function drawMonth(W){
+ const narrow=W<560,inP=new Set(periodMonths()),S=MONTHS.map((_,m)=>sum(state.region,state.line,[m]));
+ const left=narrow?46:58,right=narrow?54:104,top=52,h1=narrow?210:250,gapF=50,h2=narrow?96:110,bottom=30,H=top+h1+gapF+h2+bottom;
+ const step=(W-left-right)/12,X=m=>left+step*(m+.5);
+ const vals=S.flatMap(d=>[d.s,d.t]),lo0=Math.min(...vals),hi0=Math.max(...vals),pd=Math.max((hi0-lo0)*.12,lo0*.03),tk0=ticks(lo0-pd,hi0+pd,4),st=tk0.length>1?tk0[1]-tk0[0]:10;
+ const lo=Math.floor((lo0-pd)/st)*st,hi=Math.ceil((hi0+pd)/st)*st,Y=linear(lo,hi,top+h1,top);
+ const uMax=Math.max(...S.map(d=>d.u))*1.18,u0=top+h1+gapF,YU=linear(0,uMax,u0+h2,u0);
+ const svg=el("svg",{width:W,height:H,role:"group","aria-label":`${scopeName()}: monthly sales against target, and units`});
+ const pm=[...inP];el("rect",{class:"band",x:X(pm[0])-step/2,y:22,width:step*pm.length,height:u0+h2-22},svg);
+ el("text",{class:"ft",x:0,y:14},svg,"Sales vs target, $k");el("text",{class:"axis-l",x:left-8,y:39,"text-anchor":"end"},svg,"Gap");el("text",{class:"ft",x:0,y:u0-16},svg,"Units sold");
+ const g=el("g",{class:"gridl"},svg),ax=el("g",{class:"axis"},svg);
+ ticks(lo,hi,4).forEach(t=>{el("line",{x1:left,x2:W-right+8,y1:Y(t),y2:Y(t)},g);el("text",{x:left-8,y:Y(t)+4,"text-anchor":"end"},ax,int(t))});
+ ticks(0,uMax,2).forEach(t=>{el("line",{x1:left,x2:W-right+8,y1:YU(t),y2:YU(t)},g);el("text",{x:left-8,y:YU(t)+4,"text-anchor":"end"},ax,t>=1000?(t/1000)+"k":t)});
+ MONTHS.forEach((mn,m)=>{if(!narrow||m%2===0||inP.has(m)&&state.scope==="month")el("text",{x:X(m),y:H-8,"text-anchor":"middle"},ax,mn)});
+ /* units */
+ S.forEach((d,m)=>el("rect",{class:"ub"+(inP.has(m)?" in":""),x:X(m)-step*.32,y:YU(d.u),width:step*.64,height:YU(0)-YU(d.u)},svg));
+ /* gap sticks, then target, then sales */
+ S.forEach((d,m)=>{if(Math.abs(Y(d.s)-Y(d.t))>1)el("line",{class:"stick "+(d.gap<0?"neg":"pos"),x1:X(m),x2:X(m),y1:Y(d.t),y2:Y(d.s)},svg)});
+ el("path",{class:"target",d:S.map((d,m)=>(m?"L":"M")+X(m).toFixed(1)+","+Y(d.t).toFixed(1)).join("")},svg);
+ el("path",{class:"sales",d:S.map((d,m)=>(m?"L":"M")+X(m).toFixed(1)+","+Y(d.s).toFixed(1)).join("")},svg);
+ S.forEach((d,m)=>el("circle",{class:"dot",cx:X(m),cy:Y(d.s),r:3.2},svg));
+ /* gap labels: every month on wide screens; on phones the months in the period's edges */
+ const labelM=narrow?(state.scope==="month"?[state.month]:[...new Set([0,state.month])]):range(0,12);
+ labelM.forEach(m=>{const d=S[m];el("text",{class:"gl "+(d.gap<0?"neg":"pos"),x:X(m),y:39,"text-anchor":"middle","font-weight":inP.has(m)&&state.scope==="month"?700:400},svg,pctS(d.pct))});
+ /* end labels */
+ const last=S[11];let ys=Y(last.s)+4,yt=Y(last.t)+4;if(Math.abs(ys-yt)<15){const mid=(ys+yt)/2,s=ys<yt?-1:1;ys=mid+s*7.5;yt=mid-s*7.5}
+ el("text",{class:"endl",x:X(11)+10,y:ys},svg,narrow?"Sales":"Sales "+int(last.s));
+ el("text",{class:"endl t",x:X(11)+10,y:yt},svg,narrow?"Target":"Target "+int(last.t));
+ const um=state.scope==="month"?state.month:Math.max(...inP);el("text",{class:"uval",x:X(um),y:YU(S[um].u)-6,"text-anchor":um===11&&narrow?"end":"middle"},svg,int(S[um].u));
+ /* one tap target per month, on top */
+ const focusM=state.scope==="month"?state.month:Math.max(...inP);
+ S.forEach((d,m)=>{const on=state.scope==="month"&&state.month===m,mk=el("g",{class:"mark","data-action":"pickMonth","data-arg":String(m),role:"button",tabindex:m===focusM?"0":"-1","aria-pressed":String(on),
+  "aria-label":`${MONTH_FULL[m]}: sales ${money(d.s)}, target ${money(d.t)}, ${pctS(d.pct)}, ${int(d.u)} units`},svg);
+  el("rect",{class:"hit",x:X(m)-step/2,y:top-8,width:step,height:u0+h2-top+8,fill:"transparent"},mk)});
+ return svg;
+}
+
+/* ---------- View 3: SKU shares as entered ---------- */
+const skuOrder=()=>SKUS.map((id,i)=>({id,v:SHARE[i]})).sort((a,b)=>b.v-a.v||a.id.localeCompare(b.id));
+function drawSku(W){
+ const narrow=W<560,o=skuOrder(),rowH=narrow?34:28,top=26,nameW=narrow?82:96,valW=52,max=Math.max(...SHARE)*1.04,x=linear(0,max,nameW,W-valW),H=top+o.length*rowH+8;
+ const svg=el("svg",{width:W,height:H,role:"group","aria-label":"SKU shares as entered"}),g=el("g",{class:"gridl"},svg),ax=el("g",{class:"axis"},svg);
+ ticks(0,max,narrow?3:5).forEach(t=>{el("line",{x1:x(t),x2:x(t),y1:top-6,y2:H-6},g);el("text",{x:x(t),y:top-12,"text-anchor":"middle"},ax,t+"%")});
+ o.forEach((d,i)=>{const y=top+i*rowH,on=state.sku===d.id,m=el("g",{class:"mark","data-action":"selectSku","data-arg":d.id,role:"button",tabindex:(on||(!state.sku&&i===0))?"0":"-1","aria-pressed":String(on),"aria-label":`${d.id}, ${d.v}% as entered`},svg);
+  el("rect",{class:"hit",x:0,y:y,width:W,height:rowH,fill:"transparent"},m);
+  el("text",{class:"sn",x:nameW-10,y:y+rowH/2+4.5,"text-anchor":"end"},m,d.id);
+  el("rect",{class:"sb"+(on?" on":""),x:nameW,y:y+5,width:Math.max(2,x(d.v)-nameW),height:rowH-10,rx:3},m);
+  el("text",{class:"sv",x:x(d.v)+6,y:y+rowH/2+4.5},m,d.v.toFixed(1)+"%")});
+ return svg;
+}
+
+function draw(focus){
+ const cs=getComputedStyle(host),W=Math.max(300,host.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2);
+ host.replaceChildren(state.view==="grid"?drawGrid(W):state.view==="month"?drawMonth(W):drawSku(W));
+ if(focus){const f=host.querySelector('.mark[tabindex="0"]');f&&f.focus()}
+ lastW=host.clientWidth;
+}
+
+/* ---------- Panel: the old KPI tiles, for whatever is selected ---------- */
+function drawSpark(){
+ const box=$("#spark");if(!box)return;const W=Math.max(220,box.clientWidth),H=96,top=8,bot=22,inP=new Set(periodMonths());
+ const v=MONTHS.map((_,m)=>sum(state.region,state.line,[m]).pct),lo=Math.min(0,...v,-2),hi=Math.max(0,...v,2),Y=linear(lo,hi,H-bot,top),step=W/12;
+ const svg=el("svg",{width:W,height:H,"aria-hidden":"true"});
+ v.forEach((p,m)=>{const y0=Y(0),y1=Y(p);el("rect",{class:"bar "+(p<0?"neg":"pos")+(inP.has(m)?"":" out"),x:m*step+step*.18,y:Math.min(y0,y1),width:step*.64,height:Math.max(1,Math.abs(y1-y0))},svg)});
+ el("line",{class:"zero",x1:0,x2:W,y1:Y(0),y2:Y(0)},svg);
+ const ax=el("g",{class:"axis"},svg);
+ el("text",{x:2,y:H-4},ax,"Jan");el("text",{x:W-2,y:H-4,"text-anchor":"end"},ax,"Dec");
+ box.replaceChildren(svg);
+}
+function panelHTML(){
+ if(state.view==="sku"){
+  const o=skuOrder(),d=state.sku&&o.find(s=>s.id===state.sku);
+  const warn=`<p class="warn"><b class="down">These 18 shares add up to ${SHARE_SUM.toFixed(1)}%, not 100%.</b> So at least some are wrong, or they are shares of different totals. They are shown exactly as entered.</p>`;
+  return d?`<p class="pk">Selected SKU</p><h2>${esc(d.id)}</h2><p class="sub">Rank ${o.indexOf(d)+1} of ${o.length}</p>${warn}<dl><dt>Share as entered</dt><dd>${d.v.toFixed(1)}%</dd><dt>Of the ${SHARE_SUM.toFixed(1)}% listed</dt><dd>${(100*d.v/SHARE_SUM).toFixed(1)}%</dd></dl><p class="sl">The old pie drew this slice at ${(100*d.v/SHARE_SUM).toFixed(1)}% of the circle while labelling it ${d.v.toFixed(1)}%. The file has no region, line or month for SKUs, so the filters don't apply here.</p><p class="acts"><button class="btn" data-action="clear">Clear selection</button></p>`
+   :`<p class="pk">SKU mix</p><h2>Shares as entered</h2><p class="sub">18 SKUs, largest first</p>${warn}<p class="sl">The old pie rescaled the slices to fill the circle but kept these numbers as labels, so slice sizes and labels disagreed. The file has no region, line or month for SKUs, so the filters don't apply here. Select a bar for details.</p>`;
+ }
+ const ms=periodMonths(),a=sum(state.region,state.line,ms),cells=scopeCells(),tr=trendFor(cells,ms),behind=ms.filter(m=>sum(state.region,state.line,[m]).gap<0).length;
+ const regs=REGIONS.map(r=>[r,sum(r,state.line,ms).s]).sort((x,y)=>y[1]-x[1]),lns=LINES.map(l=>[l,sum(state.region,l,ms).s]).sort((x,y)=>y[1]-x[1]);
+ const spk=(()=>{const m=state.scope==="month"?state.month:ms[ms.length-1];return {m,p:sum(state.region,state.line,[m]).pct}})();
+ const all=!state.region&&state.line==="All",trS=tr?`${tr.la} ${pctS(tr.a)} → ${tr.lb} ${pctS(tr.b)}: <b>${verdict(tr.a,tr.b)}</b>.`:"";
+ return `<p class="pk">${all?"Whole company":"Selected"}</p><h2>${esc(scopeName())}</h2><p class="sub">${periodLong()}</p>
+  <p class="big"><b class="${a.gap<0?"down":"up"}">${pctS(a.pct)}</b> vs target · ${moneyS(a.gap)}</p>
+  <dl><dt>Total sales</dt><dd>${money(a.s)}</dd><dt>Target</dt><dd>${money(a.t)}</dd><dt>Of target</dt><dd>${(100*a.s/a.t).toFixed(1)}%</dd>
+  <dt>Units</dt><dd>${int(a.u)}</dd><dt>Avg price</dt><dd>$${(1000*a.s/a.u).toFixed(2)}</dd><dt>Months behind</dt><dd>${behind} of ${ms.length}</dd></dl>
+  <p class="sl">Gap to target by month · <b class="${spk.p<0?"down":"up"}">${MONTHS[spk.m]} ${pctS(spk.p)}</b><br><span>faded bars: outside the period</span></p><div id="spark"></div>${trS?`<p class="tr">${trS}</p>`:""}
+  <div class="ctx"><p class="sl" style="margin:0 0 4px">Ranked by sales, same period${state.line!=="All"?" (regions: "+esc(state.line)+" only)":""}</p><dl><dt>Largest region</dt><dd>${regs[0][0]} · ${money(regs[0][1])}</dd><dt>Smallest region</dt><dd>${regs[regs.length-1][0]} · ${money(regs[regs.length-1][1])}</dd><dt>${state.region?"Largest line in "+esc(state.region):"Largest line"}</dt><dd>${lns[0][0]} · ${money(lns[0][1])}</dd>${all?`<dt>Year on year</dt><dd>${YOY} <span class="q">fixed figure from the old page; can't be checked (see notes)</span></dd>`:""}</dl></div>
+  <p class="acts">${state.view==="grid"?`<button class="btn" data-action="view" data-arg="month">See by month</button>`:`<button class="btn" data-action="view" data-arg="grid">Back to region × line</button>`}${all?"":`<button class="btn" data-action="clear">Clear selection</button>`}</p>`;
+}
+
+/* ---------- Words that depend on the state ---------- */
+function headline(){
+ if(state.view==="sku")return `The 18 SKU shares in the file add up to ${SHARE_SUM.toFixed(1)}%, so they can't all be right`;
+ const ms=periodMonths();
+ if(state.view==="month"){const cells=scopeCells(),a=sumCells(cells,ms),tr=trendFor(cells,ms);
+  if(tr&&state.scope==="month")return `${scopeName()}: ${pctS(tr.b)} vs target in ${MONTH_FULL[state.month]}, against ${pctS(tr.a)} in ${tr.la}`;
+  if(tr)return `${scopeName()}: ${verdict(tr.a,tr.b)}, from ${pctS(tr.a)} in ${tr.la} to ${pctS(tr.b)} in ${tr.lb}`;
+  return `${scopeName()}: ${pctS(a.pct)} vs target ${periodPhrase()}`}
+ const F=finding(ms),p=periodPhrase();
+ if(F.small)return `${listJoin(F.parts.map(x=>x.name))} ${F.parts.length>1?"account":"accounts"} for all of the ${money(-F.tot.gap)} shortfall ${p}`;
+ if(F.tot.gap<0)return `${F.behind} of 20 region–line combinations missed target ${p}: ${moneyS(F.tot.gap)} overall (${pctS(F.tot.pct)})`;
+ return `Sales beat target by ${money(F.tot.gap)} ${p}`+(F.behind?`, though ${F.behind} of 20 combinations fell short`:"");
+}
+function dek(){
+ if(state.view==="sku")return "Each SKU's share as entered in the old dashboard, largest first. The file doesn't break SKUs down by region, product line or month.";
+ if(state.view==="month")return `Monthly sales (solid line) against target (dashed) for ${scopeName()}, with the gap each month and units sold below. Shaded: the period, ${periodLong()}. Tap a month to review just that month; tap it again for the year to date.`;
+ return `How far sales ran above (+) or below (${MINUS}) target, ${periodLong()}, by region and product line. Rows and columns are sorted worst first. Tap a cell, a region or a product line for its numbers and monthly gap.`;
+}
+function tables(){
+ const ms=periodMonths(),R=sortedRegions(ms),C=sortedLines(ms);
+ let h=`<h3>Region × product line, ${esc(periodLong())}</h3><table><thead><tr><th>Region</th><th>Product line</th><th class="n">Sales $k</th><th class="n">Target $k</th><th class="n">Gap $k</th><th class="n">vs target</th><th class="n">Units</th></tr></thead><tbody>`;
+ const row=(r,l,cls)=>{const a=sum(r,l,ms);return `<tr${cls?` class="${cls}"`:""}><td>${r||"All regions"}</td><td>${l==="All"?"All lines":l}</td><td class="n">${k1(a.s)}</td><td class="n">${k1(a.t)}</td><td class="n">${sgn(a.gap,1)}</td><td class="n">${pctS(a.pct)}</td><td class="n">${int(a.u)}</td></tr>`};
+ R.forEach(r=>{C.forEach(l=>h+=row(r,l));h+=row(r,"All","tot")});h+=row(null,"All","tot")+"</tbody></table>";
+ h+=`<h3>Month by month, ${esc(scopeName())}</h3><table><thead><tr><th>Month</th><th class="n">Sales $k</th><th class="n">Target $k</th><th class="n">Gap $k</th><th class="n">vs target</th><th class="n">Units</th></tr></thead><tbody>`+
+  MONTHS.map((mn,m)=>{const a=sum(state.region,state.line,[m]);return `<tr><td>${mn}</td><td class="n">${k1(a.s)}</td><td class="n">${k1(a.t)}</td><td class="n">${sgn(a.gap,1)}</td><td class="n">${pctS(a.pct)}</td><td class="n">${int(a.u)}</td></tr>`}).join("")+"</tbody></table>";
+ h+=`<h3>SKU shares as entered (sum ${SHARE_SUM.toFixed(1)}%)</h3><table><thead><tr><th>SKU</th><th class="n">Share</th></tr></thead><tbody>`+skuOrder().map(d=>`<tr><td>${d.id}</td><td class="n">${d.v.toFixed(1)}%</td></tr>`).join("")+"</tbody></table>";
+ return h;
+}
+
+function render(focus){
+ draw(focus);
+ $("#headline").textContent=headline();$("#dek").textContent=dek();
+ document.title=headline();
+ document.querySelectorAll('[data-action="view"]').forEach(b=>{if(b.closest(".seg"))b.setAttribute("aria-pressed",String(b.dataset.arg===state.view))});
+ document.querySelectorAll('[data-action="scope"]').forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.arg===state.scope));b.disabled=!notSku()});
+ document.querySelectorAll('[data-action="region"]').forEach(b=>{b.setAttribute("aria-pressed",String((b.dataset.arg==="All"&&!state.region)||b.dataset.arg===state.region));b.disabled=!notSku()});
+ $("#month").value=String(state.month);$("#month").disabled=!notSku();
+ $('[data-action="prevMonth"]').disabled=!ACTIONS.prevMonth.when();$('[data-action="nextMonth"]').disabled=!ACTIONS.nextMonth.when();
+ $("#line").value=state.line;$("#line").disabled=!notSku();
+ $('[data-action="reset"]').disabled=isDefault();
+ $("#panel").innerHTML=panelHTML();drawSpark();
+ $("#tables").innerHTML=tables();
+}
+
+/* ---------- Static parts: controls, notes ---------- */
+$("#regions").innerHTML=["All",...REGIONS].map(r=>`<button data-action="region" data-arg="${r}">${r}</button>`).join("");
+$("#month").innerHTML=MONTHS.map((m,i)=>`<option value="${i}">${m}</option>`).join("");
+$("#line").innerHTML=`<option value="All">All product lines</option>`+LINES.map(l=>`<option value="${l}">${l}</option>`).join("");
+(function notes(){
+ const wk=IX["West|Kitchen"],ck=IX["Central|Kitchen"],cl=IX["Central|Lighting"],ch=(a,k)=>100*(a[11][k]/a[0][k]-1);
+ const rng=a=>{const lo=Math.round(Math.min(...a)),hi=Math.round(Math.max(...a));return lo===hi?"about "+lo+"%":lo+"–"+hi+"%"};
+ const tUp=[wk,ck,cl].map(a=>ch(a,"target_k")),sDn=[wk,ck,cl].map(a=>ch(a,"sales_k"));
+ $("#notes").innerHTML=`<p><b>Source:</b> the 240 monthly rows (5 regions × 4 product lines × 12 months of sales, target and units) and the 18 SKU shares from the old dashboard.html, unchanged. <b>Method:</b> % vs target = sales ÷ target − 1, summed over the months in the period; gap = sales − target. Dashed cells are the fewest whose gaps add up to the whole shortfall; when no small group explains it, the two largest dollar gaps.</p>
+ <p><b>Checks:</b> ${CHECK_OK?"regions, product lines and months each add up to the company total":"<b class='down'>regions, lines or months do not add up to the company total; check the source</b>"}. The full-year totals match the old tiles: $${int(TOTAL.s)}k sales, ${(100*TOTAL.s/TOTAL.t).toFixed(1)}% of target, ${int(TOTAL.u)} units, $${(1000*TOTAL.s/TOTAL.u).toFixed(2)} average price.</p>
+ <p><b>Caveats:</b> the year-on-year ${YOY} was typed into the old page as a fixed number. The file has no prior-year sales, so it can't be checked and doesn't change with filters. In West Kitchen and Central's Kitchen and Lighting lines, the target rises ${rng(tUp)} from January to December while sales fell ${rng(sDn.map(Math.abs))}, so part of their gap comes from a target that assumes steady growth. The 18 SKU shares add up to ${SHARE_SUM.toFixed(1)}%.</p>`;
+})();
+
+/* ---------- One dispatcher each for clicks, field changes and keys ---------- */
+document.addEventListener("click",e=>{const t=e.target.closest("[data-action]");if(t&&!t.disabled)act(t.dataset.action,t.dataset.arg)});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.change)act(t.dataset.change,t.value)});
+document.addEventListener("keydown",e=>{
+ if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
+ const mk=e.target.closest&&e.target.closest(".mark");
+ if((e.key==="Enter"||e.key===" ")&&mk){e.preventDefault();act(mk.dataset.action,mk.dataset.arg);return}
+ for(const[name,a]of Object.entries(ACTIONS))if((a.keys||[]).includes(e.key)){e.preventDefault();act(name);return}});
+new ResizeObserver(()=>{if(Math.abs(host.clientWidth-lastW)>1){draw();drawSpark()}}).observe(host);
+DARK.addEventListener&&DARK.addEventListener("change",()=>render());
+
+/* ---------- The contract scripts/verify_ui.py checks ---------- */
+window.__viz={actions:ACTIONS,act,state:()=>state,
+ reveal:[
+  {field:"region",at:"rest",expect:"Central"},{field:"line",at:"rest",expect:"Kitchen"},
+  {field:"% vs target (sales ÷ target)",at:"rest",expect:"−13.3%"},{field:"gap $ (sales − target)",at:"rest",expect:"−$237k"},
+  {field:"sales_k",at:"select",setup:[["select","West|Kitchen"]],expect:"$1.54M"},
+  {field:"target_k",at:"select",setup:[["select","West|Kitchen"]],expect:"$1.78M"},
+  {field:"units",at:"select",setup:[["select","West|Kitchen"]],expect:"16,900"},
+  {field:"month",at:"rest",expect:"Jan"},
+  {field:"one month's sales",at:"select",setup:[["view","month"],["pickMonth","6"]],expect:"$3.38M"},
+  {field:"avg price",at:"rest",expect:"$91.33"},{field:"total sales",at:"rest",expect:"$35.97M"},{field:"YoY",at:"rest",expect:"+4.2%"},
+  {field:"SKU share",at:"select",setup:[["view","sku"]],expect:"SKU-9149"}],
+ stress:[
+  {name:"December only, West Kitchen selected",setup:[["scope","month"],["select","West|Kitchen"]]},
+  {name:"February only (no small group explains it)",setup:[["scope","month"],["setMonth","1"]]},
+  {name:"January only (ahead of target)",setup:[["scope","month"],["setMonth","0"]]},
+  {name:"by month, Central selected, July",setup:[["view","month"],["region","Central"],["pickMonth","6"]]},
+  {name:"SKU mix with a SKU selected",setup:[["view","sku"],["selectSku","SKU-9149"]]}]};
+render();
+})();
+</script></body></html>

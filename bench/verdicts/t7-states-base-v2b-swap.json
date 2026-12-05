@@ -1,0 +1,45 @@
+{
+ "task": "t7-states",
+ "mapping": {
+  "A": "base",
+  "B": "v2b"
+ },
+ "swap": true,
+ "effort": "high",
+ "cost_usd": 0.30795419999999996,
+ "verdict": {
+  "ideal": "A phone-first ranked dot/dumbbell chart of all 51 states, 2019 vs 2024, with a clear headline finding and an easy way for readers to find and highlight their own state. Must get right: correct changes and pp labelling, a findable state lookup, and a legible 390px layout.",
+  "A": {
+   "fit": 9,
+   "answer": 8,
+   "truth": 9,
+   "interaction": 8,
+   "craft": 8,
+   "phone": 8,
+   "overall": 8,
+   "best": "Clean dumbbell list with native state picker, plain-English state summary and shareable #state links",
+   "worst": "Narrow plot with empty gap on desktop; no benchmark or uncertainty caveat; Source: TK"
+  },
+  "B": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 9,
+   "phone": 9,
+   "overall": 9,
+   "best": "All-states benchmark row, magnitude grouping and rich per-state detail panel, plus a caveat about small changes",
+   "worst": "Search jumps to the first match while typing (\"new\" goes to New Hampshire); slightly busier control bar"
+  },
+  "truth_checks": [
+   "Counts rose/fell/unchanged = 31/18/2 (MD, OR): both correct",
+   "Largest rise NV +1.7, DC +1.6; largest fall AR -0.8: both correct",
+   "Ohio tied 3rd-largest fall, 3rd-lowest 2024 rate: both correct; B's ~130,000 unemployed = 5.9M x 2.2% correct",
+   "B: 7 rose >=1pt, 75% of labor force where rate rose, weighted avg 3.6->4.0, 20 changes <=0.2: all correct"
+  ],
+  "winner": "B",
+  "strength": 1,
+  "reason": "Both are accurate, working, phone-friendly dumbbell charts with state lookup. B adds context that matters in a news story: an all-states benchmark (with its caveat), grouping by size of change, a margin-of-error caveat for small changes, a richer detail card and dark mode. A is clean, with good prose summaries and deep links, but gives less context and its desktop layout is less polished."
+ },
+ "winner_condition": "v2b"
+}

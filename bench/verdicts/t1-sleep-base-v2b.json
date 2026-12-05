@@ -1,0 +1,46 @@
+{
+ "task": "t1-sleep",
+ "mapping": {
+  "A": "base",
+  "B": "v2b"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.7938751999999999,
+ "verdict": {
+  "ideal": "Show the overall sleep\u2013GPA link, then clearly show for whom it matters (moderation by paid work hours), with an annotated scatter and honest caveats (correlation, small groups, outliers), in a form that works both as presentation slides and as an explorer with filters.",
+  "A": {
+   "fit": 9,
+   "answer": 8,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 9,
+   "phone": 7,
+   "overall": 9,
+   "best": "Rich, well-sequenced story: headline answer, partial correlations, short-sleep\u00d7job table, continuous moderation slider, live S038 check, robust explorer and polished 9-slide present mode.",
+   "worst": "Very long scrolling page; header truncates on phone; some depth may be more than a class talk needs."
+  },
+  "B": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 8,
+   "interaction": 9,
+   "craft": 8,
+   "phone": 8,
+   "overall": 8,
+   "best": "Answer-first annotated scatter with live cutoff slider, search and student detail panel, all visible on load; tight 5-slide deck.",
+   "worst": "Slide 2 headline 'in every major and every class year' overclaims given wide intervals crossing zero; less depth on how the effect grows with work hours and on the major/outlier question."
+  },
+  "truth_checks": [
+   "Overall r=.487, slope +0.124: both correct",
+   "A: \u226415h slope +0.049 (n=58), 16+h +0.369 r=.86 (n=22); short-sleep 3.15 vs 2.81 (n=13): correct",
+   "B: <15h +0.041 (n=57), \u226515h +0.343 r=.87 (n=23); chart note 2.59 (n=7) vs 3.17 (n=13): correct",
+   "B: Arts heavy +0.66 (n=6), 20h cutoff +0.42/+0.08, 10h +0.21, 2 heavy workers sleep \u22658h: correct",
+   "A: Arts slope +0.30 (n=17), First-year +0.23: correct"
+  ],
+  "winner": "A",
+  "strength": 1,
+  "reason": "Both are accurate, polished and work as explorer and slides. B shows the answer faster with a strong annotated hero chart and cutoff slider. A tells a deeper story for a psych stats audience: the continuous moderation chart, the 2\u00d72 short-sleep table, a live check that major's effect rests on one student, and a careful explorer. B's subgroup headline slightly overclaims. A's length is its main cost."
+ },
+ "winner_condition": "base"
+}

@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sleep and GPA: it matters most for students who work 15+ hours a week</title>
+<style>
+:root{
+  --bg:#f6f6f3;--panel:#fff;--ink:#16181c;--ink2:#4a505a;--ink3:#646a75;--rule:#e2e3de;--grid:#ecece8;--band:#f1f0ea;
+  --base:#8a919b;--accent:#1f6fd1;--accent-ink:#1659ad;--accent-soft:rgba(31,111,209,.10);--on-accent:#fff;--sel:#16181c;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--r:12px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#111315;--panel:#181b1e;--ink:#eceef1;--ink2:#b4bac3;--ink3:#959ca6;--rule:#2b2f34;--grid:#23272b;--band:#1e2226;
+  --base:#7d858f;--accent:#5aa0f2;--accent-ink:#8cbcf6;--accent-soft:rgba(90,160,242,.14);--on-accent:#0d1114;--sel:#eceef1;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--font);-webkit-text-size-adjust:100%}
+main{max-width:1120px;margin:0 auto;padding:20px 16px 40px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--ink3);text-transform:uppercase}
+h1{margin:0;font-size:clamp(21px,3.2vw,28px);line-height:1.2;font-weight:700;text-wrap:balance}
+.dek{margin:6px 0 0;color:var(--ink2);max-width:78ch}
+.steps{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:14px}
+.tabs{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--panel)}
+.tabs button{border:0;border-right:1px solid var(--rule);background:transparent;padding:0 12px;min-height:34px;font:inherit;font-size:14px;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.tabs button:last-child{border-right:0}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.tabs .num{color:inherit;opacity:.75;margin-right:5px;font-variant-numeric:tabular-nums}
+.count{font-size:13px;color:var(--ink3);font-variant-numeric:tabular-nums;min-width:3.2em;text-align:center}
+.btn{min-height:34px;padding:0 12px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.btn:disabled{color:var(--ink3);cursor:default;opacity:.6}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.btn.arrow{min-width:38px;font-size:18px;line-height:1}
+.frame{margin-top:12px;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r)}
+.zone{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--rule)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-right:1px solid var(--rule);background:transparent;padding:0 11px;min-height:34px;font:inherit;font-size:14px;color:var(--ink2);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.zone label,.zone .lbltxt{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--ink2)}
+.zone output{font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums;min-width:2ch;text-align:right}
+.zone input[type=range]{width:130px;accent-color:var(--accent)}
+.search,.pick{min-height:34px;padding:0 10px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;font-size:14px}
+.search{width:136px}
+.hint{font-size:14px;color:var(--ink2)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 290px}
+.stage.solo{grid-template-columns:1fr}
+.chart{position:relative;min-width:0;margin:0;padding:10px 6px 10px 10px}
+.chart svg{display:block;overflow:visible}
+.key{display:flex;flex-direction:column;gap:3px;padding:10px 12px 0;font-size:13.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.key b{font-weight:650}.key .k-hi b{color:var(--accent-ink)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:0}
+.sw.hi{background:var(--accent)}.sw.rest{border:1.5px solid var(--base);background:var(--panel)}.sw.all{width:14px;height:0;border-top:2px dashed var(--ink3);border-radius:0;vertical-align:3px}
+.panel{border-left:1px solid var(--rule);padding:14px 16px;font-size:14px}
+.panel h2{margin:0 0 2px;font-size:17px}.panel .sub{margin:0 0 10px;color:var(--ink3);font-size:13px}
+.panel dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}
+.panel dt{color:var(--ink3)}.panel dd{margin:0;font-variant-numeric:tabular-nums}
+.panel p{margin:0 0 8px;color:var(--ink2)}.panel .em{color:var(--accent-ink);font-weight:650}
+.panel h3{margin:12px 0 4px;font-size:14px}
+.notes{margin:12px 2px 0;color:var(--ink3);font-size:13px;max-width:92ch}
+.keys{margin:6px 2px 0;color:var(--ink3);font-size:12.5px}
+details.mirror{margin-top:12px;font-size:14px}details.mirror summary{cursor:pointer;color:var(--ink2);min-height:36px;display:flex;align-items:center}
+.tscroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:5px 8px;border-top:1px solid var(--rule);white-space:nowrap}td.n,th.n{text-align:right}
+/* Text slide */
+.textslide{display:grid;grid-template-columns:1fr 1fr;gap:8px 32px;padding:18px 22px 20px}
+.textslide h2{margin:0 0 8px;font-size:17px}
+.textslide ul{margin:0;padding-left:18px}.textslide li{margin:0 0 9px;color:var(--ink2)}.textslide li b{color:var(--ink)}
+/* Chart text and marks: real pixel sizes, never scaled */
+.axis text{font-size:12px;fill:var(--ink3)}.axis .lab{fill:var(--ink2);font-size:12.5px}
+.grid line{stroke:var(--grid)}.zero{stroke:var(--ink3);stroke-dasharray:3 3}
+.band{fill:var(--band)}.bandlab{font-size:12px;fill:var(--ink3)}
+.pt{cursor:pointer;outline:none}.hit{fill:transparent}
+.dot.rest{fill:var(--panel);stroke:var(--base);stroke-width:1.6}.dot.hi{fill:var(--accent);stroke:var(--panel);stroke-width:1}
+.pt.faint .dot{opacity:.35}
+.pt.sel .dot{stroke:var(--sel);stroke-width:2.5}.pt:focus-visible .dot{stroke:var(--accent);stroke-width:3}
+.fit{fill:none}.fit.hi{stroke:var(--accent);stroke-width:2.6}.fit.rest{stroke:var(--base);stroke-width:2.2}.fit.all{stroke:var(--ink3);stroke-width:1.4;stroke-dasharray:5 4}
+.elab{font-size:13px;fill:var(--ink2);font-variant-numeric:tabular-nums}.elab.hi{fill:var(--accent-ink)}.elab .t{font-weight:650}
+.note text{font-size:13px;fill:var(--accent-ink);font-weight:600}.note line{stroke:var(--accent-ink);stroke-width:1}
+.idlab{font-size:12.5px;font-weight:700;fill:var(--ink)}
+.row{cursor:pointer;outline:none}.row .rh{fill:transparent}.row.sel .rh{fill:var(--accent-soft)}.row:focus-visible .rh{stroke:var(--accent);stroke-width:2}
+.rname{font-size:13.5px;fill:var(--ink)}.rname.strong{font-weight:650}.rsub{font-size:12px;fill:var(--ink3)}
+.hdr{font-size:12px;font-weight:650;fill:var(--ink3);letter-spacing:.04em}.hdrline{stroke:var(--rule)}
+.colh{font-size:12.5px;font-weight:650;fill:var(--ink2)}.colh.hi{fill:var(--accent-ink)}
+.ci{stroke-width:2;fill:none}.ci.hi{stroke:var(--accent)}.ci.rest{stroke:var(--base)}
+.tip.hi{fill:var(--accent)}.tip.rest{fill:var(--base)}
+.v{font-size:13px;fill:var(--ink2);font-variant-numeric:tabular-nums}.v.hi{fill:var(--accent-ink);font-weight:650}.v.small{font-size:12px;fill:var(--ink3)}
+.dumb{stroke:var(--base);stroke-width:2}.arrowhead{fill:var(--base)}
+.dot.raw{fill:var(--panel);stroke:var(--ink3);stroke-width:1.6}.dot.adj{fill:var(--base)}.dot.adj.on{fill:var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:760px){
+  main{padding:14px 12px 32px}.stage{grid-template-columns:1fr}.panel{border-left:0;border-top:1px solid var(--rule)}
+  .tabs{display:grid;grid-template-columns:repeat(5,1fr);width:100%}.tabs button{padding:0 4px;font-size:13px}.tabs .num{display:none}
+  .seg button,.btn,.search,.pick,.tabs button{min-height:44px}.zone input[type=range]{width:120px}
+  .textslide{grid-template-columns:1fr;padding:14px 14px 16px}}
+/* Present mode: one slide fills the screen; controls, panel and tables step aside */
+body.present main{max-width:none;min-height:100vh;padding:16px 32px 10px;display:flex;flex-direction:column}
+body.present h1{font-size:clamp(22px,2.9vw,36px)}
+body.present .dek{font-size:clamp(15px,1.35vw,18px);max-width:100ch}
+body.present .zone,body.present details.mirror,body.present .keys{display:none}
+body.present .stage{grid-template-columns:1fr}body.present .panel{display:none}
+body.present .frame{border-color:transparent;background:transparent}
+@media (min-width:761px){
+body.present .axis text{font-size:14px}body.present .axis .lab{font-size:14.5px}
+body.present .elab,body.present .note text,body.present .rname,body.present .v{font-size:15px}
+body.present .rsub,body.present .v.small,body.present .colh,body.present .hdr,body.present .bandlab{font-size:13.5px}}
+body.present .textslide{font-size:clamp(15px,1.3vw,18px)}body.present .textslide h2{font-size:clamp(17px,1.5vw,21px)}
+body.present .notes{font-size:12.5px;margin-top:4px}
+@media (max-width:760px){body.present main{padding:12px 12px 8px}}
+[hidden]{display:none!important}
+</style></head><body>
+<main>
+ <p class="kicker">Psych stats project · Sleep survey of 80 classmates</p>
+ <h1 id="headline"></h1>
+ <p class="dek" id="dek"></p>
+ <nav class="steps" aria-label="Slides">
+  <span class="tabs" id="tabs"></span>
+  <button class="btn arrow" data-action="prev" aria-label="Previous slide">‹</button>
+  <span class="count" id="count"></span>
+  <button class="btn arrow" data-action="next" aria-label="Next slide">›</button>
+  <button class="btn" data-action="present" id="presentBtn">Present</button>
+ </nav>
+ <div class="frame">
+  <div class="zone" id="zone1" role="toolbar" aria-label="Explore the scatterplot">
+   <span class="lbltxt">GPA against <span class="seg" aria-label="Horizontal axis"><button data-action="x" data-arg="sleep">Sleep</button><button data-action="x" data-arg="bed">Bedtime</button><button data-action="x" data-arg="caf">Caffeine</button></span></span>
+   <label>Heavy work <span><output id="cutv">15</output>+ h/wk</span> <input id="cut" type="range" min="5" max="25" step="1" value="15" data-change="cutoff" aria-label="Weekly paid work hours that count as heavy work"></label>
+   <label>Show <select class="pick" id="group" data-change="group" aria-label="Show one group"></select></label>
+   <label>Find <input class="search" id="find" type="search" list="ids" placeholder="e.g. S038" data-change="find" autocomplete="off" aria-label="Find a student by ID"></label>
+   <datalist id="ids"></datalist>
+   <button class="btn" data-action="reset">Reset</button>
+  </div>
+  <div class="zone" id="zoneN" hidden><span class="hint" id="hint"></span></div>
+  <div class="key" id="key" hidden></div>
+  <div class="stage" id="stage">
+   <figure class="chart" id="chart"></figure>
+   <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+  <div class="textslide" id="textslide" hidden></div>
+ </div>
+ <p class="notes" id="notes"></p>
+ <p class="keys">Keys: ← → change slide · P present · [ ] step through students · Esc clear or leave present mode</p>
+ <details class="mirror" id="mirror"><summary id="mirrorSum"></summary><div class="tscroll"><table id="table"></table></div></details>
+ <div class="sr" id="say" aria-live="polite"></div>
+</main>
+<script>
+(function(){
+/* ---------- Data: the survey, exactly as in sleep.csv ---------- */
+const RAW=[["S001","Junior","Arts",7.6,"23:50",77,0,3.29],["S002","First-year","STEM",7.4,"22:34",143,0,2.96],["S003","First-year","Social science",6.9,"23:44",388,16,3.12],["S004","First-year","Social science",7.0,"23:35",111,7,3.13],["S005","First-year","Humanities",8.0,"22:56",0,28,3.5],["S006","Sophomore","Humanities",7.8,"23:13",0,8,3.03],["S007","First-year","STEM",7.7,"23:55",253,20,3.35],["S008","Junior","STEM",8.6,"23:14",0,10,3.18],["S009","First-year","STEM",8.8,"23:08",56,0,3.31],["S010","Sophomore","Humanities",9.0,"21:49",138,0,3.58],["S011","Senior","STEM",5.6,"00:46",331,12,2.92],["S012","Senior","Arts",7.8,"23:19",215,0,3.46],["S013","Sophomore","STEM",8.6,"23:24",83,5,3.16],["S014","First-year","Social science",7.7,"23:28",304,0,3.23],["S015","Sophomore","Social science",7.6,"22:23",293,6,3.07],["S016","First-year","STEM",8.2,"22:53",178,0,3.32],["S017","Senior","Arts",7.4,"23:19",223,12,3.32],["S018","Sophomore","Social science",7.4,"22:21",155,0,3.07],["S019","First-year","Humanities",7.6,"22:54",131,26,3.17],["S020","Sophomore","Humanities",6.4,"23:41",174,22,2.8],["S021","First-year","Arts",5.7,"23:33",82,0,3.23],["S022","Junior","Arts",7.9,"23:22",190,0,3.51],["S023","First-year","Social science",7.5,"23:22",259,17,3.06],["S024","Sophomore","Social science",6.6,"23:08",288,17,3.2],["S025","Sophomore","STEM",5.8,"00:54",344,0,3.39],["S026","Senior","Humanities",7.5,"00:02",192,10,3.13],["S027","Sophomore","Social science",8.3,"23:00",210,0,3.05],["S028","Senior","Arts",5.9,"23:35",74,26,2.61],["S029","Sophomore","Social science",6.4,"00:13",32,29,2.92],["S030","First-year","Social science",7.1,"23:40",290,30,3.24],["S031","First-year","Social science",7.1,"23:02",80,5,3.13],["S032","Senior","Social science",5.1,"00:48",367,12,3.3],["S033","Sophomore","Arts",7.7,"23:20",140,0,3.28],["S034","Junior","Humanities",5.0,"01:05",393,0,3.54],["S035","Senior","Arts",8.3,"22:49",59,0,3.36],["S036","Junior","STEM",8.4,"22:32",14,0,3.42],["S037","Junior","Social science",4.5,"01:27",250,18,2.29],["S038","First-year","Arts",5.1,"00:23",270,23,1.91],["S039","Senior","STEM",7.3,"23:24",337,0,3.21],["S040","First-year","Humanities",8.0,"23:11",194,9,3.24],["S041","Senior","Arts",5.6,"00:52",114,0,3.02],["S042","Sophomore","STEM",8.2,"22:52",212,9,3.08],["S043","First-year","Arts",8.0,"22:50",0,0,3.21],["S044","Senior","STEM",4.9,"00:51",403,11,3.15],["S045","Sophomore","STEM",5.9,"00:57",388,27,2.68],["S046","Junior","Social science",8.5,"23:24",84,5,3.2],["S047","Junior","STEM",7.0,"23:09",284,0,3.71],["S048","Junior","STEM",7.0,"23:14",287,0,3.19],["S049","Sophomore","STEM",7.5,"23:31",273,0,3.2],["S050","Junior","Humanities",5.8,"00:08",132,6,3.19],["S051","Senior","STEM",6.3,"23:33",151,16,2.94],["S052","Sophomore","Arts",7.1,"00:04",331,0,3.1],["S053","Senior","Social science",6.6,"23:57",376,5,2.86],["S054","First-year","Humanities",7.4,"23:27",257,0,3.03],["S055","Senior","Social science",6.3,"23:41",104,11,2.89],["S056","First-year","Social science",6.4,"00:24",126,10,3.3],["S057","Senior","STEM",8.6,"22:20",146,6,3.32],["S058","First-year","Arts",6.8,"23:06",199,24,3.07],["S059","Senior","Arts",6.8,"00:25",219,21,3.16],["S060","Junior","Arts",6.5,"00:24",156,23,2.71],["S061","First-year","STEM",6.5,"23:52",163,12,3.19],["S062","Junior","STEM",6.1,"00:32",335,0,2.98],["S063","Junior","STEM",8.0,"23:20",100,0,3.25],["S064","Junior","Humanities",7.7,"23:25",91,22,2.89],["S065","Senior","Arts",6.8,"23:11",350,21,3.07],["S066","Junior","Social science",8.2,"22:57",128,7,2.63],["S067","Junior","Social science",7.1,"23:34",152,8,3.09],["S068","Senior","Social science",7.3,"23:37",122,25,3.22],["S069","Junior","Social science",6.7,"00:44",206,0,3.18],["S070","Senior","Social science",6.3,"23:47",181,0,3.01],["S071","Sophomore","STEM",8.9,"23:07",0,0,2.92],["S072","First-year","STEM",7.0,"00:35",137,30,2.82],["S073","Senior","Arts",8.7,"23:20",349,0,3.53],["S074","Senior","STEM",9.2,"22:14",207,15,3.63],["S075","Sophomore","Humanities",9.6,"22:19",97,0,3.49],["S076","First-year","STEM",9.3,"22:24",94,0,3.58],["S077","Sophomore","STEM",8.8,"22:34",258,0,3.2],["S078","Sophomore","Humanities",6.3,"23:52",121,10,3.27],["S079","First-year","Humanities",8.6,"22:57",237,6,3.49],["S080","Junior","Humanities",7.5,"23:30",109,18,3.43]];
+const D=RAW.map(([id,year,major,sleep,bedStr,caf,work,gpa])=>{const[h,m]=bedStr.split(":").map(Number);
+ return {id,year,major,sleep,bedStr,bed:h+m/60+(h<12?24:0),caf,work,gpa}});        // bedtime as hours after noon-ish: 00:30 -> 24.5
+const YEARS=["First-year","Sophomore","Junior","Senior"];
+const MAJORS=[...new Set(D.map(d=>d.major))].sort();
+const GNAME={"First-year":"first-years","Sophomore":"sophomores","Junior":"juniors","Senior":"seniors"};
+const gname=g=>GNAME[g]||(g+" majors");
+
+/* ---------- Helpers ---------- */
+const $=s=>document.querySelector(s),NS="http://www.w3.org/2000/svg";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function el(tag,attrs,parent,text){const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(text!=null)n.textContent=text;if(parent)parent.appendChild(n);return n}
+const linear=(d0,d1,r0,r1)=>x=>r0+(x-d0)/(d1-d0||1)*(r1-r0);
+function ticks(lo,hi,n){const step0=(hi-lo)/Math.max(1,n),p=Math.pow(10,Math.floor(Math.log10(step0))),e=step0/p,step=(e>=5?10:e>=2?5:e>=1?2:1)*p,out=[];for(let t=Math.ceil(lo/step)*step;t<=hi+1e-9;t+=step)out.push(+t.toFixed(10));return out}
+const cx2d=document.createElement("canvas").getContext("2d");
+function textW(s,px,weight){cx2d.font=`${weight||400} ${px}px ${getComputedStyle(document.body).fontFamily}`;return cx2d.measureText(s).width}
+const fsz=(cls,parent)=>{const g=parent?el("g",{class:parent},probe):probe,t=el("text",{class:cls||""},g);const v=parseFloat(getComputedStyle(t).fontSize)||13;(parent?g:t).remove();return v};
+const MINUS="−";
+const sgn=(v,d=2)=>{const s=Math.abs(v).toFixed(d);return +s===0?(0).toFixed(d):(v>0?"+":MINUS)+s};
+const rfmt=v=>{const s=Math.abs(v).toFixed(2);return(v<0&&+s!==0?MINUS:"")+s};
+const f2=v=>v.toFixed(2);
+const pfmt=p=>p<0.001?"p < 0.001":"p = "+(p<0.01?p.toFixed(3):p.toFixed(2));
+const clock=b=>{const t=((b%24)+24)%24,h=Math.floor(t+1e-9),m=Math.round((t-h)*60);return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")};
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+
+/* ---------- Statistics (checked against an independent Python run) ---------- */
+function betacf(a,b,x){const FP=1e-300;let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<FP)d=FP;d=1/d;let h=d;
+ for(let m=1;m<=300;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<FP)d=FP;c=1+aa/c;if(Math.abs(c)<FP)c=FP;d=1/d;h*=d*c;
+  aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<FP)d=FP;c=1+aa/c;if(Math.abs(c)<FP)c=FP;d=1/d;const de=d*c;h*=de;if(Math.abs(de-1)<3e-14)break}return h}
+function lgamma(z){const g=7,c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+ if(z<0.5)return Math.log(Math.PI/Math.abs(Math.sin(Math.PI*z)))-lgamma(1-z);z-=1;let x=c[0];for(let i=1;i<g+2;i++)x+=c[i]/(z+i);const t=z+g+0.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x)}
+function betai(a,b,x){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lgamma(a+b)-lgamma(a)-lgamma(b)+a*Math.log(x)+b*Math.log(1-x));
+ return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b}
+const tp=(t,df)=>betai(df/2,0.5,df/(df+t*t));                       // two-sided p for a t statistic
+const TC={};function tcrit(df){if(TC[df])return TC[df];let lo=0,hi=400;for(let i=0;i<90;i++){const m=(lo+hi)/2;if(tp(m,df)>0.05)lo=m;else hi=m}return TC[df]=(lo+hi)/2}
+function corr(x,y){const mx=mean(x),my=mean(y);let a=0,b=0,c=0;for(let i=0;i<x.length;i++){a+=(x[i]-mx)*(y[i]-my);b+=(x[i]-mx)**2;c+=(y[i]-my)**2}return a/Math.sqrt(b*c)}
+/* Least-squares slope of GPA on one measure within a set of students, with its 95% interval */
+function fit1(sub,k){const n=sub.length;if(n<3)return null;const xs=sub.map(d=>d[k]),ys=sub.map(d=>d.gpa),mx=mean(xs),my=mean(ys);
+ let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(xs[i]-mx)**2;sxy+=(xs[i]-mx)*(ys[i]-my);syy+=(ys[i]-my)**2}if(sxx<1e-12)return null;
+ const b1=sxy/sxx,b0=my-b1*mx,sse=Math.max(0,syy-b1*sxy),se=Math.sqrt(sse/(n-2)/sxx),tc=tcrit(n-2);
+ return {n,b0,b1,r:sxy/Math.sqrt(sxx*syy),se,lo:b1-tc*se,hi:b1+tc*se,p:se>0?tp(Math.abs(b1/se),n-2):0,xmin:Math.min(...xs),xmax:Math.max(...xs),my,mx}}
+function solve(A,b){const n=A.length,M=A.map((r,i)=>[...r,b[i]]);for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;[M[c],M[p]]=[M[p],M[c]];
+ for(let r=0;r<n;r++)if(r!==c){const f=M[r][c]/M[c][c];for(let k=c;k<=n;k++)M[r][k]-=f*M[c][k]}}return M.map((r,i)=>r[n]/r[i])}
+/* Multiple regression of y on several measures (with intercept): coefficients, standard errors, residuals */
+function ols(sub,keys,yk="gpa"){const X=sub.map(d=>[1,...keys.map(k=>typeof k==="function"?k(d):d[k])]),y=sub.map(d=>d[yk]),n=X.length,p=X[0].length;
+ const XtX=[...Array(p)].map((_,i)=>[...Array(p)].map((_,j)=>X.reduce((s,r)=>s+r[i]*r[j],0))),Xty=[...Array(p)].map((_,i)=>X.reduce((s,r,k)=>s+r[i]*y[k],0));
+ const b=solve(XtX,Xty),res=X.map((r,k)=>y[k]-r.reduce((s,v,i)=>s+v*b[i],0)),df=n-p,s2=res.reduce((s,e)=>s+e*e,0)/df;
+ const inv=[...Array(p)].map((_,j)=>solve(XtX,[...Array(p)].map((_,i)=>i===j?1:0)));
+ const se=b.map((_,i)=>Math.sqrt(s2*inv[i][i])),tc=tcrit(df);
+ return {b,se,df,res,inv,s2,lo:b.map((v,i)=>v-tc*se[i]),hi:b.map((v,i)=>v+tc*se[i]),p:b.map((v,i)=>tp(Math.abs(v/se[i]),df))}}
+function partial(k,others){const rx=ols(D,others,k).res,ry=ols(D,others).res,r=corr(rx,ry),z=Math.atanh(r),s=1/Math.sqrt(D.length-3-others.length);
+ return {r,lo:Math.tanh(z-1.96*s),hi:Math.tanh(z+1.96*s)}}
+const sig=f=>!!f&&(f.lo>0||f.hi<0);
+
+/* Fixed whole-sample results (do not depend on the controls) */
+const MEAS=[{k:"sleep",name:"Sleep",sub:"hours a night"},{k:"bed",name:"Bedtime",sub:"later = higher"},{k:"caf",name:"Caffeine",sub:"mg a day"},{k:"work",name:"Paid work",sub:"hours a week"}];
+const FULL=ols(D,MEAS.map(m=>m.k));
+MEAS.forEach((m,i)=>{const xs=D.map(d=>d[m.k]),r=corr(xs,D.map(d=>d.gpa)),z=Math.atanh(r),s=1/Math.sqrt(D.length-3);
+ m.raw={r,lo:Math.tanh(z-1.96*s),hi:Math.tanh(z+1.96*s),p:tp(Math.abs(r*Math.sqrt((D.length-2)/(1-r*r))),D.length-2)};
+ m.adj=partial(m.k,MEAS.filter(o=>o!==m).map(o=>o.k));m.adj.p=FULL.p[i+1];m.withSleep=m.k==="sleep"?1:corr(xs,D.map(d=>d.sleep))});
+const INTER=ols(D,["sleep","work",d=>d.sleep*d.work]);                // sleep x work-hours interaction, no cutoff needed
+const condSlope=w=>INTER.b[1]+w*INTER.b[3];
+const WAKE=D.map(d=>(d.bed+d.sleep)%24),LOWEST=[...D].sort((a,b)=>a.gpa-b.gpa).slice(0,2);
+const rng=(arr,f)=>{const v=arr.map(f);return[Math.min(...v),Math.max(...v)]};
+const GPA_BY_YEAR=rng(YEARS,y=>mean(D.filter(d=>d.year===y).map(d=>d.gpa))),GPA_BY_MAJOR=rng(MAJORS,m=>mean(D.filter(d=>d.major===m).map(d=>d.gpa)));
+
+/* ---------- Horizontal-axis choices for the scatterplot ---------- */
+const XV={
+ sleep:{k:"sleep",name:"Sleep",subject:"More sleep",axis:"Average sleep per night (hours)",lo:4.2,hi:9.9,ticks:[5,6,7,8,9],tick:v=>String(v),scale:1,per:"per hour",perLong:"each extra hour of sleep",fmt:v=>v.toFixed(1)+" h"},
+ bed:{k:"bed",name:"Bedtime",subject:"A later bedtime",axis:"Usual bedtime",lo:21.6,hi:25.75,ticks:[22,23,24,25],tick:v=>({22:"10 pm",23:"11 pm",24:"midnight",25:"1 am"})[v],scale:1,per:"per hour later",perLong:"each hour later to bed",fmt:clock},
+ caf:{k:"caf",name:"Caffeine",subject:"More caffeine",axis:"Caffeine per day (mg)",lo:-15,hi:425,ticks:[0,100,200,300,400],tick:v=>String(v),scale:100,per:"per 100 mg",perLong:"each extra 100 mg of caffeine",fmt:v=>v+" mg"}};
+
+/* ---------- One state object; every view renders from it ---------- */
+const DEF={x:"sleep",cutoff:15,group:"all"};
+let state={step:0,present:false,x:DEF.x,cutoff:DEF.cutoff,group:DEF.group,sel:null,find:"",rows:{who:null,factors:null,checks:null}};
+const STEPS=[{id:"answer",tab:"Answer"},{id:"who",tab:"For whom"},{id:"factors",tab:"Factors"},{id:"checks",tab:"Checks"},{id:"limits",tab:"Limits"}];
+const sid=()=>STEPS[state.step].id;
+const byId=id=>D.find(d=>d.id===id);
+const inGroup=d=>state.group==="all"||d.year===state.group||d.major===state.group;
+const isHeavy=(d,c=state.cutoff)=>d.work>=c;
+function answerFits(){const X=XV[state.x],sub=D.filter(inGroup),h=sub.filter(d=>isHeavy(d)),r=sub.filter(d=>!isHeavy(d));
+ return {X,sub,h,r,fh:fit1(h,X.k),fr:fit1(r,X.k),fa:fit1(sub,X.k)}}
+function whoRows(){const c=state.cutoff,mk=(key,label,sub)=>{const h=sub.filter(d=>isHeavy(d)),r=sub.filter(d=>!isHeavy(d));
+  return {key,label,short:label,nh:h.length,nr:r.length,h:fit1(h,"sleep"),r:fit1(r,"sleep"),gpaH:h.length?mean(h.map(d=>d.gpa)):null,gpaR:r.length?mean(r.map(d=>d.gpa)):null,slH:h.length?mean(h.map(d=>d.sleep)):null,slR:r.length?mean(r.map(d=>d.sleep)):null}};
+ const gap=o=>(o.h&&o.r)?o.h.b1-o.r.b1:-9;
+ const majors=MAJORS.map(m=>mk(m,m,D.filter(d=>d.major===m))).sort((a,b)=>gap(b)-gap(a));
+ const years=YEARS.map(y=>mk(y,y,D.filter(d=>d.year===y)));
+ return [Object.assign(mk("all","All students",D),{strong:true}),{hdr:"BY MAJOR"},...majors,{hdr:"BY CLASS YEAR"},...years]}
+function checkRows(){const c=state.cutoff,alt=[10,20].filter(v=>v!==c);while(alt.length<2)alt.push(alt.includes(25)||c===25?5:25);
+ const split=(cut,sub=D)=>[sub.filter(d=>isHeavy(d,cut)),sub.filter(d=>!isHeavy(d,cut))];
+ const plain=(cut,sub)=>{const[h,r]=split(cut,sub);return{nh:h.length,nr:r.length,h:fit1(h,"sleep"),r:fit1(r,"sleep")}};
+ const ctl=sub=>{if(sub.length<6)return null;const o=ols(sub,["sleep","bed","caf"]);return{n:sub.length,b1:o.b[1],lo:o.lo[1],hi:o.hi[1],p:o.p[1]}};
+ const low=new Set(LOWEST.map(d=>d.id)),[ch,cr]=split(c);
+ return [
+  Object.assign({key:"main",label:`Main result (${c} h cutoff)`,short:"Main result",sub:`${c} h · n = ${ch.length} | ${cr.length}`,why:`The split on slide 1: students working ${c}+ paid hours a week against everyone else.`,strong:true},plain(c,D)),
+  Object.assign({key:"drop2",label:"Without the 2 lowest GPAs",short:"Drop 2 lowest",sub:`GPAs ${LOWEST.map(d=>f2(d.gpa)).join(" & ")}`,why:`Removes the two lowest GPAs (${LOWEST.map(d=>d.id+": "+f2(d.gpa)).join(", ")}). Both are short sleepers who work long hours, so they could make the slope on their own.`},plain(c,D.filter(d=>!low.has(d.id)))),
+  {key:"ctl",label:"Bedtime & caffeine held fixed",short:"Hold fixed",sub:"bedtime, caffeine",why:"Fits GPA on sleep, bedtime and caffeine together inside each group, so the slope compares students with the same bedtime and caffeine intake.",nh:ch.length,nr:cr.length,h:ctl(ch),r:ctl(cr)},
+  ...alt.map(a=>Object.assign({key:"cut"+a,label:`${a} h cutoff instead`,short:`${a} h cutoff`,why:`Moves the line between heavy and lighter work to ${a} hours a week.`},plain(a,D))).map(o=>Object.assign(o,{sub:`n = ${o.nh} | ${o.nr}`}))]}
+
+/* ---------- The action table: every control and key names one of these ---------- */
+const ACTIONS={
+ go:{label:"Go to a slide",run(i){state.step=Math.max(0,Math.min(STEPS.length-1,+i||0));render();say("Slide "+(state.step+1)+": "+STEPS[state.step].tab)}},
+ next:{label:"Next slide",keys:["ArrowRight","PageDown"],when:()=>state.step<STEPS.length-1,run(){act("go",state.step+1)}},
+ prev:{label:"Previous slide",keys:["ArrowLeft","PageUp"],setup:[["go","2"]],when:()=>state.step>0,run(){act("go",state.step-1)}},
+ present:{label:"Present mode: one slide fills the screen",keys:["p"],run(){state.present=!state.present;render();window.scrollTo(0,0)}},
+ x:{label:"Plot GPA against sleep, bedtime or caffeine",run(k){state.x=XV[k]?k:"sleep";render()}},
+ cutoff:{label:"Weekly work hours that count as heavy work",run(v){const n=Math.round(+v);state.cutoff=n>=5&&n<=25?n:DEF.cutoff;render()}},
+ group:{label:"Show one major or class year",run(g){state.group=(g&&(YEARS.includes(g)||MAJORS.includes(g)))?g:"all";if(state.sel&&!inGroup(byId(state.sel)))state.sel=null;render()}},
+ find:{label:"Find a student by ID",run(q){state.find=q||"";const t=state.find.trim().toUpperCase(),dg=t.replace(/\D/g,"");
+  const m=t&&(D.find(d=>d.id===t)||(dg&&D.find(d=>d.id==="S"+dg.padStart(3,"0"))));if(m){state.sel=m.id;state.step=0;if(!inGroup(m))state.group="all"}render()}},
+ select:{label:"Select a student",run(id){state.sel=(!id||id===state.sel)?null:id;render();if(state.sel)say(state.sel+" selected")}},
+ nextPt:{label:"Next student (by sleep)",keys:["]"],when:()=>state.step===0,run(){stepPt(1)}},
+ prevPt:{label:"Previous student (by sleep)",keys:["["],when:()=>state.step===0,run(){stepPt(-1)}},
+ row:{label:"Select a row for details",run(k){const s=sid();if(!(s in state.rows))return;state.rows[s]=(!k||state.rows[s]===k)?null:k;render()}},
+ clear:{label:"Clear the selection, or leave present mode",keys:["Escape"],setup:[["select","S038"]],when:()=>hasSel()||state.present,
+  run(){if(hasSel()){if(state.step===0)state.sel=null;else state.rows[sid()]=null}else state.present=false;render()}},
+ reset:{label:"Reset the scatterplot to sleep, 15 h, everyone",when:()=>state.x!==DEF.x||state.cutoff!==DEF.cutoff||state.group!==DEF.group,run(){Object.assign(state,DEF);render()}}
+};
+function hasSel(){return state.step===0?state.sel!=null:state.rows[sid()]!=null}
+function act(name,arg){const a=ACTIONS[name];if(!a)throw new Error("Unknown action "+name);if(a.when&&!a.when())return;a.run(arg)}
+function stepPt(dir){const list=D.filter(inGroup).sort((a,b)=>a[state.x]-b[state.x]||a.gpa-b.gpa),i=list.findIndex(d=>d.id===state.sel);
+ state.sel=list[i<0?(dir>0?0:list.length-1):(i+dir+list.length)%list.length].id;render(true);say(state.sel)}
+function say(t){$("#say").textContent=t}
+
+/* ---------- Layout helpers ---------- */
+const host=$("#chart");let lastW=0,probe=null;
+const overlaps=(a,b)=>!(a.r<=b.l||a.l>=b.r||a.b<=b.t||a.t>=b.b);
+function spot(w,h,cands,boxes,B){for(const[l,t]of cands){const b={l,t,r:l+w,b:t+h};if(b.l<B.l||b.r>B.r||b.t<B.t||b.b>B.b)continue;if(boxes.some(o=>overlaps(b,o)))continue;return b}return null}
+function lines(g,x,y,arr,lh,cls,anchor){arr.forEach((s,i)=>el("text",{x,y:y+i*lh,class:cls||"","text-anchor":anchor||"start"},g,s))}
+function availH(min){if(!state.present)return null;const top=host.getBoundingClientRect().top+window.scrollY,notes=$("#notes").offsetHeight;return Math.max(min,window.innerHeight-top-notes-36)}
+
+/* ---------- Slide 1: the scatterplot, one dot per classmate ---------- */
+function drawAnswer(svg,W){
+ const narrow=W<560,P=state.present,{X,sub,h,r,fh,fr,fa}=answerFits(),c=state.cutoff,fs=fsz("elab");
+ const items=[];
+ if(fh)items.push({cls:"hi",f:fh,t:`Work ${c}+ h/wk`,v:`${sgn(fh.b1*X.scale)} ${X.per}`});
+ if(fr)items.push({cls:"rest",f:fr,t:`Under ${c} h/wk`,v:`${sgn(fr.b1*X.scale)} ${X.per}`});
+ if(fa)items.push({cls:"all",f:fa,t:`All ${fa.n} together`,v:`${sgn(fa.b1*X.scale)} ${X.per}`});
+ const labR=Math.ceil(Math.max(0,...items.flatMap(it=>[textW(it.t,fs,650),textW(it.v,fs)])))+22;
+ const H=availH(300)||(narrow?400:470),m={l:narrow?40:50,r:narrow?10:labR,t:10,b:46};
+ const x=linear(X.lo,X.hi,m.l,W-m.r),y=linear(1.8,3.9,H-m.b,m.t);svg.setAttribute("height",H);
+ const PB={l:m.l+2,t:m.t+2,r:W-m.r-2,b:H-m.b-2},boxes=[];
+ const showNote=state.x==="sleep"&&state.group==="all"&&fh;
+ if(showNote){el("rect",{class:"band",x:x(X.lo),y:m.t,width:x(6.5)-x(X.lo),height:H-m.b-m.t},svg)}
+ const g=el("g",{class:"grid"},svg),ax=el("g",{class:"axis","aria-hidden":"true"},svg);
+ [2,2.5,3,3.5].forEach(t=>{el("line",{x1:m.l,x2:W-m.r,y1:y(t),y2:y(t)},g);el("text",{x:m.l-8,y:y(t)+4,"text-anchor":"end"},ax,t.toFixed(1))});
+ X.ticks.forEach(t=>{el("line",{x1:x(t),x2:x(t),y1:m.t,y2:H-m.b},g);el("text",{x:x(t),y:H-m.b+18,"text-anchor":"middle"},ax,X.tick(t))});
+ el("text",{class:"lab",x:(m.l+W-m.r)/2,y:H-8,"text-anchor":"middle"},ax,X.axis);
+ el("text",{class:"lab",x:m.l-8,y:m.t+12,"text-anchor":"end"},ax,"GPA");
+ const clip="clip"+Math.round(W);const cp=el("clipPath",{id:clip},el("defs",{},svg));el("rect",{x:m.l,y:m.t,width:W-m.l-m.r,height:H-m.t-m.b},cp);
+ const lg=el("g",{"clip-path":`url(#${clip})`},svg);
+ const seg=(f,cls)=>{if(!f)return;const a=Math.max(f.xmin,X.lo),b=Math.min(f.xmax,X.hi);el("line",{class:"fit "+cls,x1:x(a),y1:y(f.b0+f.b1*a),x2:x(b),y2:y(f.b0+f.b1*b)},lg)};
+ seg(fa,"all");seg(fr,"rest");seg(fh,"hi");
+ /* dots: context first, heavy workers on top, the selected one last */
+ const pts=el("g",{},svg),rank=d=>(inGroup(d)?2:0)+(isHeavy(d)?1:0)+(d.id===state.sel?4:0);
+ const focusId=state.sel||D.filter(inGroup).sort((a,b)=>a[X.k]-b[X.k])[0].id;
+ const P2=D.map(d=>[x(d[X.k]),y(d.gpa)]),hitR=D.map((d,i)=>Math.max(4,Math.min(10,Math.min(...P2.map((q,j)=>j===i?99:Math.hypot(q[0]-P2[i][0],q[1]-P2[i][1])))/2-0.5)));
+ [...D].sort((a,b)=>rank(a)-rank(b)).forEach(d=>{const on=inGroup(d),hv=isHeavy(d),sel=d.id===state.sel,cx=x(d[X.k]),cy=y(d.gpa),rad=on?(hv?5:4.5):2.6;
+  const gp=el("g",{class:"pt"+(sel?" sel":"")+(on?"":" faint"),"data-action":"select","data-arg":d.id,"aria-pressed":String(sel),role:"button",tabindex:d.id===focusId?"0":"-1",
+   "aria-label":`${d.id}, ${d.year}, ${d.major}: ${X.fmt(d[X.k])}, GPA ${f2(d.gpa)}, works ${d.work} hours a week`},pts);
+  el("circle",{class:"hit",cx,cy,r:hitR[D.indexOf(d)]},gp);el("circle",{class:"dot "+(hv?"hi":"rest"),cx,cy,r:sel?rad+1.5:rad},gp);
+  if(rad>=4)boxes.push({l:cx-rad-3,t:cy-rad-3,r:cx+rad+3,b:cy+rad+3})});
+ /* the finding, said on the marks it is about */
+ if(showNote){const lab=el("text",{class:"bandlab",x:x(X.lo)+6,y:m.t+16},svg,"Under 6.5 h");const lw=textW("Under 6.5 h",fsz("bandlab"));
+  if(boxes.some(b=>overlaps(b,{l:x(X.lo)+6,t:m.t+4,r:x(X.lo)+6+lw,b:m.t+20})))lab.remove();else boxes.push({l:x(X.lo)+6,t:m.t+4,r:x(X.lo)+6+lw,b:m.t+20});
+  const ss=h.filter(d=>d.sleep<6.5),so=r.filter(d=>d.sleep<6.5);
+  if(ss.length>=3&&so.length){const nf=fsz("","note"),lh=nf+4;
+   const txt=narrow?[`${ss.length} working ${c}+ h,`,`sleeping < 6.5 h:`,`average GPA ${f2(mean(ss.map(d=>d.gpa)))}`,`(others < 6.5 h: ${f2(mean(so.map(d=>d.gpa)))})`]
+                   :[`${ss.length} who work ${c}+ h and sleep under`,`6.5 h: average GPA ${f2(mean(ss.map(d=>d.gpa)))}`,`(${so.length} short sleepers who work less: ${f2(mean(so.map(d=>d.gpa)))})`];
+   const w=Math.max(...txt.map(s=>textW(s,nf,600)))+4,hh=txt.length*lh+4,cands=[];
+   for(let t=PB.b-hh;t>=y(2.75);t-=6)for(let l=x(narrow?5.4:6.55);l<=PB.r-w;l+=6)cands.push([l,t]);
+   cands.sort((a,b)=>Math.hypot(a[0]-x(6.55),a[1]-(PB.b-hh))-Math.hypot(b[0]-x(6.55),b[1]-(PB.b-hh)));
+   const b=spot(w,hh,cands,boxes,PB);
+   if(b){const n=el("g",{class:"note"},svg);lines(n,b.l+2,b.t+nf,txt,lh);boxes.push(b);
+    const cxm=x(mean(ss.map(d=>d.sleep))),cym=y(mean(ss.map(d=>d.gpa))),sx=b.l-4,sy=Math.min(b.b-4,Math.max(b.t+4,cym)),L=Math.hypot(cxm-sx,cym-sy);
+    if(L>30)el("line",{x1:sx,y1:sy,x2:sx+(cxm-sx)*(1-14/L),y2:sy+(cym-sy)*(1-14/L)},n)}}}
+ /* line labels at the right edge, stacked so they never collide */
+ if(!narrow){items.forEach(it=>{it.y=Math.max(m.t,Math.min(H-m.b,y(it.f.b0+it.f.b1*Math.min(it.f.xmax,X.hi))))});
+  const lh=fs+3,hh=2*lh+4;items.sort((a,b)=>a.y-b.y);let prev=m.t-4;items.forEach(it=>{it.top=Math.max(it.y-lh+2,prev+4);prev=it.top+hh});
+  const over=prev-(H-m.b);if(over>0)items.forEach(it=>it.top-=over);
+  items.forEach(it=>{const gl=el("g",{class:"elab "+it.cls},svg);el("text",{x:W-m.r+12,y:it.top+fs,class:"t"},gl,it.t);el("text",{x:W-m.r+12,y:it.top+fs+lh},gl,it.v)})}
+ /* the selected student's ID beside its dot */
+ if(state.sel){const d=byId(state.sel),cx=x(d[X.k]),cy=y(d.gpa),fw=textW(d.id,fsz("idlab"),700)+2,fh2=fsz("idlab")+2;
+  const own=boxes.filter(b=>Math.abs((b.l+b.r)/2-cx)<0.5&&Math.abs((b.t+b.b)/2-cy)<0.5);
+  const b=spot(fw,fh2,[[cx+10,cy-fh2/2],[cx-10-fw,cy-fh2/2],[cx-fw/2,cy-12-fh2],[cx-fw/2,cy+12],[cx+10,cy-fh2-6],[cx+10,cy+6],[cx-10-fw,cy-fh2-6],[cx-10-fw,cy+6],[cx+18,cy-fh2/2],[cx-18-fw,cy-fh2/2]],boxes.filter(o=>!own.includes(o)),{l:0,t:0,r:W,b:H});
+  if(b)el("text",{class:"idlab",x:b.l+1,y:b.b-3},svg,d.id)}
+ return H}
+
+/* ---------- Slides 2 and 4: two intervals per row (heavy workers vs everyone else) ---------- */
+function drawTwo(svg,W,rows,opt){
+ const narrow=W<560,P=state.present,c=state.cutoff,vf=fsz("v"),nf=fsz("rname"),sf=fsz("rsub");
+ const labW=narrow?112:(P?240:210),valW=narrow?50:(P?92:82),x0=labW,x1=W-2*valW-(narrow?8:16);
+ const est=rows.filter(o=>!o.hdr).flatMap(o=>[o.h,o.r]).filter(Boolean).map(f=>f.b1);
+ const dlo=Math.min(-0.2,Math.floor((Math.min(...est)-0.12)*10)/10),dhi=Math.max(0.6,Math.ceil((Math.max(...est)+0.12)*10)/10),x=linear(dlo,dhi,x0,x1);
+ const top=34,axisH=46,hdrH=26,nRows=rows.filter(o=>!o.hdr).length,nHdr=rows.length-nRows;
+ const av=availH(240);let rowH=narrow?46:42;if(av&&!narrow)rowH=Math.max(26,Math.min(52,(av-top-axisH-nHdr*hdrH)/nRows));
+ const twoLine=rowH>=38,H=top+nRows*rowH+nHdr*hdrH+axisH;svg.setAttribute("height",H);
+ const ax=el("g",{class:"axis","aria-hidden":"true"},svg),g=el("g",{class:"grid"},svg);
+ const tks=ticks(dlo,dhi,narrow?3:6);tks.forEach(t=>{el("line",{x1:x(t),x2:x(t),y1:top-6,y2:H-axisH+4},g);el("text",{x:x(t),y:H-axisH+20,"text-anchor":"middle"},ax,t===0?"0":sgn(t,1))});
+ el("line",{class:"zero",x1:x(0),x2:x(0),y1:top-6,y2:H-axisH+4},svg);
+ el("text",{class:"lab",x:Math.min(Math.max((x0+x1)/2,textW(opt.axis,12.5)/2+4),W-textW(opt.axis,12.5)/2-4),y:H-10,"text-anchor":"middle"},ax,opt.axis);
+ const cH=x1+(narrow?8:16)+valW/2,cR=cH+valW;
+ el("text",{class:"colh hi",x:cH,y:top-12,"text-anchor":"middle"},svg,opt.heads?opt.heads[0]:narrow?`● ${c}+`:`● ${c}+ h`);
+ el("text",{class:"colh",x:cR,y:top-12,"text-anchor":"middle"},svg,opt.heads?opt.heads[1]:narrow?`○ <${c}`:`○ Under ${c}`);
+ if(!narrow)el("text",{class:"colh",x:x0,y:top-12},svg,opt.colLabel);
+ let yy=top;rows.forEach(o=>{
+  if(o.hdr){el("line",{class:"hdrline",x1:0,x2:W,y1:yy+hdrH-6,y2:yy+hdrH-6},svg);el("text",{class:"hdr",x:2,y:yy+hdrH-11},svg,o.hdr);yy+=hdrH;return}
+  const sel=state.rows[opt.id]===o.key,cy=yy+rowH/2;
+  const gr=el("g",{class:"row"+(sel?" sel":""),"data-action":"row","data-arg":o.key,"aria-pressed":String(sel),role:"button",tabindex:"0",
+   "aria-label":`${o.label}: ${o.h?sgn(o.h.b1):"too few"} for heavy workers, ${o.r?sgn(o.r.b1):"too few"} for the rest`},svg);
+  el("rect",{class:"rh",x:0,y:yy+1,width:W,height:rowH-2,rx:6},gr);
+  const name=narrow?(o.short||o.label):o.label,sub=o.sub||`n = ${o.nh} | ${o.nr}`;
+  if(twoLine){el("text",{class:"rname"+(o.strong?" strong":""),x:6,y:cy-2},gr,name);el("text",{class:"rsub",x:6,y:cy+sf+1},gr,sub)}
+  else{const t=el("text",{class:"rname"+(o.strong?" strong":""),x:6,y:cy+nf/2-1},gr,name);if(textW(name,nf,o.strong?650:400)+textW(sub,sf)+18<labW)el("tspan",{class:"rsub",dx:8},t,sub)}
+  [[o.h,"hi",-6],[o.r,"rest",6]].forEach(([f,cls,dy])=>{if(!f)return;const yv=cy+dy,a=Math.max(f.lo,dlo),b=Math.min(f.hi,dhi);
+   el("line",{class:"ci "+cls,x1:x(a),x2:x(b),y1:yv,y2:yv},gr);
+   if(f.lo<dlo)el("path",{class:"tip "+cls,d:`M${x(dlo)-5},${yv}l6,-3.5v7z`},gr);if(f.hi>dhi)el("path",{class:"tip "+cls,d:`M${x(dhi)+5},${yv}l-6,-3.5v7z`},gr);
+   el("circle",{class:"dot "+cls,cx:x(f.b1),cy:yv,r:cls==="hi"?5:4.5},gr)});
+  el("text",{class:"v hi",x:cH,y:cy+vf/2-1,"text-anchor":"middle"},gr,o.h?sgn(o.h.b1):"—");
+  el("text",{class:"v",x:cR,y:cy+vf/2-1,"text-anchor":"middle"},gr,o.r?sgn(o.r.b1):"—");
+  yy+=rowH});
+ return H}
+
+/* ---------- Slide 3: each measure's correlation with GPA, before and after holding the others fixed ---------- */
+function drawFactors(svg,W){
+ const narrow=W<560,P=state.present,vf=fsz("v"),sf=fsz("rsub");
+ const labW=narrow?100:(P?200:170),valW=narrow?92:(P?170:150),x0=labW,x1=W-valW-(narrow?6:18),dlo=-0.6,dhi=0.6,x=linear(dlo,dhi,x0,x1);
+ const top=narrow?48:34,axisH=46,av=availH(240);let rowH=narrow?64:60;if(av&&!narrow)rowH=Math.max(44,Math.min(80,(av-top-axisH)/MEAS.length));
+ const H=top+MEAS.length*rowH+axisH;svg.setAttribute("height",H);
+ const ax=el("g",{class:"axis","aria-hidden":"true"},svg),g=el("g",{class:"grid"},svg);
+ ticks(dlo,dhi,narrow?3:6).forEach(t=>{el("line",{x1:x(t),x2:x(t),y1:top-6,y2:H-axisH+4},g);el("text",{x:x(t),y:H-axisH+20,"text-anchor":"middle"},ax,t===0?"0":sgn(t,1))});
+ el("line",{class:"zero",x1:x(0),x2:x(0),y1:top-6,y2:H-axisH+4},svg);
+ const axl="Correlation with GPA (r)";el("text",{class:"lab",x:Math.max((x0+x1)/2,textW(axl,12.5)/2+4),y:H-10,"text-anchor":"middle"},ax,axl);
+ if(narrow){el("text",{class:"colh",x:0,y:16},svg,"○ on its own");el("text",{class:"colh hi",x:0,y:34},svg,"● with the other three held fixed")}
+ else{el("text",{class:"colh",x:x0,y:top-12},svg,"○ on its own   ● with the other three held fixed");el("text",{class:"colh",x:W-valW/2-4,y:top-12,"text-anchor":"middle"},svg,"r → held fixed")}
+ MEAS.forEach((mm,i)=>{const yy=top+i*rowH,cy=yy+rowH/2-(rowH>=56?4:0),sel=state.rows.factors===mm.k,on=sig(mm.adj);
+  const gr=el("g",{class:"row"+(sel?" sel":""),"data-action":"row","data-arg":mm.k,"aria-pressed":String(sel),role:"button",tabindex:"0",
+   "aria-label":`${mm.name}: r ${rfmt(mm.raw.r)} on its own, ${rfmt(mm.adj.r)} with the others held fixed`},svg);
+  el("rect",{class:"rh",x:0,y:yy+1,width:W,height:rowH-2,rx:6},gr);
+  el("text",{class:"rname"+(on?" strong":""),x:6,y:cy+1},gr,mm.name);el("text",{class:"rsub",x:6,y:cy+sf+4},gr,mm.sub);
+  const xa=x(mm.raw.r),xb=x(mm.adj.r),dir=Math.sign(xb-xa);
+  if(Math.abs(xb-xa)>16){el("line",{class:"dumb",x1:xa+dir*6,x2:xb-dir*11,y1:cy,y2:cy},gr);el("path",{class:"arrowhead",d:`M${xb-dir*6},${cy}l${-dir*6},-4v8z`},gr)}
+  el("circle",{class:"dot raw",cx:xa,cy,r:4.5},gr);el("circle",{class:"dot adj"+(on?" on":""),cx:xb,cy,r:5},gr);
+  const vx=W-valW/2-4;el("text",{class:"v"+(on?" hi":""),x:vx,y:cy+vf/2-2,"text-anchor":"middle"},gr,`${rfmt(mm.raw.r)} → ${rfmt(mm.adj.r)}`);
+  el("text",{class:"v small",x:vx,y:cy+vf/2+sf+2,"text-anchor":"middle"},gr,pfmt(mm.adj.p)+(on||narrow?"":" · no clear link"))});
+ return H}
+
+/* ---------- Words for each slide, computed from the data ---------- */
+function words(){
+ const c=state.cutoff,s=sid();
+ if(s==="answer"){const{X,sub,fh,fr,fa}=answerFits(),pre=state.group==="all"?"":`Among ${gname(state.group)}, `;let t;
+  const dir=f=>f.b1>0?"higher":"lower",low=s=>pre?s.charAt(0).toLowerCase()+s.slice(1):s;
+  if(!fh||!fr)t=`${pre}too few students work ${fh?"under":"at least"} ${c} hours a week to compare`;
+  else if(sig(fh)&&!sig(fr))t=pre+low(`${X.subject} goes with ${dir(fh)} grades mainly for students who work ${c}+ hours a week`);
+  else if(sig(fh)&&sig(fr))t=pre+low(`${X.subject} goes with ${dir(fh)} grades in both groups, ${Math.abs(fh.b1)>Math.abs(fr.b1)?"more steeply":"less steeply"} for those working ${c}+ hours`);
+  else if(!sig(fh)&&!sig(fr))t=pre+low(`${X.name} shows no clear link to grades in either group`);
+  else t=pre+low(`${X.subject} goes with ${dir(fr)} grades only for students working under ${c} hours`);
+  const nh=sub.filter(d=>isHeavy(d)).length,nr=sub.length-nh;
+  const dek=(fh&&fr?`Among the ${nh} classmates who work ${c}+ paid hours a week, ${X.perLong} goes with ${sgn(fh.b1*X.scale)} GPA (r = ${rfmt(fh.r)}); among the other ${nr}, ${sgn(fr.b1*X.scale)} (r = ${rfmt(fr.r)}). `:"")+
+   (fa?`All ${fa.n} together: ${sgn(fa.b1*X.scale)} (r = ${rfmt(fa.r)}).`:"")+(state.x==="bed"?" Slide 3 shows this runs through sleep: at the same amount of sleep, bedtime adds nothing.":"");
+  return {t:t.charAt(0).toUpperCase()+t.slice(1),dek,notes:`Source: my survey of 80 classmates; every answer is self-reported. Each dot is one classmate. Lines are least-squares fits within each group; the dashed line fits ${state.group==="all"?"everyone":"this group"} together. Heavy work = at least ${c} paid hours a week; move the slider to change the cutoff. Correlation, not cause.`}}
+ if(s==="who"){const rows=whoRows().filter(o=>!o.hdr&&o.key!=="all"),cmp=rows.filter(o=>o.h&&o.r),k=cmp.filter(o=>o.h.b1>o.r.b1).length,ns=rows.map(o=>o.nh);
+  return {t:k===cmp.length&&k>0?`In every major and every class year, sleep tracks GPA more steeply for students working ${c}+ hours`:`In ${k} of ${cmp.length} majors and class years, sleep tracks GPA more steeply for students working ${c}+ hours`,
+   dek:`GPA change per extra hour of sleep inside each group: ● students who work ${c}+ h a week, ○ everyone else. Each group has only ${Math.min(...ns)}–${Math.max(...ns)} heavy workers, so their intervals are wide.`,
+   notes:`Dots are least-squares slopes of GPA on sleep; whiskers are 95% confidence intervals, and arrows mark intervals that run past the axis. Average GPA barely differs by class year (${f2(GPA_BY_YEAR[0])}–${f2(GPA_BY_YEAR[1])}) or major (${f2(GPA_BY_MAJOR[0])}–${f2(GPA_BY_MAJOR[1])}). With 8 subgroups, expect one or two to look unusual by chance.`,
+   hint:"Select a row to see that group's numbers."}}
+ if(s==="factors"){const on=MEAS.filter(m=>sig(m.adj)),off=MEAS.filter(m=>!sig(m.adj)),nm=(m,i)=>i===0?m.name:m.name.toLowerCase(),join=a=>a.length>1?a.slice(0,-1).join(", ")+" and "+a[a.length-1]:a[0];
+  const bed=MEAS.find(m=>m.k==="bed"),caf=MEAS.find(m=>m.k==="caf");
+  return {t:`${join(on.map(nm))} each predict GPA on their own; ${join(off.map(m=>m.name.toLowerCase()))} ${off.length>1?"don't":"doesn't"}`,
+   dek:`Bedtime drops out because late sleepers simply sleep less (bedtime and sleep: r = ${rfmt(bed.withSleep)}). Caffeine was never linked to GPA (r = ${rfmt(caf.raw.r)}), though heavy users sleep less (r = ${rfmt(caf.withSleep)}).`,
+   notes:`○ Pearson correlation with GPA (n = 80). ● Partial correlation holding the other three measures fixed, the same test as a multiple regression of GPA on all four (p-values from that regression). Bedtime is counted in hours after midnight carried over, so 00:30 sorts after 23:30.`,
+   hint:"Select a measure to see its intervals and what it travels with."}}
+ if(s==="checks"){const rows=checkRows(),hs=rows.map(o=>o.h).filter(Boolean),rs=rows.map(o=>o.r).filter(Boolean),mn=Math.min(...hs.map(f=>f.b1)),mx=Math.max(...hs.map(f=>f.b1)),rx=Math.max(...rs.map(f=>f.b1));
+  const allSig=hs.every(f=>f.lo>0);
+  return {t:`The gap survives every check: ${sgn(mn)} to ${sgn(mx)} per hour of sleep for heavy workers, ${sgn(rx)} or less for the rest`,
+   dek:`GPA change per extra hour of sleep under five versions of the analysis: ● students who work long hours, ○ everyone else, with 95% intervals.${allSig?" The heavy-work interval never reaches zero.":""}`,
+   notes:`Without any cutoff, a model of GPA on sleep × weekly work hours says the same thing: sleep's slope grows by ${sgn(INTER.b[3],3)} GPA for every extra work hour a week (${pfmt(INTER.p[3])}), from ${sgn(condSlope(0))} at 0 h to ${sgn(condSlope(15))} at 15 h and ${sgn(condSlope(30))} at 30 h.`,
+   hint:"Select a check to see what it changes."}}
+ return {t:"The link is strong, but it's a correlation: this survey can't show that sleeping more would raise anyone's GPA",dek:"What an expert in the room will ask, and how the data answers.",notes:""}}
+
+/* ---------- Detail panel ---------- */
+const ci=f=>`${sgn(f.lo)} to ${sgn(f.hi)}`;
+function panelHTML(){
+ const s=sid(),c=state.cutoff,clr='<p style="margin:12px 0 0"><button class="btn" data-action="clear">Clear</button></p>';
+ if(s==="answer"){const d=state.sel&&byId(state.sel),{X,h,r,fh,fr}=answerFits(),stepBtns=`<p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span>Step through students</span><button class="btn" data-action="prevPt" aria-label="Previous student">‹ Prev</button><button class="btn" data-action="nextPt" aria-label="Next student">Next ›</button></p>`;
+  if(!d){const sh=h.length?mean(h.map(d=>d.sleep)):0,sr=r.length?mean(r.map(d=>d.sleep)):0;
+   return `<p>Select a dot, or find a student by ID, to see every answer they gave.</p>`+(h.length&&r.length?`<p>The <span class="em">${h.length}</span> classmates who work ${c}+ hours a week sleep ${sh.toFixed(1)} h a night on average, against ${sr.toFixed(1)} h for the other ${r.length}. Their average GPA is ${f2(mean(h.map(d=>d.gpa)))} against ${f2(mean(r.map(d=>d.gpa)))}.</p>`:"")+
+    `<p>Drag the cutoff to see where the split stops mattering, or plot GPA against bedtime or caffeine instead.</p>`+stepBtns}
+  const hv=isHeavy(d),f=hv?fh:fr,pred=f?f.b0+f.b1*d[X.k]:null;
+  return `<h2>${esc(d.id)}</h2><p class="sub">${esc(d.year)} · ${esc(d.major)}</p><dl><dt>GPA</dt><dd>${f2(d.gpa)}</dd><dt>Sleep</dt><dd>${d.sleep.toFixed(1)} h a night</dd><dt>Bedtime</dt><dd>${esc(d.bedStr)}</dd><dt>Caffeine</dt><dd>${d.caf} mg a day</dd><dt>Paid work</dt><dd>${d.work} h a week</dd></dl>`+
+   (pred!=null?`<p style="margin-top:10px">${hv?`Works ${c}+ hours`:`Works under ${c} hours`}. For that group, the line predicts a GPA of ${f2(pred)} at this ${X.name.toLowerCase()}; ${esc(d.id)} is ${Math.abs(d.gpa-pred).toFixed(2)} ${d.gpa>=pred?"above":"below"} it.</p>`:"")+stepBtns+clr}
+ if(s==="who"){const o=whoRows().find(o=>o.key===state.rows.who);
+  if(!o)return `<p>Each row compares two slopes inside one group: how much higher GPA runs per extra hour of sleep, for students who work ${c}+ hours a week (●) and for everyone else (○).</p><p>A dot far right of the dashed zero line means sleep and grades travel together; whiskers show how sure we can be.</p>`;
+  const part=(lab,f,n,g,sl)=>`<h3>${lab} (n = ${n})</h3>`+(f?`<dl><dt>Slope</dt><dd>${sgn(f.b1)} per hour</dd><dt>95% CI</dt><dd>${ci(f)}</dd><dt>r</dt><dd>${rfmt(f.r)} (${pfmt(f.p)})</dd><dt>GPA</dt><dd>${f2(g)} average</dd><dt>Sleep</dt><dd>${sl.toFixed(1)} h average</dd></dl>`:`<p>Too few students to fit a line.</p>`);
+  return `<h2>${esc(o.label)}</h2><p class="sub">${o.nh+o.nr} students</p>`+part(`Work ${c}+ h a week`,o.h,o.nh,o.gpaH,o.slH)+part(`Under ${c} h`,o.r,o.nr,o.gpaR,o.slR)+clr}
+ if(s==="factors"){const m=MEAS.find(m=>m.k===state.rows.factors);
+  if(!m)return `<p>○ is each measure's plain correlation with GPA. ● is what is left once the other three are held fixed: does it still tell you anything about grades?</p><p>Blue means the 95% interval stays clear of zero.</p>`;
+  const why={sleep:"Sleep keeps a real link to GPA even among students with the same bedtime, caffeine and work hours.",bed:"Late bedtimes go with lower GPAs only because late sleepers sleep less. At the same amount of sleep, bedtime tells you nothing more.",
+   caf:"Caffeine has no clear link to GPA either way. Heavy caffeine users do sleep less, which is a separate story.",work:"Long work hours go with lower GPAs even at the same amount of sleep, and (slide 1) they make sleep matter more."}[m.k];
+  return `<h2>${m.name}</h2><p class="sub">${m.sub}</p><dl><dt>On its own</dt><dd>r = ${rfmt(m.raw.r)}</dd><dt>95% CI</dt><dd>${rfmt(m.raw.lo)} to ${rfmt(m.raw.hi)}</dd><dt>Held fixed</dt><dd>r = ${rfmt(m.adj.r)} (${pfmt(m.adj.p)})</dd><dt>95% CI</dt><dd>${rfmt(m.adj.lo)} to ${rfmt(m.adj.hi)}</dd>`+
+   (m.k!=="sleep"?`<dt>With sleep</dt><dd>r = ${rfmt(m.withSleep)}</dd>`:"")+`</dl><p style="margin-top:10px">${why}</p>`+clr}
+ if(s==="checks"){const o=checkRows().find(o=>o.key===state.rows.checks);
+  if(!o)return `<p>Each row reruns the main comparison a different way. If the finding were a fluke of one choice, it would shrink or vanish in some row.</p><p>The model with no cutoff at all is in the note below the chart.</p>`;
+  const part=(lab,f,n)=>`<h3>${lab} (n = ${n})</h3>`+(f?`<dl><dt>Slope</dt><dd>${sgn(f.b1)} per hour</dd><dt>95% CI</dt><dd>${ci(f)}</dd><dt>p</dt><dd>${pfmt(f.p).replace(/^p = |^p /,"")}</dd></dl>`:"<p>Too few students.</p>");
+  const cut=o.key.startsWith("cut")?+o.key.slice(3):c;
+  return `<h2>${esc(o.label)}</h2><p>${esc(o.why)}</p>`+part(`Work ${cut}+ h a week`,o.h,o.nh)+part(`Under ${cut} h`,o.r,o.nr)+clr}
+ return ""}
+
+/* ---------- Data table mirroring the current slide ---------- */
+function tableHTML(){
+ const s=sid(),c=state.cutoff;
+ if(s==="answer")return ["All 80 classmates as a table",`<thead><tr><th>ID</th><th>Year</th><th>Major</th><th class="n">Sleep (h)</th><th class="n">Bedtime</th><th class="n">Caffeine (mg)</th><th class="n">Work (h/wk)</th><th class="n">GPA</th></tr></thead><tbody>`+
+  D.map(d=>`<tr><td>${d.id}</td><td>${esc(d.year)}</td><td>${esc(d.major)}</td><td class="n">${d.sleep.toFixed(1)}</td><td class="n">${d.bedStr}</td><td class="n">${d.caf}</td><td class="n">${d.work}</td><td class="n">${f2(d.gpa)}</td></tr>`).join("")+"</tbody>"];
+ const two=(rows,first)=>`<thead><tr><th>${first}</th><th class="n">n (${c}+ h)</th><th class="n">Slope</th><th class="n">95% CI</th><th class="n">n (other)</th><th class="n">Slope</th><th class="n">95% CI</th></tr></thead><tbody>`+
+  rows.filter(o=>!o.hdr).map(o=>`<tr><td>${esc(o.label)}</td><td class="n">${o.nh}</td><td class="n">${o.h?sgn(o.h.b1):"—"}</td><td class="n">${o.h?ci(o.h):"—"}</td><td class="n">${o.nr}</td><td class="n">${o.r?sgn(o.r.b1):"—"}</td><td class="n">${o.r?ci(o.r):"—"}</td></tr>`).join("")+"</tbody>";
+ if(s==="who")return ["Slopes by group as a table",two(whoRows(),"Group")];
+ if(s==="checks")return ["Checks as a table",two(checkRows(),"Check")];
+ if(s==="factors")return ["Correlations as a table",`<thead><tr><th>Measure</th><th class="n">r with GPA</th><th class="n">95% CI</th><th class="n">r, others held fixed</th><th class="n">95% CI</th><th class="n">p</th></tr></thead><tbody>`+
+  MEAS.map(m=>`<tr><td>${m.name}</td><td class="n">${rfmt(m.raw.r)}</td><td class="n">${rfmt(m.raw.lo)} to ${rfmt(m.raw.hi)}</td><td class="n">${rfmt(m.adj.r)}</td><td class="n">${rfmt(m.adj.lo)} to ${rfmt(m.adj.hi)}</td><td class="n">${pfmt(m.adj.p).replace(/^p = |^p /,"")}</td></tr>`).join("")+"</tbody>"];
+ return null}
+
+function limitsHTML(){
+ const c=state.cutoff,h=D.filter(d=>isHeavy(d)),h8=h.filter(d=>d.sleep>=8).length,ns=[...YEARS,...MAJORS].map(g=>D.filter(d=>(d.year===g||d.major===g)&&isHeavy(d)).length);
+ const bed=MEAS.find(m=>m.k==="bed"),wk=[Math.min(...WAKE),Math.max(...WAKE)],am=v=>{const t=clock(v);return(+t.slice(0,2))+":"+t.slice(3)+" am"};
+ return `<div><h2>What this survey can't show</h2><ul>
+ <li><b>Cause.</b> Sleeping more might not raise grades. Students who are falling behind may stay up to catch up, and long shifts may hurt sleep and grades at the same time.</li>
+ <li><b>Everyone.</b> These are 80 classmates from one course, not a random sample of students.</li>
+ <li><b>Exact numbers.</b> Sleep, bedtime, caffeine, work hours and GPA are all self-reported.</li>
+ <li><b>The top of the line.</b> Only ${h8} of the ${h.length} heavy workers sleep 8 hours or more, so the right end of their line rests on very few people.</li>
+ <li><b>Small groups.</b> Each major or class year has only ${Math.min(...ns)}–${Math.max(...ns)} heavy workers.</li></ul></div>
+ <div><h2>How I checked it</h2><ul>
+ <li><b>Sanity checks pass.</b> Later bedtimes go with less sleep (r = ${rfmt(bed.withSleep)}), as they must. Bedtime plus sleep gives wake-up times from ${am(wk[0])} to ${am(wk[1])}, all plausible. No answers are missing; GPAs run ${f2(Math.min(...D.map(d=>d.gpa)))}–${f2(Math.max(...D.map(d=>d.gpa)))}.</li>
+ <li><b>Method.</b> Least-squares slope of GPA on sleep within each group, with 95% confidence intervals; partial correlations for the other measures; and a sleep × work-hours interaction model (${pfmt(INTER.p[3])}), which needs no cutoff.</li>
+ <li><b>The cutoff.</b> ${c} hours is my choice. 10 and 20 hours give the same picture (slide 4), and the slider on slide 1 tries any cutoff from 5 to 25.</li>
+ <li><b>Outliers.</b> The two lowest GPAs (${LOWEST.map(d=>f2(d.gpa)).join(" and ")}) belong to heavy workers. Without them, the heavy-work slope is still ${sgn(fit1(D.filter(d=>isHeavy(d)&&!LOWEST.includes(d)),"sleep").b1)} per hour.</li></ul></div>`}
+
+/* ---------- Render everything from state ---------- */
+function draw(focus){
+ const s=sid(),W=Math.max(280,host.clientWidth-16);probe=el("svg",{width:0,height:0,style:"position:absolute"});host.replaceChildren(probe);
+ if(s==="limits"){host.replaceChildren();lastW=host.clientWidth;return}
+ const svg=el("svg",{width:W,height:300,role:"group"});host.replaceChildren(svg,probe);
+ if(s==="answer"){svg.setAttribute("aria-label","Scatterplot of GPA against "+XV[state.x].name.toLowerCase()+", one dot per classmate");drawAnswer(svg,W)}
+ else if(s==="who"){svg.setAttribute("aria-label","Slope of GPA on sleep by group");drawTwo(svg,W,whoRows(),{id:"who",axis:"GPA change per extra hour of sleep",colLabel:"Slope with 95% interval"})}
+ else if(s==="factors"){svg.setAttribute("aria-label","Correlation of each measure with GPA");drawFactors(svg,W)}
+ else{svg.setAttribute("aria-label","Robustness checks");drawTwo(svg,W,checkRows(),{id:"checks",axis:"GPA change per extra hour of sleep",colLabel:"Slope with 95% interval",heads:["● Heavy","○ Rest"]})}
+ probe.remove();
+ if(focus){const f=host.querySelector('.pt[tabindex="0"]');f&&f.focus()}
+ lastW=host.clientWidth}
+
+function render(focus){
+ const s=sid(),w=words();
+ document.body.classList.toggle("present",state.present);
+ $("#headline").textContent=w.t;$("#dek").textContent=w.dek;document.title=w.t;
+ $("#tabs").innerHTML=STEPS.map((st,i)=>`<button data-action="go" data-arg="${i}" aria-pressed="${i===state.step}"><span class="num">${i+1}</span>${st.tab}</button>`).join("");
+ $("#count").textContent=`${state.step+1} / ${STEPS.length}`;
+ document.querySelector('[data-action="prev"]').disabled=state.step===0;document.querySelector('[data-action="next"]').disabled=state.step===STEPS.length-1;
+ $("#presentBtn").setAttribute("aria-pressed",String(state.present));$("#presentBtn").textContent=state.present?"Exit present":"Present";
+ $("#zone1").hidden=s!=="answer";$("#zoneN").hidden=s==="answer"||s==="limits";$("#hint").textContent=w.hint||"";
+ document.querySelectorAll('[data-action="x"]').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.arg===state.x)));
+ $("#cut").value=state.cutoff;$("#cutv").textContent=state.cutoff;$("#group").value=state.group;
+ if($("#find")!==document.activeElement)$("#find").value=state.find;
+ document.querySelector('[data-action="reset"]').disabled=!ACTIONS.reset.when();
+ $("#stage").hidden=s==="limits";$("#textslide").hidden=s!=="limits";if(s==="limits")$("#textslide").innerHTML=limitsHTML();
+ const narrow=host.clientWidth<560;
+ if(s==="answer"&&narrow){const{X,fh,fr,fa}=answerFits(),c=state.cutoff;$("#key").hidden=false;
+  $("#key").innerHTML=(fh?`<span class="k-hi"><i class="sw hi"></i><b>Work ${c}+ h/wk</b> (${fh.n}): ${sgn(fh.b1*X.scale)} GPA ${X.per}</span>`:"")+(fr?`<span><i class="sw rest"></i><b>Under ${c} h</b> (${fr.n}): ${sgn(fr.b1*X.scale)} ${X.per}</span>`:"")+(fa?`<span><i class="sw all"></i>All ${fa.n} together: ${sgn(fa.b1*X.scale)}</span>`:"")}
+ else $("#key").hidden=true;
+ $("#notes").textContent=w.notes;$("#notes").hidden=!w.notes;
+ const tb=tableHTML();$("#mirror").hidden=!tb;if(tb){$("#mirrorSum").textContent=tb[0];$("#table").innerHTML=tb[1]}
+ $("#panel").innerHTML=panelHTML();
+ draw(focus)}
+
+$("#group").innerHTML=`<option value="all">Everyone (80)</option><optgroup label="Major">`+MAJORS.map(m=>`<option value="${esc(m)}">${esc(m)} (${D.filter(d=>d.major===m).length})</option>`).join("")+
+ `</optgroup><optgroup label="Class year">`+YEARS.map(y=>`<option value="${y}">${y} (${D.filter(d=>d.year===y).length})</option>`).join("")+"</optgroup>";
+$("#ids").innerHTML=D.map(d=>`<option value="${d.id}">`).join("");
+
+/* ---------- One dispatcher each for clicks, field changes and keys ---------- */
+document.addEventListener("click",e=>{const t=e.target.closest("[data-action]");if(t&&!t.disabled)act(t.dataset.action,t.dataset.arg)});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.change)act(t.dataset.change,t.value)});
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset&&t.dataset.change)act(t.dataset.change,t.value)});
+document.addEventListener("keydown",e=>{
+ if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
+ const m=e.target.closest&&e.target.closest("[data-action]");
+ if((e.key==="Enter"||e.key===" ")&&m&&m.tagName!=="BUTTON"){e.preventDefault();act(m.dataset.action,m.dataset.arg);return}
+ const k=e.key.length===1?e.key.toLowerCase():e.key;
+ for(const[name,a]of Object.entries(ACTIONS))if((a.keys||[]).includes(k)){e.preventDefault();act(name);return}});
+new ResizeObserver(()=>{if(Math.abs(host.clientWidth-lastW)>1)render()}).observe(host);
+let rz;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(state.present)render()},80)});
+
+/* ---------- The contract scripts/verify_ui.py checks ---------- */
+window.__viz={actions:ACTIONS,act,state:()=>state,
+ reveal:[
+  {field:"avg_sleep_hours, gpa",at:"rest",expect:"each extra hour of sleep"},
+  {field:"work_hours_per_week",at:"rest",expect:"work 15+ paid hours"},
+  {field:"student_id",at:"select",setup:[["select","S038"]],expect:"S038"},
+  {field:"class_year, major_area",at:"select",setup:[["select","S038"]],expect:"First-year · Arts"},
+  {field:"usual_bedtime",at:"select",setup:[["select","S038"]],expect:"00:23"},
+  {field:"caffeine_mg_per_day",at:"select",setup:[["select","S038"]],expect:"270 mg a day"},
+  {field:"gpa (exact)",at:"select",setup:[["select","S038"]],expect:"1.91"},
+  {field:"slope by major",at:"select",setup:[["go","1"],["row","Arts"]],expect:"Work 15+ h a week (n = 6)"},
+  {field:"bedtime vs GPA held fixed",at:"select",setup:[["go","2"],["row","bed"]],expect:"only because late sleepers sleep less"}],
+ stress:[
+  {name:"student selected",setup:[["select","S038"]]},
+  {name:"Arts only, 25 h cutoff, selected",setup:[["group","Arts"],["cutoff","25"],["select","S028"]]},
+  {name:"against bedtime",setup:[["x","bed"],["select","S037"]]},
+  {name:"against caffeine, 5 h cutoff",setup:[["x","caf"],["cutoff","5"]]},
+  {name:"for whom, row selected",setup:[["go","1"],["row","Arts"]]},
+  {name:"factors, bedtime selected",setup:[["go","2"],["row","bed"]]},
+  {name:"checks, row selected",setup:[["go","3"],["row","drop2"]]},
+  {name:"limits",setup:[["go","4"]]},
+  {name:"present: answer",setup:[["present"]]},
+  {name:"present: for whom",setup:[["go","1"],["present"]]},
+  {name:"present: factors",setup:[["go","2"],["present"]]},
+  {name:"present: checks",setup:[["go","3"],["present"]]},
+  {name:"present: limits",setup:[["go","4"],["present"]]}],
+ gestures:[]};
+render();
+})();
+</script></body></html>

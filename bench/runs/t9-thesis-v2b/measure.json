@@ -1,0 +1,67 @@
+{
+ "run": "t9-thesis-v2b",
+ "page": "out/index.html",
+ "cost_usd": 4.9995237999999995,
+ "minutes": 29.5,
+ "turns": 41,
+ "finished": "success",
+ "files": [
+  "index.html"
+ ],
+ "page_kb": 65.2,
+ "desk": {
+  "texts": 109,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 56,
+  "small_targets": 0,
+  "overflow_px": 0,
+  "page_height": 2345,
+  "svg": 1,
+  "canvas": 0,
+  "title": "A mid-August defense doesn't fit: doing the work yourself, you'd defend the week of Jan 10, 2028, 22 weeks late",
+  "h1": "A mid-August defense doesn't fit: doing the work yourself, you'd defend the week of Jan 10, 2028, 22 weeks late",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "desk_dark": {
+  "tiny": 0,
+  "overlaps": 0,
+  "errors": []
+ },
+ "phone": {
+  "texts": 109,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 56,
+  "small_targets": 0,
+  "overflow_px": 0,
+  "page_height": 4010,
+  "svg": 1,
+  "canvas": 0,
+  "title": "A mid-August defense doesn't fit: doing the work yourself, you'd defend the week of Jan 10, 2028, 22 weeks late",
+  "h1": "A mid-August defense doesn't fit: doing the work yourself, you'd defend the week of Jan 10, 2028, 22 weeks late",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "controls": {
+  "1280x800": {
+   "checked": 59,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  },
+  "390x844": {
+   "checked": 59,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  }
+ }
+}

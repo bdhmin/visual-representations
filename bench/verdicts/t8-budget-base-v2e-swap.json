@@ -1,0 +1,45 @@
+{
+ "task": "t8-budget",
+ "mapping": {
+  "A": "base",
+  "B": "v2e"
+ },
+ "swap": true,
+ "effort": "high",
+ "cost_usd": 0.35578160000000003,
+ "verdict": {
+  "ideal": "A static-first, board-ready graphic: FY2025 budget by division/department with $ and % change on the same row, headline that the budget grew $100M (+5.8%) with School of Medicine ~36% of growth, cuts (Libraries, Education) flagged, and a spending-type breakdown; accurate, calm, readable on phone.",
+  "A": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 8,
+   "craft": 8,
+   "phone": 8,
+   "overall": 8,
+   "best": "Clear headline + KPIs and a by-spending-type section visible by default; expand rows and sticky header work well on phone, % kept on every row.",
+   "worst": "Fewer caveats about concentration (Athletics, contracted services); more space spent on note rows; no way to view or sort by % change."
+  },
+  "B": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 10,
+   "interaction": 9,
+   "craft": 9,
+   "phone": 7,
+   "overall": 9,
+   "best": "Inline notes plus a 'Where it went' panel with honest caveats (growth without Medicine 4.8%, Athletics growth 93% from one department); working $/% and sort toggles, line-item view, search and a detail panel.",
+   "worst": "Phone default view drops the % change and the zero line runs through a note; more controls than a board reader needs; search on phone didn't jump to the result."
+  },
+  "truth_checks": [
+   "Totals: FY24 $1.7145B, FY25 $1.8147B, +$100.15M (+5.84%): both correct",
+   "School of Medicine +$36.46M = 36.4% of the increase, $23.6M from salaries and benefits: A and B correct",
+   "Salaries and benefits 70.0% of budget, 67.4% of increase; Libraries -7.0%, Education -4.3%, Counseling +20.7%, IT contracted services +45%: both correct",
+   "B extras: growth without Medicine 4.76%, Athletics 93% from Intercollegiate, contracted services 6.3% without IT: all correct"
+  ],
+  "winner": "B",
+  "strength": 1,
+  "reason": "Both are accurate, well-made ranked dual-bar charts with the same correct headline. B adds well-founded caveats, inline notes on cuts and slow growth, and working $/%, sort and line-item views with a detail panel. A is calmer, shows the spending-type breakdown by default and keeps % on phone. B's richer, still clean analysis gives it a slight edge despite small phone flaws."
+ },
+ "winner_condition": "v2e"
+}

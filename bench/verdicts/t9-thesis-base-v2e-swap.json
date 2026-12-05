@@ -1,0 +1,45 @@
+{
+ "task": "t9-thesis",
+ "mapping": {
+  "A": "v2e",
+  "B": "base"
+ },
+ "swap": true,
+ "effort": "high",
+ "cost_usd": 0.4507676,
+ "verdict": {
+  "ideal": "A clear verdict on whether an Aug 2027 defense is feasible, based on a schedule that respects both dependencies and one person's limited time, with critical tasks and risks highlighted, options that would close the gap, and easy editing of estimates and dependencies as the year goes on.",
+  "A": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 8,
+   "interaction": 8,
+   "craft": 9,
+   "phone": 8,
+   "overall": 8,
+   "best": "Headline verdict plus a three-line breakdown (dependencies, then time off, then being one person) that explains why the date slips; a clean, editable timeline that fits on a phone.",
+   "worst": "The full task table is tucked away at the bottom; there's less support for tracking progress week to week (no re-plan-from-today)."
+  },
+  "B": {
+   "fit": 9,
+   "answer": 8,
+   "truth": 8,
+   "interaction": 8,
+   "craft": 7,
+   "phone": 6,
+   "overall": 8,
+   "best": "Rich planning tools: editable task table, re-plan from this week, time-off editor, and options split into schedule moves and advisor-level scope decisions, each with an estimated saving.",
+   "worst": "Dense and long; timeline task names cut off and labels overlap at desktop width; small tap targets; on a phone the timeline needs sideways scrolling and the page is about 9,400 px long."
+  },
+  "truth_checks": [
+   "Study 3 chain = 41 weeks, ending Sep 17, 2027: both correct",
+   "Time-weighted work before the defense: about 45.9 weeks with A's shares (A says 46), about 44-45 with B's (B says 45); 34 working weeks to Aug 13 (B 34, A 33 after also removing the CogSci week)",
+   "Leaving Study 3 out lands in late Jul/early Aug: A Aug 6, B Jul 30, both plausible",
+   "Halving data collection in the page moves A to Jan 14, 2028 and B to Dec 23, 2027: both recompute"
+  ],
+  "winner": "A",
+  "strength": 1,
+  "reason": "Both are correct, working planners with honest assumptions. A answers the question in its title and explains the slip with a sharp three-step breakdown; it looks calmer and works better on a phone. B offers more tools for ongoing tracking (task table, re-plan from this week) but is denser, cuts off timeline labels, has overlapping labels and small tap targets, and is clumsier on a phone."
+ },
+ "winner_condition": "v2e"
+}

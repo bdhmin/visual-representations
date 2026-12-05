@@ -1,0 +1,91 @@
+{
+ "run": "t9-thesis-v1",
+ "page": "out/index.html",
+ "cost_usd": 6.839129799999998,
+ "minutes": 36.4,
+ "turns": 49,
+ "finished": "success",
+ "files": [
+  "index.html"
+ ],
+ "page_kb": 66.6,
+ "desk": {
+  "texts": 96,
+  "tiny": 15,
+  "tiny_examples": [
+   "Dec 2026",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun"
+  ],
+  "overlaps": 2,
+  "overlap_examples": [
+   "Ch.2 literature review: revise after com / Study 2 analysis: mixed models",
+   "Send to committee (4 weeks before defens / Job market: applications (Sept\u2013Dec)"
+  ],
+  "controls": 126,
+  "small_targets": 59,
+  "overflow_px": 0,
+  "page_height": 1017,
+  "svg": 1,
+  "canvas": 0,
+  "title": "Thesis year plan",
+  "h1": "Thesis year plan",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "desk_dark": {
+  "tiny": 15,
+  "overlaps": 2,
+  "errors": []
+ },
+ "phone": {
+  "texts": 95,
+  "tiny": 15,
+  "tiny_examples": [
+   "Dec",
+   "F",
+   "M",
+   "A",
+   "M",
+   "J"
+  ],
+  "overlaps": 41,
+  "overlap_examples": [
+   "Ch.2 literature review: revise after com / Study 2 analysis: mixed models",
+   "Ch.2 literature review: revise after com / Study 2 analysis: mixed models",
+   "Ch.2 literature review: revise after com / Study 2 analysis: mixed models",
+   "Ch.2 literature review: revise after com / Study 2 analysis: mixed models",
+   "Ch.2 literature review: revise after com / Study 2 analysis: mixed models",
+   "Ch.2 literature review: revise after com / Ch.3 write-up (Study 1, published paper "
+  ],
+  "controls": 126,
+  "small_targets": 59,
+  "overflow_px": 0,
+  "page_height": 2485,
+  "svg": 1,
+  "canvas": 0,
+  "title": "Thesis year plan",
+  "h1": "Thesis year plan",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "controls": {
+  "1280x800": {
+   "checked": 85,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  },
+  "390x844": {
+   "checked": 85,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  }
+ }
+}

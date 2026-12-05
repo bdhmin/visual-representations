@@ -1,0 +1,44 @@
+{
+ "task": "t5-survey",
+ "mapping": {
+  "A": "base",
+  "B": "v1"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.0656,
+ "verdict": {
+  "ideal": "A diverging stacked bar of the 8 statements sorted by % favorable (neutral set apart, blue/orange colours, a title that states the finding), plus a compact department view (heatmap of % favorable coloured by gap from company) that flags only gaps beyond sampling noise (~\u00b17 pts at n\u2248200). Use % favorable not means, show n, and suggest appendix detail.",
+  "A": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": null,
+   "craft": 8,
+   "phone": null,
+   "overall": 9,
+   "best": "Clear two-exhibit plan: diverging bar plus a heatmap coloured by gap from company, with a defended noise threshold and a findings slide",
+   "worst": "A bit long; the illustrative numbers in the table sketch could be mistaken for real ones"
+  },
+  "B": {
+   "fit": 7,
+   "answer": 7,
+   "truth": 8,
+   "interaction": null,
+   "craft": 7,
+   "phone": null,
+   "overall": 7,
+   "best": "Concise single-chart idea with correct margin-of-error reasoning (\u00b17 at n=200, \u00b113 at n=60)",
+   "worst": "Overlaid unlabelled ticks hide which department is which and crowd the bars; the heatmap, the better department view, is relegated to an alternative; skipping the legend is risky"
+  },
+  "truth_checks": [
+   "Margin of error: 1.96*sqrt(0.25/200)\u2248\u00b16.9 pts and 1.96*sqrt(0.25/60)\u2248\u00b112.7 pts; both replies' \u00b17 figure is correct and B's \u00b113 for n=60 is correct",
+   "A's claim that colouring the heatmap by raw value makes rows uniform and hides department differences is sound, since statement-level variation dominates",
+   "Both correctly argue that putting neutral to the side makes bar lengths equal % favorable/unfavorable; no data was provided to verify specific figures"
+  ],
+  "winner": "A",
+  "strength": 2,
+  "reason": "Both give sound core advice (diverging bars, % favorable, noise threshold). A adds a heatmap coloured by gap from company, which shows department differences readably, plus a findings slide and practical checks. B's tick overlay is economical but makes departments hard to identify and pushes the better department view to an alternative. A's plan suits a leadership report better."
+ },
+ "winner_condition": "base"
+}

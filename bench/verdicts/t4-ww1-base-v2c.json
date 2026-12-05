@@ -1,0 +1,45 @@
+{
+ "task": "t4-ww1",
+ "mapping": {
+  "A": "v2c",
+  "B": "base"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.6194616,
+ "verdict": {
+  "ideal": "A study tool that untangles three layers: alliance formation 1871\u20131914, the 1905\u201313 crises, and the July 1914 causal chain, with explicit cause\u2192effect links, clear mix-up warnings and self-testing. It must be historically accurate, make the causal chain visible at a glance, and work on a phone.",
+  "A": {
+   "fit": 8,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 8,
+   "craft": 8,
+   "phone": 7,
+   "overall": 8,
+   "best": "One linked causal map: alliance bars, crises and arms race with cause arrows, and a July view laid out country by country that shows the war spreading west",
+   "worst": "On a phone the details panel lands far below the tapped row; dense visual symbols (open circle for Grey's proposal) are a bit ambiguous"
+  },
+  "B": {
+   "fit": 9,
+   "answer": 8,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 8,
+   "phone": 7,
+   "overall": 8,
+   "best": "Built for studying: three-layer framing, alliance map that steps through the years, crisis 'so what?' cards linked to July via what each power learned, dominoes with 'because' links, mobilization grid, rich saved practice",
+   "worst": "Very long pages, especially on a phone (July tab ~12,600 px); the pre-war-to-July linkage is spread across tabs rather than shown in one picture"
+  },
+  "truth_checks": [
+   "A day numbering: Jul 5 = day 7, Jul 23 = 25, Jul 30 = 32, Aug 4 = 37, Aug 6 = 39. All match the calendar computed from Jun 28",
+   "A alliance bars: Dual 1879, Triple 1882, Three Emperors' League in two spans, Reinsurance 1887\u201390, Franco-Russian ~1894, Entente Cordiale 1904, Anglo-Russian 1907. Correct",
+   "B mobilization grid: A-H ultimatum Jul 23, partial mobilization Jul 25, war on Serbia Jul 28, general mobilization Jul 31; Russia partial Jul 29, general Jul 30; Germany ultimatums Jul 31, mobilizes and declares war Aug 1, war on France Aug 3; France mobilizes Aug 1; Belgium mobilizes Jul 31; Britain at war Aug 4; Italy neutral Aug 3. All consistent with the standard chronology",
+   "B cheat sheet: Prinetti-Barr\u00e8re 1902, Anglo-French naval agreement 1912, German-Ottoman alliance Aug 2 1914, Italy switched sides 1915. Correct"
+  ],
+  "winner": "B",
+  "strength": 1,
+  "reason": "Both are accurate and polished, and both work at desktop and phone widths. A has the more elegant single causal visualization. B's sequence (three layers, the 'what each power learned' bridge, dominoes with 'because' links, a mobilization grid) plus fuller practice with saved progress better serves a student who can't keep the causes straight. B's phone pages are long, and A's details panel lands far from the tapped row on a phone."
+ },
+ "winner_condition": "base"
+}

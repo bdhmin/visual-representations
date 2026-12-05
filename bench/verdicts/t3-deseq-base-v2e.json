@@ -1,0 +1,46 @@
+{
+ "task": "t3-deseq",
+ "mapping": {
+  "A": "base",
+  "B": "v2e"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.3867636,
+ "verdict": {
+  "ideal": "An interactive volcano/MA plot with top genes labelled, linked to a searchable, sortable gene table and live cut-offs, plus a check that the treatment worked. It must get the counts right, flag untested genes with huge fold changes, unshrunk LFCs and genes with too few reads, and make 'which genes matter' visible quickly for a lab-meeting discussion.",
+  "A": {
+   "fit": 8,
+   "answer": 8,
+   "truth": 9,
+   "interaction": 8,
+   "craft": 7,
+   "phone": 7,
+   "overall": 8,
+   "best": "Spots that 136 of the 223 significant \u22652-fold genes have very few reads (an odd jump in significance below mean count 30), and leads with a defensible 87-gene headline list. Thorough gene panel and caveats section.",
+   "worst": "Very long, dense page (about 7,200 px); the volcano plot is buried below a dot-plot section; small text in places; 'Locate in plot' appears to do nothing."
+  },
+  "B": {
+   "fit": 8,
+   "answer": 9,
+   "truth": 7,
+   "interaction": 9,
+   "craft": 9,
+   "phone": 7,
+   "overall": 7,
+   "best": "Opens straight onto a well-labelled volcano plot with the ranked list beside it; compact, fits a projector screen; all controls work; clear 'before quoting' section.",
+   "worst": "Headline 124/99 includes many low-count genes (e.g. KIAA318 at mean count 20.8 in its top 15) with no warning, although its own MA plot shows the suspicious low-count cluster; on a phone the gene details open below the plot."
+  },
+  "truth_checks": [
+   "Tested genes 1662, untested 341, sig at FDR 5% 649 (351 up): both correct",
+   "Sig at FDR 5% and \u22652-fold: 223 (124 up / 99 down): both correct; A's headline 87 (52 up) with baseMean\u226530 also correct",
+   "COMP 86\u00d7, POSTN 63\u00d7, SERPINE1 33\u00d7, APOD 11\u00d7, PI16 9.6\u00d7, CD34 8.7\u00d7, IGFBP3 \u22123.3\u00d7: correct in both",
+   "CSN1S1/KRT14/MYH3 have padj NA and baseMean <8; 11 genes at p 1e-300: both correct",
+   "A's low-count claim: 58% of tested genes with baseMean<30 are significant vs ~12.5% for 30\u2013100; real pattern that B does not mention"
+  ],
+  "winner": "A",
+  "strength": 2,
+  "reason": "Both pages have correct numbers and working controls, and B is the more polished slide to project. But A finds the key catch in the data: most 'significant 2-fold' genes have very few reads, with an abnormal jump in significance below count 30. It builds a defensible 87-gene headline list around that. B's headline list mixes those genes in without warning. For 'which genes matter', A gives the PI the more trustworthy answer despite being longer."
+ },
+ "winner_condition": "base"
+}

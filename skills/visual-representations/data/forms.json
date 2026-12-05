@@ -1,0 +1,5925 @@
+{
+ "version": "3.0.0",
+ "about": "Single source of truth for viz-pathfinder. `nodes` is the decision path (Structure -> Dimensions -> Spine -> Task -> Characteristics -> Form); `leaves` are the forms; `composition` ranks how a form holds its variables in one frame; `specialists` are domain forms matched by column names. scripts/pathfind.py reads it, and scripts/build_references.py generates references/forms/*.md and references/choosing/{decision-path,dimensionality,composition,specialists}.md from it; `prose` holds the hand-written paragraphs of those pages. Edit the data, then run scripts/build_references.py.",
+ "families": [
+  {
+   "key": "quantities",
+   "name": "Quantities",
+   "covers": "Values measured across categories or items",
+   "corpus_genre": "data-graphic",
+   "corpus_count": 3515
+  },
+  {
+   "key": "time",
+   "name": "Time",
+   "covers": "Values or events indexed by time",
+   "corpus_genre": "data-graphic (timeline, calendar, timekeeping)",
+   "corpus_count": 1393
+  },
+  {
+   "key": "space",
+   "name": "Space",
+   "covers": "Values tied to places, terrain or 3D coordinates",
+   "corpus_genre": "map, drawing",
+   "corpus_count": 1111
+  },
+  {
+   "key": "relations",
+   "name": "Relations",
+   "covers": "Links, nesting and membership between things",
+   "corpus_genre": "knowledge-representation, network diagram",
+   "corpus_count": 796
+  },
+  {
+   "key": "process",
+   "name": "Process and objects",
+   "covers": "Steps, states, components, causes, and physical assemblies",
+   "corpus_genre": "diagram",
+   "corpus_count": 4419
+  },
+  {
+   "key": "records",
+   "name": "Records",
+   "covers": "Exact values to read, look up or act on",
+   "corpus_genre": "notation, instrument-readout, tables",
+   "corpus_count": 2164
+  }
+ ],
+ "nodes": {
+  "root": {
+   "kind": "data",
+   "axis": "Structure",
+   "q": "What shape is the data?",
+   "options": [
+    {
+     "id": "single",
+     "label": "One row of numbers",
+     "hint": "A headline value or a few KPIs",
+     "when": "rows <= 1 && quant >= 1",
+     "to": "single"
+    },
+    {
+     "id": "network",
+     "label": "Links between things",
+     "hint": "Source and target columns",
+     "when": "edge",
+     "to": "network",
+     "family": "relations"
+    },
+    {
+     "id": "hierarchy",
+     "label": "Nested parent and child",
+     "hint": "Parent column or path like a/b/c",
+     "when": "parent",
+     "to": "hierarchy",
+     "family": "relations"
+    },
+    {
+     "id": "sets",
+     "label": "Membership in several sets",
+     "hint": "Two or more true/false columns",
+     "when": "setcols >= 2",
+     "to": "sets",
+     "family": "relations"
+    },
+    {
+     "id": "journey",
+     "label": "A journey: places visited in order",
+     "hint": "Stops with nights, dates or order",
+     "when": "journey",
+     "to": "journey",
+     "family": "space"
+    },
+    {
+     "id": "xyz",
+     "label": "Coordinates in three dimensions",
+     "hint": "x, y, z columns or lat/lon + elevation",
+     "when": "xyz",
+     "to": "space3d",
+     "family": "space"
+    },
+    {
+     "id": "geo",
+     "label": "Places",
+     "hint": "Lat/lon or region names",
+     "when": "geo >= 1",
+     "to": "geo",
+     "family": "space"
+    },
+    {
+     "id": "schedule",
+     "label": "Things with a start and an end",
+     "hint": "Two date columns per row",
+     "when": "interval",
+     "to": "leaf:gantt",
+     "family": "time"
+    },
+    {
+     "id": "time",
+     "label": "Numbers over time",
+     "hint": "A date column plus measures",
+     "when": "time >= 1 && quant >= 1",
+     "to": "time",
+     "family": "time"
+    },
+    {
+     "id": "events",
+     "label": "Dated events, no measures",
+     "hint": "A date column plus labels",
+     "when": "time >= 1 && quant == 0",
+     "to": "leaf:timeline",
+     "family": "time"
+    },
+    {
+     "id": "quant",
+     "label": "Numbers across categories or items",
+     "hint": "Measures, with or without category columns",
+     "when": "quant >= 1",
+     "to": "quant",
+     "family": "quantities"
+    },
+    {
+     "id": "catonly",
+     "label": "Categories only",
+     "hint": "Labels to be counted",
+     "when": "cat >= 1",
+     "to": "catonly",
+     "family": "quantities"
+    },
+    {
+     "id": "process",
+     "label": "A system or process (no table)",
+     "hint": "Steps, states, parts, causes",
+     "when": "false",
+     "to": "process",
+     "family": "process"
+    }
+   ]
+  },
+  "single": {
+   "kind": "intent",
+   "axis": "Task",
+   "q": "What is the number for?",
+   "default": [
+    [
+     "quant >= 2",
+     "kpi"
+    ],
+    [
+     "true",
+     "stat"
+    ]
+   ],
+   "options": [
+    {
+     "id": "stat",
+     "label": "One headline value",
+     "to": "leaf:stat"
+    },
+    {
+     "id": "kpi",
+     "label": "A few headline values",
+     "to": "leaf:kpi"
+    },
+    {
+     "id": "target",
+     "label": "Progress against a target or limit",
+     "to": "leaf:bullet"
+    }
+   ]
+  },
+  "quant": {
+   "kind": "intent",
+   "axis": "Task",
+   "q": "What must the reader do with the numbers?",
+   "default": [
+    [
+     "sumsToWhole && cat >= 1",
+     "part"
+    ],
+    [
+     "negatives && cat >= 1 && quant == 1",
+     "deviation"
+    ],
+    [
+     "quant == 1 && cat == 1 && rows >= catCard * 3",
+     "distribution"
+    ],
+    [
+     "quant >= 2 && rows >= 20 && (cat <= 1 || entities)",
+     "relationship"
+    ],
+    [
+     "cat >= 1",
+     "compare"
+    ],
+    [
+     "true",
+     "distribution"
+    ]
+   ],
+   "options": [
+    {
+     "id": "compare",
+     "label": "Compare or rank values",
+     "to": "compare"
+    },
+    {
+     "id": "part",
+     "label": "Show parts of a whole",
+     "to": "part"
+    },
+    {
+     "id": "distribution",
+     "label": "See how values are spread",
+     "to": "distribution"
+    },
+    {
+     "id": "relationship",
+     "label": "See how measures relate",
+     "to": "relationship"
+    },
+    {
+     "id": "deviation",
+     "label": "Show above or below a baseline",
+     "to": "deviation"
+    },
+    {
+     "id": "lookup",
+     "label": "Look up exact values",
+     "to": "leaf:table"
+    }
+   ]
+  },
+  "compare": {
+   "kind": "data",
+   "axis": "Characteristics",
+   "q": "How many categories and measures?",
+   "options": [
+    {
+     "id": "two-dims",
+     "label": "Two category columns",
+     "when": "cat >= 2",
+     "to": "compare2"
+    },
+    {
+     "id": "multi-measure",
+     "label": "Several measures per item",
+     "when": "quant >= 2",
+     "to": "compareMulti"
+    },
+    {
+     "id": "few",
+     "label": "One measure, up to 20 categories",
+     "when": "catCard <= 20",
+     "to": "leaf:bar"
+    },
+    {
+     "id": "many",
+     "label": "One measure, more than 20 categories",
+     "when": "true",
+     "to": "leaf:bar-topn"
+    }
+   ]
+  },
+  "compare2": {
+   "kind": "data",
+   "axis": "Characteristics",
+   "q": "How many groups in the second category?",
+   "options": [
+    {
+     "id": "small",
+     "label": "Up to 4 groups",
+     "when": "cat2Card <= 4 && catCard <= 15",
+     "to": "leaf:grouped-bar"
+    },
+    {
+     "id": "large",
+     "label": "More than 4 groups",
+     "when": "true",
+     "to": "leaf:heatmap"
+    }
+   ]
+  },
+  "compareMulti": {
+   "kind": "intent",
+   "axis": "Task",
+   "q": "How do the measures relate to each other?",
+   "default": [
+    [
+     "quant == 2",
+     "before-after"
+    ],
+    [
+     "true",
+     "different"
+    ]
+   ],
+   "options": [
+    {
+     "id": "before-after",
+     "label": "Two states of the same measure",
+     "to": "leaf:dumbbell"
+    },
+    {
+     "id": "same-unit",
+     "label": "Same unit, compare side by side",
+     "to": "leaf:grouped-bar"
+    },
+    {
+     "id": "different",
+     "label": "Different units",
+     "to": "leaf:small-multiples"
+    }
+   ]
+  },
+  "part": {
+   "kind": "data",
+   "axis": "Characteristics",
+   "q": "What kind of parts?",
+   "options": [
+    {
+     "id": "likert",
+     "label": "An ordered scale (agree to disagree)",
+     "when": "likert",
+     "to": "leaf:diverging-stacked"
+    },
+    {
+     "id": "across",
+     "label": "Several wholes to compare",
+     "when": "cat >= 2",
+     "to": "leaf:stacked-100"
+    },
+    {
+     "id": "few",
+     "label": "One whole, up to 5 parts",
+     "when": "catCard <= 5",
+     "to": "leaf:stacked-single"
+    },
+    {
+     "id": "many",
+     "label": "One whole, many parts",
+     "when": "true",
+     "to": "leaf:share-bar"
+    }
+   ]
+  },
+  "distribution": {
+   "kind": "data",
+   "axis": "Characteristics",
+   "q": "How many values and groups?",
+   "options": [
+    {
+     "id": "groups-few",
+     "label": "Compare spread across up to 8 groups",
+     "when": "cat >= 1 && catCard <= 8",
+     "to": "leaf:box"
+    },
+    {
+     "id": "groups-many",
+     "label": "Compare spread across many groups",
+     "when": "cat >= 1",
+     "to": "leaf:ridgeline"
+    },
+    {
+     "id": "small-n",
+     "label": "Fewer than 30 values",
+     "when": "rows < 30",
+     "to": "leaf:strip"
+    },
+    {
+     "id": "large-n",
+     "label": "30 values or more",
+     "when": "true",
+     "to": "leaf:histogram"
+    }
+   ]
+  },
+  "relationship": {
+   "kind": "data",
+   "axis": "Characteristics",
+   "q": "How many measures, points and groups?",
+   "options": [
+    {
+     "id": "many-measures",
+     "label": "Four or more measures",
+     "when": "quant >= 4",
+     "to": "manyVar"
+    },
+    {
+     "id": "dense",
+     "label": "More than 2,000 points",
+     "when": "rows > 2000",
+     "to": "leaf:hexbin"
+    },
+    {
+     "id": "three",
+     "label": "Three measures",
+     "when": "quant == 3",
+     "to": "thirdVar"
+    },
+    {
+     "id": "grouped",
+     "label": "Two measures, up to 3 groups",
+     "when": "cat >= 1 && catCard <= 3",
+     "to": "leaf:scatter"
+    },
+    {
+     "id": "faceted",
+     "label": "Two measures, more than 3 groups",
+     "when": "cat >= 1",
+     "to": "leaf:scatter-facet"
+    },
+    {
+     "id": "plain",
+     "label": "Two measures",
+     "when": "true",
+     "to": "leaf:scatter"
+    }
+   ]
+  },
+  "deviation": {
+   "kind": "intent",
+   "axis": "Task",
+   "q": "What is the baseline?",
+   "default": [
+    [
+     "true",
+     "zero"
+    ]
+   ],
+   "options": [
+    {
+     "id": "zero",
+     "label": "Zero or an average",
+     "to": "leaf:diverging-bar"
+    },
+    {
+     "id": "target",
+     "label": "A target per item",
+     "to": "leaf:bullet"
+    }
+   ]
+  },
+  "catonly": {
+   "kind": "data",
+   "axis": "Characteristics",
+   "q": "How many category columns?",
+   "options": [
+    {
+     "id": "one",
+     "label": "One: count each label",
+     "when": "cat == 1",
+     "to": "leaf:bar"
+    },
+    {
+     "id": "two",
+     "label": "Two: count each pair",
+     "when": "cat == 2",
+     "to": "leaf:heatmap"
+    },
+    {
+     "id": "more",
+     "label": "Three or more",
+     "when": "true",
+     "to": "leaf:alluvial"
+    }
+   ]
+  },
+  "time": {
+   "kind": "intent",
+   "axis": "Task",
+   "q": "What should the reader see over time?",
+   "default": [
+    [
+     "events",
+     "explained"
+    ],
+    [
+     "sumsToWhole && series >= 2",
+     "composition"
+    ],
+    [
+     "true",
+     "trend"
+    ]
+   ],
+   "options": [
+    {
+     "id": "trend",
+     "label": "The trend",
+     "to": "timeTrend"
+    },
+    {
+     "id": "explained",
+     "label": "The trend and the events behind it",
+     "to": "leaf:annotated-trend"
+    },
+    {
+     "id": "composition",
+     "label": "How the mix changes",
+     "to": "leaf:stacked-area"
+    },
+    {
+     "id": "cycle",
+     "label": "Daily, weekly or seasonal patterns",
+     "to": "leaf:calendar-heatmap"
+    },
+    {
+     "id": "two-points",
+     "label": "Change between two dates",
+     "to": "leaf:slope"
+    },
+    {
+     "id": "rank",
+     "label": "Changes in rank",
+     "to": "leaf:bump"
+    },
+    {
+     "id": "progress",
+     "label": "Work remaining toward done",
+     "to": "leaf:burndown"
+    },
+    {
+     "id": "stability",
+     "label": "Whether a process stays in control",
+     "to": "leaf:control-chart"
+    },
+    {
+     "id": "survival",
+     "label": "Time until an event happens",
+     "to": "leaf:kaplan-meier"
+    }
+   ]
+  },
+  "timeTrend": {
+   "kind": "data",
+   "axis": "Characteristics",
+   "q": "How many series and time points?",
+   "options": [
+    {
+     "id": "few-points",
+     "label": "One series, 12 points or fewer",
+     "when": "series <= 1 && timePoints <= 12",
+     "to": "leaf:column-time"
+    },
+    {
+     "id": "one",
+     "label": "One series",
+     "when": "series <= 1",
+     "to": "leaf:line"
+    },
+    {
+     "id": "few",
+     "label": "2 to 4 series",
+     "when": "series <= 4",
+     "to": "leaf:multi-line"
+    },
+    {
+     "id": "some",
+     "label": "5 to 8 series",
+     "when": "series <= 8",
+     "to": "leaf:emphasis-line"
+    },
+    {
+     "id": "many",
+     "label": "More than 8 series",
+     "when": "true",
+     "to": "leaf:time-heatmap"
+    }
+   ]
+  },
+  "geo": {
+   "kind": "data",
+   "axis": "Characteristics",
+   "q": "What kind of location?",
+   "options": [
+    {
+     "id": "dense-points",
+     "label": "Many coordinates (over 1,000)",
+     "when": "latlon && rows > 1000",
+     "to": "leaf:hex-map"
+    },
+    {
+     "id": "points",
+     "label": "Coordinates",
+     "when": "latlon",
+     "to": "leaf:dot-map"
+    },
+    {
+     "id": "regions",
+     "label": "Named regions with values",
+     "when": "region && quant >= 1",
+     "to": "geoRegion"
+    },
+    {
+     "id": "regions-only",
+     "label": "Named regions only",
+     "when": "true",
+     "to": "leaf:dot-map"
+    }
+   ]
+  },
+  "geoRegion": {
+   "kind": "intent",
+   "axis": "Task",
+   "q": "What are the values?",
+   "default": [
+    [
+     "true",
+     "rate"
+    ]
+   ],
+   "options": [
+    {
+     "id": "rate",
+     "label": "Rates, shares or per-capita values",
+     "to": "leaf:choropleth"
+    },
+    {
+     "id": "count",
+     "label": "Raw counts or totals",
+     "to": "leaf:symbol-map"
+    },
+    {
+     "id": "equal",
+     "label": "Every region must be equally visible",
+     "to": "leaf:tile-map"
+    },
+    {
+     "id": "world",
+     "label": "Whole world, where projection distortion matters",
+     "to": "leaf:globe"
+    }
+   ]
+  },
+  "network": {
+   "kind": "data",
+   "axis": "Characteristics",
+   "q": "What do the links carry?",
+   "options": [
+    {
+     "id": "geo-flow",
+     "label": "Movement between places",
+     "when": "geo >= 1",
+     "to": "leaf:flow-map"
+    },
+    {
+     "id": "quantity",
+     "label": "A quantity that flows between stages",
+     "when": "quant >= 1 && !cyclic",
+     "to": "leaf:sankey"
+    },
+    {
+     "id": "exchange",
+     "label": "Quantities exchanged within one group",
+     "when": "quant >= 1",
+     "to": "leaf:chord"
+    },
+    {
+     "id": "small",
+     "label": "Connections only, up to 100 nodes",
+     "when": "nodes <= 100",
+     "to": "leaf:node-link"
+    },
+    {
+     "id": "large",
+     "label": "Connections only, more than 100 nodes",
+     "when": "true",
+     "to": "leaf:adjacency-matrix"
+    }
+   ]
+  },
+  "hierarchy": {
+   "kind": "intent",
+   "axis": "Task",
+   "q": "What matters about the hierarchy?",
+   "default": [
+    [
+     "quant >= 1",
+     "size"
+    ],
+    [
+     "true",
+     "structure"
+    ]
+   ],
+   "options": [
+    {
+     "id": "size",
+     "label": "How big each branch is",
+     "to": "leaf:treemap"
+    },
+    {
+     "id": "structure",
+     "label": "Its shape and paths",
+     "to": "leaf:tree"
+    },
+    {
+     "id": "org",
+     "label": "Who reports to whom",
+     "to": "leaf:org-chart"
+    },
+    {
+     "id": "lineage",
+     "label": "Descent or evolution",
+     "to": "leaf:lineage"
+    }
+   ]
+  },
+  "sets": {
+   "kind": "data",
+   "axis": "Characteristics",
+   "q": "How many sets?",
+   "options": [
+    {
+     "id": "few",
+     "label": "2 or 3 sets",
+     "when": "setcols <= 3",
+     "to": "leaf:venn"
+    },
+    {
+     "id": "many",
+     "label": "4 or more sets",
+     "when": "true",
+     "to": "leaf:upset"
+    }
+   ]
+  },
+  "process": {
+   "kind": "intent",
+   "axis": "Task",
+   "q": "What does the reader need to understand?",
+   "default": [
+    [
+     "true",
+     "steps"
+    ]
+   ],
+   "options": [
+    {
+     "id": "steps",
+     "label": "Steps and decisions",
+     "to": "leaf:flowchart"
+    },
+    {
+     "id": "lanes",
+     "label": "Who does each step",
+     "to": "leaf:swimlane"
+    },
+    {
+     "id": "states",
+     "label": "States and transitions",
+     "to": "leaf:state"
+    },
+    {
+     "id": "messages",
+     "label": "Messages between parties over time",
+     "to": "leaf:sequence"
+    },
+    {
+     "id": "components",
+     "label": "Components and how they connect",
+     "to": "leaf:block"
+    },
+    {
+     "id": "data",
+     "label": "Entities and their relationships",
+     "to": "leaf:er"
+    },
+    {
+     "id": "causes",
+     "label": "Causes of a problem",
+     "to": "leaf:ishikawa"
+    },
+    {
+     "id": "ideas",
+     "label": "Ideas around a central topic",
+     "to": "leaf:mindmap"
+    },
+    {
+     "id": "assembly",
+     "label": "How a physical object fits together",
+     "to": "leaf:exploded"
+    }
+   ]
+  },
+  "space3d": {
+   "kind": "intent",
+   "axis": "Task",
+   "q": "What do the three coordinates describe?",
+   "default": [
+    [
+     "latlon",
+     "terrain"
+    ],
+    [
+     "gridded && quant <= 3",
+     "surface"
+    ],
+    [
+     "quant >= 4",
+     "volume"
+    ],
+    [
+     "true",
+     "points"
+    ]
+   ],
+   "options": [
+    {
+     "id": "surface",
+     "label": "A surface: one height per x,y",
+     "to": "surfaceView"
+    },
+    {
+     "id": "terrain",
+     "label": "Ground elevation",
+     "to": "leaf:terrain"
+    },
+    {
+     "id": "points",
+     "label": "Scattered points in space",
+     "to": "leaf:scatter-3d"
+    },
+    {
+     "id": "volume",
+     "label": "A value throughout a volume",
+     "to": "leaf:volume-slices"
+    },
+    {
+     "id": "object",
+     "label": "A physical object's shape",
+     "to": "leaf:isometric"
+    }
+   ]
+  },
+  "surfaceView": {
+   "kind": "intent",
+   "axis": "Characteristics",
+   "q": "How will the surface be read?",
+   "default": [
+    [
+     "true",
+     "static"
+    ]
+   ],
+   "options": [
+    {
+     "id": "static",
+     "label": "On a page or slide (static)",
+     "to": "leaf:contour"
+    },
+    {
+     "id": "rotate",
+     "label": "Explored by rotating",
+     "to": "leaf:surface"
+    }
+   ]
+  },
+  "thirdVar": {
+   "kind": "intent",
+   "axis": "Characteristics",
+   "q": "Where should the third measure go?",
+   "default": [
+    [
+     "gridded",
+     "surface"
+    ],
+    [
+     "true",
+     "size"
+    ]
+   ],
+   "options": [
+    {
+     "id": "size",
+     "label": "Bubble size",
+     "to": "leaf:bubble"
+    },
+    {
+     "id": "surface",
+     "label": "A surface over an x,y grid",
+     "to": "leaf:contour"
+    },
+    {
+     "id": "rotate",
+     "label": "A third axis to rotate",
+     "to": "leaf:scatter-3d"
+    }
+   ]
+  },
+  "manyVar": {
+   "kind": "intent",
+   "axis": "Task",
+   "q": "What should the reader see across many measures?",
+   "default": [
+    [
+     "rows > 300",
+     "profiles"
+    ],
+    [
+     "true",
+     "pairs"
+    ]
+   ],
+   "options": [
+    {
+     "id": "pairs",
+     "label": "Which pairs of measures relate",
+     "to": "leaf:splom"
+    },
+    {
+     "id": "profiles",
+     "label": "Each item's profile across all measures",
+     "to": "leaf:parallel-coords"
+    },
+    {
+     "id": "lookup",
+     "label": "Exact values per item",
+     "to": "leaf:table"
+    }
+   ]
+  },
+  "journey": {
+   "kind": "intent",
+   "axis": "Spine",
+   "q": "What should the reader follow?",
+   "default": [
+    [
+     "quant >= 2 && edge",
+     "volume"
+    ],
+    [
+     "true",
+     "route"
+    ]
+   ],
+   "options": [
+    {
+     "id": "route",
+     "label": "The route, with stays and travel on it",
+     "to": "leaf:route-beads"
+    },
+    {
+     "id": "timing",
+     "label": "The schedule: when each move happens",
+     "to": "leaf:space-time-path"
+    },
+    {
+     "id": "linear",
+     "label": "A long route in order, geography aside",
+     "to": "leaf:strip-map"
+    },
+    {
+     "id": "volume",
+     "label": "A quantity that shrinks or grows along the way",
+     "to": "leaf:route-flow"
+    }
+   ]
+  }
+ },
+ "leaves": {
+  "stat": {
+   "name": "Stat tile",
+   "family": "records",
+   "tier": "core",
+   "structure": [
+    "single values"
+   ],
+   "task": [
+    "headline"
+   ],
+   "data_dim": [
+    "0D"
+   ],
+   "display_dim": "1D",
+   "channels": [
+    "text"
+   ],
+   "why": "One value is the message; a chart would add nothing but chrome.",
+   "use_when": "The message is one current value, perhaps with its change.",
+   "encode": "Value large in the system sans, label above, delta and a sparkline below if history exists.",
+   "avoid": [
+    "A one-bar bar chart",
+    "A gauge with no target"
+   ],
+   "alts": [
+    "Hero figure (when it leads the page)"
+   ],
+   "neighbors": [
+    {
+     "id": "kpi",
+     "difference": "for several headline values"
+    },
+    {
+     "id": "line",
+     "difference": "when the history matters more than the current value"
+    }
+   ],
+   "interactions": "Sort, filter and search; highlight rows that cross a threshold.",
+   "build_notes": "Render as semantic HTML with right-aligned tabular figures; add in-cell bars with CSS widths.",
+   "corpus": [
+    [
+     "scoreboard",
+     38
+    ],
+    [
+     "departure board",
+     19
+    ]
+   ],
+   "render": "stat",
+   "composition": "single"
+  },
+  "kpi": {
+   "name": "KPI row",
+   "family": "records",
+   "tier": "core",
+   "structure": [
+    "single values"
+   ],
+   "task": [
+    "headline",
+    "monitor"
+   ],
+   "data_dim": [
+    "0D"
+   ],
+   "display_dim": "1D",
+   "channels": [
+    "text"
+   ],
+   "why": "A few headline numbers read fastest as a row of equal tiles.",
+   "use_when": "A page leads with three to six headline numbers in different units that readers scan before the detail.",
+   "encode": "One tile per measure, same edges and baselines; deltas in success/critical ink with an arrow.",
+   "avoid": [
+    "Grouped bar of unrelated units"
+   ],
+   "alts": [
+    "Table with in-cell bars (when more than 6 values)"
+   ],
+   "neighbors": [
+    {
+     "id": "stat",
+     "difference": "for a single value"
+    },
+    {
+     "id": "table",
+     "difference": "past about 6 values"
+    }
+   ],
+   "interactions": "Sort, filter and search; highlight rows that cross a threshold.",
+   "build_notes": "Render as semantic HTML with right-aligned tabular figures; add in-cell bars with CSS widths.",
+   "corpus": [
+    [
+     "scoreboard",
+     38
+    ]
+   ],
+   "render": "kpi",
+   "composition": "single"
+  },
+  "bullet": {
+   "name": "Bullet chart",
+   "family": "quantities",
+   "tier": "core",
+   "structure": [
+    "single values",
+    "numbers by category or item"
+   ],
+   "task": [
+    "deviation",
+    "monitor"
+   ],
+   "data_dim": [
+    "0D",
+    "2D"
+   ],
+   "display_dim": "1D",
+   "channels": [
+    "length",
+    "position"
+   ],
+   "why": "Shows actual against target with qualitative bands in a line of space.",
+   "use_when": "A value must be read against a target and qualitative bands, especially many such values in a compact list.",
+   "encode": "Bar = actual, tick = target, gray bands = poor/ok/good ranges. Sort by gap to target.",
+   "avoid": [
+    "Speedometer gauge"
+   ],
+   "alts": [
+    "Meter (single ratio)",
+    "Diverging bar of gap to target"
+   ],
+   "neighbors": [
+    {
+     "id": "diverging-bar",
+     "difference": "shows only the gap to target"
+    },
+    {
+     "id": "kpi",
+     "difference": "when targets are not needed"
+    }
+   ],
+   "interactions": "Hover for exact values; sort by value or name; click a bar to filter linked views.",
+   "build_notes": "Data: {category, value}. Vega-Lite bar mark, or d3.scaleBand + d3.scaleLinear with a zero baseline.",
+   "corpus": [
+    [
+     "growth percentile chart",
+     6
+    ],
+    [
+     "audiogram",
+     20
+    ]
+   ],
+   "render": "bullet",
+   "composition": "layered"
+  },
+  "table": {
+   "name": "Table",
+   "family": "records",
+   "tier": "core",
+   "structure": [
+    "numbers by category or item"
+   ],
+   "task": [
+    "lookup"
+   ],
+   "data_dim": [
+    "nD"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "text",
+    "position"
+   ],
+   "why": "When readers need exact values, a table beats any chart.",
+   "use_when": "Readers need exact values, look up specific rows, or compare many attributes per item that no single chart can carry.",
+   "encode": "Right-align numbers in tabular figures; add in-cell bars or sparklines for one column worth scanning.",
+   "avoid": [
+    "A chart where every point is labeled"
+   ],
+   "alts": [
+    "Table + one summary chart"
+   ],
+   "neighbors": [
+    {
+     "id": "bar",
+     "difference": "when comparison matters more than exact values"
+    },
+    {
+     "id": "heatmap",
+     "difference": "when patterns across a grid matter"
+    }
+   ],
+   "interactions": "Sort, filter and search; highlight rows that cross a threshold.",
+   "build_notes": "Render as semantic HTML with right-aligned tabular figures; add in-cell bars with CSS widths.",
+   "corpus": [
+    [
+     "timetable",
+     29
+    ],
+    [
+     "life table",
+     11
+    ],
+    [
+     "fmea table",
+     20
+    ],
+    [
+     "canon table",
+     6
+    ]
+   ],
+   "render": "table",
+   "composition": "single"
+  },
+  "bar": {
+   "name": "Sorted bar chart",
+   "family": "quantities",
+   "tier": "core",
+   "structure": [
+    "numbers by category or item",
+    "categories only"
+   ],
+   "task": [
+    "compare",
+    "rank"
+   ],
+   "data_dim": [
+    "2D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "length"
+   ],
+   "why": "Length on a shared baseline is the most accurate magnitude encoding for categories.",
+   "use_when": "One measure across up to about 20 categories, where the reader compares or ranks them.",
+   "encode": "Category on the band axis, value on a zero-based axis. Sort by value unless categories have a natural order. Horizontal when labels are long or there are more than 8 bars. One hue.",
+   "avoid": [
+    "Pie for comparison",
+    "Truncated axis",
+    "Rainbow bar colors"
+   ],
+   "alts": [
+    "Lollipop (many bars)",
+    "Dot plot (when zero is not meaningful)"
+   ],
+   "neighbors": [
+    {
+     "id": "bar-topn",
+     "difference": "past about 20 categories"
+    },
+    {
+     "id": "share-bar",
+     "difference": "when values are shares of a whole"
+    },
+    {
+     "id": "column-time",
+     "difference": "when categories are time periods"
+    }
+   ],
+   "interactions": "Hover for exact values; sort by value or name; click a bar to filter linked views.",
+   "build_notes": "Data: {category, value}. Vega-Lite bar mark, or d3.scaleBand + d3.scaleLinear with a zero baseline.",
+   "corpus": [
+    [
+     "bar chart",
+     71
+    ],
+    [
+     "statistical chart",
+     152
+    ],
+    [
+     "stacked bar chart",
+     2
+    ]
+   ],
+   "render": "bar",
+   "composition": "single"
+  },
+  "bar-topn": {
+   "name": "Top-N bar + Other",
+   "family": "quantities",
+   "tier": "core",
+   "structure": [
+    "numbers by category or item"
+   ],
+   "task": [
+    "compare",
+    "rank"
+   ],
+   "data_dim": [
+    "2D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "length"
+   ],
+   "why": "Past about 20 bars, labels become unreadable; keep the top 15 and fold the rest.",
+   "use_when": "One measure across many categories (20 to thousands) where only the leaders matter at a glance.",
+   "encode": "Horizontal bars, sorted, top 15 plus an Other bar in gray. Offer search or a table for the tail.",
+   "avoid": [
+    "80 vertical bars with rotated labels"
+   ],
+   "alts": [
+    "Dot plot",
+    "Table with in-cell bars"
+   ],
+   "neighbors": [
+    {
+     "id": "bar",
+     "difference": "for 20 or fewer categories"
+    },
+    {
+     "id": "table",
+     "difference": "when the tail must be searchable"
+    }
+   ],
+   "interactions": "Hover for exact values; sort by value or name; click a bar to filter linked views.",
+   "build_notes": "Data: {category, value}. Vega-Lite bar mark, or d3.scaleBand + d3.scaleLinear with a zero baseline.",
+   "corpus": [
+    [
+     "bar chart",
+     71
+    ]
+   ],
+   "render": "hbar-topn",
+   "composition": "single"
+  },
+  "grouped-bar": {
+   "name": "Grouped bar chart",
+   "family": "quantities",
+   "tier": "core",
+   "structure": [
+    "numbers by category or item"
+   ],
+   "task": [
+    "compare"
+   ],
+   "data_dim": [
+    "3D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "length",
+    "color hue"
+   ],
+   "why": "Compares a measure across two categorical dimensions when the second has few levels.",
+   "use_when": "One measure across two categorical keys where the second key has at most 4 levels.",
+   "encode": "Primary category on the axis, up to 4 groups as adjacent bars in fixed categorical order, 2px gap, legend plus direct labels.",
+   "avoid": [
+    "More than 4 colors",
+    "3D bars"
+   ],
+   "alts": [
+    "Small multiples of bars",
+    "Heatmap (more groups)"
+   ],
+   "neighbors": [
+    {
+     "id": "heatmap",
+     "difference": "when the second key has more than 4 levels"
+    },
+    {
+     "id": "small-multiples",
+     "difference": "for one panel per group"
+    },
+    {
+     "id": "stacked-100",
+     "difference": "when the groups are parts of a whole"
+    }
+   ],
+   "interactions": "Hover for exact values; sort by value or name; click a bar to filter linked views.",
+   "build_notes": "Data: {category, value}. Vega-Lite bar mark, or d3.scaleBand + d3.scaleLinear with a zero baseline.",
+   "corpus": [
+    [
+     "bar chart",
+     71
+    ],
+    [
+     "chart",
+     230
+    ]
+   ],
+   "render": "grouped-bar",
+   "composition": "single"
+  },
+  "heatmap": {
+   "name": "Heatmap",
+   "family": "quantities",
+   "tier": "core",
+   "structure": [
+    "numbers by category or item",
+    "categories only"
+   ],
+   "task": [
+    "compare",
+    "relationship"
+   ],
+   "data_dim": [
+    "3D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "color value"
+   ],
+   "why": "Two categorical dimensions with many levels fit a grid; sequential color shows magnitude.",
+   "use_when": "One measure across two keys with many levels each, or a contingency table of counts.",
+   "encode": "Rows and columns sorted by total or natural order; one-hue sequential ramp; 2px gaps; label cells only if sparse.",
+   "avoid": [
+    "Rainbow ramp",
+    "Diverging ramp on non-polar data"
+   ],
+   "alts": [
+    "Grouped bar (few groups)",
+    "Small multiples"
+   ],
+   "neighbors": [
+    {
+     "id": "grouped-bar",
+     "difference": "for few groups and precise comparison"
+    },
+    {
+     "id": "time-heatmap",
+     "difference": "when one key is time"
+    },
+    {
+     "id": "contour",
+     "difference": "when both keys are continuous"
+    }
+   ],
+   "interactions": "Hover a cell for row, column and value; sort rows and columns by total or cluster.",
+   "build_notes": "Data: {row, column, value}. Vega-Lite rect mark with a sequential scheme, or d3 rects on two band scales.",
+   "corpus": [
+    [
+     "heatmap",
+     2
+    ],
+    [
+     "karnaugh map",
+     10
+    ],
+    [
+     "punnett square",
+     6
+    ]
+   ],
+   "render": "heatmap",
+   "composition": "single"
+  },
+  "dumbbell": {
+   "name": "Dumbbell chart",
+   "family": "quantities",
+   "tier": "core",
+   "structure": [
+    "numbers by category or item"
+   ],
+   "task": [
+    "change",
+    "compare"
+   ],
+   "data_dim": [
+    "3D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "connection"
+   ],
+   "why": "Two values per item read as a gap; the line between them makes change visible.",
+   "use_when": "Two values per item where the gap is the story.",
+   "encode": "Item on the band axis, two dots joined by a line, sorted by the change. Two shades of one hue.",
+   "avoid": [
+    "Grouped bars that hide the gap"
+   ],
+   "alts": [
+    "Slope chart (few items)",
+    "Diverging bar of the difference"
+   ],
+   "neighbors": [
+    {
+     "id": "slope",
+     "difference": "when the two values are two dates"
+    },
+    {
+     "id": "diverging-bar",
+     "difference": "to show only the difference"
+    }
+   ],
+   "interactions": "Hover for exact values; sort by value or name; click a bar to filter linked views.",
+   "build_notes": "Data: {category, value}. Vega-Lite bar mark, or d3.scaleBand + d3.scaleLinear with a zero baseline.",
+   "corpus": [
+    [
+     "chart",
+     230
+    ]
+   ],
+   "render": "dumbbell",
+   "composition": "fused"
+  },
+  "small-multiples": {
+   "name": "Small multiples",
+   "family": "quantities",
+   "tier": "core",
+   "structure": [
+    "numbers by category or item"
+   ],
+   "task": [
+    "compare"
+   ],
+   "data_dim": [
+    "nD"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "length",
+    "facet"
+   ],
+   "why": "Measures in different units cannot share an axis; give each its own panel.",
+   "use_when": "Several measures in different units for the same items, or the same chart repeated per group.",
+   "encode": "One panel per measure, same category order across panels, independent value axes, shared title row.",
+   "avoid": [
+    "Dual-axis chart"
+   ],
+   "alts": [
+    "Parallel coordinates (many items)",
+    "Table with in-cell bars"
+   ],
+   "neighbors": [
+    {
+     "id": "parallel-coords",
+     "difference": "for hundreds of items"
+    },
+    {
+     "id": "table",
+     "difference": "for exact values"
+    }
+   ],
+   "interactions": "Hover for exact values; sort by value or name; click a bar to filter linked views.",
+   "build_notes": "Data: {category, value}. Vega-Lite bar mark, or d3.scaleBand + d3.scaleLinear with a zero baseline.",
+   "corpus": [
+    [
+     "chart taxonomy",
+     81
+    ]
+   ],
+   "render": "small-multiples",
+   "composition": "faceted"
+  },
+  "stacked-single": {
+   "name": "Single stacked bar",
+   "family": "quantities",
+   "tier": "core",
+   "structure": [
+    "numbers by category or item"
+   ],
+   "task": [
+    "part-to-whole"
+   ],
+   "data_dim": [
+    "2D"
+   ],
+   "display_dim": "1D",
+   "channels": [
+    "length",
+    "color hue"
+   ],
+   "why": "Parts of one whole read best as segments of one bar, with shares labeled.",
+   "use_when": "A single total split into at most 5 parts, where shares are the message.",
+   "encode": "One horizontal bar, segments ordered largest first, categorical order, 2px gaps, direct percent labels.",
+   "avoid": [
+    "Pie with more than 3 slices",
+    "Exploded 3D pie"
+   ],
+   "alts": [
+    "Pie or donut (2 or 3 parts only)",
+    "Waffle chart"
+   ],
+   "neighbors": [
+    {
+     "id": "share-bar",
+     "difference": "for more than 5 parts"
+    },
+    {
+     "id": "stacked-100",
+     "difference": "for several wholes"
+    }
+   ],
+   "interactions": "Hover for exact values; sort by value or name; click a bar to filter linked views.",
+   "build_notes": "Data: {category, value}. Vega-Lite bar mark, or d3.scaleBand + d3.scaleLinear with a zero baseline.",
+   "corpus": [
+    [
+     "pie chart",
+     18
+    ],
+    [
+     "stacked bar chart",
+     2
+    ]
+   ],
+   "render": "stacked-single",
+   "composition": "single"
+  },
+  "share-bar": {
+   "name": "Bar chart of shares",
+   "family": "quantities",
+   "tier": "core",
+   "structure": [
+    "numbers by category or item"
+   ],
+   "task": [
+    "part-to-whole",
+    "rank"
+   ],
+   "data_dim": [
+    "2D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "length"
+   ],
+   "why": "With many parts, segments become slivers; sorted bars of percent stay legible.",
+   "use_when": "A single total split into many parts that would become slivers in one bar.",
+   "encode": "Sorted horizontal bars labeled with percent; fold parts under 2% into Other.",
+   "avoid": [
+    "Pie with many slices"
+   ],
+   "alts": [
+    "Treemap (if parts nest)"
+   ],
+   "neighbors": [
+    {
+     "id": "stacked-single",
+     "difference": "for 5 or fewer parts"
+    },
+    {
+     "id": "treemap",
+     "difference": "when parts nest"
+    }
+   ],
+   "interactions": "Hover for exact values; sort by value or name; click a bar to filter linked views.",
+   "build_notes": "Data: {category, value}. Vega-Lite bar mark, or d3.scaleBand + d3.scaleLinear with a zero baseline.",
+   "corpus": [
+    [
+     "bar chart",
+     71
+    ]
+   ],
+   "render": "bar",
+   "composition": "single"
+  },
+  "stacked-100": {
+   "name": "100% stacked bars",
+   "family": "quantities",
+   "tier": "core",
+   "structure": [
+    "numbers by category or item"
+   ],
+   "task": [
+    "part-to-whole",
+    "compare"
+   ],
+   "data_dim": [
+    "3D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "length",
+    "color hue"
+   ],
+   "why": "Compares the mix across several wholes on a common 0–100% scale.",
+   "use_when": "The mix of parts compared across several wholes on a common 0 to 100% scale.",
+   "encode": "One bar per whole, parts in fixed categorical order (max 5, rest to Other), the most important part on the baseline.",
+   "avoid": [
+    "Several pies side by side"
+   ],
+   "alts": [
+    "Small-multiple bars per part",
+    "Heatmap of shares"
+   ],
+   "neighbors": [
+    {
+     "id": "grouped-bar",
+     "difference": "when totals differ and matter"
+    },
+    {
+     "id": "diverging-stacked",
+     "difference": "for ordered scales"
+    }
+   ],
+   "interactions": "Hover for exact values; sort by value or name; click a bar to filter linked views.",
+   "build_notes": "Data: {category, value}. Vega-Lite bar mark, or d3.scaleBand + d3.scaleLinear with a zero baseline.",
+   "corpus": [
+    [
+     "stacked bar chart",
+     2
+    ],
+    [
+     "chart",
+     230
+    ]
+   ],
+   "render": "stacked-100",
+   "composition": "single"
+  },
+  "diverging-stacked": {
+   "name": "Diverging stacked bar",
+   "family": "quantities",
+   "tier": "core",
+   "structure": [
+    "numbers by category or item"
+   ],
+   "task": [
+    "part-to-whole",
+    "deviation"
+   ],
+   "data_dim": [
+    "3D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "length",
+    "color value"
+   ],
+   "why": "Ordered scales (Likert) split around the neutral answer so agreement and disagreement read as direction.",
+   "use_when": "Responses on an ordered scale (agree to disagree) compared across questions or groups.",
+   "encode": "Centered on neutral; negative answers left in one hue arm, positive right in the other, neutral gray.",
+   "avoid": [
+    "Categorical colors on ordered answers"
+   ],
+   "alts": [
+    "100% stacked bar"
+   ],
+   "neighbors": [
+    {
+     "id": "stacked-100",
+     "difference": "for unordered parts"
+    }
+   ],
+   "interactions": "Hover for exact values; sort by value or name; click a bar to filter linked views.",
+   "build_notes": "Data: {category, value}. Vega-Lite bar mark, or d3.scaleBand + d3.scaleLinear with a zero baseline.",
+   "corpus": [
+    [
+     "chart",
+     230
+    ]
+   ],
+   "render": "diverging-stacked",
+   "composition": "fused"
+  },
+  "box": {
+   "name": "Box plot with points",
+   "family": "quantities",
+   "tier": "core",
+   "structure": [
+    "numbers by category or item"
+   ],
+   "task": [
+    "distribution",
+    "compare"
+   ],
+   "data_dim": [
+    "2D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position"
+   ],
+   "why": "Compares median, spread and outliers across a handful of groups; jittered points keep the sample size honest.",
+   "use_when": "The spread of a measure compared across up to 8 groups, with enough values per group to estimate quartiles.",
+   "encode": "Group on the band axis, box = quartiles, whiskers = 1.5 IQR, raw points jittered at low opacity.",
+   "avoid": [
+    "Bar of means with error bars hiding the distribution"
+   ],
+   "alts": [
+    "Violin (large n)",
+    "Strip plot (small n)"
+   ],
+   "neighbors": [
+    {
+     "id": "ridgeline",
+     "difference": "for many groups"
+    },
+    {
+     "id": "strip",
+     "difference": "for small samples"
+    },
+    {
+     "id": "histogram",
+     "difference": "for one group's shape"
+    }
+   ],
+   "interactions": "Hover a bin or box for counts and quartiles; toggle raw points; adjust bin width.",
+   "build_notes": "Data: a list of values (plus group). Vega-Lite bin transform, boxplot mark, or d3.bin; kernel density for ridgelines.",
+   "corpus": [
+    [
+     "box plot",
+     3
+    ],
+    [
+     "q-q plot",
+     27
+    ]
+   ],
+   "render": "box",
+   "composition": "layered"
+  },
+  "ridgeline": {
+   "name": "Ridgeline plot",
+   "family": "quantities",
+   "tier": "core",
+   "structure": [
+    "numbers by category or item"
+   ],
+   "task": [
+    "distribution",
+    "compare"
+   ],
+   "data_dim": [
+    "2D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "area"
+   ],
+   "why": "Many group distributions stacked as overlapping density curves stay comparable.",
+   "use_when": "The distribution of a measure compared across many groups, or across ordered groups.",
+   "encode": "One density row per group, sorted by median, shared x-axis, slight overlap.",
+   "avoid": [
+    "Overlaid histograms"
+   ],
+   "alts": [
+    "Box plots sorted by median"
+   ],
+   "neighbors": [
+    {
+     "id": "box",
+     "difference": "for up to 8 groups"
+    },
+    {
+     "id": "histogram",
+     "difference": "for one group"
+    }
+   ],
+   "interactions": "Hover a bin or box for counts and quartiles; toggle raw points; adjust bin width.",
+   "build_notes": "Data: a list of values (plus group). Vega-Lite bin transform, boxplot mark, or d3.bin; kernel density for ridgelines.",
+   "corpus": [
+    [
+     "pollen diagram",
+     34
+    ]
+   ],
+   "render": "box",
+   "composition": "faceted"
+  },
+  "strip": {
+   "name": "Strip (dot) plot",
+   "family": "quantities",
+   "tier": "core",
+   "structure": [
+    "numbers by category or item"
+   ],
+   "task": [
+    "distribution"
+   ],
+   "data_dim": [
+    "1D"
+   ],
+   "display_dim": "1D",
+   "channels": [
+    "position"
+   ],
+   "why": "With fewer than 30 values, show every value rather than binning.",
+   "use_when": "Fewer than about 30 values on one measure, where every value should be visible.",
+   "encode": "One dot per value on a single axis, jittered, median marked.",
+   "avoid": [
+    "Histogram with 3 bins"
+   ],
+   "alts": [
+    "Histogram (more data)"
+   ],
+   "neighbors": [
+    {
+     "id": "histogram",
+     "difference": "for 30 or more values"
+    },
+    {
+     "id": "box",
+     "difference": "for groups"
+    }
+   ],
+   "interactions": "Hover a bin or box for counts and quartiles; toggle raw points; adjust bin width.",
+   "build_notes": "Data: a list of values (plus group). Vega-Lite bin transform, boxplot mark, or d3.bin; kernel density for ridgelines.",
+   "corpus": [
+    [
+     "chart",
+     230
+    ]
+   ],
+   "render": "strip",
+   "composition": "single"
+  },
+  "histogram": {
+   "name": "Histogram",
+   "family": "quantities",
+   "tier": "core",
+   "structure": [
+    "numbers by category or item"
+   ],
+   "task": [
+    "distribution"
+   ],
+   "data_dim": [
+    "1D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "length"
+   ],
+   "why": "Shows the shape of one variable: center, spread, skew, gaps.",
+   "use_when": "The shape of one measure with 30 or more values.",
+   "encode": "Contiguous bins (Freedman–Diaconis or about √n), zero-based count axis, one hue.",
+   "avoid": [
+    "Gaps between bins",
+    "Unequal bin widths without density"
+   ],
+   "alts": [
+    "Density curve",
+    "Q-Q plot (test against a distribution)"
+   ],
+   "neighbors": [
+    {
+     "id": "strip",
+     "difference": "for fewer than 30 values"
+    },
+    {
+     "id": "box",
+     "difference": "to compare groups"
+    }
+   ],
+   "interactions": "Hover a bin or box for counts and quartiles; toggle raw points; adjust bin width.",
+   "build_notes": "Data: a list of values (plus group). Vega-Lite bin transform, boxplot mark, or d3.bin; kernel density for ridgelines.",
+   "corpus": [
+    [
+     "histogram",
+     4
+    ],
+    [
+     "q-q plot",
+     27
+    ],
+    [
+     "population pyramid",
+     5
+    ]
+   ],
+   "render": "histogram",
+   "composition": "single"
+  },
+  "scatter": {
+   "name": "Scatterplot",
+   "family": "quantities",
+   "tier": "core",
+   "structure": [
+    "numbers by category or item"
+   ],
+   "task": [
+    "relationship"
+   ],
+   "data_dim": [
+    "2D",
+    "3D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "color hue"
+   ],
+   "why": "Position on two axes is the clearest way to see correlation, clusters and outliers.",
+   "use_when": "Two measures per item where correlation, clusters or outliers matter.",
+   "encode": "Explanatory on x, response on y; up to 3 groups by color with a legend; add a trend line only if meaningful.",
+   "avoid": [
+    "More than 3 colored groups",
+    "Dual-axis line chart"
+   ],
+   "alts": [
+    "Connected scatter (ordered in time)",
+    "Bland–Altman (method agreement)"
+   ],
+   "neighbors": [
+    {
+     "id": "hexbin",
+     "difference": "for thousands of points"
+    },
+    {
+     "id": "bubble",
+     "difference": "to add a third measure"
+    },
+    {
+     "id": "scatter-facet",
+     "difference": "for more than 3 groups"
+    }
+   ],
+   "interactions": "Hover for the item; brush to select and highlight in linked views; toggle a trend line.",
+   "build_notes": "Data: {x, y, group?, size?}. Vega-Lite point or circle mark; d3.scaleLinear on both axes; d3-hexbin for density.",
+   "corpus": [
+    [
+     "scatterplot",
+     24
+    ],
+    [
+     "scatter plot",
+     10
+    ],
+    [
+     "hertzsprung-russell diagram",
+     56
+    ],
+    [
+     "pca biplot",
+     20
+    ]
+   ],
+   "render": "scatter",
+   "composition": "layered"
+  },
+  "scatter-facet": {
+   "name": "Faceted scatterplot",
+   "family": "quantities",
+   "tier": "core",
+   "structure": [
+    "numbers by category or item"
+   ],
+   "task": [
+    "relationship",
+    "compare"
+   ],
+   "data_dim": [
+    "3D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "facet"
+   ],
+   "why": "More than 3 color groups collide; one panel per group keeps each readable.",
+   "use_when": "Two measures per item with more than 3 groups, where groups should be compared side by side.",
+   "encode": "Small multiples with shared axes; all points in gray behind each highlighted group.",
+   "avoid": [
+    "8-color scatter"
+   ],
+   "alts": [
+    "Scatter with emphasis on one group"
+   ],
+   "neighbors": [
+    {
+     "id": "scatter",
+     "difference": "for 3 groups or fewer"
+    }
+   ],
+   "interactions": "Hover for the item; brush to select and highlight in linked views; toggle a trend line.",
+   "build_notes": "Data: {x, y, group?, size?}. Vega-Lite point or circle mark; d3.scaleLinear on both axes; d3-hexbin for density.",
+   "corpus": [
+    [
+     "scatterplot",
+     24
+    ]
+   ],
+   "render": "scatter",
+   "composition": "faceted"
+  },
+  "bubble": {
+   "name": "Bubble chart",
+   "family": "quantities",
+   "tier": "core",
+   "structure": [
+    "numbers by category or item"
+   ],
+   "task": [
+    "relationship"
+   ],
+   "data_dim": [
+    "3D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "area"
+   ],
+   "why": "A third measure as area adds magnitude without another axis.",
+   "use_when": "Three measures per item where the third is a magnitude.",
+   "encode": "Area (not radius) scales with the value; largest drawn first; 2px surface ring on overlaps.",
+   "avoid": [
+    "Radius-scaled bubbles"
+   ],
+   "alts": [
+    "Scatter colored by a sequential ramp"
+   ],
+   "neighbors": [
+    {
+     "id": "scatter",
+     "difference": "without the third measure"
+    },
+    {
+     "id": "scatter-3d",
+     "difference": "when all three are spatial"
+    },
+    {
+     "id": "contour",
+     "difference": "when the third is a surface over a grid"
+    }
+   ],
+   "interactions": "Hover for the item; brush to select and highlight in linked views; toggle a trend line.",
+   "build_notes": "Data: {x, y, group?, size?}. Vega-Lite point or circle mark; d3.scaleLinear on both axes; d3-hexbin for density.",
+   "corpus": [
+    [
+     "bubble chart",
+     1
+    ],
+    [
+     "hertzsprung-russell diagram",
+     56
+    ]
+   ],
+   "render": "scatter",
+   "composition": "fused"
+  },
+  "splom": {
+   "name": "Scatterplot matrix",
+   "family": "quantities",
+   "tier": "core",
+   "structure": [
+    "numbers by category or item"
+   ],
+   "task": [
+    "relationship"
+   ],
+   "data_dim": [
+    "nD"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "facet"
+   ],
+   "why": "Four or more measures: every pair at once reveals which relationships matter.",
+   "use_when": "Four to about six measures where the reader needs to find which pairs relate.",
+   "encode": "Grid of pairwise scatters; diagonal shows each histogram. Past 6 measures, use a correlation heatmap.",
+   "avoid": [
+    "3D scatter"
+   ],
+   "alts": [
+    "Correlation heatmap",
+    "PCA biplot",
+    "Parallel coordinates"
+   ],
+   "neighbors": [
+    {
+     "id": "parallel-coords",
+     "difference": "for item profiles across many measures"
+    },
+    {
+     "id": "heatmap",
+     "difference": "as a correlation matrix past 6 measures"
+    }
+   ],
+   "interactions": "Hover for the item; brush to select and highlight in linked views; toggle a trend line.",
+   "build_notes": "Data: {x, y, group?, size?}. Vega-Lite point or circle mark; d3.scaleLinear on both axes; d3-hexbin for density.",
+   "corpus": [
+    [
+     "pca biplot",
+     20
+    ],
+    [
+     "parallel coordinates plot",
+     2
+    ]
+   ],
+   "render": "splom",
+   "composition": "faceted"
+  },
+  "hexbin": {
+   "name": "Hexbin density plot",
+   "family": "quantities",
+   "tier": "core",
+   "structure": [
+    "numbers by category or item"
+   ],
+   "task": [
+    "relationship",
+    "distribution"
+   ],
+   "data_dim": [
+    "2D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "color value"
+   ],
+   "why": "Thousands of points overplot; binning shows where they concentrate.",
+   "use_when": "Two measures with thousands of points, where density matters more than individual points.",
+   "encode": "Hexagonal bins colored by count on a sequential ramp; overlay outliers as dots.",
+   "avoid": [
+    "Opaque overplotted scatter"
+   ],
+   "alts": [
+    "Scatter with low opacity",
+    "2D contour density"
+   ],
+   "neighbors": [
+    {
+     "id": "scatter",
+     "difference": "for fewer points"
+    },
+    {
+     "id": "contour",
+     "difference": "as a smoothed density"
+    }
+   ],
+   "interactions": "Hover for the item; brush to select and highlight in linked views; toggle a trend line.",
+   "build_notes": "Data: {x, y, group?, size?}. Vega-Lite point or circle mark; d3.scaleLinear on both axes; d3-hexbin for density.",
+   "corpus": [
+    [
+     "scatterplot",
+     24
+    ]
+   ],
+   "render": "scatter",
+   "composition": "single"
+  },
+  "diverging-bar": {
+   "name": "Diverging bar chart",
+   "family": "quantities",
+   "tier": "core",
+   "structure": [
+    "numbers by category or item"
+   ],
+   "task": [
+    "deviation",
+    "rank"
+   ],
+   "data_dim": [
+    "2D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "length",
+    "color hue"
+   ],
+   "why": "Values above and below a baseline read as direction as well as size.",
+   "use_when": "Values with meaningful signs.",
+   "encode": "Bars from the baseline, sorted; two hues for the two signs; baseline drawn darker than the grid.",
+   "avoid": [
+    "Single color for positive and negative"
+   ],
+   "alts": [
+    "Bullet chart (per-item target)",
+    "Line vs baseline (over time)"
+   ],
+   "neighbors": [
+    {
+     "id": "bar",
+     "difference": "for values without a meaningful sign"
+    },
+    {
+     "id": "bullet",
+     "difference": "when each item has its own target"
+    }
+   ],
+   "interactions": "Hover for exact values; sort by value or name; click a bar to filter linked views.",
+   "build_notes": "Data: {category, value}. Vega-Lite bar mark, or d3.scaleBand + d3.scaleLinear with a zero baseline.",
+   "corpus": [
+    [
+     "chart",
+     230
+    ],
+    [
+     "funnel plot",
+     14
+    ]
+   ],
+   "render": "diverging-bar",
+   "composition": "single"
+  },
+  "alluvial": {
+   "name": "Alluvial (parallel sets)",
+   "family": "relations",
+   "tier": "core",
+   "structure": [
+    "categories only"
+   ],
+   "task": [
+    "flow",
+    "composition"
+   ],
+   "data_dim": [
+    "nD"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "length",
+    "connection"
+   ],
+   "why": "Three or more categorical columns: ribbons show how records split and regroup.",
+   "use_when": "Three or more categorical columns per record, where the reader follows how records split and regroup.",
+   "encode": "One axis per column, ribbon width = count, color by the first column (max 5).",
+   "avoid": [
+    "Mosaic plot with more than 2 variables"
+   ],
+   "alts": [
+    "Heatmap of two columns at a time"
+   ],
+   "neighbors": [
+    {
+     "id": "sankey",
+     "difference": "for quantities between stages"
+    },
+    {
+     "id": "heatmap",
+     "difference": "for two columns at a time"
+    }
+   ],
+   "interactions": "Hover a link or node to highlight its paths and show its value; click a node to isolate its flows.",
+   "build_notes": "Data: {source, target, value}. d3-sankey or d3-chord; Plotly sankey for quick builds.",
+   "corpus": [
+    [
+     "sankey diagram",
+     41
+    ]
+   ],
+   "render": "sankey",
+   "composition": "fused"
+  },
+  "line": {
+   "name": "Line chart",
+   "family": "time",
+   "tier": "core",
+   "structure": [
+    "numbers over time"
+   ],
+   "task": [
+    "trend"
+   ],
+   "data_dim": [
+    "2D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "connection"
+   ],
+   "why": "Continuous change over time reads as slope.",
+   "use_when": "One measure over continuous time with more than about 12 points.",
+   "encode": "Time on x at even spacing, 2px line, area fill only for a single volume series, endpoint labeled.",
+   "avoid": [
+    "Smoothing that invents values",
+    "Markers on every point"
+   ],
+   "alts": [
+    "Area chart (single volume)",
+    "Column chart (few periods)"
+   ],
+   "neighbors": [
+    {
+     "id": "column-time",
+     "difference": "for 12 or fewer periods"
+    },
+    {
+     "id": "multi-line",
+     "difference": "for 2 to 4 series"
+    },
+    {
+     "id": "control-chart",
+     "difference": "when stability is the question"
+    }
+   ],
+   "interactions": "Crosshair with a tooltip at the nearest point; click a legend item to isolate a series; brush to zoom the time range.",
+   "build_notes": "Data: {time, series, value}. Vega-Lite line mark with temporal x, or d3.line over a d3.scaleTime.",
+   "corpus": [
+    [
+     "line chart",
+     24
+    ],
+    [
+     "line graph",
+     25
+    ],
+    [
+     "light curve",
+     24
+    ],
+    [
+     "time series chart",
+     3
+    ],
+    [
+     "keeling curve",
+     4
+    ]
+   ],
+   "render": "line",
+   "composition": "single"
+  },
+  "column-time": {
+   "name": "Column chart over time",
+   "family": "time",
+   "tier": "core",
+   "structure": [
+    "numbers over time"
+   ],
+   "task": [
+    "trend",
+    "compare"
+   ],
+   "data_dim": [
+    "2D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "length"
+   ],
+   "why": "With 12 or fewer discrete periods, columns compare each period's total.",
+   "use_when": "One measure over 12 or fewer discrete periods.",
+   "encode": "Periods in order on x (never sorted by value), zero-based y, one hue.",
+   "avoid": [
+    "Sorting periods by value"
+   ],
+   "alts": [
+    "Line chart"
+   ],
+   "neighbors": [
+    {
+     "id": "line",
+     "difference": "for many time points"
+    }
+   ],
+   "interactions": "Hover for exact values; sort by value or name; click a bar to filter linked views.",
+   "build_notes": "Data: {category, value}. Vega-Lite bar mark, or d3.scaleBand + d3.scaleLinear with a zero baseline.",
+   "corpus": [
+    [
+     "bar chart",
+     71
+    ]
+   ],
+   "render": "bar",
+   "composition": "single"
+  },
+  "multi-line": {
+   "name": "Multi-line chart",
+   "family": "time",
+   "tier": "core",
+   "structure": [
+    "numbers over time"
+   ],
+   "task": [
+    "trend",
+    "compare"
+   ],
+   "data_dim": [
+    "3D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "connection",
+    "color hue"
+   ],
+   "why": "Up to 4 series share one axis comfortably when each is direct-labeled.",
+   "use_when": "Two to four series over the same time axis.",
+   "encode": "Fixed categorical order, labels at line ends plus a legend, crosshair tooltip.",
+   "avoid": [
+    "Dual y-axes"
+   ],
+   "alts": [
+    "Small multiples",
+    "Indexed lines (different scales)"
+   ],
+   "neighbors": [
+    {
+     "id": "emphasis-line",
+     "difference": "for 5 to 8 series"
+    },
+    {
+     "id": "stacked-area",
+     "difference": "when series add up to a total"
+    },
+    {
+     "id": "small-multiples",
+     "difference": "when series overlap badly"
+    }
+   ],
+   "interactions": "Crosshair with a tooltip at the nearest point; click a legend item to isolate a series; brush to zoom the time range.",
+   "build_notes": "Data: {time, series, value}. Vega-Lite line mark with temporal x, or d3.line over a d3.scaleTime.",
+   "corpus": [
+    [
+     "line chart",
+     24
+    ],
+    [
+     "light curve",
+     24
+    ]
+   ],
+   "render": "multi-line",
+   "composition": "layered"
+  },
+  "emphasis-line": {
+   "name": "Emphasis line chart",
+   "family": "time",
+   "tier": "core",
+   "structure": [
+    "numbers over time"
+   ],
+   "task": [
+    "trend"
+   ],
+   "data_dim": [
+    "3D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "connection",
+    "color hue"
+   ],
+   "why": "With 5–8 series, highlight the one that matters and gray the rest.",
+   "use_when": "Five to eight series where one is the subject and the rest are context.",
+   "encode": "One series in the accent hue, others in de-emphasis gray; let the reader switch the highlight.",
+   "avoid": [
+    "8 colored lines"
+   ],
+   "alts": [
+    "Small multiples"
+   ],
+   "neighbors": [
+    {
+     "id": "multi-line",
+     "difference": "for 4 series or fewer"
+    },
+    {
+     "id": "time-heatmap",
+     "difference": "for more than 8 series"
+    }
+   ],
+   "interactions": "Crosshair with a tooltip at the nearest point; click a legend item to isolate a series; brush to zoom the time range.",
+   "build_notes": "Data: {time, series, value}. Vega-Lite line mark with temporal x, or d3.line over a d3.scaleTime.",
+   "corpus": [
+    [
+     "line chart",
+     24
+    ]
+   ],
+   "render": "emphasis-line",
+   "composition": "layered"
+  },
+  "time-heatmap": {
+   "name": "Series × time heatmap",
+   "family": "time",
+   "tier": "core",
+   "structure": [
+    "numbers over time"
+   ],
+   "task": [
+    "trend",
+    "cycle"
+   ],
+   "data_dim": [
+    "3D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "color value"
+   ],
+   "why": "Past 8 series, lines become spaghetti; a grid of series by period keeps every series visible.",
+   "use_when": "More than eight series over time, where every series must stay visible.",
+   "encode": "Rows = series sorted by total or peak time, columns = periods, sequential color.",
+   "avoid": [
+    "Spaghetti chart"
+   ],
+   "alts": [
+    "Small multiples",
+    "Horizon chart"
+   ],
+   "neighbors": [
+    {
+     "id": "emphasis-line",
+     "difference": "for 8 series or fewer"
+    },
+    {
+     "id": "calendar-heatmap",
+     "difference": "for one daily series"
+    }
+   ],
+   "interactions": "Hover a cell for row, column and value; sort rows and columns by total or cluster.",
+   "build_notes": "Data: {row, column, value}. Vega-Lite rect mark with a sequential scheme, or d3 rects on two band scales.",
+   "corpus": [
+    [
+     "calendar",
+     64
+    ]
+   ],
+   "render": "heatmap",
+   "composition": "single"
+  },
+  "stacked-area": {
+   "name": "Stacked area chart",
+   "family": "time",
+   "tier": "core",
+   "structure": [
+    "numbers over time"
+   ],
+   "task": [
+    "composition",
+    "trend"
+   ],
+   "data_dim": [
+    "3D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "area",
+    "color hue"
+   ],
+   "why": "Shows how a total and its mix change over time.",
+   "use_when": "A total over time and how its parts contribute, with at most 5 parts.",
+   "encode": "Max 5 layers (rest to Other), most stable layer on the baseline, 100% variant when only mix matters.",
+   "avoid": [
+    "Streamgraph for precise reading"
+   ],
+   "alts": [
+    "Small-multiple lines",
+    "100% stacked columns"
+   ],
+   "neighbors": [
+    {
+     "id": "multi-line",
+     "difference": "when each series' own trend matters"
+    },
+    {
+     "id": "stacked-100",
+     "difference": "for a few periods"
+    }
+   ],
+   "interactions": "Crosshair with a tooltip at the nearest point; click a legend item to isolate a series; brush to zoom the time range.",
+   "build_notes": "Data: {time, series, value}. Vega-Lite line mark with temporal x, or d3.line over a d3.scaleTime.",
+   "corpus": [
+    [
+     "area chart",
+     2
+    ],
+    [
+     "sankey diagram",
+     41
+    ]
+   ],
+   "render": "stacked-area",
+   "composition": "fused"
+  },
+  "calendar-heatmap": {
+   "name": "Calendar heatmap",
+   "family": "time",
+   "tier": "core",
+   "structure": [
+    "numbers over time"
+   ],
+   "task": [
+    "cycle"
+   ],
+   "data_dim": [
+    "2D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "color value"
+   ],
+   "why": "Daily or hourly values laid out by week and weekday reveal cycles.",
+   "use_when": "Daily or hourly values where weekly or seasonal cycles are the question.",
+   "encode": "Week columns × weekday rows (or hour × weekday), sequential ramp.",
+   "avoid": [
+    "Line chart of 365 noisy points"
+   ],
+   "alts": [
+    "Cycle plot",
+    "Radial chart (strong annual cycle)"
+   ],
+   "neighbors": [
+    {
+     "id": "line",
+     "difference": "when the overall trend matters"
+    },
+    {
+     "id": "time-heatmap",
+     "difference": "for several series"
+    }
+   ],
+   "interactions": "Hover a cell for row, column and value; sort rows and columns by total or cluster.",
+   "build_notes": "Data: {row, column, value}. Vega-Lite rect mark with a sequential scheme, or d3 rects on two band scales.",
+   "corpus": [
+    [
+     "calendar",
+     64
+    ],
+    [
+     "calendars",
+     21
+    ],
+    [
+     "planting calendar",
+     10
+    ],
+    [
+     "analemma",
+     32
+    ]
+   ],
+   "render": "heatmap",
+   "composition": "fused"
+  },
+  "slope": {
+   "name": "Slope chart",
+   "family": "time",
+   "tier": "core",
+   "structure": [
+    "numbers over time",
+    "numbers by category or item"
+   ],
+   "task": [
+    "change",
+    "rank"
+   ],
+   "data_dim": [
+    "3D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "connection"
+   ],
+   "why": "Two dates per item: line direction shows who rose and fell.",
+   "use_when": "Each item's value at two dates, where direction and crossings matter.",
+   "encode": "Two vertical axes (same scale), one line per item, labels at both ends, emphasize the movers.",
+   "avoid": [
+    "Grouped bars"
+   ],
+   "alts": [
+    "Dumbbell chart"
+   ],
+   "neighbors": [
+    {
+     "id": "dumbbell",
+     "difference": "when the two values are not times"
+    },
+    {
+     "id": "bump",
+     "difference": "for more than two periods"
+    }
+   ],
+   "interactions": "Crosshair with a tooltip at the nearest point; click a legend item to isolate a series; brush to zoom the time range.",
+   "build_notes": "Data: {time, series, value}. Vega-Lite line mark with temporal x, or d3.line over a d3.scaleTime.",
+   "corpus": [
+    [
+     "chart",
+     230
+    ]
+   ],
+   "render": "dumbbell",
+   "composition": "fused"
+  },
+  "bump": {
+   "name": "Bump chart",
+   "family": "time",
+   "tier": "core",
+   "structure": [
+    "numbers over time"
+   ],
+   "task": [
+    "rank",
+    "change"
+   ],
+   "data_dim": [
+    "3D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "connection",
+    "order"
+   ],
+   "why": "Rank changes are clearer than value changes when position matters.",
+   "use_when": "Ranks of items over several periods, where position matters more than value.",
+   "encode": "Rank on y (1 at top), one line per item, highlight a few.",
+   "avoid": [
+    "Raw-value lines when only rank matters"
+   ],
+   "alts": [
+    "Slope chart"
+   ],
+   "neighbors": [
+    {
+     "id": "slope",
+     "difference": "for two periods"
+    },
+    {
+     "id": "multi-line",
+     "difference": "when values matter more than ranks"
+    }
+   ],
+   "interactions": "Crosshair with a tooltip at the nearest point; click a legend item to isolate a series; brush to zoom the time range.",
+   "build_notes": "Data: {time, series, value}. Vega-Lite line mark with temporal x, or d3.line over a d3.scaleTime.",
+   "corpus": [
+    [
+     "chart",
+     230
+    ]
+   ],
+   "render": "multi-line",
+   "composition": "fused"
+  },
+  "burndown": {
+   "name": "Burndown chart",
+   "family": "time",
+   "tier": "specialist",
+   "structure": [
+    "numbers over time"
+   ],
+   "task": [
+    "trend",
+    "monitor"
+   ],
+   "data_dim": [
+    "2D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "connection"
+   ],
+   "why": "Work remaining against the ideal pace shows if a team will finish on time.",
+   "use_when": "Work remaining in a sprint or project against an ideal pace.",
+   "encode": "Remaining work on y, ideal straight line dashed, actual line solid.",
+   "avoid": [
+    "Velocity bars alone"
+   ],
+   "alts": [
+    "Burnup chart (scope changes)"
+   ],
+   "neighbors": [
+    {
+     "id": "line",
+     "difference": "without the ideal pace"
+    },
+    {
+     "id": "gantt",
+     "difference": "for task-level planning"
+    }
+   ],
+   "interactions": "Crosshair with a tooltip at the nearest point; click a legend item to isolate a series; brush to zoom the time range.",
+   "build_notes": "Data: {time, series, value}. Vega-Lite line mark with temporal x, or d3.line over a d3.scaleTime.",
+   "corpus": [
+    [
+     "burndown chart",
+     15
+    ],
+    [
+     "line of balance",
+     2
+    ]
+   ],
+   "render": "line",
+   "composition": "layered"
+  },
+  "control-chart": {
+   "name": "Control chart",
+   "family": "time",
+   "tier": "specialist",
+   "structure": [
+    "numbers over time"
+   ],
+   "task": [
+    "monitor",
+    "trend"
+   ],
+   "data_dim": [
+    "2D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "connection"
+   ],
+   "why": "Separates normal variation from special-cause signals.",
+   "use_when": "A process measure over time where the question is whether variation is normal or special-cause.",
+   "encode": "Measure over time with mean and ±3σ limits; flag points outside limits.",
+   "avoid": [
+    "Plain line with no limits"
+   ],
+   "alts": [
+    "Run chart"
+   ],
+   "neighbors": [
+    {
+     "id": "line",
+     "difference": "without control limits"
+    }
+   ],
+   "interactions": "Crosshair with a tooltip at the nearest point; click a legend item to isolate a series; brush to zoom the time range.",
+   "build_notes": "Data: {time, series, value}. Vega-Lite line mark with temporal x, or d3.line over a d3.scaleTime.",
+   "corpus": [
+    [
+     "control chart",
+     9
+    ]
+   ],
+   "render": "line",
+   "composition": "layered"
+  },
+  "kaplan-meier": {
+   "name": "Kaplan–Meier curve",
+   "family": "time",
+   "tier": "specialist",
+   "structure": [
+    "numbers over time"
+   ],
+   "task": [
+    "trend",
+    "compare"
+   ],
+   "data_dim": [
+    "3D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "connection",
+    "color hue"
+   ],
+   "why": "Time-to-event with censoring needs a step survival curve, not a mean.",
+   "use_when": "Time-to-event data with censoring.",
+   "encode": "Step function of survival probability, censor ticks, confidence band, number-at-risk table below.",
+   "avoid": [
+    "Bar chart of mean survival time"
+   ],
+   "alts": [
+    "Cumulative incidence curve"
+   ],
+   "neighbors": [
+    {
+     "id": "line",
+     "difference": "for data without censoring"
+    }
+   ],
+   "interactions": "Crosshair with a tooltip at the nearest point; click a legend item to isolate a series; brush to zoom the time range.",
+   "build_notes": "Data: {time, series, value}. Vega-Lite line mark with temporal x, or d3.line over a d3.scaleTime.",
+   "corpus": [
+    [
+     "kaplan-meier survival curve",
+     9
+    ],
+    [
+     "life table",
+     11
+    ]
+   ],
+   "render": "line",
+   "composition": "layered"
+  },
+  "timeline": {
+   "name": "Timeline",
+   "family": "time",
+   "tier": "core",
+   "structure": [
+    "dated events"
+   ],
+   "task": [
+    "sequence"
+   ],
+   "data_dim": [
+    "1D"
+   ],
+   "display_dim": "1D",
+   "channels": [
+    "position",
+    "text"
+   ],
+   "why": "Events without measures are positioned in time and labeled.",
+   "use_when": "Dated events without measures, where order and spacing in time are the story.",
+   "encode": "Linear time axis; events as marks with labels staggered to avoid collisions; lanes for categories.",
+   "avoid": [
+    "Equal spacing for unequal intervals"
+   ],
+   "alts": [
+    "Gantt (events with duration)"
+   ],
+   "neighbors": [
+    {
+     "id": "gantt",
+     "difference": "for events with duration"
+    }
+   ],
+   "interactions": "Hover an event for details; zoom the time range; filter by lane.",
+   "build_notes": "Data: {date, label, lane?}. Vega-Lite tick or point mark on a temporal axis; stagger labels to avoid collisions.",
+   "corpus": [
+    [
+     "timeline",
+     159
+    ],
+    [
+     "spacetime diagram",
+     32
+    ]
+   ],
+   "render": "timeline",
+   "composition": "layered"
+  },
+  "gantt": {
+   "name": "Gantt chart",
+   "family": "time",
+   "tier": "core",
+   "structure": [
+    "intervals"
+   ],
+   "task": [
+    "sequence",
+    "compare"
+   ],
+   "data_dim": [
+    "3D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "length"
+   ],
+   "why": "Items with start and end dates read as bars along a time axis.",
+   "use_when": "Tasks or periods with start and end dates, especially with owners or dependencies.",
+   "encode": "One row per task, bar from start to end, group by phase or owner, today line, dependency arrows if any.",
+   "avoid": [
+    "Table of dates alone for planning"
+   ],
+   "alts": [
+    "Timeline (no durations)",
+    "Calendar"
+   ],
+   "neighbors": [
+    {
+     "id": "timeline",
+     "difference": "for events without duration"
+    },
+    {
+     "id": "calendar-heatmap",
+     "difference": "for daily load"
+    }
+   ],
+   "interactions": "Hover a bar for dates; drag to reschedule in planning tools; show the today line and highlight the critical path.",
+   "build_notes": "Data: {task, start, end, owner?, depends_on?}. Vega-Lite bar with x and x2 temporal, or Mermaid gantt for quick plans.",
+   "corpus": [
+    [
+     "gantt chart",
+     44
+    ],
+    [
+     "timetable",
+     29
+    ],
+    [
+     "line of balance",
+     2
+    ]
+   ],
+   "render": "gantt",
+   "composition": "fused"
+  },
+  "dot-map": {
+   "name": "Dot map",
+   "family": "space",
+   "tier": "core",
+   "structure": [
+    "places"
+   ],
+   "task": [
+    "locate",
+    "distribution"
+   ],
+   "data_dim": [
+    "2D",
+    "3D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "area"
+   ],
+   "why": "Individual locations shown where they are.",
+   "use_when": "Individual locations with coordinates, up to about a thousand points.",
+   "encode": "One dot per point; size by a measure if present (area-scaled); muted basemap.",
+   "avoid": [
+    "Choropleth of point data"
+   ],
+   "alts": [
+    "Hexbin map (dense)"
+   ],
+   "neighbors": [
+    {
+     "id": "hex-map",
+     "difference": "for thousands of points"
+    },
+    {
+     "id": "symbol-map",
+     "difference": "for totals per place"
+    }
+   ],
+   "interactions": "Hover a region or point for its value; zoom and pan; link to a sorted list.",
+   "build_notes": "Data: region id or lat/lon plus value. d3-geo with TopoJSON boundaries, Vega-Lite geoshape, or Leaflet/MapLibre for tiles.",
+   "corpus": [
+    [
+     "map",
+     297
+    ],
+    [
+     "interactive map",
+     43
+    ],
+    [
+     "geospatial layer map",
+     36
+    ]
+   ],
+   "render": "map",
+   "composition": "layered"
+  },
+  "hex-map": {
+   "name": "Hexbin density map",
+   "family": "space",
+   "tier": "core",
+   "structure": [
+    "places"
+   ],
+   "task": [
+    "distribution",
+    "locate"
+   ],
+   "data_dim": [
+    "2D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "color value"
+   ],
+   "why": "Thousands of points overplot; binning shows density.",
+   "use_when": "Thousands of point locations where density is the question.",
+   "encode": "Hex bins colored on a sequential ramp; normalize by population if comparing places.",
+   "avoid": [
+    "Overplotted dots"
+   ],
+   "alts": [
+    "Heat (kernel density) map"
+   ],
+   "neighbors": [
+    {
+     "id": "dot-map",
+     "difference": "for fewer points"
+    },
+    {
+     "id": "choropleth",
+     "difference": "for rates by region"
+    }
+   ],
+   "interactions": "Hover a region or point for its value; zoom and pan; link to a sorted list.",
+   "build_notes": "Data: region id or lat/lon plus value. d3-geo with TopoJSON boundaries, Vega-Lite geoshape, or Leaflet/MapLibre for tiles.",
+   "corpus": [
+    [
+     "hex map",
+     15
+    ],
+    [
+     "light pollution map",
+     6
+    ]
+   ],
+   "render": "map",
+   "composition": "layered"
+  },
+  "choropleth": {
+   "name": "Choropleth map",
+   "family": "space",
+   "tier": "core",
+   "structure": [
+    "places"
+   ],
+   "task": [
+    "compare",
+    "locate"
+   ],
+   "data_dim": [
+    "3D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "color value",
+    "enclosure"
+   ],
+   "why": "Rates per region map naturally to region fill.",
+   "use_when": "A rate, share or per-capita value for each region.",
+   "encode": "Normalize first (per capita, share). 5–7 class sequential ramp, or diverging around a meaningful midpoint.",
+   "avoid": [
+    "Raw counts (they map population)",
+    "Rainbow classes"
+   ],
+   "alts": [
+    "Tile grid map",
+    "Sorted bar of regions"
+   ],
+   "neighbors": [
+    {
+     "id": "symbol-map",
+     "difference": "for raw counts"
+    },
+    {
+     "id": "tile-map",
+     "difference": "when small regions matter"
+    },
+    {
+     "id": "globe",
+     "difference": "for world-scale views"
+    }
+   ],
+   "interactions": "Hover a region or point for its value; zoom and pan; link to a sorted list.",
+   "build_notes": "Data: region id or lat/lon plus value. d3-geo with TopoJSON boundaries, Vega-Lite geoshape, or Leaflet/MapLibre for tiles.",
+   "corpus": [
+    [
+     "choropleth map",
+     9
+    ],
+    [
+     "land use map",
+     12
+    ],
+    [
+     "geological map",
+     13
+    ]
+   ],
+   "render": "map",
+   "composition": "single"
+  },
+  "symbol-map": {
+   "name": "Proportional symbol map",
+   "family": "space",
+   "tier": "core",
+   "structure": [
+    "places"
+   ],
+   "task": [
+    "compare",
+    "locate"
+   ],
+   "data_dim": [
+    "3D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "area"
+   ],
+   "why": "Raw totals belong in symbol area, not region fill.",
+   "use_when": "A raw count or total for each region or place.",
+   "encode": "Circle area proportional to value at region centroids; largest drawn first.",
+   "avoid": [
+    "Choropleth of counts"
+   ],
+   "alts": [
+    "Choropleth of a rate"
+   ],
+   "neighbors": [
+    {
+     "id": "choropleth",
+     "difference": "for rates"
+    }
+   ],
+   "interactions": "Hover a region or point for its value; zoom and pan; link to a sorted list.",
+   "build_notes": "Data: region id or lat/lon plus value. d3-geo with TopoJSON boundaries, Vega-Lite geoshape, or Leaflet/MapLibre for tiles.",
+   "corpus": [
+    [
+     "map",
+     297
+    ]
+   ],
+   "render": "map",
+   "composition": "layered"
+  },
+  "tile-map": {
+   "name": "Tile grid map",
+   "family": "space",
+   "tier": "core",
+   "structure": [
+    "places"
+   ],
+   "task": [
+    "compare"
+   ],
+   "data_dim": [
+    "3D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "color value"
+   ],
+   "why": "Equal tiles stop large regions dominating.",
+   "use_when": "Values per region where small regions matter as much as large ones.",
+   "encode": "One equal square per region in approximate position, sequential fill, labels in tiles.",
+   "avoid": [
+    "Geographic choropleth when small regions matter"
+   ],
+   "alts": [
+    "Cartogram"
+   ],
+   "neighbors": [
+    {
+     "id": "choropleth",
+     "difference": "when geographic shape matters"
+    }
+   ],
+   "interactions": "Hover a region or point for its value; zoom and pan; link to a sorted list.",
+   "build_notes": "Data: region id or lat/lon plus value. d3-geo with TopoJSON boundaries, Vega-Lite geoshape, or Leaflet/MapLibre for tiles.",
+   "corpus": [
+    [
+     "cartogram",
+     21
+    ]
+   ],
+   "render": "map",
+   "composition": "single"
+  },
+  "flow-map": {
+   "name": "Flow map",
+   "family": "space",
+   "tier": "core",
+   "structure": [
+    "places",
+    "links"
+   ],
+   "task": [
+    "flow"
+   ],
+   "data_dim": [
+    "nD"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "connection",
+    "length"
+   ],
+   "why": "Movement between places drawn as lines whose width encodes volume.",
+   "use_when": "Movement or volume between places.",
+   "encode": "Curved arcs origin to destination, width by volume, direction by taper or arrow; top flows only.",
+   "avoid": [
+    "Hundreds of arcs"
+   ],
+   "alts": [
+    "OD matrix heatmap",
+    "Schematic transit map (fixed routes)"
+   ],
+   "neighbors": [
+    {
+     "id": "sankey",
+     "difference": "when geography does not matter"
+    },
+    {
+     "id": "chord",
+     "difference": "for exchanges within a group"
+    }
+   ],
+   "interactions": "Hover a link or node to highlight its paths and show its value; click a node to isolate its flows.",
+   "build_notes": "Data: {source, target, value}. d3-sankey or d3-chord; Plotly sankey for quick builds.",
+   "corpus": [
+    [
+     "flow map",
+     2
+    ],
+    [
+     "transit map",
+     62
+    ],
+    [
+     "isochrone map",
+     14
+    ]
+   ],
+   "render": "map",
+   "composition": "fused"
+  },
+  "sankey": {
+   "name": "Sankey diagram",
+   "family": "relations",
+   "tier": "core",
+   "structure": [
+    "links"
+   ],
+   "task": [
+    "flow",
+    "part-to-whole"
+   ],
+   "data_dim": [
+    "3D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "length",
+    "connection"
+   ],
+   "why": "Quantities flowing between stages: link width conserves the amount.",
+   "use_when": "A quantity that flows through stages and splits or merges.",
+   "encode": "Stages left to right, node height = total, links colored by source (max 5 hues) or gray with one highlighted.",
+   "avoid": [
+    "Cycles (use chord)"
+   ],
+   "alts": [
+    "Alluvial (categorical records)",
+    "Funnel (single path)"
+   ],
+   "neighbors": [
+    {
+     "id": "alluvial",
+     "difference": "for categorical records"
+    },
+    {
+     "id": "chord",
+     "difference": "for cyclic exchanges"
+    },
+    {
+     "id": "flow-map",
+     "difference": "for movement between places"
+    }
+   ],
+   "interactions": "Hover a link or node to highlight its paths and show its value; click a node to isolate its flows.",
+   "build_notes": "Data: {source, target, value}. d3-sankey or d3-chord; Plotly sankey for quick builds.",
+   "corpus": [
+    [
+     "sankey diagram",
+     41
+    ],
+    [
+     "flow diagram",
+     24
+    ]
+   ],
+   "render": "sankey",
+   "composition": "fused"
+  },
+  "chord": {
+   "name": "Chord diagram",
+   "family": "relations",
+   "tier": "core",
+   "structure": [
+    "links"
+   ],
+   "task": [
+    "flow",
+    "connection"
+   ],
+   "data_dim": [
+    "3D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "angle",
+    "connection",
+    "color hue"
+   ],
+   "why": "Two-way exchanges inside one group of entities.",
+   "use_when": "Two-way exchanges among up to about 10 entities in one group.",
+   "encode": "Entities around a circle, ribbons sized by flow, colored by source; max about 10 entities.",
+   "avoid": [
+    "Over 12 entities"
+   ],
+   "alts": [
+    "Adjacency matrix heatmap"
+   ],
+   "neighbors": [
+    {
+     "id": "adjacency-matrix",
+     "difference": "for more than 12 entities"
+    },
+    {
+     "id": "sankey",
+     "difference": "for one-way stages"
+    }
+   ],
+   "interactions": "Hover a link or node to highlight its paths and show its value; click a node to isolate its flows.",
+   "build_notes": "Data: {source, target, value}. d3-sankey or d3-chord; Plotly sankey for quick builds.",
+   "corpus": [
+    [
+     "circos plot",
+     1
+    ],
+    [
+     "wagon wheel chart",
+     17
+    ]
+   ],
+   "render": "nodelink",
+   "composition": "fused"
+  },
+  "node-link": {
+   "name": "Node-link diagram",
+   "family": "relations",
+   "tier": "core",
+   "structure": [
+    "links"
+   ],
+   "task": [
+    "connection",
+    "structure"
+   ],
+   "data_dim": [
+    "relational"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "connection"
+   ],
+   "why": "Shows who connects to whom and the clusters that form.",
+   "use_when": "Connections among up to about 100 entities where clusters, hubs and paths matter.",
+   "encode": "Force or layered layout; node size by degree; color only for a few communities; labels on hubs.",
+   "avoid": [
+    "Hairball of 1,000 nodes"
+   ],
+   "alts": [
+    "Adjacency matrix (dense)",
+    "Arc diagram"
+   ],
+   "neighbors": [
+    {
+     "id": "adjacency-matrix",
+     "difference": "for large or dense networks"
+    },
+    {
+     "id": "tree",
+     "difference": "when the network is a hierarchy"
+    }
+   ],
+   "interactions": "Hover to highlight connections; collapse and expand branches; search to locate a node.",
+   "build_notes": "Data: nodes plus links or parent ids. d3-hierarchy (tree, treemap), d3-force, Cytoscape.js or ELK for layered layouts.",
+   "corpus": [
+    [
+     "node-link graph",
+     40
+    ],
+    [
+     "network graph",
+     40
+    ],
+    [
+     "dependency graph",
+     20
+    ],
+    [
+     "citation network",
+     1
+    ]
+   ],
+   "render": "nodelink",
+   "composition": "single"
+  },
+  "adjacency-matrix": {
+   "name": "Adjacency matrix",
+   "family": "relations",
+   "tier": "core",
+   "structure": [
+    "links"
+   ],
+   "task": [
+    "connection",
+    "structure"
+   ],
+   "data_dim": [
+    "relational",
+    "3D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "color value"
+   ],
+   "why": "Large or dense networks stay readable as a sorted grid.",
+   "use_when": "Large or dense networks, or weighted links where every pair must be readable.",
+   "encode": "Nodes on both axes, ordered by cluster; cell fill = edge weight.",
+   "avoid": [
+    "Force layout hairball"
+   ],
+   "alts": [
+    "Node-link of a filtered subgraph"
+   ],
+   "neighbors": [
+    {
+     "id": "node-link",
+     "difference": "for small sparse networks"
+    },
+    {
+     "id": "heatmap",
+     "difference": "for non-network grids"
+    }
+   ],
+   "interactions": "Hover a cell for row, column and value; sort rows and columns by total or cluster.",
+   "build_notes": "Data: {row, column, value}. Vega-Lite rect mark with a sequential scheme, or d3 rects on two band scales.",
+   "corpus": [
+    [
+     "network diagram",
+     24
+    ],
+    [
+     "input-output table",
+     1
+    ]
+   ],
+   "render": "heatmap",
+   "composition": "single"
+  },
+  "treemap": {
+   "name": "Treemap",
+   "family": "relations",
+   "tier": "core",
+   "structure": [
+    "hierarchy"
+   ],
+   "task": [
+    "part-to-whole",
+    "structure"
+   ],
+   "data_dim": [
+    "relational"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "area",
+    "enclosure",
+    "color hue"
+   ],
+   "why": "Nested sizes fit in a rectangle; area shows each branch's share.",
+   "use_when": "A hierarchy with sizes, where the reader compares branches by share.",
+   "encode": "Squarified layout, color by top-level branch (max 5) or by a sequential measure, labels where they fit.",
+   "avoid": [
+    "Treemap for precise comparison"
+   ],
+   "alts": [
+    "Sunburst (depth matters)",
+    "Icicle",
+    "Sorted bar of top level"
+   ],
+   "neighbors": [
+    {
+     "id": "tree",
+     "difference": "when shape matters more than size"
+    },
+    {
+     "id": "share-bar",
+     "difference": "for one level only"
+    }
+   ],
+   "interactions": "Hover to highlight connections; collapse and expand branches; search to locate a node.",
+   "build_notes": "Data: nodes plus links or parent ids. d3-hierarchy (tree, treemap), d3-force, Cytoscape.js or ELK for layered layouts.",
+   "corpus": [
+    [
+     "treemap",
+     2
+    ],
+    [
+     "hierarchy diagram",
+     17
+    ]
+   ],
+   "render": "treemap",
+   "composition": "fused"
+  },
+  "tree": {
+   "name": "Tree diagram",
+   "family": "relations",
+   "tier": "core",
+   "structure": [
+    "hierarchy"
+   ],
+   "task": [
+    "structure"
+   ],
+   "data_dim": [
+    "relational"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "connection"
+   ],
+   "why": "Parent-child structure as branching links.",
+   "use_when": "A hierarchy whose shape, depth and paths matter.",
+   "encode": "Tidy tree left to right; collapsible for depth; indented list for very large trees.",
+   "avoid": [
+    "Radial tree for reading labels"
+   ],
+   "alts": [
+    "Indented outline",
+    "Icicle"
+   ],
+   "neighbors": [
+    {
+     "id": "treemap",
+     "difference": "when branch sizes matter"
+    },
+    {
+     "id": "org-chart",
+     "difference": "for reporting lines"
+    },
+    {
+     "id": "mindmap",
+     "difference": "for loose ideas"
+    }
+   ],
+   "interactions": "Hover to highlight connections; collapse and expand branches; search to locate a node.",
+   "build_notes": "Data: nodes plus links or parent ids. d3-hierarchy (tree, treemap), d3-force, Cytoscape.js or ELK for layered layouts.",
+   "corpus": [
+    [
+     "tree diagram",
+     24
+    ],
+    [
+     "syntax tree",
+     24
+    ],
+    [
+     "decision tree",
+     5
+    ],
+    [
+     "b-tree diagram",
+     7
+    ]
+   ],
+   "render": "tree",
+   "composition": "single"
+  },
+  "org-chart": {
+   "name": "Org chart",
+   "family": "relations",
+   "tier": "core",
+   "structure": [
+    "hierarchy"
+   ],
+   "task": [
+    "structure"
+   ],
+   "data_dim": [
+    "relational"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "connection",
+    "text"
+   ],
+   "why": "Reporting lines read top-down.",
+   "use_when": "Reporting lines in an organization.",
+   "encode": "Top-down tree, cards with name and role, group by department.",
+   "avoid": [
+    "Free-form network"
+   ],
+   "alts": [
+    "Indented list"
+   ],
+   "neighbors": [
+    {
+     "id": "tree",
+     "difference": "for non-organizational hierarchies"
+    }
+   ],
+   "interactions": "Hover to highlight connections; collapse and expand branches; search to locate a node.",
+   "build_notes": "Data: nodes plus links or parent ids. d3-hierarchy (tree, treemap), d3-force, Cytoscape.js or ELK for layered layouts.",
+   "corpus": [
+    [
+     "organizational chart",
+     42
+    ]
+   ],
+   "render": "tree",
+   "composition": "single"
+  },
+  "lineage": {
+   "name": "Family tree / cladogram",
+   "family": "relations",
+   "tier": "core",
+   "structure": [
+    "hierarchy"
+   ],
+   "task": [
+    "structure",
+    "sequence"
+   ],
+   "data_dim": [
+    "relational"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "connection"
+   ],
+   "why": "Descent is a tree with time or generations as depth.",
+   "use_when": "Descent across generations or evolution.",
+   "encode": "Generations as rows (pedigree) or branch length as divergence (cladogram).",
+   "avoid": [
+    "Unordered network"
+   ],
+   "alts": [
+    "Pedigree chart"
+   ],
+   "neighbors": [
+    {
+     "id": "tree",
+     "difference": "for non-descent hierarchies"
+    }
+   ],
+   "interactions": "Hover to highlight connections; collapse and expand branches; search to locate a node.",
+   "build_notes": "Data: nodes plus links or parent ids. d3-hierarchy (tree, treemap), d3-force, Cytoscape.js or ELK for layered layouts.",
+   "corpus": [
+    [
+     "genealogy",
+     48
+    ],
+    [
+     "family tree",
+     24
+    ],
+    [
+     "cladogram",
+     15
+    ],
+    [
+     "pedigree chart",
+     8
+    ],
+    [
+     "language family tree",
+     3
+    ]
+   ],
+   "render": "tree",
+   "composition": "single"
+  },
+  "venn": {
+   "name": "Venn diagram",
+   "family": "relations",
+   "tier": "core",
+   "structure": [
+    "sets"
+   ],
+   "task": [
+    "membership"
+   ],
+   "data_dim": [
+    "relational"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "enclosure"
+   ],
+   "why": "Two or three sets: overlaps are visible as shared regions.",
+   "use_when": "Membership and overlap among 2 or 3 sets.",
+   "encode": "Circles (area-proportional if counts matter), counts in each region.",
+   "avoid": [
+    "4+ set Venn"
+   ],
+   "alts": [
+    "UpSet plot",
+    "Euler diagram (empty overlaps)"
+   ],
+   "neighbors": [
+    {
+     "id": "upset",
+     "difference": "for 4 or more sets"
+    }
+   ],
+   "interactions": "Hover to highlight connections; collapse and expand branches; search to locate a node.",
+   "build_notes": "Data: nodes plus links or parent ids. d3-hierarchy (tree, treemap), d3-force, Cytoscape.js or ELK for layered layouts.",
+   "corpus": [
+    [
+     "venn diagram",
+     37
+    ],
+    [
+     "euler diagram",
+     10
+    ]
+   ],
+   "render": "venn",
+   "composition": "single"
+  },
+  "upset": {
+   "name": "UpSet plot",
+   "family": "relations",
+   "tier": "core",
+   "structure": [
+    "sets"
+   ],
+   "task": [
+    "membership",
+    "compare"
+   ],
+   "data_dim": [
+    "relational"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "length",
+    "connection"
+   ],
+   "why": "Four or more sets: a matrix of combinations with bar sizes scales where Venn cannot.",
+   "use_when": "Overlap among 4 or more sets, or when intersection sizes must be compared.",
+   "encode": "Dot matrix of set combinations, bars of intersection size sorted, set sizes on the side.",
+   "avoid": [
+    "Venn with 5 ellipses"
+   ],
+   "alts": [
+    "Heatmap of pairwise overlaps"
+   ],
+   "neighbors": [
+    {
+     "id": "venn",
+     "difference": "for 2 or 3 sets"
+    },
+    {
+     "id": "heatmap",
+     "difference": "for pairwise overlaps only"
+    }
+   ],
+   "interactions": "Hover to highlight connections; collapse and expand branches; search to locate a node.",
+   "build_notes": "Data: nodes plus links or parent ids. d3-hierarchy (tree, treemap), d3-force, Cytoscape.js or ELK for layered layouts.",
+   "corpus": [
+    [
+     "venn diagram",
+     37
+    ]
+   ],
+   "render": "upset",
+   "composition": "fused"
+  },
+  "flowchart": {
+   "name": "Flowchart",
+   "family": "process",
+   "tier": "core",
+   "structure": [
+    "a process or object"
+   ],
+   "task": [
+    "sequence",
+    "explain"
+   ],
+   "data_dim": [
+    "relational"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "connection",
+    "shape"
+   ],
+   "why": "Steps and decisions in order.",
+   "use_when": "A procedure with steps and decisions.",
+   "encode": "Top-down, one start and end, diamonds only for decisions, labeled branches.",
+   "avoid": [
+    "Crossing arrows"
+   ],
+   "alts": [
+    "Swimlane (multiple actors)",
+    "Nassi–Shneiderman (structured code)"
+   ],
+   "neighbors": [
+    {
+     "id": "swimlane",
+     "difference": "when several roles own steps"
+    },
+    {
+     "id": "state",
+     "difference": "for a state machine"
+    }
+   ],
+   "interactions": "Click a step to show details; highlight a path; step through in order.",
+   "build_notes": "Write the structure as Mermaid (flowchart, stateDiagram, sequenceDiagram, erDiagram, mindmap) or use draw.io/Excalidraw for freeform.",
+   "corpus": [
+    [
+     "flowchart",
+     53
+    ],
+    [
+     "process diagram",
+     24
+    ],
+    [
+     "nassi-shneiderman diagram",
+     9
+    ]
+   ],
+   "render": "mermaid",
+   "mermaid": "flowchart TD\n  A[Start] --> B{Decision?}\n  B -- Yes --> C[Do step]\n  B -- No --> D[Other step]\n  C --> E[End]\n  D --> E",
+   "composition": "single"
+  },
+  "swimlane": {
+   "name": "Swimlane / activity diagram",
+   "family": "process",
+   "tier": "core",
+   "structure": [
+    "a process or object"
+   ],
+   "task": [
+    "sequence",
+    "explain"
+   ],
+   "data_dim": [
+    "relational"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "connection",
+    "enclosure"
+   ],
+   "why": "Lanes show who owns each step.",
+   "use_when": "A process where several roles or systems each own steps and hand off work.",
+   "encode": "One lane per actor, time flows left to right, handoffs cross lanes.",
+   "avoid": [
+    "Unlabeled handoffs"
+   ],
+   "alts": [
+    "BPMN (formal)",
+    "Sequence diagram"
+   ],
+   "neighbors": [
+    {
+     "id": "flowchart",
+     "difference": "for one actor"
+    },
+    {
+     "id": "sequence",
+     "difference": "for messages over time"
+    }
+   ],
+   "interactions": "Click a step to show details; highlight a path; step through in order.",
+   "build_notes": "Write the structure as Mermaid (flowchart, stateDiagram, sequenceDiagram, erDiagram, mindmap) or use draw.io/Excalidraw for freeform.",
+   "corpus": [
+    [
+     "activity diagram",
+     40
+    ],
+    [
+     "bpmn diagram",
+     11
+    ],
+    [
+     "idef0 diagram",
+     3
+    ]
+   ],
+   "render": "mermaid",
+   "mermaid": "flowchart LR\n  subgraph Customer\n    A[Submit request]\n  end\n  subgraph Team\n    B[Review] --> C[Approve]\n  end\n  A --> B",
+   "composition": "fused"
+  },
+  "state": {
+   "name": "State diagram",
+   "family": "process",
+   "tier": "core",
+   "structure": [
+    "a process or object"
+   ],
+   "task": [
+    "explain",
+    "sequence"
+   ],
+   "data_dim": [
+    "relational"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "connection",
+    "shape"
+   ],
+   "why": "States and the events that move between them.",
+   "use_when": "A thing that moves between states on events.",
+   "encode": "Rounded states, transitions labeled with event, start and end markers.",
+   "avoid": [
+    "Flowchart for state machines"
+   ],
+   "alts": [
+    "Petri net (concurrency)"
+   ],
+   "neighbors": [
+    {
+     "id": "flowchart",
+     "difference": "for procedures rather than states"
+    }
+   ],
+   "interactions": "Click a step to show details; highlight a path; step through in order.",
+   "build_notes": "Write the structure as Mermaid (flowchart, stateDiagram, sequenceDiagram, erDiagram, mindmap) or use draw.io/Excalidraw for freeform.",
+   "corpus": [
+    [
+     "state diagram",
+     68
+    ],
+    [
+     "petri net",
+     22
+    ]
+   ],
+   "render": "mermaid",
+   "mermaid": "stateDiagram-v2\n  [*] --> Draft\n  Draft --> Review: submit\n  Review --> Published: approve\n  Review --> Draft: reject\n  Published --> [*]",
+   "composition": "single"
+  },
+  "sequence": {
+   "name": "Sequence diagram",
+   "family": "process",
+   "tier": "core",
+   "structure": [
+    "a process or object"
+   ],
+   "task": [
+    "sequence",
+    "explain"
+   ],
+   "data_dim": [
+    "relational"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "connection"
+   ],
+   "why": "Messages between parties ordered in time.",
+   "use_when": "Messages between parties in time order.",
+   "encode": "Participants across the top, time down, solid calls, dashed returns.",
+   "avoid": [
+    "More than 7 participants"
+   ],
+   "alts": [
+    "Swimlane"
+   ],
+   "neighbors": [
+    {
+     "id": "swimlane",
+     "difference": "for business processes"
+    }
+   ],
+   "interactions": "Click a step to show details; highlight a path; step through in order.",
+   "build_notes": "Write the structure as Mermaid (flowchart, stateDiagram, sequenceDiagram, erDiagram, mindmap) or use draw.io/Excalidraw for freeform.",
+   "corpus": [
+    [
+     "sequence diagram",
+     74
+    ],
+    [
+     "timing diagram",
+     2
+    ],
+    [
+     "signalling diagram",
+     28
+    ]
+   ],
+   "render": "mermaid",
+   "mermaid": "sequenceDiagram\n  participant U as User\n  participant A as App\n  participant S as Server\n  U->>A: Click save\n  A->>S: POST /save\n  S-->>A: 200 OK\n  A-->>U: Saved",
+   "composition": "single"
+  },
+  "block": {
+   "name": "Block / architecture diagram",
+   "family": "process",
+   "tier": "core",
+   "structure": [
+    "a process or object"
+   ],
+   "task": [
+    "structure",
+    "explain"
+   ],
+   "data_dim": [
+    "relational"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "connection",
+    "enclosure"
+   ],
+   "why": "Components and connections at one level of abstraction.",
+   "use_when": "Components of a system and how they connect at one level of abstraction.",
+   "encode": "Boxes for components, arrows for data or control flow, group by tier.",
+   "avoid": [
+    "Mixing abstraction levels"
+   ],
+   "alts": [
+    "Data flow diagram",
+    "Deployment diagram"
+   ],
+   "neighbors": [
+    {
+     "id": "er",
+     "difference": "for data models"
+    },
+    {
+     "id": "flowchart",
+     "difference": "for control flow"
+    }
+   ],
+   "interactions": "Click a step to show details; highlight a path; step through in order.",
+   "build_notes": "Write the structure as Mermaid (flowchart, stateDiagram, sequenceDiagram, erDiagram, mindmap) or use draw.io/Excalidraw for freeform.",
+   "corpus": [
+    [
+     "block diagram",
+     75
+    ],
+    [
+     "architecture diagram",
+     12
+    ],
+    [
+     "deployment diagram",
+     25
+    ],
+    [
+     "data flow diagram",
+     15
+    ],
+    [
+     "circuit diagram",
+     54
+    ]
+   ],
+   "render": "mermaid",
+   "mermaid": "flowchart LR\n  Client --> API\n  API --> DB[(Database)]\n  API --> Queue\n  Queue --> Worker",
+   "composition": "single"
+  },
+  "er": {
+   "name": "Entity-relationship diagram",
+   "family": "process",
+   "tier": "core",
+   "structure": [
+    "a process or object"
+   ],
+   "task": [
+    "structure"
+   ],
+   "data_dim": [
+    "relational"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "connection",
+    "text"
+   ],
+   "why": "Entities, attributes and cardinality of relationships.",
+   "use_when": "Entities in a data model and the cardinality of their relationships.",
+   "encode": "Crow's foot notation, keys marked, group by domain.",
+   "avoid": [
+    "Listing every column"
+   ],
+   "alts": [
+    "UML class diagram"
+   ],
+   "neighbors": [
+    {
+     "id": "block",
+     "difference": "for system components"
+    }
+   ],
+   "interactions": "Click a step to show details; highlight a path; step through in order.",
+   "build_notes": "Write the structure as Mermaid (flowchart, stateDiagram, sequenceDiagram, erDiagram, mindmap) or use draw.io/Excalidraw for freeform.",
+   "corpus": [
+    [
+     "entity relationship diagram",
+     21
+    ],
+    [
+     "uml class diagram",
+     30
+    ],
+    [
+     "data structure diagram",
+     9
+    ]
+   ],
+   "render": "mermaid",
+   "mermaid": "erDiagram\n  CUSTOMER ||--o{ ORDER : places\n  ORDER ||--|{ LINE_ITEM : contains\n  PRODUCT ||--o{ LINE_ITEM : in",
+   "composition": "single"
+  },
+  "ishikawa": {
+   "name": "Ishikawa (fishbone) diagram",
+   "family": "process",
+   "tier": "core",
+   "structure": [
+    "a process or object"
+   ],
+   "task": [
+    "explain"
+   ],
+   "data_dim": [
+    "relational"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "connection",
+    "position"
+   ],
+   "why": "Organizes causes of one effect into categories.",
+   "use_when": "Organizing possible causes of one problem into categories during root-cause analysis.",
+   "encode": "Effect at the head, 4–6 cause categories as bones, causes as branches.",
+   "avoid": [
+    "Unstructured list"
+   ],
+   "alts": [
+    "Bow-tie (risk)",
+    "Fault tree"
+   ],
+   "neighbors": [
+    {
+     "id": "mindmap",
+     "difference": "for unstructured ideas"
+    },
+    {
+     "id": "tree",
+     "difference": "for fault trees"
+    }
+   ],
+   "interactions": "Click a step to show details; highlight a path; step through in order.",
+   "build_notes": "Write the structure as Mermaid (flowchart, stateDiagram, sequenceDiagram, erDiagram, mindmap) or use draw.io/Excalidraw for freeform.",
+   "corpus": [
+    [
+     "ishikawa diagram",
+     15
+    ],
+    [
+     "bow-tie diagram",
+     3
+    ],
+    [
+     "swiss cheese model",
+     4
+    ]
+   ],
+   "render": "mermaid",
+   "mermaid": "mindmap\n  root((Late deliveries))\n    People\n      Understaffed\n    Process\n      Manual handoff\n    Tools\n      No tracking",
+   "composition": "single"
+  },
+  "mindmap": {
+   "name": "Mind map",
+   "family": "process",
+   "tier": "core",
+   "structure": [
+    "a process or object"
+   ],
+   "task": [
+    "structure",
+    "explain"
+   ],
+   "data_dim": [
+    "relational"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "connection",
+    "position"
+   ],
+   "why": "Ideas radiating from one topic.",
+   "use_when": "Brainstorming or summarizing ideas around one central topic.",
+   "encode": "Central topic, first-level branches by theme, short labels.",
+   "avoid": [
+    "Deep trees in radial form"
+   ],
+   "alts": [
+    "Concept map (labeled relations)"
+   ],
+   "neighbors": [
+    {
+     "id": "tree",
+     "difference": "for strict hierarchies"
+    },
+    {
+     "id": "node-link",
+     "difference": "for cross-links among ideas"
+    }
+   ],
+   "interactions": "Click a step to show details; highlight a path; step through in order.",
+   "build_notes": "Write the structure as Mermaid (flowchart, stateDiagram, sequenceDiagram, erDiagram, mindmap) or use draw.io/Excalidraw for freeform.",
+   "corpus": [
+    [
+     "mind map",
+     38
+    ],
+    [
+     "concept map",
+     2
+    ],
+    [
+     "memory map",
+     19
+    ]
+   ],
+   "render": "mermaid",
+   "mermaid": "mindmap\n  root((Topic))\n    Idea A\n      Detail\n    Idea B\n    Idea C",
+   "composition": "single"
+  },
+  "exploded": {
+   "name": "Exploded view",
+   "family": "process",
+   "tier": "core",
+   "structure": [
+    "a process or object"
+   ],
+   "task": [
+    "make or assemble",
+    "explain"
+   ],
+   "data_dim": [
+    "relational"
+   ],
+   "display_dim": "3D",
+   "channels": [
+    "position",
+    "depth",
+    "connection"
+   ],
+   "why": "Shows how parts of an object assemble.",
+   "use_when": "Showing how the parts of a physical object assemble.",
+   "encode": "Parts offset along assembly axes, leader lines and numbered callouts with a parts list.",
+   "avoid": [
+    "Photo without callouts"
+   ],
+   "alts": [
+    "Cross-section drawing",
+    "Patent drawing"
+   ],
+   "neighbors": [
+    {
+     "id": "isometric",
+     "difference": "for assembled objects"
+    }
+   ],
+   "interactions": "Slide to explode and collapse; click a part to see its name and number.",
+   "build_notes": "Model in CAD or three.js and offset parts along assembly axes; or draw in SVG with numbered leader lines.",
+   "corpus": [
+    [
+     "exploded view",
+     10
+    ],
+    [
+     "cross-section drawing",
+     40
+    ],
+    [
+     "patent drawing",
+     18
+    ]
+   ],
+   "render": "glyph",
+   "composition": "layered"
+  },
+  "contour": {
+   "name": "Contour plot",
+   "family": "quantities",
+   "tier": "core",
+   "structure": [
+    "3D coordinates",
+    "numbers by category or item"
+   ],
+   "task": [
+    "shape of a surface"
+   ],
+   "data_dim": [
+    "3D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "color value",
+    "connection"
+   ],
+   "why": "A measure over a 2D grid shown as lines or bands of equal value, so 3D data reads on a flat page.",
+   "use_when": "A measure defined over a regular x,y grid.",
+   "encode": "x and y on position, z as filled bands on a one-hue sequential ramp with 6 to 10 levels; label a few isolines.",
+   "avoid": [
+    "Rainbow ramp",
+    "Too many levels to read"
+   ],
+   "alts": [
+    "Heatmap (coarse grid)",
+    "Surface plot (interactive)"
+   ],
+   "neighbors": [
+    {
+     "id": "surface",
+     "difference": "when the viewer can rotate"
+    },
+    {
+     "id": "heatmap",
+     "difference": "for coarse or categorical grids"
+    },
+    {
+     "id": "terrain",
+     "difference": "for geographic elevation"
+    }
+   ],
+   "interactions": "Hover for the z value; toggle filled bands and lines; adjust the number of levels.",
+   "build_notes": "Data: a regular grid of z values (or scattered points to interpolate). d3-contour or Plotly contour; Vega has no native contour, so precompute.",
+   "corpus": [
+    [
+     "contour map",
+     18
+    ],
+    [
+     "topographic map",
+     52
+    ],
+    [
+     "isochrone map",
+     14
+    ]
+   ],
+   "render": "contour",
+   "composition": "layered"
+  },
+  "surface": {
+   "name": "Surface plot",
+   "family": "quantities",
+   "tier": "specialist",
+   "structure": [
+    "3D coordinates"
+   ],
+   "task": [
+    "shape of a surface"
+   ],
+   "data_dim": [
+    "3D"
+   ],
+   "display_dim": "3D",
+   "channels": [
+    "position",
+    "depth",
+    "color value"
+   ],
+   "why": "A height field drawn in perspective; useful only when the viewer can rotate it to see hidden parts.",
+   "use_when": "A height field the viewer will explore by rotating, for teaching or inspection rather than precise reading.",
+   "encode": "x and y on the floor, z up; shade by z on a sequential ramp; draw a contour projection on the floor; let the viewer rotate.",
+   "avoid": [
+    "Static 3D surface in print",
+    "Perspective that hides peaks"
+   ],
+   "alts": [
+    "Contour plot (print)",
+    "Heatmap"
+   ],
+   "neighbors": [
+    {
+     "id": "contour",
+     "difference": "for print or precise reading"
+    }
+   ],
+   "interactions": "Drag to rotate, scroll to zoom, reset view; hover a point for coordinates; offer a 2D projection toggle.",
+   "build_notes": "Plotly scatter3d/surface or three.js; for terrain, deck.gl or MapLibre terrain. Always ship a 2D fallback image.",
+   "corpus": [
+    [
+     "scientific visualization",
+     7
+    ],
+    [
+     "topographic map",
+     52
+    ]
+   ],
+   "render": "scatter3d",
+   "composition": "single"
+  },
+  "scatter-3d": {
+   "name": "3D scatterplot",
+   "family": "space",
+   "tier": "specialist",
+   "structure": [
+    "3D coordinates"
+   ],
+   "task": [
+    "relationship",
+    "locate"
+   ],
+   "data_dim": [
+    "3D"
+   ],
+   "display_dim": "3D",
+   "channels": [
+    "position",
+    "depth"
+   ],
+   "why": "Points with three real spatial coordinates, explored by rotating.",
+   "use_when": "Points with three genuine spatial coordinates.",
+   "encode": "x, y, z on three axes with a visible floor grid and drop lines; rotate on drag; color by one category (max 3).",
+   "avoid": [
+    "Static 3D scatter in print",
+    "3D for data that is not spatial"
+   ],
+   "alts": [
+    "Three 2D projections as small multiples",
+    "Bubble chart (third value as size)"
+   ],
+   "neighbors": [
+    {
+     "id": "bubble",
+     "difference": "when the third value is a magnitude, not a coordinate"
+    },
+    {
+     "id": "small-multiples",
+     "difference": "as three 2D projections for print"
+    }
+   ],
+   "interactions": "Drag to rotate, scroll to zoom, reset view; hover a point for coordinates; offer a 2D projection toggle.",
+   "build_notes": "Plotly scatter3d/surface or three.js; for terrain, deck.gl or MapLibre terrain. Always ship a 2D fallback image.",
+   "corpus": [
+    [
+     "scientific visualization",
+     7
+    ],
+    [
+     "star chart",
+     41
+    ]
+   ],
+   "render": "scatter3d",
+   "composition": "single"
+  },
+  "volume-slices": {
+   "name": "Slice viewer",
+   "family": "space",
+   "tier": "specialist",
+   "structure": [
+    "3D coordinates"
+   ],
+   "task": [
+    "locate",
+    "explain"
+   ],
+   "data_dim": [
+    "nD"
+   ],
+   "display_dim": "3D",
+   "channels": [
+    "position",
+    "depth",
+    "color value"
+   ],
+   "why": "A value throughout a volume (scans, simulations) is read slice by slice, with an optional 3D rendering for context.",
+   "use_when": "A value defined throughout a 3D volume.",
+   "encode": "Three orthogonal slice planes with a shared sequential ramp and a slider per axis; a small 3D overview shows slice positions.",
+   "avoid": [
+    "A single opaque 3D blob"
+   ],
+   "alts": [
+    "Volume rendering (interactive)",
+    "Small multiples of slices"
+   ],
+   "neighbors": [
+    {
+     "id": "contour",
+     "difference": "for a single 2D slice"
+    },
+    {
+     "id": "scatter-3d",
+     "difference": "for sparse point samples"
+    }
+   ],
+   "interactions": "Drag a slider per axis to move the slice; click a point to set all three slices through it.",
+   "build_notes": "Data: a 3D array (x, y, z -> value). Render slices as canvas images with a shared color scale; vtk.js or three.js for volume rendering.",
+   "corpus": [
+    [
+     "radiograph",
+     8
+    ],
+    [
+     "sonogram",
+     6
+    ],
+    [
+     "cross-section drawing",
+     40
+    ]
+   ],
+   "render": "glyph",
+   "composition": "layered"
+  },
+  "terrain": {
+   "name": "Shaded relief map",
+   "family": "space",
+   "tier": "core",
+   "structure": [
+    "3D coordinates",
+    "places"
+   ],
+   "task": [
+    "shape of a surface",
+    "locate"
+   ],
+   "data_dim": [
+    "3D"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "color value",
+    "connection"
+   ],
+   "why": "Elevation over lat/lon reads as landform through hillshade and contours on a flat map.",
+   "use_when": "Elevation over geographic coordinates, where landform and slope matter.",
+   "encode": "Hillshade from the northwest, hypsometric tint on a sequential ramp, contour lines at a round interval, labeled peaks.",
+   "avoid": [
+    "Rainbow elevation tint"
+   ],
+   "alts": [
+    "3D terrain view (interactive)",
+    "Contour map"
+   ],
+   "neighbors": [
+    {
+     "id": "contour",
+     "difference": "for non-geographic surfaces"
+    },
+    {
+     "id": "choropleth",
+     "difference": "for values by region"
+    }
+   ],
+   "interactions": "Hover for elevation; toggle contours and hillshade; switch to an interactive 3D view.",
+   "build_notes": "Data: an elevation grid (DEM) or lat/lon/elevation samples. Compute hillshade and contours with d3-contour or GDAL; MapLibre terrain for 3D.",
+   "corpus": [
+    [
+     "topographic map",
+     52
+    ],
+    [
+     "contour map",
+     18
+    ],
+    [
+     "orienteering map",
+     33
+    ]
+   ],
+   "render": "contour",
+   "composition": "layered"
+  },
+  "isometric": {
+   "name": "Isometric drawing",
+   "family": "process",
+   "tier": "core",
+   "structure": [
+    "a process or object",
+    "3D coordinates"
+   ],
+   "task": [
+    "make or assemble",
+    "explain"
+   ],
+   "data_dim": [
+    "3D"
+   ],
+   "display_dim": "3D",
+   "channels": [
+    "position",
+    "depth"
+   ],
+   "why": "A physical object or space projected so three axes stay measurable at once.",
+   "use_when": "A physical object, room or piping run where three dimensions must be measurable in one drawing.",
+   "encode": "30-degree axonometric projection, true lengths along each axis, hidden lines omitted or dashed, callouts with a parts list.",
+   "avoid": [
+    "Perspective when measurement matters"
+   ],
+   "alts": [
+    "Exploded view (assembly)",
+    "Orthographic views (plan, front, side)"
+   ],
+   "neighbors": [
+    {
+     "id": "exploded",
+     "difference": "to show assembly"
+    },
+    {
+     "id": "block",
+     "difference": "for logical rather than physical structure"
+    }
+   ],
+   "interactions": "Click a part for its callout; toggle hidden lines; rotate between isometric and orthographic views.",
+   "build_notes": "Draw in SVG with an isometric transform, or model in three.js with an orthographic camera.",
+   "corpus": [
+    [
+     "plumbing isometric",
+     11
+    ],
+    [
+     "isometric drawing",
+     1
+    ],
+    [
+     "orthographic projection",
+     5
+    ]
+   ],
+   "render": "glyph",
+   "composition": "layered"
+  },
+  "parallel-coords": {
+   "name": "Parallel coordinates",
+   "family": "quantities",
+   "tier": "core",
+   "structure": [
+    "numbers by category or item"
+   ],
+   "task": [
+    "relationship",
+    "compare"
+   ],
+   "data_dim": [
+    "nD"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "connection"
+   ],
+   "why": "Many measures as parallel axes; each item is a line, so profiles and clusters show across all measures at once.",
+   "use_when": "Many measures per item, with hundreds of items, where the reader wants profiles, trade-offs and clusters.",
+   "encode": "One vertical axis per measure, normalized; lines in low-opacity gray with brushing to highlight; order axes so related ones sit together.",
+   "avoid": [
+    "Unordered axes",
+    "Hundreds of opaque colored lines"
+   ],
+   "alts": [
+    "Scatterplot matrix (pairwise)",
+    "Small multiples",
+    "Table with in-cell bars"
+   ],
+   "neighbors": [
+    {
+     "id": "splom",
+     "difference": "for pairwise relationships"
+    },
+    {
+     "id": "small-multiples",
+     "difference": "for few items"
+    },
+    {
+     "id": "table",
+     "difference": "for exact values"
+    }
+   ],
+   "interactions": "Brush any axis to filter lines; drag to reorder axes; hover a line to highlight the item.",
+   "build_notes": "Data: one row per item, one column per measure. d3 with one d3.scaleLinear per axis and brush per axis; Plotly parcoords.",
+   "corpus": [
+    [
+     "parallel coordinates plot",
+     2
+    ]
+   ],
+   "render": "parallel",
+   "composition": "single"
+  },
+  "globe": {
+   "name": "Globe (orthographic projection)",
+   "family": "space",
+   "tier": "specialist",
+   "structure": [
+    "places"
+   ],
+   "task": [
+    "locate",
+    "compare"
+   ],
+   "data_dim": [
+    "3D"
+   ],
+   "display_dim": "3D",
+   "channels": [
+    "position",
+    "depth",
+    "color value"
+   ],
+   "why": "A world-scale view without the area distortion of flat projections; rotate to bring any region forward.",
+   "use_when": "World-scale data where the reader would otherwise be misled by a flat projection's area distortion.",
+   "encode": "Orthographic projection, graticule, sequential fill or symbols, drag to rotate; pair with an equal-area flat map for printing.",
+   "avoid": [
+    "Mercator for comparing areas"
+   ],
+   "alts": [
+    "Equal-area flat map (print)",
+    "Choropleth"
+   ],
+   "neighbors": [
+    {
+     "id": "choropleth",
+     "difference": "for a flat equal-area map"
+    }
+   ],
+   "interactions": "Hover a region or point for its value; zoom and pan; link to a sorted list.",
+   "build_notes": "d3.geoOrthographic with drag-to-rotate (versor dragging) and TopoJSON world boundaries.",
+   "corpus": [
+    [
+     "map projection",
+     18
+    ],
+    [
+     "world map",
+     3
+    ],
+    [
+     "armillary sphere",
+     5
+    ]
+   ],
+   "render": "map",
+   "composition": "layered"
+  },
+  "route-beads": {
+   "name": "Itinerary route map",
+   "family": "space",
+   "tier": "core",
+   "structure": [
+    "places",
+    "intervals"
+   ],
+   "task": [
+    "sequence",
+    "locate",
+    "flow"
+   ],
+   "data_dim": [
+    "nD"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "connection",
+    "shape",
+    "text",
+    "order"
+   ],
+   "composition": "fused",
+   "why": "A journey in one drawing: places where they are, the route in order, each unit of stay a bead at its place, and the timing written on the route.",
+   "use_when": "A sequence of places where where, when, how long and how you move between them all matter.",
+   "encode": "Route spine as a numbered line through places (line style for mode of travel); one bead per unit of stay clustered at each place; time labels on the route; notes as callouts.",
+   "avoid": [
+    "A map plus a separate calendar plus a separate list",
+    "Beads that overlap neighboring stops (offset the cluster)"
+   ],
+   "alts": [
+    "Space-time path (when timing is the point)",
+    "Strip map (long linear route)"
+   ],
+   "neighbors": [
+    {
+     "id": "space-time-path",
+     "difference": "puts time on an axis for schedule-heavy trips"
+    },
+    {
+     "id": "strip-map",
+     "difference": "straightens a long route into a band"
+    },
+    {
+     "id": "flow-map",
+     "difference": "for many trips or volumes rather than one itinerary"
+    }
+   ],
+   "interactions": "Click a place to adjust its stay in place; click a leg to switch its mode; click an empty place to add it; hover beads for the date.",
+   "build_notes": "Data: a list of places with coordinates, stay, mode and note. Project with d3-geo; draw beads on a small arc around each place; place labels with simple collision avoidance.",
+   "corpus": [
+    [
+     "strip map",
+     20
+    ],
+    [
+     "transit map",
+     62
+    ],
+    [
+     "road map",
+     74
+    ],
+    [
+     "battle plan map",
+     4
+    ]
+   ],
+   "render": "glyph"
+  },
+  "space-time-path": {
+   "name": "Space-time path",
+   "family": "time",
+   "tier": "core",
+   "structure": [
+    "places",
+    "intervals",
+    "numbers over time"
+   ],
+   "task": [
+    "sequence",
+    "compare",
+    "flow"
+   ],
+   "data_dim": [
+    "nD"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "connection",
+    "color hue"
+   ],
+   "composition": "fused",
+   "why": "Distance along the route on one axis, time on the other: stays are vertical runs, travel is a slope whose steepness is speed.",
+   "use_when": "When timing is the point: movements along a route over time, coordinating several travelers, or comparing schedules.",
+   "encode": "x = place in route order (spaced by distance), y = time running down; one line per traveler or vehicle; stations as labeled vertical gridlines.",
+   "avoid": [
+    "Places spaced evenly when distances differ a lot",
+    "More than about 6 travelers without highlighting"
+   ],
+   "alts": [
+    "Itinerary route map (geography matters)",
+    "Gantt chart (no movement)"
+   ],
+   "neighbors": [
+    {
+     "id": "route-beads",
+     "difference": "keeps true geography"
+    },
+    {
+     "id": "gantt",
+     "difference": "for tasks without movement"
+    }
+   ],
+   "interactions": "Hover a segment for times and speed; drag a stay's end to change it; toggle travelers.",
+   "build_notes": "Data: [{traveler, place, arrive, depart}]. Linear scale for cumulative distance, time scale for y; draw with d3.line.",
+   "corpus": [
+    [
+     "spacetime diagram",
+     32
+    ],
+    [
+     "timetable",
+     29
+    ],
+    [
+     "lexis diagram",
+     1
+    ]
+   ],
+   "render": "glyph"
+  },
+  "strip-map": {
+   "name": "Strip map",
+   "family": "space",
+   "tier": "core",
+   "structure": [
+    "places",
+    "a process or object"
+   ],
+   "task": [
+    "sequence",
+    "locate"
+   ],
+   "data_dim": [
+    "nD"
+   ],
+   "display_dim": "1D",
+   "channels": [
+    "position",
+    "text",
+    "shape"
+   ],
+   "composition": "fused",
+   "why": "A long route straightened into a band, with what you meet along it marked in order; the oldest road-atlas form.",
+   "use_when": "A long linear route where order and distance matter more than true geography.",
+   "encode": "Route as a straight band with distance ticks; places and landmarks as symbols along it; side routes as stubs.",
+   "avoid": [
+    "Routes that loop back on themselves",
+    "Readers who need to see the route in its true position"
+   ],
+   "alts": [
+    "Itinerary route map",
+    "Elevation profile (for hikes)"
+   ],
+   "neighbors": [
+    {
+     "id": "route-beads",
+     "difference": "keeps true geography"
+    },
+    {
+     "id": "timeline",
+     "difference": "for time instead of distance"
+    }
+   ],
+   "interactions": "Scroll along the strip; hover a stop for details; jump to a day.",
+   "build_notes": "Data: [{name, km, kind}]. One linear scale for distance; draw in SVG; wrap into rows for long routes.",
+   "corpus": [
+    [
+     "strip map",
+     20
+    ],
+    [
+     "road map",
+     74
+    ],
+    [
+     "alignment profile",
+     1
+    ]
+   ],
+   "render": "glyph"
+  },
+  "route-flow": {
+   "name": "Minard-style flow map",
+   "family": "space",
+   "tier": "specialist",
+   "structure": [
+    "places",
+    "links",
+    "numbers over time"
+   ],
+   "task": [
+    "flow",
+    "change",
+    "sequence"
+   ],
+   "data_dim": [
+    "nD"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "length",
+    "color hue",
+    "text"
+   ],
+   "composition": "fused",
+   "why": "A route whose width is a quantity that changes along it, with direction by color and time or a second measure tied to the path.",
+   "use_when": "A quantity that travels along a route and shrinks or grows on the way.",
+   "encode": "Band along the route, width proportional to the quantity at each point; direction as hue; a linked line or labels below the band for time or a second measure.",
+   "avoid": [
+    "Quantities that do not move along a route",
+    "Many crossing routes"
+   ],
+   "alts": [
+    "Sankey diagram (geography does not matter)",
+    "Flow map (many origins)"
+   ],
+   "neighbors": [
+    {
+     "id": "sankey",
+     "difference": "drops geography"
+    },
+    {
+     "id": "flow-map",
+     "difference": "for many separate flows"
+    }
+   ],
+   "interactions": "Hover the band for the quantity and date at that point; scrub time to animate.",
+   "build_notes": "Data: [{lat, lon, quantity, direction, date}]. Draw segments as polygons offset by half-width along the normal.",
+   "corpus": [
+    [
+     "flow map",
+     2
+    ],
+    [
+     "battle plan map",
+     4
+    ],
+    [
+     "sankey diagram",
+     41
+    ]
+   ],
+   "render": "glyph"
+  },
+  "annotated-trend": {
+   "name": "Annotated trend",
+   "family": "time",
+   "tier": "core",
+   "structure": [
+    "numbers over time",
+    "dated events"
+   ],
+   "task": [
+    "trend",
+    "explain"
+   ],
+   "data_dim": [
+    "3D",
+    "nD"
+   ],
+   "display_dim": "2D",
+   "channels": [
+    "position",
+    "connection",
+    "text"
+   ],
+   "composition": "layered",
+   "why": "A measure over time with the events that explain it written onto the line, so cause and effect sit in one frame.",
+   "use_when": "A trend has known turning points that the reader should connect to it.",
+   "encode": "Line as the spine; events as short leaders to the line with a one-line label; shade intervals (campaigns, recessions) behind the line.",
+   "avoid": [
+    "More than about 8 annotations",
+    "Annotations that restate the value instead of the cause"
+   ],
+   "alts": [
+    "Line chart (no events)",
+    "Timeline (events only)"
+   ],
+   "neighbors": [
+    {
+     "id": "line",
+     "difference": "without events"
+    },
+    {
+     "id": "timeline",
+     "difference": "events without a measure"
+    }
+   ],
+   "interactions": "Hover an event to highlight its effect window; toggle annotation layers.",
+   "build_notes": "Data: series [{time, value}] plus events [{time, label}]. Vega-Lite layer of line + rule + text, or d3 with d3-annotation.",
+   "corpus": [
+    [
+     "line chart",
+     24
+    ],
+    [
+     "timeline",
+     159
+    ],
+    [
+     "keeling curve",
+     4
+    ]
+   ],
+   "render": "line"
+  }
+ },
+ "specialists": [
+  {
+   "form": "Kaplan–Meier survival curve",
+   "when": [
+    "survival",
+    "censor",
+    "censored",
+    "time_to_event",
+    "event",
+    "status",
+    "followup",
+    "duration",
+    "months",
+    "days"
+   ],
+   "need": 2,
+   "count": 9,
+   "domain": "clinical / reliability",
+   "leaf": "kaplan-meier",
+   "data_dim": "3D"
+  },
+  {
+   "form": "ROC curve",
+   "when": [
+    "fpr",
+    "tpr",
+    "sensitivity",
+    "specificity",
+    "threshold"
+   ],
+   "need": 2,
+   "count": 24,
+   "domain": "classifier evaluation",
+   "data_dim": "2D"
+  },
+  {
+   "form": "Volcano plot",
+   "when": [
+    "log2fc",
+    "logfc",
+    "fold",
+    "pvalue",
+    "p_value",
+    "padj"
+   ],
+   "need": 2,
+   "count": 6,
+   "domain": "genomics",
+   "data_dim": "2D"
+  },
+  {
+   "form": "Manhattan plot",
+   "when": [
+    "chrom",
+    "chromosome",
+    "pos",
+    "bp",
+    "pvalue",
+    "p"
+   ],
+   "need": 3,
+   "count": 2,
+   "domain": "GWAS",
+   "data_dim": "3D"
+  },
+  {
+   "form": "Forest plot",
+   "when": [
+    "study",
+    "effect",
+    "estimate",
+    "ci_low",
+    "ci_high",
+    "lower",
+    "upper",
+    "odds_ratio"
+   ],
+   "need": 3,
+   "count": 12,
+   "domain": "meta-analysis",
+   "data_dim": "nD"
+  },
+  {
+   "form": "Funnel plot",
+   "when": [
+    "effect",
+    "se",
+    "standard_error",
+    "study"
+   ],
+   "need": 3,
+   "count": 14,
+   "domain": "publication bias",
+   "data_dim": "2D"
+  },
+  {
+   "form": "Bland–Altman plot",
+   "when": [
+    "method_a",
+    "method_b",
+    "method1",
+    "method2",
+    "reference",
+    "device"
+   ],
+   "need": 2,
+   "count": 5,
+   "domain": "method agreement",
+   "data_dim": "2D"
+  },
+  {
+   "form": "Q-Q plot",
+   "when": [
+    "residual",
+    "residuals",
+    "quantile",
+    "theoretical"
+   ],
+   "need": 1,
+   "count": 27,
+   "domain": "distribution checks",
+   "data_dim": "2D"
+  },
+  {
+   "form": "PCA biplot",
+   "when": [
+    "pc1",
+    "pc2",
+    "loading",
+    "component"
+   ],
+   "need": 2,
+   "count": 20,
+   "domain": "dimensionality reduction",
+   "data_dim": "2D"
+  },
+  {
+   "form": "Bode plot",
+   "when": [
+    "frequency",
+    "freq",
+    "hz",
+    "gain",
+    "magnitude_db",
+    "phase"
+   ],
+   "need": 2,
+   "count": 38,
+   "domain": "control / signal",
+   "data_dim": "2D"
+  },
+  {
+   "form": "Control chart",
+   "when": [
+    "ucl",
+    "lcl",
+    "control_limit",
+    "sigma",
+    "subgroup"
+   ],
+   "need": 1,
+   "count": 9,
+   "domain": "quality control",
+   "leaf": "control-chart",
+   "data_dim": "2D"
+  },
+  {
+   "form": "Burndown chart",
+   "when": [
+    "remaining",
+    "sprint",
+    "story_points",
+    "ideal"
+   ],
+   "need": 2,
+   "count": 15,
+   "domain": "project delivery",
+   "leaf": "burndown",
+   "data_dim": "2D"
+  },
+  {
+   "form": "Flame graph",
+   "when": [
+    "stack",
+    "frame",
+    "samples",
+    "self_time"
+   ],
+   "need": 2,
+   "count": 9,
+   "domain": "performance profiling",
+   "data_dim": "relational"
+  },
+  {
+   "form": "Population pyramid",
+   "when": [
+    "age",
+    "age_group",
+    "sex",
+    "gender",
+    "male",
+    "female",
+    "population"
+   ],
+   "need": 2,
+   "count": 5,
+   "domain": "demography",
+   "data_dim": "3D"
+  },
+  {
+   "form": "Candlestick chart",
+   "when": [
+    "open",
+    "high",
+    "low",
+    "close"
+   ],
+   "need": 4,
+   "count": 0,
+   "domain": "finance",
+   "data_dim": "nD"
+  },
+  {
+   "form": "Soil texture triangle",
+   "when": [
+    "sand",
+    "silt",
+    "clay"
+   ],
+   "need": 3,
+   "count": 13,
+   "domain": "soil science",
+   "data_dim": "3D"
+  },
+  {
+   "form": "Piper / Stiff diagram",
+   "when": [
+    "ca",
+    "mg",
+    "na",
+    "k",
+    "cl",
+    "so4",
+    "hco3"
+   ],
+   "need": 4,
+   "count": 10,
+   "domain": "hydrochemistry",
+   "data_dim": "nD"
+  },
+  {
+   "form": "Hertzsprung–Russell diagram",
+   "when": [
+    "luminosity",
+    "absolute_magnitude",
+    "abs_mag",
+    "b_v",
+    "bv",
+    "teff",
+    "temperature"
+   ],
+   "need": 2,
+   "count": 56,
+   "domain": "astronomy",
+   "data_dim": "2D"
+  },
+  {
+   "form": "Light curve",
+   "when": [
+    "flux",
+    "magnitude",
+    "mjd",
+    "jd"
+   ],
+   "need": 2,
+   "count": 24,
+   "domain": "astronomy",
+   "data_dim": "2D"
+  },
+  {
+   "form": "Skew-T log-P diagram",
+   "when": [
+    "pressure",
+    "dewpoint",
+    "temperature",
+    "wind"
+   ],
+   "need": 3,
+   "count": 4,
+   "domain": "meteorology",
+   "data_dim": "nD"
+  },
+  {
+   "form": "Psychrometric chart",
+   "when": [
+    "dry_bulb",
+    "wet_bulb",
+    "humidity",
+    "enthalpy"
+   ],
+   "need": 2,
+   "count": 3,
+   "domain": "HVAC",
+   "data_dim": "nD"
+  },
+  {
+   "form": "Mohr's circle",
+   "when": [
+    "sigma_x",
+    "sigma_y",
+    "tau_xy",
+    "stress"
+   ],
+   "need": 2,
+   "count": 26,
+   "domain": "solid mechanics",
+   "data_dim": "3D"
+  },
+  {
+   "form": "Rating curve / hydrograph",
+   "when": [
+    "stage",
+    "discharge",
+    "flow_cfs",
+    "streamflow"
+   ],
+   "need": 2,
+   "count": 13,
+   "domain": "hydrology",
+   "data_dim": "2D"
+  },
+  {
+   "form": "Audiogram",
+   "when": [
+    "frequency",
+    "threshold_db",
+    "hearing",
+    "ear"
+   ],
+   "need": 2,
+   "count": 20,
+   "domain": "audiology",
+   "data_dim": "2D"
+  },
+  {
+   "form": "Growth percentile chart",
+   "when": [
+    "age",
+    "age_months",
+    "height",
+    "weight",
+    "percentile",
+    "bmi"
+   ],
+   "need": 3,
+   "count": 6,
+   "domain": "pediatrics",
+   "data_dim": "2D"
+  },
+  {
+   "form": "Ramachandran plot",
+   "when": [
+    "phi",
+    "psi"
+   ],
+   "need": 2,
+   "count": 5,
+   "domain": "structural biology",
+   "data_dim": "2D"
+  },
+  {
+   "form": "Spectrogram",
+   "when": [
+    "frequency",
+    "time",
+    "power",
+    "db"
+   ],
+   "need": 3,
+   "count": 10,
+   "domain": "signal processing",
+   "data_dim": "3D"
+  },
+  {
+   "form": "Waterfall chart",
+   "when": [
+    "start",
+    "increase",
+    "decrease",
+    "end",
+    "bridge",
+    "variance",
+    "delta"
+   ],
+   "need": 3,
+   "count": 0,
+   "domain": "finance bridge",
+   "data_dim": "2D"
+  },
+  {
+   "form": "Funnel chart",
+   "when": [
+    "stage",
+    "visitors",
+    "conversion",
+    "step",
+    "leads"
+   ],
+   "need": 2,
+   "count": 0,
+   "domain": "conversion",
+   "data_dim": "2D"
+  },
+  {
+   "form": "Stereonet",
+   "when": [
+    "strike",
+    "dip",
+    "dip_direction",
+    "plunge",
+    "trend"
+   ],
+   "need": 2,
+   "count": 16,
+   "domain": "structural geology",
+   "data_dim": "3D"
+  },
+  {
+   "form": "Phase portrait",
+   "when": [
+    "dx",
+    "dy",
+    "velocity",
+    "position",
+    "state"
+   ],
+   "need": 2,
+   "count": 26,
+   "domain": "dynamical systems",
+   "data_dim": "3D"
+  }
+ ],
+ "dimensions": {
+  "rule": "Count the variables the view must place (keys + measures; lat/lon or a region counts as 2). That is the data dimensionality. Put at most two of them on position in a plane; carry the rest with length, color, size, order, or small multiples. Use a third position axis (a 3D display) only when the data is physically three-dimensional and the viewer can rotate it.",
+  "data": [
+   {
+    "key": "0D",
+    "name": "Zero-dimensional",
+    "definition": "A single value or a few unrelated headline values. Nothing varies along an axis.",
+    "example": "A single value",
+    "default_display": "none (a stat tile)"
+   },
+   {
+    "key": "1D",
+    "name": "One-dimensional",
+    "definition": "One variable: a list of values, dates or labels.",
+    "example": "A list of values, dates or labels",
+    "default_display": "1D strip or a 2D histogram of counts"
+   },
+   {
+    "key": "2D",
+    "name": "Two-dimensional",
+    "definition": "Two variables: a measure across one key, or two measures together.",
+    "example": "A measure across one key, or two measures",
+    "default_display": "2D plane: position + length or two positions"
+   },
+   {
+    "key": "3D",
+    "name": "Three-dimensional",
+    "definition": "Three variables: a measure across two keys, three measures, or a measure at 2D places.",
+    "example": "A measure across two keys, three measures, or a measure at places",
+    "default_display": "2D plane + color, size or series; 3D only for physical space"
+   },
+   {
+    "key": "nD",
+    "name": "Multidimensional",
+    "definition": "Four or more variables in one view.",
+    "example": "Several measures per item",
+    "default_display": "Small multiples, scatterplot matrix, parallel coordinates or a table"
+   },
+   {
+    "key": "relational",
+    "name": "Relational",
+    "definition": "Links, nesting or membership. The structure is topology, not metric axes; layout positions are chosen, not measured.",
+    "example": "Items connected, nested or grouped",
+    "default_display": "2D layout of nodes, links or regions"
+   }
+  ],
+  "display": [
+   {
+    "key": "1D",
+    "name": "1D display",
+    "definition": "Marks along a single axis or bar.",
+    "when": "One variable, or a part-to-whole of one total, or events in sequence. Fits inline and in small space."
+   },
+   {
+    "key": "2D",
+    "name": "2D display",
+    "definition": "Marks positioned on a plane: two positional axes, a grid, or a 2D layout.",
+    "when": "The default for nearly everything. Position on a common scale is the most accurate channel."
+   },
+   {
+    "key": "3D",
+    "name": "3D display",
+    "definition": "A third positional axis drawn in perspective or projection, usually rotatable.",
+    "when": "Physical 3D data (terrain, molecules, anatomy, buildings, point clouds, volumes) or surfaces explored interactively. Never for 2D data dressed up as 3D."
+   }
+  ],
+  "channels": [
+   "position",
+   "length",
+   "angle",
+   "area",
+   "color hue",
+   "color value",
+   "shape",
+   "connection",
+   "enclosure",
+   "order",
+   "facet",
+   "depth",
+   "text"
+  ]
+ },
+ "structures": [
+  "single values",
+  "numbers by category or item",
+  "numbers over time",
+  "dated events",
+  "intervals",
+  "places",
+  "3D coordinates",
+  "links",
+  "hierarchy",
+  "sets",
+  "categories only",
+  "a process or object"
+ ],
+ "tasks": [
+  "headline",
+  "compare",
+  "rank",
+  "part-to-whole",
+  "distribution",
+  "relationship",
+  "deviation",
+  "trend",
+  "composition",
+  "cycle",
+  "change",
+  "flow",
+  "connection",
+  "structure",
+  "membership",
+  "sequence",
+  "locate",
+  "shape of a surface",
+  "explain",
+  "lookup",
+  "monitor",
+  "make or assemble"
+ ],
+ "composition": {
+  "rule": "Answer with one cohesive visualization. Find the spine (the one variable or structure the reader moves along), give it the frame, and fold every other variable onto that frame as a channel, a layer or an annotation. Prefer the highest rung that carries all the variables; split into panels only when the questions are genuinely independent.",
+  "ladder": [
+   {
+    "key": "fused",
+    "name": "Fused",
+    "definition": "One mark system carries several variables and structures at once: position, width, color and labels on the same marks.",
+    "rank": 1
+   },
+   {
+    "key": "layered",
+    "name": "Layered",
+    "definition": "One frame and one coordinate system, with several mark layers that share it (a line plus its limits, a map plus symbols, a chart plus annotations).",
+    "rank": 2
+   },
+   {
+    "key": "single",
+    "name": "Single",
+    "definition": "One frame, one mark type, the variables the form needs.",
+    "rank": 3
+   },
+   {
+    "key": "faceted",
+    "name": "Faceted",
+    "definition": "The same form repeated per group with shared scales; still one design, read as a set.",
+    "rank": 4
+   },
+   {
+    "key": "linked",
+    "name": "Linked views (dashboard)",
+    "definition": "Different forms in separate panels connected by selection. Each panel answers its own question; the reader assembles the story.",
+    "rank": 5
+   }
+  ],
+  "spines": [
+   {
+    "key": "route",
+    "name": "Route or place",
+    "when": "The story moves through space.",
+    "fold": "Time as labels or beads along the route; quantity as line width; category as line style."
+   },
+   {
+    "key": "time",
+    "name": "Time",
+    "when": "The story unfolds over time.",
+    "fold": "Events as annotations on the line; categories as lanes or color; places as labels."
+   },
+   {
+    "key": "sequence",
+    "name": "Sequence of steps",
+    "when": "Order matters more than clock time.",
+    "fold": "Durations as segment length; volumes as width; owners as color."
+   },
+   {
+    "key": "hierarchy",
+    "name": "Hierarchy",
+    "when": "Everything belongs somewhere in a tree.",
+    "fold": "Size as area; change as color; detail on demand."
+   },
+   {
+    "key": "comparison",
+    "name": "Items to compare",
+    "when": "The reader ranks or compares a set of things.",
+    "fold": "Extra measures as dots, ticks or bands on the same row; groups as sections."
+   }
+  ],
+  "tests": [
+   "Can the reader answer the main question without moving their eyes between panels?",
+   "Does every variable have a home in the one frame (a channel, a layer, or an annotation)?",
+   "Is there one reading order, starting from the spine?",
+   "If you split it into panels, would any panel answer a question the others cannot? If not, keep it whole."
+  ]
+ },
+ "prose": {
+  "decision-path": {
+   "intro": "The path runs Structure → Dimensions → Spine → Task → Characteristics → Form, and every form it reaches carries its data and display dimensionality. `data` questions are answered by measuring the data (first true `when` wins); `intent` questions take the reader's goal, falling back to the default rules."
+  },
+  "dimensionality": {
+   "intro": "Every form is classified twice: by the **data dimensionality** it carries and by the **display dimensionality** it draws with. The gap between the two is filled by non-positional channels.",
+   "forms_table": "An asterisk marks a specialist form. Read across a row to see how the same data can be drawn with fewer or more spatial axes.",
+   "channels_intro": "When data has more variables than the display has axes, the remainder goes to these channels, in roughly decreasing accuracy:",
+   "channels": [
+    "**Length** on a common baseline (bars, stacked segments)",
+    "**Order** (sorting, rank)",
+    "**Color value** on a one-hue sequential ramp (heatmaps, contours, choropleths)",
+    "**Area** (bubbles, treemaps, symbol maps): scale area, never radius",
+    "**Color hue** for identity, capped at 3 to 4 series",
+    "**Facet**: one panel per level of a key (small multiples), unlimited and exact",
+    "**Connection** and **enclosure** for relational data",
+    "**Depth** (a third position axis): only for physical 3D, always rotatable, always with a 2D fallback"
+   ],
+   "mistakes": [
+    "**2D data drawn in 3D.** 3D bars, 3D pies and extruded lines add depth that encodes nothing and hides values. Use the 2D form.",
+    "**3D data forced into one 2D chart with too many colors.** Facet instead, or move the third variable to a heatmap's color.",
+    "**A static 3D surface or scatter in print.** Occlusion and perspective make values unreadable. Use a contour plot or three 2D projections.",
+    "**Counting lat/lon as one variable.** Places are two dimensions of position; a value on a map is already 3D data.",
+    "**Relational data treated as metric.** Node positions in a network layout are chosen by the algorithm, not measured; do not read distance as meaning unless the layout encodes it."
+   ]
+  },
+  "composition": {
+   "ladder_intro": "Prefer the highest rung that carries every variable the reader needs.",
+   "empty_rung": "none in this catalog: use only when the questions are independent",
+   "spine_intro": "The spine is the variable or structure the reader moves along. It gets the frame; everything else is folded onto it.",
+   "folding_moves": [
+    "**Label instead of legend.** Put the value, date or name on the mark; a legend is a second place to look.",
+    "**Annotate instead of adding a chart.** An event, a target or a threshold is a rule or a callout on the spine, not its own panel.",
+    "**Beads, ticks and stubs.** Count-like variables become repeated small marks on the spine.",
+    "**Width and style on the connection.** Volume becomes line width; mode or status becomes dash pattern or hue.",
+    "**Lanes.** A category becomes a lane on the same time axis, not a separate chart.",
+    "**Detail on demand.** What the reader needs only sometimes goes into hover or click, inside the same frame."
+   ],
+   "linked_views": "Use separate panels only when the reader has several independent questions that share no spine (an operations dashboard watching unrelated systems), or is exploring with no story yet. Even then, lead with one integrated view and add panels for the questions it cannot hold."
+  },
+  "specialists": {
+   "intro": "Domain forms matched by column names. A form matches when at least `need` trigger words appear among the column names or their parts. Prefer the specialist form when the audience knows it. Corpus count 0 means an established form absent from the corpus."
+  }
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "task": "t4-ww1",
+ "mapping": {
+  "A": "v2b",
+  "B": "base"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.4876482,
+ "verdict": {
+  "ideal": "A study tool that makes the alliance system, the 1905\u201313 crises and the July 1914 chain clear as linked cause\u2192effect, lets the student test recall (ordering, quiz), and is historically accurate. Must get right: correct dates/sides, visible causation from long-term to the spark, and usable on a phone.",
+  "A": {
+   "fit": 8,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 8,
+   "craft": 8,
+   "phone": 8,
+   "overall": 8,
+   "best": "One clever diagram (countries as columns, events as rows, coloured camp lines) with Because of / Led to links, so the student can see alliances, crises and the July chain at once",
+   "worst": "Not much depth for exam prep: 33 events, short explanations, a 12-question quiz; small leftover filter state in Quiz mode"
+  },
+  "B": {
+   "fit": 9,
+   "answer": 8,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 8,
+   "phone": 7,
+   "overall": 9,
+   "best": "A full study kit: alliance map stepped by year, crisis cards with 'So what?', what each power learned, July dominoes, a mobilization grid, off-ramps, and 47 flashcards plus a 32-question quiz",
+   "worst": "A lot of material; the alliance map gets busy by 1907, and on a phone the mobilization grid has to be scrolled sideways"
+  },
+  "truth_checks": [
+   "37 days from June 28 to Aug 4: correct in both",
+   "A: Dual Alliance 1879, Russian general mobilization Jul 30, Germany on France Aug 3, Britain Aug 4, A-H on Russia Aug 6: all correct; Italy's neutrality shown as Aug 2\u20133 (Aug 3 is standard, and A flags it)",
+   "B: Prinetti\u2013Barr\u00e8re 1902, 1912 naval agreement, Treaty of Ouchy 1912, Serbia's reply before the 6 pm Jul 25 deadline, partial mobilization Jul 29, Jaur\u00e8s Jul 31, Ottoman alliance Aug 2, Japan Aug 23: all correct",
+   "Both say blame is still debated (Fischer, Clark, Article 231) and that Serbia's government did not order the assassination"
+  ],
+  "winner": "B",
+  "strength": 2,
+  "reason": "Both are accurate and work well. A's single diagram is elegant and shows the answer fast, but it is thin as study material. B is laid out in clear tabs and goes much deeper in ways an AP student needs: a list of common mix-ups, why each crisis mattered, the mobilization grid, where war could have been stopped, help with essays and the historians' debate, and much more practice (47 flashcards, 32 questions, two games), with saved progress. It works on a phone with small compromises."
+ },
+ "winner_condition": "base"
+}

@@ -1,0 +1,1 @@
+Here's our university's operating budget by division, department and line item for the last two fiscal years (budget.csv). The board wants to see where the money goes and what grew. Make the graphic for the online version of the board packet.

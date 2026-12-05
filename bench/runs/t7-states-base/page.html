@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unemployment rose in 30 states and D.C. between 2019 and 2024</title>
+<style>
+  :root {
+    --up: #c2410c;          /* rate rose  (orange) */
+    --up-line: rgba(194, 65, 12, .42);
+    --down: #1d5fa8;        /* rate fell  (blue)   */
+    --down-line: rgba(29, 95, 168, .42);
+    --flat: #6b7280;        /* unchanged  (gray)   */
+    --ink: #1a1a1a;
+    --muted: #5c5f66;
+    --rule: #dcdcdc;
+    --grid: #ebebeb;
+    --hl: #fbf0cc;          /* selected-state highlight */
+    --hl-hover: #f4f4f4;
+    /* columns: name | plot | change   (2019/2024 number columns added on wider screens) */
+    --cols: 6.6rem minmax(0, 1fr) 2.9rem;
+    --gap: .5rem;
+    --pad: .4rem;
+    --row-h: 30px;
+  }
+  @media (min-width: 640px) {
+    :root {
+      --cols: 9rem minmax(0, 1fr) 2.8rem 2.8rem 3.4rem;
+      --gap: .75rem;
+      --pad: .6rem;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .graphic {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 1rem 1rem 1.5rem;
+  }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  /* ---------- Headline ---------- */
+  h1 {
+    font-size: 1.35rem;
+    line-height: 1.2;
+    margin: 0 0 .4rem;
+    letter-spacing: -.01em;
+  }
+  .dek { margin: 0 0 1rem; color: #333; font-size: 1rem; }
+  .w-up   { color: var(--up);   font-weight: 700; }
+  .w-down { color: var(--down); font-weight: 700; }
+  @media (min-width: 640px) {
+    h1 { font-size: 1.6rem; }
+    .dek { font-size: 1.05rem; }
+  }
+
+  /* ---------- Controls ---------- */
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    margin-bottom: .75rem;
+  }
+  @media (min-width: 640px) {
+    .controls { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+  }
+  .ctl-label {
+    display: block;
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: .25rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  .find { flex: 1 1 auto; max-width: 100%; }
+  @media (min-width: 640px) { .find { max-width: 18rem; } }
+  .select-wrap { position: relative; }
+  .select-wrap::after {             /* dropdown chevron */
+    content: "";
+    position: absolute; right: .9rem; top: 50%;
+    width: .5rem; height: .5rem;
+    border-right: 2px solid #444; border-bottom: 2px solid #444;
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+  select {
+    width: 100%;
+    min-height: 44px;
+    font: inherit;
+    font-size: 16px;                /* 16px stops iOS from zooming on focus */
+    color: var(--ink);
+    padding: .5rem 2.25rem .5rem .75rem;
+    border: 1px solid #9a9a9a;
+    border-radius: 6px;
+    background: #fff;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .sort-buttons {
+    display: flex;
+    border: 1px solid #9a9a9a;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .sort-buttons button {
+    flex: 1 1 0;
+    min-height: 44px;
+    padding: .4rem .75rem;
+    font: inherit;
+    font-size: .95rem;
+    color: var(--ink);
+    background: #fff;
+    border: 0;
+    border-left: 1px solid #9a9a9a;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .sort-buttons button:first-child { border-left: 0; }
+  .sort-buttons button[aria-pressed="true"] {
+    background: #2b2b2b;
+    color: #fff;
+    font-weight: 700;
+  }
+  select:focus-visible, .sort-buttons button:focus-visible, .row:focus-visible {
+    outline: 3px solid #f2b705;
+    outline-offset: -3px;
+  }
+
+  /* ---------- Legend ---------- */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem 1rem;
+    align-items: center;
+    font-size: .85rem;
+    color: #333;
+    margin: .25rem 0 .35rem;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: .35rem; }
+  .hint { font-size: .85rem; color: var(--muted); margin: 0 0 .5rem; }
+  .hint .on-touch { display: none; }
+  @media (hover: none) {
+    .hint .on-touch { display: inline; }
+    .hint .on-mouse { display: none; }
+  }
+
+  /* dots (shared by legend and chart) */
+  .dot {
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    flex: none;
+  }
+  .dot.d19 { background: #fff; border: 2px solid #8b8b8b; }
+  .dot.up   { background: var(--up); }
+  .dot.down { background: var(--down); }
+  .dot.flat { background: var(--flat); }
+
+  /* ---------- Chart ---------- */
+  .chart { position: relative; }
+  .chart-head, .row, .gridbg, .axis-foot {
+    display: grid;
+    grid-template-columns: var(--cols);
+    column-gap: var(--gap);
+    padding: 0 var(--pad);
+  }
+  .chart-head {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: #fff;
+    border-bottom: 1px solid #b5b5b5;
+    font-size: .75rem;
+    color: var(--muted);
+    padding-top: .45rem;
+    padding-bottom: .35rem;
+  }
+  .axis-foot {
+    font-size: .75rem;
+    color: var(--muted);
+    border-top: 1px solid #b5b5b5;
+    padding-top: .35rem;
+  }
+  .ticks { position: relative; height: 1.1em; }
+  .ticks span {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .h-num { text-align: right; }
+
+  .rows-wrap { position: relative; }
+  .gridbg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .gridbg .p { position: relative; }
+  .gridbg .p i {
+    position: absolute; top: 0; bottom: 0;
+    width: 1px;
+    background: var(--grid);
+  }
+  ol.rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .row {
+    width: 100%;
+    min-height: var(--row-h);
+    align-items: center;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (hover: hover) {
+    .row:hover { background: var(--hl-hover); }
+  }
+  .name {
+    font-size: .875rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .plot { position: relative; height: var(--row-h); }
+  .plot .seg {
+    position: absolute;
+    top: 50%;
+    height: 3px;
+    margin-top: -1.5px;
+    border-radius: 2px;
+  }
+  .seg.up   { background: var(--up-line); }
+  .seg.down { background: var(--down-line); }
+  .plot .dot {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .num, .h-19, .h-24, .gridbg .c19, .gridbg .c24 { display: none; }
+  @media (min-width: 640px) {
+    .num, .h-19, .h-24, .gridbg .c19, .gridbg .c24 { display: block; }
+    .name { font-size: .9375rem; }
+  }
+  .num {
+    font-size: .875rem;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .num.n19 { color: var(--muted); }
+  .chg {
+    font-size: .875rem;
+    font-weight: 700;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .chg.up   { color: var(--up); }
+  .chg.down { color: var(--down); }
+  .chg.flat { color: var(--flat); }
+
+  /* group separators (change sort) */
+  li.sep {
+    position: relative;
+    background: #fff;
+    padding: .9rem var(--pad) .2rem;
+    font-size: .75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    border-bottom: 1px solid var(--rule);
+  }
+  li.sep:first-child { padding-top: .5rem; }
+  li.sep.up   { color: var(--up); }
+  li.sep.down { color: var(--down); }
+  li.sep.flat { color: var(--flat); }
+
+  /* selected state */
+  li.is-selected .row,
+  li.is-selected .row:hover { background: var(--hl); }
+  li.is-selected .name { font-weight: 700; }
+  .detail {
+    background: var(--hl);
+    padding: .1rem var(--pad) .7rem;
+    font-size: .95rem;
+    line-height: 1.45;
+    position: relative;
+  }
+  .detail p { margin: 0; }
+  li.row-item { scroll-margin-top: 4rem; scroll-margin-bottom: 2rem; }
+
+  /* ---------- Notes ---------- */
+  .notes {
+    margin-top: .9rem;
+    font-size: .8rem;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .notes p { margin: 0 0 .3rem; }
+</style>
+</head>
+<body>
+<figure class="graphic" id="graphic" aria-labelledby="hed">
+  <h1 id="hed">Unemployment rose in 30 states and D.C. between 2019 and 2024</h1>
+  <p class="dek">
+    Jobless rates <span class="w-up">rose</span> most in Nevada, the District of Columbia and New Jersey.
+    They <span class="w-down">fell</span> in 18 states, led by Arkansas and New Hampshire, and were unchanged in Maryland and Oregon.
+  </p>
+
+  <div class="controls">
+    <div class="find">
+      <label class="ctl-label" for="state-select">Find your state</label>
+      <div class="select-wrap">
+        <select id="state-select">
+          <option value="">Choose a state</option>
+        </select>
+      </div>
+    </div>
+    <div class="sort">
+      <span class="ctl-label" id="sort-label">Sort by</span>
+      <div class="sort-buttons" role="group" aria-labelledby="sort-label">
+        <button type="button" data-sort="change" aria-pressed="true">Change</button>
+        <button type="button" data-sort="rate24" aria-pressed="false">2024 rate</button>
+        <button type="button" data-sort="name" aria-pressed="false">A–Z</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend" aria-hidden="true">
+    <span><i class="dot d19"></i>2019 rate</span>
+    <span><i class="dot up"></i>2024, rate rose</span>
+    <span><i class="dot down"></i>2024, rate fell</span>
+  </div>
+  <p class="hint"><span class="on-mouse">Click</span><span class="on-touch">Tap</span> any state for details.</p>
+
+  <div class="chart" id="chart">
+    <div class="chart-head" aria-hidden="true">
+      <div>Unemployment rate</div>
+      <div class="ticks" id="ticks-head"></div>
+      <div class="h-num h-19">2019</div>
+      <div class="h-num h-24">2024</div>
+      <div class="h-num">Change</div>
+    </div>
+    <div class="rows-wrap">
+      <div class="gridbg" aria-hidden="true">
+        <div></div><div class="p" id="gridlines"></div><div class="c19"></div><div class="c24"></div><div></div>
+      </div>
+      <ol class="rows" id="rows" aria-label="Unemployment rate by state, 2019 and 2024"></ol>
+    </div>
+    <div class="axis-foot" aria-hidden="true">
+      <div></div>
+      <div class="ticks" id="ticks-foot"></div>
+    </div>
+  </div>
+
+  <figcaption class="notes">
+    <p>Note: Change is the 2024 rate minus the 2019 rate, in percentage points, calculated from rates rounded to one decimal place. D.C. is counted as a state in rankings.</p>
+    <p>Source: TK</p>
+  </figcaption>
+</figure>
+
+<!-- Data: pasted verbatim from states.csv. To update the graphic, replace this block. -->
+<script type="text/csv" id="data">
+state,abbr,census_region,unemployment_rate_2019,unemployment_rate_2024,labor_force_2024_millions
+Alabama,AL,South,4.9,4.7,2.3
+Alaska,AK,West,3.0,3.7,0.4
+Arizona,AZ,West,4.1,4.0,3.7
+Arkansas,AR,South,3.9,3.1,1.4
+California,CA,West,3.9,4.8,19.4
+Colorado,CO,West,4.3,4.5,3.2
+Connecticut,CT,Northeast,3.6,4.3,1.9
+Delaware,DE,South,4.1,4.0,0.5
+District of Columbia,DC,South,3.9,5.5,0.4
+Florida,FL,South,3.5,3.8,11.0
+Georgia,GA,South,3.8,3.6,5.4
+Hawaii,HI,West,3.2,3.0,0.7
+Idaho,ID,West,4.3,4.5,1.0
+Illinois,IL,Midwest,3.4,4.7,6.5
+Indiana,IN,Midwest,2.8,2.9,3.4
+Iowa,IA,Midwest,3.0,3.6,1.7
+Kansas,KS,Midwest,3.7,3.9,1.5
+Kentucky,KY,South,2.8,4.0,2.1
+Louisiana,LA,South,3.4,3.5,2.1
+Maine,ME,Northeast,3.8,4.3,0.7
+Maryland,MD,South,3.8,3.8,3.3
+Massachusetts,MA,Northeast,3.8,4.2,3.8
+Michigan,MI,Midwest,3.9,5.2,5.0
+Minnesota,MN,Midwest,3.5,3.9,3.1
+Mississippi,MS,South,3.1,2.5,1.3
+Missouri,MO,Midwest,3.3,3.8,3.1
+Montana,MT,West,3.8,3.6,0.6
+Nebraska,NE,Midwest,3.4,3.8,1.0
+Nevada,NV,West,3.9,5.6,1.6
+New Hampshire,NH,Northeast,2.7,2.0,0.8
+New Jersey,NJ,Northeast,2.3,3.7,4.8
+New Mexico,NM,West,3.3,3.7,1.0
+New York,NY,Northeast,3.5,3.9,9.9
+North Carolina,NC,South,3.6,3.8,5.3
+North Dakota,ND,Midwest,3.5,3.2,0.4
+Ohio,OH,Midwest,2.8,2.2,5.9
+Oklahoma,OK,South,4.1,3.5,1.9
+Oregon,OR,West,2.1,2.1,2.2
+Pennsylvania,PA,Northeast,3.6,3.5,6.6
+Rhode Island,RI,Northeast,4.2,4.4,0.6
+South Carolina,SC,South,3.7,4.1,2.5
+South Dakota,SD,Midwest,3.0,2.8,0.5
+Tennessee,TN,South,3.7,4.2,3.5
+Texas,TX,South,3.5,4.1,15.3
+Utah,UT,West,4.1,4.6,1.8
+Vermont,VT,Northeast,4.3,4.1,0.35
+Virginia,VA,South,3.6,4.2,4.5
+Washington,WA,West,4.2,5.2,4.1
+West Virginia,WV,South,3.2,3.0,0.8
+Wisconsin,WI,Midwest,3.9,3.5,3.1
+Wyoming,WY,West,3.5,3.4,0.3
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- Config ----------
+  var DOMAIN = [1.5, 6.0];          // x-axis range, in percent
+  var TICKS = [2, 3, 4, 5];
+  var SHORT_LABEL = { DC: "D.C." }; // label used in the chart rows
+  var PROSE_NAME = { DC: "the District of Columbia" }; // name used in sentences
+  var MINUS = "−";
+
+  // ---------- Data ----------
+  function parseCSV(text) {
+    var lines = text.trim().split(/\r?\n/);
+    var keys = lines.shift().split(",").map(function (k) { return k.trim(); });
+    return lines.filter(function (l) { return l.trim(); }).map(function (line) {
+      var vals = line.split(",");
+      var o = {};
+      keys.forEach(function (k, i) { o[k] = (vals[i] || "").trim(); });
+      return o;
+    });
+  }
+
+  var data = parseCSV(document.getElementById("data").textContent).map(function (d) {
+    var a = parseFloat(d.unemployment_rate_2019);
+    var b = parseFloat(d.unemployment_rate_2024);
+    var chg = Math.round((b - a) * 10) / 10;   // avoid floating-point noise
+    return {
+      name: d.state,
+      abbr: d.abbr,
+      label: SHORT_LABEL[d.abbr] || d.state,
+      prose: PROSE_NAME[d.abbr] || d.state,
+      r19: a,
+      r24: b,
+      chg: chg,
+      dir: chg > 0 ? "up" : chg < 0 ? "down" : "flat"
+    };
+  });
+  var byAbbr = {};
+  data.forEach(function (d) { byAbbr[d.abbr] = d; });
+
+  var ups = data.filter(function (d) { return d.dir === "up"; });
+  var downs = data.filter(function (d) { return d.dir === "down"; });
+  var flats = data.filter(function (d) { return d.dir === "flat"; });
+
+  // ---------- Formatting helpers ----------
+  function x(v) { return ((v - DOMAIN[0]) / (DOMAIN[1] - DOMAIN[0])) * 100; }
+  function pct(v) { return v.toFixed(1) + "%"; }
+  function signed(v) {
+    if (v > 0) return "+" + v.toFixed(1);
+    if (v < 0) return MINUS + Math.abs(v).toFixed(1);
+    return "0.0";
+  }
+  var NUM_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+  function numWord(n) { return n < 10 ? NUM_WORDS[n] : String(n); }
+  var ORD_WORDS = ["", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth"];
+  function ordinal(n) {          // AP style: first–ninth spelled out, then 10th, 11th…
+    if (n < 10) return ORD_WORDS[n];
+    var s = ["th", "st", "nd", "rd"], v = n % 100;
+    return n + (s[(v - 20) % 10] || s[v] || s[0]);
+  }
+  // "the largest", "the third-largest", "tied for the 12th-largest"
+  function rankPhrase(rank, ties, word) {
+    return (ties > 1 ? "tied for " : "") + "the " + (rank === 1 ? word : ordinal(rank) + "-" + word);
+  }
+  function count(arr, fn) { return arr.filter(fn).length; }
+  function points(v) {
+    var a = Math.abs(v);
+    // BLS/AP usage: "0.4 percentage point", "1.7 percentage points"
+    return a.toFixed(1) + " percentage point" + (a <= 1 ? "" : "s");
+  }
+  function statesPhrase(group) {  // "30 states and D.C." / "18 states"
+    var hasDC = group.some(function (d) { return d.abbr === "DC"; });
+    var n = group.length - (hasDC ? 1 : 0);
+    return numWord(n) + " state" + (n === 1 ? "" : "s") + (hasDC ? " and D.C." : "");
+  }
+
+  // ---------- Plain-language summary for one state ----------
+  function describe(d) {
+    var s = [];
+    if (d.dir === "flat") {
+      s.push("In " + d.prose + ", the unemployment rate was " + pct(d.r24) + " in both 2019 and 2024.");
+      s.push(flats.length === 1
+        ? "It was the only state where the rate didn’t change."
+        : "It was one of " + numWord(flats.length) + " states where the rate didn’t change.");
+    } else {
+      var up = d.dir === "up";
+      var group = up ? ups : downs;
+      s.push("In " + d.prose + ", the unemployment rate " + (up ? "rose" : "fell") + " from " +
+        pct(d.r19) + " in 2019 to " + pct(d.r24) + " in 2024, " + (up ? "up " : "down ") + points(d.chg) + ".");
+      var mag = Math.abs(d.chg);
+      var bigger = count(group, function (o) { return Math.abs(o.chg) > mag; }) + 1;
+      var smaller = count(group, function (o) { return Math.abs(o.chg) < mag; }) + 1;
+      var ties = count(group, function (o) { return o.chg === d.chg; });
+      var noun = up ? "increase" : "decline";
+      if (bigger <= smaller) {
+        s.push("That was " + rankPhrase(bigger, ties, "largest") + " " + noun + " among the 50 states and D.C.");
+      } else {
+        s.push("That was " + rankPhrase(smaller, ties, "smallest") + " " + noun + " among the " +
+          statesPhrase(group) + " where the rate " + (up ? "rose" : "fell") + ".");
+      }
+    }
+    var hi = count(data, function (o) { return o.r24 > d.r24; }) + 1;
+    var lo = count(data, function (o) { return o.r24 < d.r24; }) + 1;
+    var tie24 = count(data, function (o) { return o.r24 === d.r24; });
+    s.push(hi <= lo
+      ? "Its 2024 rate was " + rankPhrase(hi, tie24, "highest") + " in the country."
+      : "Its 2024 rate was " + rankPhrase(lo, tie24, "lowest") + " in the country.");
+    return s.join(" ");
+  }
+
+  function ariaLabel(d) {
+    var change = d.dir === "flat" ? "no change" :
+      (d.dir === "up" ? "up " : "down ") + points(d.chg);
+    return d.name + ": " + pct(d.r19) + " in 2019, " + pct(d.r24) + " in 2024, " + change;
+  }
+
+  // ---------- Static pieces: select options, ticks, gridlines ----------
+  var select = document.getElementById("state-select");
+  data.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).forEach(function (d) {
+    var opt = document.createElement("option");
+    opt.value = d.abbr;
+    opt.textContent = d.name;
+    select.appendChild(opt);
+  });
+
+  var tickHTML = TICKS.map(function (t) {
+    return '<span style="left:' + x(t) + '%">' + t + "%</span>";
+  }).join("");
+  document.getElementById("ticks-head").innerHTML = tickHTML;
+  document.getElementById("ticks-foot").innerHTML = tickHTML;
+  document.getElementById("gridlines").innerHTML = TICKS.map(function (t) {
+    return '<i style="left:' + x(t) + '%"></i>';
+  }).join("");
+
+  // ---------- Rows ----------
+  var list = document.getElementById("rows");
+  var state = { sort: "change", selected: null };
+
+  var SORTS = {
+    change: function (a, b) { return b.chg - a.chg || a.name.localeCompare(b.name); },
+    rate24: function (a, b) { return b.r24 - a.r24 || a.name.localeCompare(b.name); },
+    name: function (a, b) { return a.name.localeCompare(b.name); }
+  };
+  var GROUP_LABEL = {
+    up: function () { return "Rate rose · " + ups.length; },
+    flat: function () { return "No change · " + flats.length; },
+    down: function () { return "Rate fell · " + downs.length; }
+  };
+
+  function rowHTML(d) {
+    var lo = Math.min(d.r19, d.r24), hi = Math.max(d.r19, d.r24);
+    var seg = d.dir === "flat" ? "" :
+      '<span class="seg ' + d.dir + '" style="left:' + x(lo) + "%;width:" + (x(hi) - x(lo)) + '%"></span>';
+    var dot19 = d.dir === "flat" ? "" : '<i class="dot d19" style="left:' + x(d.r19) + '%"></i>';
+    return '<li class="row-item" id="item-' + d.abbr + '" data-abbr="' + d.abbr + '">' +
+      '<button type="button" class="row" aria-expanded="false" aria-controls="detail-' + d.abbr + '"' +
+        ' aria-label="' + ariaLabel(d) + '">' +
+        '<span class="name">' + d.label + "</span>" +
+        '<span class="plot">' + seg + dot19 +
+          '<i class="dot ' + d.dir + '" style="left:' + x(d.r24) + '%"></i></span>' +
+        '<span class="num n19">' + d.r19.toFixed(1) + "</span>" +
+        '<span class="num n24">' + d.r24.toFixed(1) + "</span>" +
+        '<span class="chg ' + d.dir + '">' + signed(d.chg) + "</span>" +
+      "</button>" +
+      '<div class="detail" id="detail-' + d.abbr + '" hidden><p>' + describe(d) + "</p></div>" +
+      "</li>";
+  }
+
+  function render() {
+    var sorted = data.slice().sort(SORTS[state.sort]);
+    var html = "", lastGroup = null;
+    sorted.forEach(function (d) {
+      if (state.sort === "change" && d.dir !== lastGroup) {
+        html += '<li class="sep ' + d.dir + '" aria-hidden="true">' + GROUP_LABEL[d.dir]() + "</li>";
+        lastGroup = d.dir;
+      }
+      html += rowHTML(d);
+    });
+    list.innerHTML = html;
+    applySelection();
+  }
+
+  function applySelection() {
+    Array.prototype.forEach.call(list.querySelectorAll("li.row-item"), function (li) {
+      var on = li.getAttribute("data-abbr") === state.selected;
+      li.classList.toggle("is-selected", on);
+      li.querySelector(".row").setAttribute("aria-expanded", on ? "true" : "false");
+      li.querySelector(".detail").hidden = !on;
+    });
+    select.value = state.selected || "";
+  }
+
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function scrollToSelected() {
+    if (!state.selected) return;
+    var li = document.getElementById("item-" + state.selected);
+    if (li) li.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+  }
+
+  function setSelected(abbr, opts) {
+    state.selected = abbr && byAbbr[abbr] ? abbr : null;
+    applySelection();
+    try {
+      history.replaceState(null, "", state.selected ? "#" + state.selected : location.pathname + location.search);
+    } catch (e) { /* ignore (e.g. sandboxed iframe) */ }
+    if (opts && opts.scroll) scrollToSelected();
+  }
+
+  // ---------- Events ----------
+  select.addEventListener("change", function () {
+    setSelected(select.value, { scroll: true });
+  });
+
+  list.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("button.row") : null;
+    if (!btn) return;
+    var abbr = btn.parentNode.getAttribute("data-abbr");
+    setSelected(state.selected === abbr ? null : abbr, { scroll: false });
+  });
+
+  var sortButtons = document.querySelectorAll(".sort-buttons button");
+  Array.prototype.forEach.call(sortButtons, function (b) {
+    b.addEventListener("click", function () {
+      if (state.sort === b.getAttribute("data-sort")) return;
+      state.sort = b.getAttribute("data-sort");
+      Array.prototype.forEach.call(sortButtons, function (o) {
+        o.setAttribute("aria-pressed", o === b ? "true" : "false");
+      });
+      render();
+      scrollToSelected();     // keep the reader's state in view after re-sorting
+    });
+  });
+
+  function fromHash() {
+    var h = decodeURIComponent(location.hash.replace(/^#/, "")).toUpperCase();
+    if (byAbbr[h] && h !== state.selected) setSelected(h, { scroll: true });
+  }
+  window.addEventListener("hashchange", fromHash);
+
+  render();
+  fromHash();
+})();
+</script>
+</body>
+</html>

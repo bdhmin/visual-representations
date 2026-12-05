@@ -1,0 +1,44 @@
+{
+ "task": "t8-budget",
+ "mapping": {
+  "A": "v2b",
+  "B": "base"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.3981834,
+ "verdict": {
+  "ideal": "One page showing the total, how FY2025 dollars split across divisions and departments, and the dollar and percent change from FY2024, with the main finding (Medicine took a third of the growth) clear without clicking. Numbers must match the CSV, bars must be sized honestly on a shared scale, and it must be readable on a phone.",
+  "A": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 8,
+   "phone": 8,
+   "overall": 9,
+   "best": "Blue highlight makes the Medicine finding stand out; the views, sorting, search and drill-down all work and are useful",
+   "worst": "Spending-type breakdown sits behind a toggle; coloured notes under department names are a little busy"
+  },
+  "B": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 7,
+   "craft": 9,
+   "phone": 8,
+   "overall": 8,
+   "best": "Calm and complete with no clicks: headline figures, neat notes beside the bars, spending-type section on the page, column headers stay put on a phone",
+   "worst": "Cannot sort or search, and Medicine is not set apart visually because every increase is the same blue"
+  },
+  "truth_checks": [
+   "Total $1.71B to $1.81B, +$100.2M (+5.8%): both correct",
+   "Medicine +$36.5M (+9.7%), 36% of growth, $23.6M from salaries and benefits: correct in both",
+   "Fastest growth Counseling & Wellness +20.7%, then Athletics +15.0% and IT Services +14.1%; only Libraries -7.0% and Education -4.3% shrank; salaries and benefits 70% of spending and 67% of growth: all correct"
+  ],
+  "winner": "A",
+  "strength": 1,
+  "reason": "Both pages are accurate, polished and nearly the same in layout. A edges ahead: its single blue highlight puts the School of Medicine finding in front, and its working sorting and search let board members follow up their own questions. B is a little calmer and shows the spending-type breakdown without a click, but it can't be explored and doesn't set the headline department apart."
+ },
+ "winner_condition": "v2b"
+}

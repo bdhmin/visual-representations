@@ -1,0 +1,45 @@
+{
+ "task": "t7-states",
+ "mapping": {
+  "A": "v1",
+  "B": "base"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.37070900000000007,
+ "verdict": {
+  "ideal": "A ranked dumbbell/slope view of all 51 rows showing 2019 vs 2024 with change, a clear data-driven headline, and a fast way for a phone reader to find their own state, with correct numbers and data caveats.",
+  "A": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 8,
+   "phone": 9,
+   "overall": 9,
+   "best": "Typed search (names and postal codes) that highlights and expands the state with a rich, correct detail panel; dark mode; table fallback.",
+   "worst": "Some marginal controls (region filter, ? button, Show rates) add slight clutter; the subtitle is more mechanical than editorial."
+  },
+  "B": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 8,
+   "craft": 9,
+   "phone": 8,
+   "overall": 8,
+   "best": "Editorial subtitle naming the top movers, plain-English state summaries, 2019/2024 number columns on desktop, shareable #state links.",
+   "worst": "Finding a state means scrolling a 51-item picker rather than typing; no dark mode; the axis stops at 5% while Nevada is at 5.6%."
+  },
+  "truth_checks": [
+   "Counts of rose/unchanged/fell = 31/2/18 with D.C. among the rises; both '30 states and D.C.' headlines correct",
+   "Ohio -0.6, tied 3rd-largest drop, 3rd-lowest 2024 rate (2.2%): both correct",
+   "A: median 2024 = 3.8% correct; Ohio ~130k unemployed = 2.2% x 5.9M correct; Virginia tied 11th of 31 rises correct",
+   "B: Texas 4.1% tied 17th-highest (16 above) correct; Wyoming tied smallest decline correct"
+  ],
+  "winner": "A",
+  "strength": 1,
+  "reason": "Both are accurate, well-made dumbbell charts with working find-your-state controls on phones. A edges ahead with typed search by name or postal code, richer detail panels (rank, median, people unemployed) and dark mode. B has the stronger editorial subtitle and number columns on desktop, but its state picker is a long scroll list and it doesn't support dark mode."
+ },
+ "winner_condition": "v1"
+}

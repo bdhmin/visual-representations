@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Starter visualization</title>
+<style>
+/* Starter for an editing or planning tool. Replace the example marks and actions; keep the wiring: one action table,
+   one state object, one render, and drawing at the container's real pixel width (text never scales down). */
+:root{--bg:#f4f5f2;--panel:#fff;--ink:#16191d;--ink2:#505763;--ink3:#868c95;--rule:#dcdfd8;--s1:#2a78d6;--accent:#b0342c}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--panel:#1a1d21;--ink:#edf0f3;--ink2:#b3b9c3;--ink3:#7b828c;--rule:#2c3036;--s1:#3987e5;--accent:#ee6b5f;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;padding:16px;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,"Segoe UI",sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:28px}
+:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.frame{position:relative;max-width:1000px;margin:auto;background:var(--panel);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.zone{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--rule)}
+.zone h1{font-size:18px;margin:0 auto 0 0}
+.btn{border:1px solid var(--rule);background:transparent;border-radius:6px;padding:3px 10px}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--panel)}.btn:disabled{opacity:.4;cursor:default}
+svg{display:block;touch-action:none;overflow:visible}
+#stage{min-width:0}
+.mark{cursor:grab}.mark text{font-size:13px;fill:var(--ink)}.mark .v{fill:var(--ink2);font-size:12px}
+.mark.sel rect.b{stroke:var(--ink);stroke-width:2}.ghost{cursor:pointer;fill:transparent;stroke:var(--ink3);stroke-dasharray:3 3}
+.pop{position:absolute;z-index:3;right:12px;bottom:12px;width:min(280px,calc(100% - 24px));background:var(--panel);border:1px solid var(--ink);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.pop .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pop input{width:100%;padding:4px 6px;border:1px solid var(--rule);border-radius:5px;background:transparent}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--panel);border-radius:8px;padding:6px 8px 6px 12px;display:flex;gap:10px;align-items:center}
+dialog{border:1px solid var(--ink);border-radius:10px;background:var(--panel);color:var(--ink);max-width:min(520px,92vw)}
+td{padding:3px 8px;border-top:1px solid var(--rule)}details{max-width:1000px;margin:8px auto}
+[hidden]{display:none!important}
+</style></head><body>
+<div class="frame">
+ <div class="zone"><h1>Starter</h1>
+  <button class="btn" data-action="detail" data-arg="1">Key</button><button class="btn" data-action="detail" data-arg="2">Full</button>
+  <button class="btn" id="undo" data-action="undo">Undo</button><button class="btn" id="redo" data-action="redo">Redo</button>
+  <button class="btn" data-action="add">Add</button><button class="btn" data-action="help" data-effect="external">?</button></div>
+ <div id="stage"><svg id="chart" role="application" tabindex="0" aria-label="Chart. Arrow keys move between marks."></svg></div>
+ <div class="pop" id="pop" hidden></div>
+</div>
+<details><summary>All items as a list</summary><ol id="mirror"></ol></details>
+<div class="toast" id="toast" hidden role="status"><span id="toastmsg"></span><button class="btn" data-action="undo" style="color:inherit">Undo</button></div>
+<dialog id="helpdlg"><table id="helptable"></table><p><button class="btn" data-action="closehelp" data-effect="external">Close</button></p></dialog>
+<script>
+(function(){
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let state={items:[{id:1,name:"Item 1",v:40},{id:2,name:"Item 2",v:65},{id:3,name:"Item 3",v:25}],sel:null,detail:2,next:4};
+let past=[],future=[];
+const idx=()=>state.items.findIndex(i=>i.id===state.sel);
+function edit(fn){past.push(JSON.stringify(state));future=[];fn();render()}
+function toast(m){$('#toastmsg').textContent=m;$('#toast').hidden=false}
+
+/* The one table. Controls, keys and the help sheet all come from here, so a button cannot exist without working code. */
+const ACTIONS={
+ select:{label:"Select a mark",keys:["ArrowRight"],run(id){state.sel=id===undefined?(state.items[(idx()+1)%state.items.length]||{}).id:+id;render()}},
+ deselect:{label:"Close the editor",keys:["Escape"],setup:[["select",1]],run(){state.sel=null;render()}},
+ add:{label:"Add an item",keys:["a"],run(){edit(()=>{const id=state.next++;state.items.push({id,name:"Item "+id,v:30});state.sel=id})}},
+ remove:{label:"Remove the selected item",keys:["Delete"],setup:[["select",1]],when:()=>state.sel!=null,run(){const n=state.items[idx()].name;edit(()=>{state.items.splice(idx(),1);state.sel=null});toast("Removed "+n)}},
+ more:{label:"Increase its value",keys:["+"],setup:[["select",1]],when:()=>state.sel!=null,run(){edit(()=>{state.items[idx()].v=Math.min(100,state.items[idx()].v+5)})}},
+ less:{label:"Decrease its value",keys:["-"],setup:[["select",1]],when:()=>state.sel!=null,run(){edit(()=>{state.items[idx()].v=Math.max(0,state.items[idx()].v-5)})}},
+ earlier:{label:"Move it earlier",keys:["["],setup:[["select",2]],when:()=>idx()>0,run(){edit(()=>{const i=idx();state.items.splice(i-1,0,state.items.splice(i,1)[0])})}},
+ later:{label:"Move it later",keys:["]"],setup:[["select",1]],when:()=>state.sel!=null&&idx()<state.items.length-1,run(){edit(()=>{const i=idx();state.items.splice(i+1,0,state.items.splice(i,1)[0])})}},
+ rename:{label:"Rename it",run(v){edit(()=>{state.items[idx()].name=v})}},
+ detail:{label:"Detail level",keys:["d"],run(n){state.detail=n?+n:state.detail%2+1;render()}},
+ undo:{label:"Undo",keys:["Control+z"],setup:[["add"]],run(){if(!past.length)return;future.push(JSON.stringify(state));state=JSON.parse(past.pop());$('#toast').hidden=true;render()}},
+ redo:{label:"Redo",keys:["Control+Shift+z"],setup:[["add"],["undo"]],run(){if(!future.length)return;past.push(JSON.stringify(state));state=JSON.parse(future.pop());render()}},
+ help:{label:"Show every action",keys:["?"],effect:"external",run(){$('#helptable').innerHTML=Object.values(ACTIONS).map(a=>`<tr><td>${esc(a.label)}</td><td>${esc((a.keys||[]).join(', '))}</td></tr>`).join('');$('#helpdlg').showModal()}},
+ closehelp:{label:"Close help",effect:"external",run(){$('#helpdlg').close()}}
+};
+function act(name,arg,key){const a=ACTIONS[name];if(!a)throw new Error("Unknown action "+name);if(a.when&&!a.when())return;a.run(arg,key)}
+
+let lastW=0;
+function render(){
+ const W=Math.max(300,$('#stage').clientWidth),max=100,rowH=44,lx=Math.min(150,Math.round(W*.32)),bw=W-lx-56;let b='';
+ state.items.forEach((it,i)=>{const y=20+i*rowH,w=it.v/max*bw;
+  b+=`<g class="mark${it.id===state.sel?' sel':''}" data-action="select" data-arg="${it.id}" aria-pressed="${it.id===state.sel}"><rect class="b" x="${lx}" y="${y}" width="${Math.max(2,w)}" height="28" rx="3" fill="var(--s1)"/><rect x="0" y="${y-4}" width="${W}" height="36" fill="transparent"/><text x="${lx-10}" y="${y+19}" text-anchor="end">${esc(it.name)}</text>${state.detail>1?`<text class="v" x="${lx+8+w}" y="${y+19}">${it.v}</text>`:''}</g>`});
+ const gy=20+state.items.length*rowH;b+=`<rect class="ghost" data-action="add" x="${lx}" y="${gy}" width="120" height="28" rx="3"/><text x="${lx+60}" y="${gy+19}" text-anchor="middle" fill="var(--ink3)" font-size="13" pointer-events="none">+ add</text>`;
+ if(!state.items.length)b+=`<text x="${W/2}" y="14" text-anchor="middle" fill="var(--ink2)" font-size="13">Nothing here yet. Click + add.</text>`;
+ const c=$('#chart'),H=Math.max(200,gy+50);c.setAttribute('width',W);c.setAttribute('height',H);c.setAttribute('viewBox',`0 0 ${W} ${H}`);c.innerHTML=b;lastW=W;
+ const s=state.items[idx()],p=$('#pop');p.hidden=!s;
+ if(s)p.innerHTML=`<strong>${esc(s.name)}</strong><div class="row"><button class="btn" data-action="less" aria-label="Decrease">−</button><span>${s.v}</span><button class="btn" data-action="more" aria-label="Increase">+</button><button class="btn" data-action="earlier" ${idx()===0?'disabled':''}>Earlier</button><button class="btn" data-action="later" ${idx()===state.items.length-1?'disabled':''}>Later</button></div><input id="name" value="${esc(s.name)}" aria-label="Name" data-change="rename"><div class="row"><button class="btn" data-action="remove">Remove</button><button class="btn" data-action="deselect">Done</button></div>`;
+ document.querySelectorAll('[data-action="detail"]').forEach(n=>n.setAttribute('aria-pressed',String(+n.dataset.arg===state.detail)));
+ $('#undo').disabled=!past.length;$('#redo').disabled=!future.length;
+ $('#mirror').innerHTML=state.items.map(i=>`<li><button class="btn" data-action="select" data-arg="${i.id}" aria-pressed="${i.id===state.sel}">${esc(i.name)}: ${i.v}</button></li>`).join('');
+}
+
+/* One dispatcher each for clicks, field changes and keys. */
+let moved=false;
+document.addEventListener('click',e=>{if(moved){moved=false;return}const t=e.target.closest('[data-action]');if(t&&!t.disabled)act(t.dataset.action,t.dataset.arg)});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.change)act(t.dataset.change,t.value)});
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName)||$('#helpdlg').open)return;
+ const k=(e.ctrlKey||e.metaKey?'Control+':'')+(e.shiftKey&&e.key.length===1&&/[a-z]/i.test(e.key)?'Shift+':'')+(e.key.length===1?e.key.toLowerCase():e.key);
+ for(const[name,a]of Object.entries(ACTIONS)){if((a.keys||[]).includes(k)||(a.keys||[]).includes(e.key)){e.preventDefault();act(name,undefined,e.key);return}}});
+/* Drag a mark onto another row to reorder. */
+let drag=null;
+$('#chart').addEventListener('pointerdown',e=>{const g=e.target.closest('.mark');if(g)drag={id:+g.dataset.arg,y:e.clientY}});
+addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;if(Math.abs(e.clientY-d.y)<6)return;moved=true;setTimeout(()=>moved=false,0);
+ const r=$('#chart').getBoundingClientRect(),vb=$('#chart').viewBox.baseVal,y=(e.clientY-r.top)*vb.height/r.height,to=Math.max(0,Math.min(state.items.length-1,Math.floor((y-16)/44))),from=state.items.findIndex(i=>i.id===d.id);
+ if(to!==from)edit(()=>{state.items.splice(to,0,state.items.splice(from,1)[0])})});
+
+/* The contract verify_ui.py checks. */
+new ResizeObserver(()=>{if(Math.abs($('#stage').clientWidth-lastW)>1)render()}).observe($('#stage'));
+window.__viz={actions:ACTIONS,act,state:()=>state,reveal:[{field:"name",at:"rest",expect:"Item 1"},{field:"value",at:"detail",setup:[["detail","2"]],expect:"65"}],stress:[{name:"many items",setup:[["add"],["add"],["add"],["add"],["add"],["add"],["add"],["add"],["deselect"]]}],gestures:[{name:"drag a mark to reorder",steps:[{type:"drag",from:'[data-arg="1"].mark',to:'[data-arg="3"].mark'}]}]};
+render();
+})();
+</script></body></html>

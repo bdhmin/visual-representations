@@ -1,0 +1,67 @@
+{
+ "run": "t9-thesis-v2e",
+ "page": "out/index.html",
+ "cost_usd": 5.870196,
+ "minutes": 31.0,
+ "turns": 50,
+ "finished": "success",
+ "files": [
+  "index.html"
+ ],
+ "page_kb": 70.1,
+ "desk": {
+  "texts": 110,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 49,
+  "small_targets": 0,
+  "overflow_px": 0,
+  "page_height": 2078,
+  "svg": 1,
+  "canvas": 0,
+  "title": "Defending by Aug 13 isn't realistic as planned: you'd defend around Feb 1, 2028",
+  "h1": "Defending by Aug 13 isn't realistic as planned: you'd defend around Feb 1, 2028",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "desk_dark": {
+  "tiny": 0,
+  "overlaps": 0,
+  "errors": []
+ },
+ "phone": {
+  "texts": 107,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 49,
+  "small_targets": 0,
+  "overflow_px": 0,
+  "page_height": 4152,
+  "svg": 1,
+  "canvas": 0,
+  "title": "Defending by Aug 13 isn't realistic as planned: you'd defend around Feb 1, 2028",
+  "h1": "Defending by Aug 13 isn't realistic as planned: you'd defend around Feb 1, 2028",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "controls": {
+  "1280x800": {
+   "checked": 76,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  },
+  "390x844": {
+   "checked": 76,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  }
+ }
+}

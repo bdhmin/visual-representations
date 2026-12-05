@@ -1,0 +1,152 @@
+# Decision path
+
+
+
+The path runs Structure → Dimensions → Spine → Task → Characteristics → Form, and every form it reaches carries its data and display dimensionality. `data` questions are answered by measuring the data (first true `when` wins); `intent` questions take the reader's goal, falling back to the default rules.
+
+- **`root`** [Structure · data] What shape is the data?
+  - `single` One row of numbers — when `rows <= 1 && quant >= 1` →
+    - **`single`** [Task · intent] What is the number for?
+      - `stat` One headline value → **Stat tile** (data 0D → display 1D)
+      - `kpi` A few headline values → **KPI row** (data 0D → display 1D)
+      - `target` Progress against a target or limit → **Bullet chart** (data 0D/2D → display 1D)
+      - default: `quant >= 2` ⇒ kpi; `true` ⇒ stat
+  - `network` Links between things — when `edge` →
+    - **`network`** [Characteristics · data] What do the links carry?
+      - `geo-flow` Movement between places — when `geo >= 1` → **Flow map** (data nD → display 2D)
+      - `quantity` A quantity that flows between stages — when `quant >= 1 && !cyclic` → **Sankey diagram** (data 3D → display 2D)
+      - `exchange` Quantities exchanged within one group — when `quant >= 1` → **Chord diagram** (data 3D → display 2D)
+      - `small` Connections only, up to 100 nodes — when `nodes <= 100` → **Node-link diagram** (data relational → display 2D)
+      - `large` Connections only, more than 100 nodes — when `true` → **Adjacency matrix** (data relational/3D → display 2D)
+  - `hierarchy` Nested parent and child — when `parent` →
+    - **`hierarchy`** [Task · intent] What matters about the hierarchy?
+      - `size` How big each branch is → **Treemap** (data relational → display 2D)
+      - `structure` Its shape and paths → **Tree diagram** (data relational → display 2D)
+      - `org` Who reports to whom → **Org chart** (data relational → display 2D)
+      - `lineage` Descent or evolution → **Family tree / cladogram** (data relational → display 2D)
+      - default: `quant >= 1` ⇒ size; `true` ⇒ structure
+  - `sets` Membership in several sets — when `setcols >= 2` →
+    - **`sets`** [Characteristics · data] How many sets?
+      - `few` 2 or 3 sets — when `setcols <= 3` → **Venn diagram** (data relational → display 2D)
+      - `many` 4 or more sets — when `true` → **UpSet plot** (data relational → display 2D)
+  - `journey` A journey: places visited in order — when `journey` →
+    - **`journey`** [Spine · intent] What should the reader follow?
+      - `route` The route, with stays and travel on it → **Itinerary route map** (data nD → display 2D)
+      - `timing` The schedule: when each move happens → **Space-time path** (data nD → display 2D)
+      - `linear` A long route in order, geography aside → **Strip map** (data nD → display 1D)
+      - `volume` A quantity that shrinks or grows along the way → **Minard-style flow map** (data nD → display 2D)
+      - default: `quant >= 2 && edge` ⇒ volume; `true` ⇒ route
+  - `xyz` Coordinates in three dimensions — when `xyz` →
+    - **`space3d`** [Task · intent] What do the three coordinates describe?
+      - `surface` A surface: one height per x,y →
+        - **`surfaceView`** [Characteristics · intent] How will the surface be read?
+          - `static` On a page or slide (static) → **Contour plot** (data 3D → display 2D)
+          - `rotate` Explored by rotating → **Surface plot** (data 3D → display 3D)
+          - default: `true` ⇒ static
+      - `terrain` Ground elevation → **Shaded relief map** (data 3D → display 2D)
+      - `points` Scattered points in space → **3D scatterplot** (data 3D → display 3D)
+      - `volume` A value throughout a volume → **Slice viewer** (data nD → display 3D)
+      - `object` A physical object's shape → **Isometric drawing** (data 3D → display 3D)
+      - default: `latlon` ⇒ terrain; `gridded && quant <= 3` ⇒ surface; `quant >= 4` ⇒ volume; `true` ⇒ points
+  - `geo` Places — when `geo >= 1` →
+    - **`geo`** [Characteristics · data] What kind of location?
+      - `dense-points` Many coordinates (over 1,000) — when `latlon && rows > 1000` → **Hexbin density map** (data 2D → display 2D)
+      - `points` Coordinates — when `latlon` → **Dot map** (data 2D/3D → display 2D)
+      - `regions` Named regions with values — when `region && quant >= 1` →
+        - **`geoRegion`** [Task · intent] What are the values?
+          - `rate` Rates, shares or per-capita values → **Choropleth map** (data 3D → display 2D)
+          - `count` Raw counts or totals → **Proportional symbol map** (data 3D → display 2D)
+          - `equal` Every region must be equally visible → **Tile grid map** (data 3D → display 2D)
+          - `world` Whole world, where projection distortion matters → **Globe (orthographic projection)** (data 3D → display 3D)
+          - default: `true` ⇒ rate
+      - `regions-only` Named regions only — when `true` → **Dot map** (data 2D/3D → display 2D)
+  - `schedule` Things with a start and an end — when `interval` → **Gantt chart** (data 3D → display 2D)
+  - `time` Numbers over time — when `time >= 1 && quant >= 1` →
+    - **`time`** [Task · intent] What should the reader see over time?
+      - `trend` The trend →
+        - **`timeTrend`** [Characteristics · data] How many series and time points?
+          - `few-points` One series, 12 points or fewer — when `series <= 1 && timePoints <= 12` → **Column chart over time** (data 2D → display 2D)
+          - `one` One series — when `series <= 1` → **Line chart** (data 2D → display 2D)
+          - `few` 2 to 4 series — when `series <= 4` → **Multi-line chart** (data 3D → display 2D)
+          - `some` 5 to 8 series — when `series <= 8` → **Emphasis line chart** (data 3D → display 2D)
+          - `many` More than 8 series — when `true` → **Series × time heatmap** (data 3D → display 2D)
+      - `explained` The trend and the events behind it → **Annotated trend** (data 3D/nD → display 2D)
+      - `composition` How the mix changes → **Stacked area chart** (data 3D → display 2D)
+      - `cycle` Daily, weekly or seasonal patterns → **Calendar heatmap** (data 2D → display 2D)
+      - `two-points` Change between two dates → **Slope chart** (data 3D → display 2D)
+      - `rank` Changes in rank → **Bump chart** (data 3D → display 2D)
+      - `progress` Work remaining toward done → **Burndown chart** (data 2D → display 2D)
+      - `stability` Whether a process stays in control → **Control chart** (data 2D → display 2D)
+      - `survival` Time until an event happens → **Kaplan–Meier curve** (data 3D → display 2D)
+      - default: `events` ⇒ explained; `sumsToWhole && series >= 2` ⇒ composition; `true` ⇒ trend
+  - `events` Dated events, no measures — when `time >= 1 && quant == 0` → **Timeline** (data 1D → display 1D)
+  - `quant` Numbers across categories or items — when `quant >= 1` →
+    - **`quant`** [Task · intent] What must the reader do with the numbers?
+      - `compare` Compare or rank values →
+        - **`compare`** [Characteristics · data] How many categories and measures?
+          - `two-dims` Two category columns — when `cat >= 2` →
+            - **`compare2`** [Characteristics · data] How many groups in the second category?
+              - `small` Up to 4 groups — when `cat2Card <= 4 && catCard <= 15` → **Grouped bar chart** (data 3D → display 2D)
+              - `large` More than 4 groups — when `true` → **Heatmap** (data 3D → display 2D)
+          - `multi-measure` Several measures per item — when `quant >= 2` →
+            - **`compareMulti`** [Task · intent] How do the measures relate to each other?
+              - `before-after` Two states of the same measure → **Dumbbell chart** (data 3D → display 2D)
+              - `same-unit` Same unit, compare side by side → **Grouped bar chart** (data 3D → display 2D)
+              - `different` Different units → **Small multiples** (data nD → display 2D)
+              - default: `quant == 2` ⇒ before-after; `true` ⇒ different
+          - `few` One measure, up to 20 categories — when `catCard <= 20` → **Sorted bar chart** (data 2D → display 2D)
+          - `many` One measure, more than 20 categories — when `true` → **Top-N bar + Other** (data 2D → display 2D)
+      - `part` Show parts of a whole →
+        - **`part`** [Characteristics · data] What kind of parts?
+          - `likert` An ordered scale (agree to disagree) — when `likert` → **Diverging stacked bar** (data 3D → display 2D)
+          - `across` Several wholes to compare — when `cat >= 2` → **100% stacked bars** (data 3D → display 2D)
+          - `few` One whole, up to 5 parts — when `catCard <= 5` → **Single stacked bar** (data 2D → display 1D)
+          - `many` One whole, many parts — when `true` → **Bar chart of shares** (data 2D → display 2D)
+      - `distribution` See how values are spread →
+        - **`distribution`** [Characteristics · data] How many values and groups?
+          - `groups-few` Compare spread across up to 8 groups — when `cat >= 1 && catCard <= 8` → **Box plot with points** (data 2D → display 2D)
+          - `groups-many` Compare spread across many groups — when `cat >= 1` → **Ridgeline plot** (data 2D → display 2D)
+          - `small-n` Fewer than 30 values — when `rows < 30` → **Strip (dot) plot** (data 1D → display 1D)
+          - `large-n` 30 values or more — when `true` → **Histogram** (data 1D → display 2D)
+      - `relationship` See how measures relate →
+        - **`relationship`** [Characteristics · data] How many measures, points and groups?
+          - `many-measures` Four or more measures — when `quant >= 4` →
+            - **`manyVar`** [Task · intent] What should the reader see across many measures?
+              - `pairs` Which pairs of measures relate → **Scatterplot matrix** (data nD → display 2D)
+              - `profiles` Each item's profile across all measures → **Parallel coordinates** (data nD → display 2D)
+              - `lookup` Exact values per item → **Table** (data nD → display 2D)
+              - default: `rows > 300` ⇒ profiles; `true` ⇒ pairs
+          - `dense` More than 2,000 points — when `rows > 2000` → **Hexbin density plot** (data 2D → display 2D)
+          - `three` Three measures — when `quant == 3` →
+            - **`thirdVar`** [Characteristics · intent] Where should the third measure go?
+              - `size` Bubble size → **Bubble chart** (data 3D → display 2D)
+              - `surface` A surface over an x,y grid → **Contour plot** (data 3D → display 2D)
+              - `rotate` A third axis to rotate → **3D scatterplot** (data 3D → display 3D)
+              - default: `gridded` ⇒ surface; `true` ⇒ size
+          - `grouped` Two measures, up to 3 groups — when `cat >= 1 && catCard <= 3` → **Scatterplot** (data 2D/3D → display 2D)
+          - `faceted` Two measures, more than 3 groups — when `cat >= 1` → **Faceted scatterplot** (data 3D → display 2D)
+          - `plain` Two measures — when `true` → **Scatterplot** (data 2D/3D → display 2D)
+      - `deviation` Show above or below a baseline →
+        - **`deviation`** [Task · intent] What is the baseline?
+          - `zero` Zero or an average → **Diverging bar chart** (data 2D → display 2D)
+          - `target` A target per item → **Bullet chart** (data 0D/2D → display 1D)
+          - default: `true` ⇒ zero
+      - `lookup` Look up exact values → **Table** (data nD → display 2D)
+      - default: `sumsToWhole && cat >= 1` ⇒ part; `negatives && cat >= 1 && quant == 1` ⇒ deviation; `quant == 1 && cat == 1 && rows >= catCard * 3` ⇒ distribution; `quant >= 2 && rows >= 20 && (cat <= 1 || entities)` ⇒ relationship; `cat >= 1` ⇒ compare; `true` ⇒ distribution
+  - `catonly` Categories only — when `cat >= 1` →
+    - **`catonly`** [Characteristics · data] How many category columns?
+      - `one` One: count each label — when `cat == 1` → **Sorted bar chart** (data 2D → display 2D)
+      - `two` Two: count each pair — when `cat == 2` → **Heatmap** (data 3D → display 2D)
+      - `more` Three or more — when `true` → **Alluvial (parallel sets)** (data nD → display 2D)
+  - `process` A system or process (no table) — when `false` →
+    - **`process`** [Task · intent] What does the reader need to understand?
+      - `steps` Steps and decisions → **Flowchart** (data relational → display 2D)
+      - `lanes` Who does each step → **Swimlane / activity diagram** (data relational → display 2D)
+      - `states` States and transitions → **State diagram** (data relational → display 2D)
+      - `messages` Messages between parties over time → **Sequence diagram** (data relational → display 2D)
+      - `components` Components and how they connect → **Block / architecture diagram** (data relational → display 2D)
+      - `data` Entities and their relationships → **Entity-relationship diagram** (data relational → display 2D)
+      - `causes` Causes of a problem → **Ishikawa (fishbone) diagram** (data relational → display 2D)
+      - `ideas` Ideas around a central topic → **Mind map** (data relational → display 2D)
+      - `assembly` How a physical object fits together → **Exploded view** (data relational → display 3D)
+      - default: `true` ⇒ steps

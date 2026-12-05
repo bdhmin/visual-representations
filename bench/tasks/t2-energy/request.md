@@ -1,0 +1,1 @@
+Here are two years of our household electricity use by appliance, plus the bill and outdoor temperature (home-energy.csv). We got an EV in March 2024 and our bills jumped. Our plan is time-of-use, and off-peak power costs about half the peak price. Help me see what's actually driving the bills and where we could cut.

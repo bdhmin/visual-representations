@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unemployment rose in 30 states and D.C. from 2019 to 2024</title>
+<style>
+:root{
+  --bg:#f6f6f3;--panel:#fff;--ink:#16181c;--ink2:#474d57;--ink3:#5f6570;--rule:#e2e3de;--grid:#ebebe6;
+  --up:#c24a14;--down:#2a64ab;--flat:#6f757f;--hollow:#fff;
+  --hl:#fbf1c7;--selbg:#eef1f6;--accent:#2a64ab;
+  --c-3:#2a64ab;--t-3:#fff;--c-2:#b5cdea;--t-2:#16181c;--c0:#e3e3de;--t0:#16181c;
+  --c1:#f7d1b4;--t1:#16181c;--c2:#ea8e57;--t2:#16181c;--c3:#b4441a;--t3:#fff;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--r:12px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#111315;--panel:#181b1e;--ink:#eceef1;--ink2:#b9bfc8;--ink3:#9aa1ab;--rule:#2d3136;--grid:#24282c;
+  --up:#f28b52;--down:#6ea8ef;--flat:#a3a9b2;--hollow:#181b1e;
+  --hl:#3a3420;--selbg:#232a33;--accent:#6ea8ef;
+  --c-3:#6ea8ef;--t-3:#0d1114;--c-2:#2a4769;--t-2:#eceef1;--c0:#33383e;--t0:#eceef1;
+  --c1:#5b3925;--t1:#eceef1;--c2:#bb6430;--t2:#0d1114;--c3:#f49c66;--t3:#0d1114;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--font);-webkit-text-size-adjust:100%}
+main{max-width:840px;margin:0 auto;padding:22px 16px 40px}
+.kicker{margin:0 0 6px;font-size:13px;font-weight:650;letter-spacing:.04em;color:var(--ink3);text-transform:uppercase}
+h1{margin:0;font-size:clamp(22px,3.4vw,30px);line-height:1.18;font-weight:750;text-wrap:balance}
+.dek{margin:8px 0 0;color:var(--ink2);max-width:66ch;font-size:16px}
+.frame{margin-top:16px;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r)}
+.zone{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--rule);background:var(--panel)}
+.zone.find{position:sticky;top:0;z-index:5;border-radius:var(--r) var(--r) 0 0}
+.find label{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:600;flex:1 1 auto;min-width:0}
+.search{flex:1 1 auto;min-width:0;max-width:300px;min-height:38px;padding:0 10px;border:1px solid var(--ink3);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;font-size:16px;font-weight:400}
+.search::placeholder{color:var(--ink3)}
+.matches{display:flex;flex-wrap:wrap;gap:6px;width:100%;font-size:14px;color:var(--ink2)}
+.matches:empty{display:none}
+.chip{min-height:32px;padding:0 10px;border:1px solid var(--rule);border-radius:16px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-right:1px solid var(--rule);background:transparent;padding:0 12px;min-height:34px;font:inherit;font-size:14px;color:var(--ink2);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.ctl label{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--ink2)}
+select,.btn{min-height:34px;padding:0 10px;border:1px solid var(--rule);border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+select option{background:var(--panel);color:var(--ink)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chart{position:relative;margin:0;padding:10px 12px 14px}
+.chart svg{display:block;overflow:visible}
+.axis text{font-size:12px;fill:var(--ink3);font-variant-numeric:tabular-nums}.axis .ttl{fill:var(--ink2);font-weight:600}
+.grid line{stroke:var(--grid);stroke-width:1}
+.name{fill:var(--ink)}.name.b{font-weight:700}
+.chg{font-variant-numeric:tabular-nums;font-weight:600}
+.chg.up{fill:var(--up)}.chg.down{fill:var(--down)}.chg.flat{fill:var(--flat)}
+.rv{font-size:12px;fill:var(--ink2);font-variant-numeric:tabular-nums}
+.d19{fill:var(--hollow);stroke:var(--ink3);stroke-width:1.75}
+.d24.up,.seg-l.up{fill:var(--up);stroke:var(--up)}.d24.down,.seg-l.down{fill:var(--down);stroke:var(--down)}.d24.flat{fill:var(--flat);stroke:var(--flat)}
+.seg-l{stroke-width:2.5;fill:none}
+.d24.all{fill:var(--ink2);stroke:var(--ink2)}.seg-l.all{stroke:var(--ink2)}
+.band text{font-size:13px;font-weight:700;fill:var(--ink)}.band .cnt{font-weight:400;fill:var(--ink3);font-variant-numeric:tabular-nums}.band line{stroke:var(--ink3);stroke-width:1}
+.ann{font-size:12.5px;fill:var(--ink2)}
+.mark{cursor:pointer;outline:none}.mark .hit{fill:transparent}
+.mark.match .hit{fill:var(--hl)}.mark.sel .hit{fill:var(--selbg)}
+.mark:focus-visible .hit{stroke:var(--accent);stroke-width:2}
+.tile rect.t{stroke:var(--panel);stroke-width:2}
+.tile .ab{font-weight:700;text-anchor:middle}.tile .tv{text-anchor:middle;font-variant-numeric:tabular-nums}
+.tile.sel rect.t,.tile:focus-visible rect.t{stroke:var(--ink);stroke-width:3}
+.tile.match rect.t{stroke:var(--ink);stroke-width:2;stroke-dasharray:4 2}
+.k-3 rect.t{fill:var(--c-3)}.k-3 text{fill:var(--t-3)}.k-2 rect.t{fill:var(--c-2)}.k-2 text{fill:var(--t-2)}
+.k0 rect.t{fill:var(--c0)}.k0 text{fill:var(--t0)}.k1 rect.t{fill:var(--c1)}.k1 text{fill:var(--t1)}
+.k2 rect.t{fill:var(--c2)}.k2 text{fill:var(--t2)}.k3 rect.t{fill:var(--c3)}.k3 text{fill:var(--t3)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;padding:0;list-style:none;font-size:13px;color:var(--ink2)}
+.legend li{display:inline-flex;align-items:center;gap:6px}.legend i{display:inline-block;width:18px;height:14px;border-radius:3px;border:1px solid var(--rule)}
+.legend .cap{width:100%;font-weight:600;color:var(--ink)}
+.card{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--flat);border-radius:10px;padding:10px 12px 10px 14px;font-size:15px}
+.card.up{border-left-color:var(--up)}.card.down{border-left-color:var(--down)}
+.card.inline{position:absolute;z-index:2;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.card.below{margin-top:12px}
+.card-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding-right:40px;position:relative}
+.card h2{margin:0;font-size:18px}.card .sub{color:var(--ink3);font-size:14px}
+.card .x{position:absolute;right:-6px;top:-6px;width:40px;height:40px;border:0;background:transparent;color:var(--ink2);font-size:24px;line-height:1;cursor:pointer;border-radius:8px}
+.card .line{margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.card .up{color:var(--up);font-weight:650}.card .down{color:var(--down);font-weight:650}.card .flat{color:var(--flat);font-weight:650}
+.card ul{margin:0;padding-left:18px;color:var(--ink2);font-size:14px}.card li{margin:2px 0}
+.card .empty{margin:0;color:var(--ink2);font-size:14px}
+.notes{margin:14px 2px 0;color:var(--ink3);font-size:13.5px;max-width:78ch}
+.notes p{margin:0 0 6px}
+details.mirror{margin-top:12px;font-size:14px}details.mirror summary{cursor:pointer;color:var(--ink2);min-height:40px;display:flex;align-items:center}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:6px 6px;border-top:1px solid var(--rule)}td.n,th.n{text-align:right}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:620px){
+  main{padding:16px 10px 32px}.chart{padding:8px 8px 12px}
+  .find label{flex-direction:column;align-items:stretch;gap:4px}.search{max-width:none;min-height:44px}
+  .seg button,select,.btn{min-height:44px}.chip{min-height:40px}
+  th,td{padding:6px 4px}.hide-s{display:none}}
+[hidden]{display:none!important}
+</style></head><body>
+<main>
+ <p class="kicker">Unemployment by state, 2019 vs. 2024</p>
+ <h1 id="headline">Unemployment rose in 30 states and D.C. from 2019 to 2024, by a point or more in seven</h1>
+ <p class="dek">Unemployment rate (% of the labor force) in 2019 and 2024 for every state. Most moved little, but a handful, led by Nevada, rose sharply. <span id="dekhint">Find your state, or tap any row.</span></p>
+ <div class="frame">
+  <div class="zone find">
+   <label for="find">Find your state <input class="search" id="find" type="search" list="names" placeholder="e.g. Ohio or OH" data-change="find" autocomplete="off" enterkeyhint="search"></label>
+   <datalist id="names"></datalist>
+   <div class="matches" id="matches" aria-live="polite"></div>
+  </div>
+  <div class="zone ctl" role="toolbar" aria-label="View">
+   <span class="seg" aria-label="View"><button data-action="view" data-arg="list">Ranked list</button><button data-action="view" data-arg="map">Map</button></span>
+   <label id="sortwrap">Order <select id="sort" data-change="sort"><option value="change">By change</option><option value="rate">By 2024 rate</option><option value="name">A–Z</option></select></label>
+   <button class="btn" id="ratesbtn" data-action="rates">Show rates</button>
+  </div>
+  <figure class="chart" id="chart" aria-label="Unemployment rate in 2019 and 2024 for each state. Tab to the chart, then use the arrow keys.">
+   <div id="svghost"></div>
+   <ul class="legend" id="legend" hidden></ul>
+   <div class="card" id="card" hidden aria-live="polite"></div>
+  </figure>
+ </div>
+ <div class="notes" id="notes">
+  <p id="howto"><b>How to read it:</b> the hollow dot is 2019 and the solid dot is 2024. Orange means the rate rose and blue means it fell. Change is the 2024 rate minus the 2019 rate, in percentage points.</p>
+  <p><b>Caveats:</b> Only two years are compared, so the 2020 pandemic spike between them is not shown. State rates are survey-based estimates, so changes of a tenth or two of a point may not be meaningful. No region stands out: in each of the four census regions the typical state moved by 0.1 to 0.4 points.</p>
+  <p><b>Method:</b> “All states” combines every state, weighted by its 2024 labor force (the data has no 2019 labor force, so both years use 2024 weights). Unemployed counts in the details are the 2024 rate times the 2024 labor force, rounded. Data: states.csv.</p>
+ </div>
+ <details class="mirror"><summary>All 51 as a table</summary><table id="table"></table></details>
+ <div class="sr" id="say" aria-live="polite"></div>
+</main>
+<script>
+(function(){
+/* ---------- Data (from states.csv, injected at build) ---------- */
+const DATA=[{"name":"Alabama","abbr":"AL","region":"South","a":4.9,"b":4.7,"lf":2.3},{"name":"Alaska","abbr":"AK","region":"West","a":3.0,"b":3.7,"lf":0.4},{"name":"Arizona","abbr":"AZ","region":"West","a":4.1,"b":4.0,"lf":3.7},{"name":"Arkansas","abbr":"AR","region":"South","a":3.9,"b":3.1,"lf":1.4},{"name":"California","abbr":"CA","region":"West","a":3.9,"b":4.8,"lf":19.4},{"name":"Colorado","abbr":"CO","region":"West","a":4.3,"b":4.5,"lf":3.2},{"name":"Connecticut","abbr":"CT","region":"Northeast","a":3.6,"b":4.3,"lf":1.9},{"name":"Delaware","abbr":"DE","region":"South","a":4.1,"b":4.0,"lf":0.5},{"name":"District of Columbia","abbr":"DC","region":"South","a":3.9,"b":5.5,"lf":0.4},{"name":"Florida","abbr":"FL","region":"South","a":3.5,"b":3.8,"lf":11.0},{"name":"Georgia","abbr":"GA","region":"South","a":3.8,"b":3.6,"lf":5.4},{"name":"Hawaii","abbr":"HI","region":"West","a":3.2,"b":3.0,"lf":0.7},{"name":"Idaho","abbr":"ID","region":"West","a":4.3,"b":4.5,"lf":1.0},{"name":"Illinois","abbr":"IL","region":"Midwest","a":3.4,"b":4.7,"lf":6.5},{"name":"Indiana","abbr":"IN","region":"Midwest","a":2.8,"b":2.9,"lf":3.4},{"name":"Iowa","abbr":"IA","region":"Midwest","a":3.0,"b":3.6,"lf":1.7},{"name":"Kansas","abbr":"KS","region":"Midwest","a":3.7,"b":3.9,"lf":1.5},{"name":"Kentucky","abbr":"KY","region":"South","a":2.8,"b":4.0,"lf":2.1},{"name":"Louisiana","abbr":"LA","region":"South","a":3.4,"b":3.5,"lf":2.1},{"name":"Maine","abbr":"ME","region":"Northeast","a":3.8,"b":4.3,"lf":0.7},{"name":"Maryland","abbr":"MD","region":"South","a":3.8,"b":3.8,"lf":3.3},{"name":"Massachusetts","abbr":"MA","region":"Northeast","a":3.8,"b":4.2,"lf":3.8},{"name":"Michigan","abbr":"MI","region":"Midwest","a":3.9,"b":5.2,"lf":5.0},{"name":"Minnesota","abbr":"MN","region":"Midwest","a":3.5,"b":3.9,"lf":3.1},{"name":"Mississippi","abbr":"MS","region":"South","a":3.1,"b":2.5,"lf":1.3},{"name":"Missouri","abbr":"MO","region":"Midwest","a":3.3,"b":3.8,"lf":3.1},{"name":"Montana","abbr":"MT","region":"West","a":3.8,"b":3.6,"lf":0.6},{"name":"Nebraska","abbr":"NE","region":"Midwest","a":3.4,"b":3.8,"lf":1.0},{"name":"Nevada","abbr":"NV","region":"West","a":3.9,"b":5.6,"lf":1.6},{"name":"New Hampshire","abbr":"NH","region":"Northeast","a":2.7,"b":2.0,"lf":0.8},{"name":"New Jersey","abbr":"NJ","region":"Northeast","a":2.3,"b":3.7,"lf":4.8},{"name":"New Mexico","abbr":"NM","region":"West","a":3.3,"b":3.7,"lf":1.0},{"name":"New York","abbr":"NY","region":"Northeast","a":3.5,"b":3.9,"lf":9.9},{"name":"North Carolina","abbr":"NC","region":"South","a":3.6,"b":3.8,"lf":5.3},{"name":"North Dakota","abbr":"ND","region":"Midwest","a":3.5,"b":3.2,"lf":0.4},{"name":"Ohio","abbr":"OH","region":"Midwest","a":2.8,"b":2.2,"lf":5.9},{"name":"Oklahoma","abbr":"OK","region":"South","a":4.1,"b":3.5,"lf":1.9},{"name":"Oregon","abbr":"OR","region":"West","a":2.1,"b":2.1,"lf":2.2},{"name":"Pennsylvania","abbr":"PA","region":"Northeast","a":3.6,"b":3.5,"lf":6.6},{"name":"Rhode Island","abbr":"RI","region":"Northeast","a":4.2,"b":4.4,"lf":0.6},{"name":"South Carolina","abbr":"SC","region":"South","a":3.7,"b":4.1,"lf":2.5},{"name":"South Dakota","abbr":"SD","region":"Midwest","a":3.0,"b":2.8,"lf":0.5},{"name":"Tennessee","abbr":"TN","region":"South","a":3.7,"b":4.2,"lf":3.5},{"name":"Texas","abbr":"TX","region":"South","a":3.5,"b":4.1,"lf":15.3},{"name":"Utah","abbr":"UT","region":"West","a":4.1,"b":4.6,"lf":1.8},{"name":"Vermont","abbr":"VT","region":"Northeast","a":4.3,"b":4.1,"lf":0.35},{"name":"Virginia","abbr":"VA","region":"South","a":3.6,"b":4.2,"lf":4.5},{"name":"Washington","abbr":"WA","region":"West","a":4.2,"b":5.2,"lf":4.1},{"name":"West Virginia","abbr":"WV","region":"South","a":3.2,"b":3.0,"lf":0.8},{"name":"Wisconsin","abbr":"WI","region":"Midwest","a":3.9,"b":3.5,"lf":3.1},{"name":"Wyoming","abbr":"WY","region":"West","a":3.5,"b":3.4,"lf":0.3}];
+const r1=x=>Math.round(x*10)/10;
+DATA.forEach(d=>{d.id=d.abbr.toLowerCase();d.d=r1(d.b-d.a);d.label=d.abbr==="DC"?"D.C.":d.name;
+ d.alias=d.abbr==="DC"?["dc","washington dc","washington d c","district of columbia"]:[]});
+const N=DATA.length,LF=DATA.reduce((s,d)=>s+d.lf,0);
+const ALL={a:r1(DATA.reduce((s,d)=>s+d.a*d.lf,0)/LF),b:r1(DATA.reduce((s,d)=>s+d.b*d.lf,0)/LF)};ALL.d=r1(ALL.b-ALL.a);
+const median=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const MED=median(DATA.map(d=>d.d));
+const UP=DATA.filter(d=>d.d>0),DOWN=DATA.filter(d=>d.d<0),FLAT=DATA.filter(d=>d.d===0);
+const BANDS=[
+ {test:d=>d.d>=1,label:"Rose by 1 point or more"},
+ {test:d=>d.d>=0.6&&d.d<1,label:"Rose by 0.6 to 0.9 points"},
+ {test:d=>Math.abs(d.d)<=0.5,label:"Changed by half a point or less"},
+ {test:d=>d.d<=-0.6,label:"Fell by 0.6 points or more"}];
+const CLASSES=[
+ {k:3,test:d=>d.d>=1,label:"Rose 1 pt or more"},{k:2,test:d=>d.d>=0.6&&d.d<1,label:"Rose 0.6–0.9"},
+ {k:1,test:d=>d.d>0&&d.d<0.6,label:"Rose 0.1–0.5"},{k:0,test:d=>d.d===0,label:"No change"},
+ {k:-2,test:d=>d.d<0&&d.d>-0.6,label:"Fell 0.1–0.5"},{k:-3,test:d=>d.d<=-0.6,label:"Fell 0.6 or more"}];
+const klass=d=>CLASSES.find(c=>c.test(d)).k;
+/* Tile grid: [column,row] */
+const TILE={AK:[0,0],ME:[10,0],WI:[5,1],VT:[9,1],NH:[10,1],WA:[0,2],ID:[1,2],MT:[2,2],ND:[3,2],MN:[4,2],IL:[5,2],MI:[6,2],NY:[8,2],MA:[9,2],
+ OR:[0,3],NV:[1,3],WY:[2,3],SD:[3,3],IA:[4,3],IN:[5,3],OH:[6,3],PA:[7,3],NJ:[8,3],CT:[9,3],RI:[10,3],
+ CA:[0,4],UT:[1,4],CO:[2,4],NE:[3,4],MO:[4,4],KY:[5,4],WV:[6,4],VA:[7,4],MD:[8,4],DE:[9,4],
+ AZ:[1,5],NM:[2,5],KS:[3,5],AR:[4,5],TN:[5,5],NC:[6,5],SC:[7,5],DC:[8,5],OK:[3,6],LA:[4,6],MS:[5,6],AL:[6,6],GA:[7,6],HI:[0,7],TX:[3,7],FL:[8,7]};
+
+/* ---------- Helpers ---------- */
+const $=s=>document.querySelector(s),NS="http://www.w3.org/2000/svg";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct=x=>x.toFixed(1)+"%",signed=x=>(x>0?"+":x<0?"−":"")+Math.abs(x).toFixed(1);
+const dir=d=>d>0?"up":d<0?"down":"flat";
+function el(tag,attrs,parent,text){const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(text!=null)n.textContent=text;if(parent)parent.appendChild(n);return n}
+const linear=(d0,d1,r0,r1)=>x=>r0+(x-d0)/(d1-d0||1)*(r1-r0);
+const cx2d=document.createElement("canvas").getContext("2d");
+function textW(s,px,weight){cx2d.font=`${weight||400} ${px}px ${getComputedStyle(document.body).fontFamily}`;return cx2d.measureText(s).width}
+function wrap(s,px,maxW){const out=[];let line="";for(const w of s.split(" ")){const t=line?line+" "+w:w;if(textW(t,px)>maxW&&line){out.push(line);line=w}else line=t}if(line)out.push(line);return out}
+const ord=n=>n+(n%100>=11&&n%100<=13?"th":({1:"st",2:"nd",3:"rd"}[n%10]||"th"));
+const norm=s=>String(s||"").toLowerCase().replace(/[.,]/g," ").replace(/\s+/g," ").trim();
+const group=g=>g.some(d=>d.abbr==="DC")?`${g.length-1} states and D.C.`:`${g.length} states`;
+function lfTxt(v){return v>=1?v.toFixed(1)+" million":Math.round(v*1e6).toLocaleString("en-US")}
+function unemployed(d){const v=d.b/100*d.lf*1e6,p=Math.pow(10,Math.floor(Math.log10(v))-1);return(Math.round(v/p)*p).toLocaleString("en-US")}
+function rankText(d){
+ if(d.d===0)return `Unchanged, one of ${group(FLAT)} with no change`;
+ const g=d.d>0?UP:DOWN,bigger=d.d>0?(o=>o.d>d.d):(o=>o.d<d.d),k=1+g.filter(bigger).length,tie=g.filter(o=>o.d===d.d).length>1,word=d.d>0?"rise":"drop";
+ if(k===1&&!tie)return `Biggest ${word} of all ${N}`;
+ return `${tie?"Tied for ":""}${ord(k)}-biggest ${word} among the ${group(g)} where it ${d.d>0?"rose":"fell"}`;
+}
+const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- One state object ---------- */
+let state={view:"list",sort:"change",rates:false,sel:null,find:"",matches:[]};
+let pendingScroll=false;const HOWTO=document.getElementById("howto").innerHTML;
+const byId=id=>DATA.find(d=>d.id===id);
+function rows(){const r=[...DATA];
+ if(state.sort==="rate")r.sort((a,b)=>b.b-a.b||b.d-a.d||a.name.localeCompare(b.name));
+ else if(state.sort==="name")r.sort((a,b)=>a.name.localeCompare(b.name));
+ else r.sort((a,b)=>b.d-a.d||b.b-a.b||a.name.localeCompare(b.name));
+ return r}
+
+/* ---------- Actions: every control and key names one ---------- */
+const ACTIONS={
+ view:{label:"Ranked list or map",keys:["v"],run(k){state.view=k||(state.view==="list"?"map":"list");render()}},
+ sort:{label:"Order the list",when:()=>state.view==="list",run(k){state.sort=["change","rate","name"].includes(k)?k:"change";render()}},
+ rates:{label:"Show 2019 and 2024 rates on every row",keys:["r"],when:()=>state.view==="list",run(){state.rates=!state.rates;render()}},
+ select:{label:"Select a state (again to close)",run(id){if(!byId(id))return;state.sel=id===state.sel?null:id;if(state.sel)pendingScroll="near";render();if(state.sel)say(detailSay(byId(state.sel)))}},
+ next:{label:"Next state",keys:["ArrowDown","ArrowRight"],run(){step(1)}},
+ prev:{label:"Previous state",keys:["ArrowUp","ArrowLeft"],setup:[["select","nv"]],run(){step(-1)}},
+ clear:{label:"Close the details",keys:["Escape"],setup:[["select","nv"]],when:()=>state.sel!=null,run(){state.sel=null;render()}},
+ find:{label:"Find a state by name or abbreviation",run(q){
+  state.find=q||"";const t=norm(state.find);
+  if(!t){state.matches=[];render();return}
+  let m=DATA.filter(d=>norm(d.name)===t||norm(d.abbr)===t||d.alias.includes(t));
+  if(!m.length)m=DATA.filter(d=>norm(d.name).startsWith(t)||d.alias.some(a=>a.startsWith(t)));
+  if(!m.length&&t.length>2)m=DATA.filter(d=>norm(d.name).includes(t));
+  state.matches=m.map(d=>d.id);
+  if(m.length===1&&state.sel!==m[0].id){state.sel=m[0].id;pendingScroll="row";say(detailSay(m[0]))}
+  render()}}
+};
+function act(name,arg){const a=ACTIONS[name];if(!a)throw new Error("Unknown action "+name);if(a.when&&!a.when())return;a.run(arg)}
+function order(){return state.view==="map"?[...DATA].sort((a,b)=>a.name.localeCompare(b.name)):rows()}
+function step(k){const r=order(),i=r.findIndex(x=>x.id===state.sel);state.sel=r[i<0?(k>0?0:r.length-1):(i+k+r.length)%r.length].id;pendingScroll="focus";render();say(detailSay(byId(state.sel)))}
+function say(t){$("#say").textContent=t}
+function detailSay(d){return `${d.name}: ${pct(d.a)} in 2019, ${pct(d.b)} in 2024, ${d.d>0?"up":d.d<0?"down":"no change"} ${d.d?Math.abs(d.d).toFixed(1)+" points":""}`}
+
+/* ---------- Details card ---------- */
+function cardHTML(d){
+ const k=dir(d.d),chg=d.d>0?`up ${d.d.toFixed(1)} points`:d.d<0?`down ${Math.abs(d.d).toFixed(1)} points`:"no change";
+ const vs=r1(d.b-ALL.b),vsTxt=vs>0?`${vs.toFixed(1)} points above`:vs<0?`${Math.abs(vs).toFixed(1)} points below`:"the same as";
+ return `<div class="card-h"><h2>${esc(d.name)}</h2><span class="sub">${d.abbr} · ${esc(d.region)} region</span><button class="x" data-action="clear" aria-label="Close details">×</button></div>`+
+  `<p class="line">${pct(d.a)} in 2019 → <b>${pct(d.b)} in 2024</b>, <span class="${k}">${chg}</span></p>`+
+  `<ul><li>${rankText(d)}</li><li>2024 rate is ${vsTxt} all states combined (${pct(ALL.b)})</li><li>Labor force ${lfTxt(d.lf)}, about ${unemployed(d)} unemployed in 2024</li></ul>`;
+}
+
+/* ---------- Draw at the container's real width ---------- */
+const host=$("#svghost"),card=$("#card"),chartEl=$("#chart");let lastW=0;
+function draw(){const W=Math.max(260,host.clientWidth);if(state.view==="map")drawMap(W);else drawList(W);lastW=host.clientWidth}
+
+function drawList(W){
+ const narrow=W<560,fs=narrow?12.5:13.5,rowH=narrow?32:28,r=rows(),sel=byId(state.sel);
+ const nameW=Math.ceil(Math.max(...DATA.map(d=>textW(d.label,fs,700)),textW("All states",fs,700)))+10;
+ const chgW=narrow?40:58,pad=state.rates?Math.ceil(textW("5.6",12))+12:10;
+ const lo=Math.min(...DATA.map(d=>Math.min(d.a,d.b)))-0.2,hi=Math.max(...DATA.map(d=>Math.max(d.a,d.b)))+0.2;
+ const x0=nameW,x1=W-chgW,x=linear(lo,hi,x0+pad,x1-pad);
+ /* the card for the selected state opens right under its row */
+ let gap=0;
+ if(sel){card.innerHTML=cardHTML(sel);card.className="card inline "+dir(sel.d);card.hidden=false;card.style.width=W+"px";card.style.top="0px";card.style.left="0px";gap=card.offsetHeight+10}
+ else{card.hidden=true;card.innerHTML=""}
+ const ticks=[];for(let t=Math.ceil(lo);t<=hi;t++)ticks.push(t);
+ const svg=el("svg",{width:W,height:10,role:"group","aria-label":"States ranked by change in unemployment rate"});
+ const grid=el("g",{class:"grid","aria-hidden":"true"},svg),ax=el("g",{class:"axis","aria-hidden":"true"},svg),body=el("g",{},svg);
+ let y=0;
+ el("text",{x:x0+pad,y:13,class:"ttl"},ax,narrow?"Rate, %":"Unemployment rate");
+ el("text",{x:W,y:13,"text-anchor":"end",class:"ttl"},ax,narrow?"Change":"Change, pts");
+ ticks.forEach(t=>el("text",{x:x(t),y:31,"text-anchor":"middle"},ax,t+"%"));
+ y=40;const gridTop=y;
+ /* All states, with direct labels for the two dots */
+ {const a=x(ALL.a),b=x(ALL.b),cy=y+rowH/2;
+  el("text",{class:"name b",x:0,y:cy+4.5,"font-size":fs},body,"All states");
+  el("line",{class:"seg-l all",x1:a+5,x2:b-5,y1:cy,y2:cy},body);
+  el("circle",{class:"d19",cx:a,cy,r:4.5},body);el("circle",{class:"d24 all",cx:b,cy,r:5},body);
+  el("text",{class:"rv",x:a-9,y:cy+4,"text-anchor":"end"},body,"2019: "+pct(ALL.a));
+  el("text",{class:"rv",x:b+9,y:cy+4},body,"2024: "+pct(ALL.b));
+  el("text",{class:"chg flat",x:W,y:cy+4.5,"text-anchor":"end","font-size":fs},body,signed(ALL.d));
+  y+=rowH;
+  const big=[...DATA].sort((p,q)=>q.lf-p.lf).slice(0,2);
+  const note=`Up ${ALL.d.toFixed(1)} points combined, more than the typical state's ${MED.toFixed(1)}, because big states such as ${big[0].name} (${signed(big[0].d)}) and ${big[1].name} (${signed(big[1].d)}) rose.`;
+  wrap(note,12.5,Math.min(W-4,Math.max(W*.62,textW(note,12.5)/2+40))).forEach(line=>{el("text",{class:"ann",x:0,y:y+12},body,line);y+=17});
+  y+=6}
+ let bi=-1,i=0;
+ r.forEach(d=>{
+  if(state.sort==="change"){const b=BANDS.findIndex(B=>B.test(d));
+   if(b!==bi){bi=b;const B=BANDS[b],cnt=DATA.filter(B.test).length,g=el("g",{class:"band"},body);
+    el("line",{x1:0,x2:W,y1:y+8,y2:y+8},g);el("text",{x:0,y:y+27},g,B.label);el("text",{class:"cnt",x:W,y:y+27,"text-anchor":"end"},g,`${cnt} of ${N}`);y+=36}}
+  const isSel=d.id===state.sel,isM=state.matches.includes(d.id)&&state.matches.length>1,cy=y+rowH/2,k=dir(d.d);
+  const m=el("g",{class:"mark"+(isSel?" sel":"")+(isM?" match":""),"data-action":"select","data-arg":d.id,"data-y":y,"aria-pressed":String(isSel),
+   role:"button",tabindex:(isSel||(!state.sel&&i===0))?"0":"-1","aria-label":detailSay(d)},body);
+  el("rect",{class:"hit",x:-4,y,width:W+8,height:rowH,rx:4},m);
+  el("text",{class:"name"+(isSel||isM?" b":""),x:0,y:cy+4.5,"font-size":fs},m,d.label);
+  const a=x(d.a),b=x(d.b);
+  if(Math.abs(b-a)>10)el("line",{class:"seg-l "+k,x1:a+(b>a?5:-5),x2:b+(b>a?-5:5),y1:cy,y2:cy},m);
+  el("circle",{class:"d19",cx:a,cy,r:4.5},m);el("circle",{class:"d24 "+k,cx:b,cy,r:d.d===0?3:5},m);
+  if(state.rates||isSel){const L=Math.min(a,b),R=Math.max(a,b);
+   if(d.d===0)el("text",{class:"rv",x:R+9,y:cy+4},m,d.b.toFixed(1));
+   else{el("text",{class:"rv",x:L-9,y:cy+4,"text-anchor":"end"},m,(d.d>0?d.a:d.b).toFixed(1));el("text",{class:"rv",x:R+9,y:cy+4},m,(d.d>0?d.b:d.a).toFixed(1))}}
+  el("text",{class:"chg "+k,x:W,y:cy+4.5,"text-anchor":"end","font-size":fs},m,signed(d.d));
+  y+=rowH;i++;
+  if(isSel){card.style.top=(host.offsetTop+y+4)+"px";card.style.left=host.offsetLeft+"px";y+=gap}
+ });
+ const gridBot=y+4;y+=8;
+ ticks.forEach(t=>{el("line",{x1:x(t),x2:x(t),y1:gridTop,y2:gridBot},grid);el("text",{x:x(t),y:y+12,"text-anchor":"middle"},ax,t+"%")});
+ y+=20;svg.setAttribute("height",y);
+ host.replaceChildren(svg);
+ $("#legend").hidden=true;
+}
+
+function drawMap(W){
+ const narrow=W<560,cols=11,rowsN=8,gapPx=3,tw=Math.min(66,(W-gapPx*(cols-1))/cols),th=narrow?Math.max(42,tw*1.25):Math.min(56,tw*0.86);
+ const mw=cols*tw+(cols-1)*gapPx,ox=Math.max(0,(W-mw)/2),H=rowsN*(th+gapPx);
+ const svg=el("svg",{width:W,height:H,role:"group","aria-label":"Tile map of states, colored by change in unemployment rate"});
+ const sorted=[...DATA].sort((a,b)=>a.name.localeCompare(b.name));
+ sorted.forEach((d,i)=>{const [c,rw]=TILE[d.abbr],tx=ox+c*(tw+gapPx),ty=rw*(th+gapPx),isSel=d.id===state.sel,isM=state.matches.includes(d.id)&&state.matches.length>1;
+  const g=el("g",{class:`mark tile k${klass(d)}`+(isSel?" sel":"")+(isM?" match":""),"data-action":"select","data-arg":d.id,"aria-pressed":String(isSel),role:"button",
+   tabindex:(isSel||(!state.sel&&i===0))?"0":"-1","aria-label":detailSay(d)},svg);
+  el("rect",{class:"t",x:tx,y:ty,width:tw,height:th,rx:4},g);
+  const fa=narrow?12:13.5,fv=narrow?11.5:13;
+  el("text",{class:"ab",x:tx+tw/2,y:ty+th/2-2,"font-size":fa},g,d.abbr);
+  el("text",{class:"tv",x:tx+tw/2,y:ty+th/2+fv+1,"font-size":fv},g,signed(d.d));
+ });
+ host.replaceChildren(svg);
+ const lg=$("#legend");lg.hidden=false;
+ lg.innerHTML=`<li class="cap">Change in unemployment rate, 2019 to 2024 (percentage points)</li>`+CLASSES.map(c=>`<li><i style="background:var(--c${c.k})"></i>${c.label} (${DATA.filter(c.test).length})</li>`).join("");
+ const sel=byId(state.sel);card.hidden=false;card.style.cssText="";
+ if(sel){card.className="card below "+dir(sel.d);card.innerHTML=cardHTML(sel)}
+ else{card.className="card below";card.innerHTML=`<p class="empty">Tap a state to see its 2019 and 2024 rates. The biggest rises were spread out: Nevada, Washington and California in the West; Michigan and Illinois in the Midwest; New Jersey, Kentucky and D.C. in the East.</p>`}
+}
+
+function render(){
+ draw();
+ document.querySelectorAll('[data-action="view"]').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.arg===state.view)));
+ $("#sortwrap").hidden=state.view!=="list";
+ $("#dekhint").textContent=state.view==="map"?"Find your state, or tap any square.":"Find your state, or tap any row.";
+ $("#howto").innerHTML=state.view==="map"?"<b>How to read it:</b> each square is a state (or D.C.), placed roughly where it is on a map. Its color and number show the change in its unemployment rate from 2019 to 2024, in percentage points: orange rose, blue fell.":HOWTO;$("#ratesbtn").hidden=state.view!=="list";
+ $("#sort").value=state.sort;$("#ratesbtn").setAttribute("aria-pressed",String(state.rates));
+ $("#ratesbtn").textContent=state.rates?"Hide rates":"Show rates";
+ if($("#find")!==document.activeElement)$("#find").value=state.find;
+ const t=norm(state.find),mb=$("#matches");let mh="";
+ if(t&&state.matches.length>1)mh=`<span>${state.matches.length} matches:</span>`+state.matches.slice(0,8).map(id=>{const d=byId(id);return `<button class="chip" data-action="select" data-arg="${id}" aria-pressed="${id===state.sel}">${esc(d.name)}</button>`}).join("");
+ else if(t&&!state.matches.length)mh=`<span>No state matches “${esc(state.find)}”. Try a name or a two-letter abbreviation.</span>`;
+ if(mb._html!==mh){mb.innerHTML=mh;mb._html=mh}
+ const tb=[...DATA].sort((a,b)=>a.name.localeCompare(b.name));
+ $("#table").innerHTML=`<thead><tr><th>State</th><th class="hide-s">Region</th><th class="n">2019</th><th class="n">2024</th><th class="n">Change</th><th class="n">Labor force</th></tr></thead><tbody>`+
+  tb.map(d=>`<tr><td>${esc(d.name)}</td><td class="hide-s">${esc(d.region)}</td><td class="n">${pct(d.a)}</td><td class="n">${pct(d.b)}</td><td class="n">${signed(d.d)}</td><td class="n">${d.lf>=1?d.lf.toFixed(1)+"M":Math.round(d.lf*1000)+"K"}</td></tr>`).join("")+"</tbody>";
+ if(pendingScroll){const how=pendingScroll;pendingScroll=false;requestAnimationFrame(()=>scrollToSel(how))}
+}
+function scrollToSel(how){
+ const m=host.querySelector(`.mark[data-arg="${state.sel}"]`);if(!m)return;
+ const bar=$(".zone.find").offsetHeight,beh=reduceMotion?"auto":"smooth";
+ if(how==="focus")m.focus({preventScroll:true});
+ const top=m.getBoundingClientRect().top,bottom=(state.view==="list"&&!card.hidden?card:m).getBoundingClientRect().bottom;
+ if(state.view==="map"){if(!card.hidden&&(card.getBoundingClientRect().bottom>innerHeight))window.scrollBy({top:card.getBoundingClientRect().bottom-innerHeight+12,behavior:beh});return}
+ if(how==="row"||top<bar+8)window.scrollBy({top:top-bar-16,behavior:beh});
+ else if(bottom>innerHeight)window.scrollBy({top:Math.min(bottom-innerHeight+12,top-bar-16),behavior:beh});
+}
+$("#names").innerHTML=DATA.map(d=>`<option value="${esc(d.name)}">`).join("");
+
+/* ---------- One dispatcher each for clicks, field changes and keys ---------- */
+document.addEventListener("click",e=>{const t=e.target.closest("[data-action]");if(t&&!t.disabled)act(t.dataset.action,t.dataset.arg)});
+/* a field acts once per new value: the "change" that fires on blur must not re-render mid-tap */
+function onField(e){const t=e.target;if(!t.dataset.change||t.value===t._last)return;t._last=t.value;act(t.dataset.change,t.value)}
+document.addEventListener("change",onField);document.addEventListener("input",onField);
+document.addEventListener("keydown",e=>{
+ if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ if((e.key==="Enter"||e.key===" ")&&e.target.closest&&e.target.closest(".mark")){e.preventDefault();act("select",e.target.closest(".mark").dataset.arg);return}
+ for(const[name,a]of Object.entries(ACTIONS))if((a.keys||[]).includes(e.key)){e.preventDefault();act(name);return}});
+new ResizeObserver(()=>{if(Math.abs(host.clientWidth-lastW)>1)draw()}).observe(host);
+
+/* ---------- Contract for verify_ui.py ---------- */
+window.__viz={actions:ACTIONS,act,state:()=>state,
+ reveal:[
+  {field:"state",at:"rest",expect:"Nevada"},
+  {field:"change 2019 to 2024",at:"rest",expect:"+1.7"},
+  {field:"unemployment_rate_2024",at:"select",setup:[["select","nv"]],expect:"5.6% in 2024"},
+  {field:"unemployment_rate_2019",at:"detail",setup:[["rates"]],expect:"2.3"},
+  {field:"abbr",at:"select",setup:[["select","nj"]],expect:"NJ · "},
+  {field:"census_region",at:"select",setup:[["select","nj"]],expect:"Northeast region"},
+  {field:"labor_force_2024_millions",at:"select",setup:[["select","ca"]],expect:"19.4 million"},
+  {field:"tile map",at:"expand",setup:[["view","map"]],expect:"Rose 1 pt or more"}],
+ stress:[
+  {name:"rates on every row, Nevada open",setup:[["rates"],["select","nv"]]},
+  {name:"by 2024 rate, rates on, last row open",setup:[["sort","rate"],["rates"],["select","nh"]]},
+  {name:"search with several matches",setup:[["find","new"]]},
+  {name:"map, D.C. selected",setup:[["view","map"],["select","dc"]]},
+  {name:"map at rest",setup:[["view","map"]]}]};
+render();
+})();
+</script></body></html>

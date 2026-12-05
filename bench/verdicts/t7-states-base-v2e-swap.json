@@ -1,0 +1,44 @@
+{
+ "task": "t7-states",
+ "mapping": {
+  "A": "base",
+  "B": "v2e"
+ },
+ "swap": true,
+ "effort": "high",
+ "cost_usd": 0.3361704,
+ "verdict": {
+  "ideal": "A ranked chart of each state's 2019\u21922024 change in unemployment rate, with the main finding in the headline, a fast find-your-state control that works well on phones, and correct numbers with honest caveats (only two years compared, source still to confirm).",
+  "A": {
+   "fit": 8,
+   "answer": 8,
+   "truth": 8,
+   "interaction": 8,
+   "craft": 8,
+   "phone": 8,
+   "overall": 8,
+   "best": "Clean, calm chart with the phone's own state picker, a plain-English summary with the state's rank, a pinned axis and shareable #OH links",
+   "worst": "'Source: TK' placeholder on the page; no caveats on the page about the pandemic gap or survey noise"
+  },
+  "B": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 8,
+   "phone": 8,
+   "overall": 9,
+   "best": "Ranked chart in labelled bands plus an All-states row, a tile map for local readers, pinned search with matching states, and detailed state cards with caveats on the page",
+   "worst": "Pinned search with match buttons takes up a lot of the phone screen; the previous state's card stays open while searching for another"
+  },
+  "truth_checks": [
+   "Counts: 31 rose (30 states plus D.C.), 2 unchanged (MD, OR), 18 fell, 7 rose by 1 point or more; both headlines are correct",
+   "Order: NV +1.7, DC +1.6, NJ +1.4 at the top; AR \u22120.8, NH \u22120.7 at the bottom; both match the data",
+   "A's Ohio summary (tied for 3rd-largest drop, 3rd-lowest 2024 rate at 2.2) is correct; B's All-states 3.6%\u21924.0% with 2024 labor-force weights is correct, as are its median change of 0.2 and 33 states within half a point"
+  ],
+  "winner": "B",
+  "strength": 1,
+  "reason": "Both are accurate, phone-ready ranked charts with working find-your-state controls. B adds a tile map that local readers will recognise, an All-states comparison row, bands with counts, richer state cards, and caveats on the page about the pandemic gap and survey noise. A is cleaner and simpler but leaves 'Source: TK' on the page and has no caveats. B's pinned search crowds the phone screen a little."
+ },
+ "winner_condition": "v2e"
+}

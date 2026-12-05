@@ -1,0 +1,14 @@
+[
+{"id": "t01", "fn": {"name": "Delete item", "intent": "delete", "target": "mark", "risk": "reversible"}, "expect": {"fast": "shortcut", "shortcut": "Delete"}, "rules": ["R5"]},
+{"id": "t02", "fn": {"name": "Switch mode", "intent": "modify", "target": "relation", "value": "toggle"}, "expect": {"direct": "on-mark-control"}, "rules": ["R6"]},
+{"id": "t03", "fn": {"name": "Set weight", "intent": "modify", "target": "mark", "value": "continuous"}, "expect": {"direct": "drag-handle", "fast": "scrub"}, "rules": ["R10"]},
+{"id": "t04", "fn": {"name": "Add from catalog", "intent": "create", "target": "mark", "choices": "many"}, "expect": {"direct": "command-bar"}, "rules": ["R4"]},
+{"id": "t05", "fn": {"name": "Add in place", "intent": "create", "target": "mark", "choices": "few"}, "expect": {"direct": "ghost-target"}, "rules": ["R4"]},
+{"id": "t06", "fn": {"name": "Rename", "intent": "modify", "target": "mark", "value": "text"}, "expect": {"direct": "inline-edit"}, "rules": ["R11"]},
+{"id": "t07", "fn": {"name": "Reorder", "intent": "reorder", "target": "mark", "value": "position"}, "expect": {"direct": "drag-mark", "shortcut": "[ and ]"}, "rules": ["R12"]},
+{"id": "t08", "fn": {"name": "Detail level", "intent": "elaborate", "target": "view", "value": "few"}, "expect": {"direct": "control-zone", "shortcut": "1 / 2 / 3"}, "rules": ["R3"]},
+{"id": "t09", "fn": {"name": "Peek", "intent": "inspect", "target": "mark"}, "devices": ["touch"], "expect": {"direct": "click-select"}, "rules": ["R15"]},
+{"id": "t10", "fn": {"name": "Count", "intent": "modify", "target": "mark", "value": "count", "shown_as_marks": true}, "expect": {"direct": "on-mark-control", "shortcut": "+ and -"}, "rules": ["R9"]},
+{"id": "t11", "fn": {"name": "Undo", "intent": "history", "target": "view"}, "expect": {"shortcut": "Ctrl+Z / Ctrl+Shift+Z"}, "rules": ["R16"]},
+{"id": "t12", "fn": {"name": "Range", "intent": "filter", "target": "scale", "value": "continuous"}, "expect": {"direct": "brush"}, "rules": []}
+]

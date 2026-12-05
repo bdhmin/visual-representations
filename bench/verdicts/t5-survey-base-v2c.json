@@ -1,0 +1,45 @@
+{
+ "task": "t5-survey",
+ "mapping": {
+  "A": "base",
+  "B": "v2c"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.091144,
+ "verdict": {
+  "ideal": "Recommend a company-wide diverging stacked bar chart (sorted by % favourable, neutral handled cleanly, colour-blind-safe) and a department \u00d7 statement heatmap showing gaps from the company figure. It must use % favourable rather than means, avoid flagging department gaps that are just sampling noise, and give leaders finding-led titles and a short summary.",
+  "A": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": null,
+   "craft": 9,
+   "phone": null,
+   "overall": 8,
+   "best": "Tight, clear advice with sound reasoning: colours cells by gap but prints the raw %, sets a defensible ~8-point noise threshold, and covers reverse-scored items and anonymity",
+   "worst": "Heatmap sketch is only partly filled in, so it's less concrete than B; no check for whether one department drives a low company score"
+  },
+  "B": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 8,
+   "interaction": null,
+   "craft": 8,
+   "phone": null,
+   "overall": 8,
+   "best": "Worked sketches that hold together, plus a useful check of whether one department causes a low company score",
+   "worst": "Longer and denser; heatmap puts 8 abbreviated statements in columns; shades 5\u201310 point gaps it calls within the margin of error; the company-wide vs partly-Support call rests on a thin 4 vs 5 point difference"
+  },
+  "truth_checks": [
+   "A: \u00b17 points of noise for n\u2248200 matches the 95% margin of error at p=0.5 (\u22486.9). Correct",
+   "B: margins of error of \u00b110 for n=100 and \u00b16 for n=300 match 9.8 and 5.7. Correct",
+   "B sketch: each diverging-bar row adds up to 100%; department sizes add up to 1,200; size-weighted department gaps come out to about 0 (Load exactly 0, Grow +50/1200)",
+   "B: growth 38%\u219242% and workload 44%\u219249% when Support (24% and 27%) is removed are both arithmetically correct"
+  ],
+  "winner": "B",
+  "strength": 1,
+  "reason": "Both recommend the same right core: diverging bars plus a department gap heatmap with noise thresholds. B edges ahead with concrete, internally consistent sketches and a practical check of whether one department drives a low score, which changes what leaders would do. A is tighter and lays the heatmap out more readably, but is slightly less concrete. B's extra length and its statements-in-columns grid keep the margin slight."
+ },
+ "winner_condition": "v2c"
+}

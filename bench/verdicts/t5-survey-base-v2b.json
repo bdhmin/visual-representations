@@ -1,0 +1,44 @@
+{
+ "task": "t5-survey",
+ "mapping": {
+  "A": "base",
+  "B": "v2b"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.066752,
+ "verdict": {
+  "ideal": "Tell the person exactly which 2-3 charts to make: diverging stacked bars of % favorable per statement (sorted), and a dept \u00d7 statement heatmap coloured by gap from company, with gaps that are just noise left uncoloured. Must get right: % favorable over means, handling neutral responses and colourblind-safe colours, showing department differences without over-reading noise, finding-led titles, anonymity and response-rate caveats.",
+  "A": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": null,
+   "craft": 9,
+   "phone": null,
+   "overall": 9,
+   "best": "Concrete, actionable plan for leadership: finding-led titles, gap-coloured heatmap with columns ordered by department average and n in headers, plus a 3\u20135 sentence findings slide and a mock table layout.",
+   "worst": "The mock table and example numbers are not explicitly labelled as hypothetical; the significance threshold is stated a bit loosely (8 points)."
+  },
+  "B": {
+   "fit": 9,
+   "answer": 8,
+   "truth": 9,
+   "interaction": null,
+   "craft": 8,
+   "phone": null,
+   "overall": 8,
+   "best": "Careful reasoning on neutral placement and margins of error (\u00b17 at n=200, \u00b114 at n=50), plainly says the examples are made up, and adds a useful method note and an option for last year's results.",
+   "worst": "The 'Instead' alternatives make it longer, and it slightly mixes up the gap-from-company threshold with the department-to-department one; no findings summary slide for executives."
+  },
+  "truth_checks": [
+   "No data provided; checked statistical claims: 95% margin of error for p=0.5 at n=200 \u2248 1.96*sqrt(.25/200)=6.9 pts (both say \u00b17, correct)",
+   "B: n=50 margin of error \u2248 13.9 pts (says \u00b114, correct); difference between two independent n=200 groups needs \u22489.8 pts (says ~10, correct)",
+   "A: threshold of ~8 pts for a department vs company gap is plausible, since the department is part of the company total, which narrows the noise on the gap"
+  ],
+  "winner": "A",
+  "strength": 1,
+  "reason": "Both recommend the same correct design with sound caveats. A is a little more actionable for a leadership deck: a findings summary slide, column ordering, a mock layout, and per-department charts in an appendix. B is more thorough on caveats and alternatives and honest that its examples are made up, but it is longer and slightly less focused."
+ },
+ "winner_condition": "base"
+}

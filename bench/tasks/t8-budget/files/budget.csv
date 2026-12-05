@@ -1,0 +1,197 @@
+division,department,line_item,fy2024_usd,fy2025_usd
+Academic Affairs,College of Arts & Sciences,Salaries & wages,75340000.0,79478000.0
+Academic Affairs,College of Arts & Sciences,Benefits,32850000.0,34227000.0
+Academic Affairs,College of Arts & Sciences,Supplies & equipment,14462000.0,14781000.0
+Academic Affairs,College of Arts & Sciences,Contracted services,15786000.0,16061000.0
+Academic Affairs,College of Arts & Sciences,Travel,3651000.0,3708000.0
+Academic Affairs,College of Arts & Sciences,Facilities & utilities,15102000.0,15631000.0
+Academic Affairs,College of Arts & Sciences,Student support,10583000.0,10846000.0
+Academic Affairs,School of Engineering,Salaries & wages,67859000.0,69563000.0
+Academic Affairs,School of Engineering,Benefits,21042000.0,22198000.0
+Academic Affairs,School of Engineering,Supplies & equipment,12839000.0,13588000.0
+Academic Affairs,School of Engineering,Contracted services,10553000.0,11273000.0
+Academic Affairs,School of Engineering,Travel,3348000.0,3571000.0
+Academic Affairs,School of Engineering,Facilities & utilities,11244000.0,11393000.0
+Academic Affairs,School of Engineering,Student support,7830000.0,7976000.0
+Academic Affairs,School of Business,Salaries & wages,41198000.0,42656000.0
+Academic Affairs,School of Business,Benefits,11914000.0,12305000.0
+Academic Affairs,School of Business,Supplies & equipment,7146000.0,7314000.0
+Academic Affairs,School of Business,Contracted services,7143000.0,7602000.0
+Academic Affairs,School of Business,Travel,1384000.0,1469000.0
+Academic Affairs,School of Business,Facilities & utilities,5346000.0,5453000.0
+Academic Affairs,School of Business,Student support,3289000.0,3434000.0
+Academic Affairs,School of Education,Salaries & wages,21304000.0,20634000.0
+Academic Affairs,School of Education,Benefits,7520000.0,6937000.0
+Academic Affairs,School of Education,Supplies & equipment,3005000.0,2908000.0
+Academic Affairs,School of Education,Contracted services,2973000.0,2798000.0
+Academic Affairs,School of Education,Travel,644000.0,634000.0
+Academic Affairs,School of Education,Facilities & utilities,2255000.0,2193000.0
+Academic Affairs,School of Education,Student support,2062000.0,1952000.0
+Academic Affairs,Libraries,Salaries & wages,21824000.0,20258000.0
+Academic Affairs,Libraries,Benefits,6776000.0,6275000.0
+Academic Affairs,Libraries,Supplies & equipment,3082000.0,2913000.0
+Academic Affairs,Libraries,Contracted services,3663000.0,3304000.0
+Academic Affairs,Libraries,Travel,930000.0,898000.0
+Academic Affairs,Libraries,Facilities & utilities,3510000.0,3306000.0
+Academic Affairs,Libraries,Student support,1995000.0,1894000.0
+Academic Affairs,Graduate Division,Salaries & wages,12761000.0,13777000.0
+Academic Affairs,Graduate Division,Benefits,4182000.0,4237000.0
+Academic Affairs,Graduate Division,Supplies & equipment,2369000.0,2430000.0
+Academic Affairs,Graduate Division,Contracted services,2096000.0,2111000.0
+Academic Affairs,Graduate Division,Travel,606000.0,625000.0
+Academic Affairs,Graduate Division,Facilities & utilities,2120000.0,2139000.0
+Academic Affairs,Graduate Division,Student support,1630000.0,1665000.0
+Health Sciences,School of Medicine,Salaries & wages,185507000.0,201413000.0
+Health Sciences,School of Medicine,Benefits,84045000.0,91746000.0
+Health Sciences,School of Medicine,Supplies & equipment,32753000.0,36158000.0
+Health Sciences,School of Medicine,Contracted services,32590000.0,36545000.0
+Health Sciences,School of Medicine,Travel,7752000.0,8688000.0
+Health Sciences,School of Medicine,Facilities & utilities,29889000.0,33954000.0
+Health Sciences,School of Medicine,Student support,4595000.0,5085000.0
+Health Sciences,School of Nursing,Salaries & wages,29912000.0,30964000.0
+Health Sciences,School of Nursing,Benefits,8236000.0,8436000.0
+Health Sciences,School of Nursing,Supplies & equipment,4755000.0,4872000.0
+Health Sciences,School of Nursing,Contracted services,3869000.0,4053000.0
+Health Sciences,School of Nursing,Travel,1187000.0,1218000.0
+Health Sciences,School of Nursing,Facilities & utilities,3182000.0,3344000.0
+Health Sciences,School of Nursing,Student support,545000.0,536000.0
+Health Sciences,School of Public Health,Salaries & wages,22737000.0,23550000.0
+Health Sciences,School of Public Health,Benefits,8103000.0,8424000.0
+Health Sciences,School of Public Health,Supplies & equipment,3466000.0,3637000.0
+Health Sciences,School of Public Health,Contracted services,4236000.0,4438000.0
+Health Sciences,School of Public Health,Travel,990000.0,1007000.0
+Health Sciences,School of Public Health,Facilities & utilities,3001000.0,2946000.0
+Health Sciences,School of Public Health,Student support,488000.0,504000.0
+Health Sciences,Student Health Center,Salaries & wages,11779000.0,12377000.0
+Health Sciences,Student Health Center,Benefits,3803000.0,3993000.0
+Health Sciences,Student Health Center,Supplies & equipment,1995000.0,2057000.0
+Health Sciences,Student Health Center,Contracted services,1681000.0,1684000.0
+Health Sciences,Student Health Center,Travel,391000.0,396000.0
+Health Sciences,Student Health Center,Facilities & utilities,1381000.0,1414000.0
+Health Sciences,Student Health Center,Student support,260000.0,263000.0
+Research,Office of Research,Salaries & wages,21718000.0,22303000.0
+Research,Office of Research,Benefits,5351000.0,5146000.0
+Research,Office of Research,Supplies & equipment,2697000.0,2833000.0
+Research,Office of Research,Contracted services,2290000.0,2334000.0
+Research,Office of Research,Travel,683000.0,707000.0
+Research,Office of Research,Facilities & utilities,2747000.0,2788000.0
+Research,Office of Research,Student support,347000.0,341000.0
+Research,Sponsored Programs,Salaries & wages,94086000.0,101283000.0
+Research,Sponsored Programs,Benefits,23596000.0,26094000.0
+Research,Sponsored Programs,Supplies & equipment,11848000.0,12750000.0
+Research,Sponsored Programs,Contracted services,11890000.0,13079000.0
+Research,Sponsored Programs,Travel,3769000.0,4009000.0
+Research,Sponsored Programs,Facilities & utilities,9134000.0,9807000.0
+Research,Sponsored Programs,Student support,1537000.0,1641000.0
+Research,Core Facilities,Salaries & wages,16951000.0,16849000.0
+Research,Core Facilities,Benefits,4623000.0,4568000.0
+Research,Core Facilities,Supplies & equipment,2473000.0,2628000.0
+Research,Core Facilities,Contracted services,2573000.0,2654000.0
+Research,Core Facilities,Travel,533000.0,558000.0
+Research,Core Facilities,Facilities & utilities,2320000.0,2369000.0
+Research,Core Facilities,Student support,255000.0,257000.0
+Student Affairs,Housing & Dining,Salaries & wages,58470000.0,61972000.0
+Student Affairs,Housing & Dining,Benefits,18441000.0,19269000.0
+Student Affairs,Housing & Dining,Supplies & equipment,11897000.0,12689000.0
+Student Affairs,Housing & Dining,Contracted services,8701000.0,9000000.0
+Student Affairs,Housing & Dining,Travel,1995000.0,2125000.0
+Student Affairs,Housing & Dining,Facilities & utilities,8541000.0,8979000.0
+Student Affairs,Housing & Dining,Student support,6459000.0,6786000.0
+Student Affairs,Financial Aid Office,Salaries & wages,9738000.0,10144000.0
+Student Affairs,Financial Aid Office,Benefits,3120000.0,3195000.0
+Student Affairs,Financial Aid Office,Supplies & equipment,1754000.0,1721000.0
+Student Affairs,Financial Aid Office,Contracted services,1661000.0,1658000.0
+Student Affairs,Financial Aid Office,Travel,398000.0,417000.0
+Student Affairs,Financial Aid Office,Facilities & utilities,1405000.0,1403000.0
+Student Affairs,Financial Aid Office,Student support,1028000.0,1073000.0
+Student Affairs,Counseling & Wellness,Salaries & wages,6042000.0,7277000.0
+Student Affairs,Counseling & Wellness,Benefits,2827000.0,3429000.0
+Student Affairs,Counseling & Wellness,Supplies & equipment,1420000.0,1710000.0
+Student Affairs,Counseling & Wellness,Contracted services,1099000.0,1347000.0
+Student Affairs,Counseling & Wellness,Travel,239000.0,287000.0
+Student Affairs,Counseling & Wellness,Facilities & utilities,937000.0,1118000.0
+Student Affairs,Counseling & Wellness,Student support,654000.0,791000.0
+Student Affairs,Career Center,Salaries & wages,2730000.0,2944000.0
+Student Affairs,Career Center,Benefits,882000.0,880000.0
+Student Affairs,Career Center,Supplies & equipment,560000.0,578000.0
+Student Affairs,Career Center,Contracted services,535000.0,579000.0
+Student Affairs,Career Center,Travel,127000.0,131000.0
+Student Affairs,Career Center,Facilities & utilities,352000.0,359000.0
+Student Affairs,Career Center,Student support,282000.0,293000.0
+Operations,Facilities Management,Salaries & wages,62764000.0,64819000.0
+Operations,Facilities Management,Benefits,19530000.0,20081000.0
+Operations,Facilities Management,Supplies & equipment,10818000.0,11006000.0
+Operations,Facilities Management,Contracted services,8146000.0,8502000.0
+Operations,Facilities Management,Travel,2974000.0,3071000.0
+Operations,Facilities Management,Facilities & utilities,10148000.0,10485000.0
+Operations,Facilities Management,Student support,1435000.0,1397000.0
+Operations,Campus Police,Salaries & wages,11776000.0,11955000.0
+Operations,Campus Police,Benefits,4704000.0,4930000.0
+Operations,Campus Police,Supplies & equipment,1740000.0,1697000.0
+Operations,Campus Police,Contracted services,1972000.0,2104000.0
+Operations,Campus Police,Travel,509000.0,552000.0
+Operations,Campus Police,Facilities & utilities,1787000.0,1810000.0
+Operations,Campus Police,Student support,207000.0,210000.0
+Operations,IT Services,Salaries & wages,31583000.0,34818000.0
+Operations,IT Services,Benefits,13661000.0,15255000.0
+Operations,IT Services,Supplies & equipment,6649000.0,7522000.0
+Operations,IT Services,Contracted services,5586000.0,8097000.0
+Operations,IT Services,Travel,1340000.0,1532000.0
+Operations,IT Services,Facilities & utilities,5618000.0,6298000.0
+Operations,IT Services,Student support,706000.0,782000.0
+Operations,Sustainability Office,Salaries & wages,2310000.0,2333000.0
+Operations,Sustainability Office,Benefits,753000.0,788000.0
+Operations,Sustainability Office,Supplies & equipment,387000.0,415000.0
+Operations,Sustainability Office,Contracted services,292000.0,305000.0
+Operations,Sustainability Office,Travel,78000.0,83000.0
+Operations,Sustainability Office,Facilities & utilities,268000.0,261000.0
+Operations,Sustainability Office,Student support,34000.0,34000.0
+Athletics,Intercollegiate Athletics,Salaries & wages,27436000.0,31491000.0
+Athletics,Intercollegiate Athletics,Benefits,10630000.0,12065000.0
+Athletics,Intercollegiate Athletics,Supplies & equipment,6055000.0,6963000.0
+Athletics,Intercollegiate Athletics,Contracted services,4745000.0,5467000.0
+Athletics,Intercollegiate Athletics,Travel,1145000.0,1553000.0
+Athletics,Intercollegiate Athletics,Facilities & utilities,4763000.0,5487000.0
+Athletics,Intercollegiate Athletics,Student support,684000.0,774000.0
+Athletics,Recreation,Salaries & wages,9589000.0,10059000.0
+Athletics,Recreation,Benefits,2251000.0,2260000.0
+Athletics,Recreation,Supplies & equipment,1327000.0,1354000.0
+Athletics,Recreation,Contracted services,1387000.0,1410000.0
+Athletics,Recreation,Travel,367000.0,389000.0
+Athletics,Recreation,Facilities & utilities,965000.0,1024000.0
+Athletics,Recreation,Student support,134000.0,139000.0
+Administration,President's Office,Salaries & wages,4449000.0,4570000.0
+Administration,President's Office,Benefits,1299000.0,1307000.0
+Administration,President's Office,Supplies & equipment,971000.0,1014000.0
+Administration,President's Office,Contracted services,701000.0,739000.0
+Administration,President's Office,Travel,208000.0,218000.0
+Administration,President's Office,Facilities & utilities,677000.0,712000.0
+Administration,President's Office,Student support,102000.0,104000.0
+Administration,Finance & Budget,Salaries & wages,12945000.0,13679000.0
+Administration,Finance & Budget,Benefits,3365000.0,3487000.0
+Administration,Finance & Budget,Supplies & equipment,2312000.0,2304000.0
+Administration,Finance & Budget,Contracted services,2022000.0,2040000.0
+Administration,Finance & Budget,Travel,455000.0,477000.0
+Administration,Finance & Budget,Facilities & utilities,1444000.0,1468000.0
+Administration,Finance & Budget,Student support,229000.0,235000.0
+Administration,Human Resources,Salaries & wages,8432000.0,8874000.0
+Administration,Human Resources,Benefits,3363000.0,3449000.0
+Administration,Human Resources,Supplies & equipment,1529000.0,1559000.0
+Administration,Human Resources,Contracted services,1282000.0,1300000.0
+Administration,Human Resources,Travel,396000.0,425000.0
+Administration,Human Resources,Facilities & utilities,1271000.0,1301000.0
+Administration,Human Resources,Student support,195000.0,198000.0
+Administration,General Counsel,Salaries & wages,3374000.0,3594000.0
+Administration,General Counsel,Benefits,1154000.0,1198000.0
+Administration,General Counsel,Supplies & equipment,568000.0,610000.0
+Administration,General Counsel,Contracted services,647000.0,660000.0
+Administration,General Counsel,Travel,152000.0,157000.0
+Administration,General Counsel,Facilities & utilities,451000.0,464000.0
+Administration,General Counsel,Student support,65000.0,67000.0
+Administration,Advancement,Salaries & wages,15934000.0,16147000.0
+Administration,Advancement,Benefits,4647000.0,4758000.0
+Administration,Advancement,Supplies & equipment,2070000.0,2097000.0
+Administration,Advancement,Contracted services,1724000.0,1771000.0
+Administration,Advancement,Travel,607000.0,621000.0
+Administration,Advancement,Facilities & utilities,1982000.0,2022000.0
+Administration,Advancement,Student support,208000.0,221000.0

@@ -1,0 +1,67 @@
+{
+ "run": "t6-fix-v2e",
+ "page": "out/index.html",
+ "cost_usd": 3.5894789999999994,
+ "minutes": 17.9,
+ "turns": 42,
+ "finished": "success",
+ "files": [
+  "index.html"
+ ],
+ "page_kb": 67.0,
+ "desk": {
+  "texts": 136,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 59,
+  "small_targets": 0,
+  "overflow_px": 0,
+  "page_height": 1302,
+  "svg": 2,
+  "canvas": 0,
+  "title": "Central and West Kitchen account for all of the $771k shortfall in FY2026",
+  "h1": "Central and West Kitchen account for all of the $771k shortfall in FY2026",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "desk_dark": {
+  "tiny": 0,
+  "overlaps": 0,
+  "errors": []
+ },
+ "phone": {
+  "texts": 134,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 59,
+  "small_targets": 0,
+  "overflow_px": 0,
+  "page_height": 2203,
+  "svg": 2,
+  "canvas": 0,
+  "title": "Central and West Kitchen account for all of the $771k shortfall in FY2026",
+  "h1": "Central and West Kitchen account for all of the $771k shortfall in FY2026",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "controls": {
+  "1280x800": {
+   "checked": 32,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  },
+  "390x844": {
+   "checked": 32,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  }
+ }
+}

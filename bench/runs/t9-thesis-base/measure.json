@@ -1,0 +1,63 @@
+{
+ "run": "t9-thesis-base",
+ "page": "out/index.html",
+ "cost_usd": 4.429722399999999,
+ "minutes": 20.6,
+ "turns": 53,
+ "finished": "success",
+ "files": [
+  "index.html"
+ ],
+ "page_kb": 81.8,
+ "desk": {
+  "texts": 371,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 12,
+  "overlap_examples": [
+   "IRB amendment for Study 3 / 6w\u00b710%",
+   "Study 3: build experiment software / 4w\u00b7100%",
+   "Study 3: pilot with 8 participants / 2w\u00b750%",
+   "Study 2 analysis: mixed models / 4w\u00b7100%",
+   "Study 3: main data collection (n=60) / 10w\u00b730%",
+   "Ch.3 write-up (Study 1, published paper  / 3w\u00b7100%"
+  ],
+  "controls": 168,
+  "small_targets": 38,
+  "overflow_px": 0,
+  "page_height": 4120,
+  "svg": 1,
+  "canvas": 0,
+  "title": "Thesis plan: can I defend by mid-August?",
+  "h1": "Thesis plan: final year",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "desk_dark": {
+  "tiny": 0,
+  "overlaps": 12,
+  "errors": []
+ },
+ "phone": {
+  "texts": 283,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 150,
+  "small_targets": 35,
+  "overflow_px": 0,
+  "page_height": 9447,
+  "svg": 1,
+  "canvas": 0,
+  "title": "Thesis plan: can I defend by mid-August?",
+  "h1": "Thesis plan: final year",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "controls": {
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ }
+}

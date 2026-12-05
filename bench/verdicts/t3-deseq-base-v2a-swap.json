@@ -1,0 +1,45 @@
+{
+ "task": "t3-deseq",
+ "mapping": {
+  "A": "v2a",
+  "B": "base"
+ },
+ "swap": true,
+ "effort": "high",
+ "cost_usd": 0.5352534,
+ "verdict": {
+  "ideal": "Interactive volcano/MA plot with top genes labelled, linked to a searchable, sortable gene table, adjustable padj/fold cutoffs and headline counts. Must use padj, handle NA and capped p-values honestly, state direction, and help the PI see which genes are solid rather than low-count noise.",
+  "A": {
+   "fit": 8,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 9,
+   "phone": 8,
+   "overall": 8,
+   "best": "Focused, calm volcano-first view with a clear count headline, well-placed labels, group panel and an excellent gene detail panel with step-through navigation",
+   "worst": "Hit table collapsed below the notes; low-count caveat is just a line in the panel; no check that the treatment worked"
+  },
+  "B": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 9,
+   "craft": 7,
+   "phone": 7,
+   "overall": 8,
+   "best": "Directly answers 'which genes matter' with 87 well-expressed headline genes, shows positive and negative controls, and has a linked sortable table plus a sharp data-problems section",
+   "worst": "Very long page with some tiny text; gene pop-up covers the plot; volcano y-axis is raw p while hits use padj"
+  },
+  "truth_checks": [
+   "Counts 1662 tested / 341 NA / 649 at padj<0.05 (351 up) / 223 at \u22652-fold (124 up, 99 down): both correct",
+   "B's 87 headline genes (52 up, 35 down, mean count \u226530) correct; A's live update to padj<0.01 and 4-fold (87: 52/35) correct",
+   "Fold changes COMP 86x, POSTN 63x, SERPINE1 33x, APOD 11x lower, PI16 9.6x lower, IGFBP3 3.3x lower, MMP1 7.4x lower: correct on both",
+   "11 genes at the 1e-300 floor: correct. B's 58% significant below count 30 correct; its '4% just above' depends on the band (I got 13% for 30-100)"
+  ],
+  "winner": "B",
+  "strength": 1,
+  "reason": "Both are accurate and fully working. A is the more polished single view and easier to present. B answers the PI's question more directly with a justified list of 87 well-expressed genes, a sortable table and control checks showing the treatment worked, and it flags the low-count problem more clearly. Its length and some small text keep the margin slight."
+ },
+ "winner_condition": "base"
+}

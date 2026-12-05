@@ -1,0 +1,46 @@
+{
+ "task": "t1-sleep",
+ "mapping": {
+  "A": "base",
+  "B": "v2d"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.6463745999999999,
+ "verdict": {
+  "ideal": "Lead with one clear view showing that sleep goes with GPA overall and much more strongly for students with heavy paid-work hours, in slides that fit a classroom projector, plus an explorer. Must get right: correct slopes and correlations for each group, a correlation-not-causation caveat and a check against outliers, and legible, presentable slides.",
+  "A": {
+   "fit": 8,
+   "answer": 8,
+   "truth": 9,
+   "interaction": 8,
+   "craft": 8,
+   "phone": 6,
+   "overall": 8,
+   "best": "Rich, accurate analysis: headline cards, a 2\u00d72 table of average GPA by sleep and job hours, a work-hours slider, a live 'Leave out S038' button and a flexible explorer that recalculates its statistics.",
+   "worst": "Slide mode breaks on a phone (the GPA table sits on top of the chart), slide 3 is cut off at 720p, and the explorer needs scrolling on the projector."
+  },
+  "B": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 8,
+   "craft": 9,
+   "phone": 8,
+   "overall": 9,
+   "best": "The first slide is the answer: a scatterplot with a labelled fit line per work group and a headline stating the finding. Every slide fits 1280\u00d7720 and also works on a phone.",
+   "worst": "The explorer's auto-generated headlines can make chance subgroup patterns sound like findings (e.g. 'Caffeine tracks GPA most for first-years'), and its explorer is a little less flexible than A's."
+  },
+  "truth_checks": [
+   "Overall sleep vs GPA: r=0.487, slope +0.124. Both answers correct.",
+   "A's 16+ h group: slope +0.369, r=.856, n=22; \u226415 h: +0.049, n=58. Correct.",
+   "B's 15+ h group: slope +0.343, r=.869, n=23; under 15 h: +0.041. Correct.",
+   "Heavy workers sleeping under 7 h average GPA 2.806 (n=13) vs 3.231 for the 10 at 7+ h (B's gap of 0.42); short sleepers without heavy jobs (\u226415 h) average 3.151 (n=16), matching A. Correct.",
+   "Caffeine vs GPA r=-0.048 and caffeine vs sleep r=-0.409; B's no-work r=0.25 and 1\u201314 h r=0.08. Correct."
+  ],
+  "winner": "B",
+  "strength": 1,
+  "reason": "Both are accurate and polished. B opens straight on the answer chart, a labelled scatterplot with one fit line per work group, and its slides fit both a 720p projector and a phone. A's analysis is richer, with a slider, a 2\u00d72 table and an outlier toggle, but its slide mode breaks on a phone and slide 3 is cut off at 720p. For a class presentation, B is cleaner."
+ },
+ "winner_condition": "v2d"
+}

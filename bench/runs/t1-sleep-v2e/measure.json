@@ -1,0 +1,67 @@
+{
+ "run": "t1-sleep-v2e",
+ "page": "out/index.html",
+ "cost_usd": 4.8647206,
+ "minutes": 42.8,
+ "turns": 54,
+ "finished": "success",
+ "files": [
+  "index.html"
+ ],
+ "page_kb": 77.4,
+ "desk": {
+  "texts": 40,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 99,
+  "small_targets": 80,
+  "overflow_px": 0,
+  "page_height": 916,
+  "svg": 1,
+  "canvas": 0,
+  "title": "Sleep and GPA: sleep matters most for students who work 15+ hours a week",
+  "h1": "Sleep goes with better grades mainly for students who work 15+ hours a week",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "desk_dark": {
+  "tiny": 0,
+  "overlaps": 0,
+  "errors": []
+ },
+ "phone": {
+  "texts": 35,
+  "tiny": 0,
+  "tiny_examples": [],
+  "overlaps": 0,
+  "overlap_examples": [],
+  "controls": 99,
+  "small_targets": 80,
+  "overflow_px": 0,
+  "page_height": 1385,
+  "svg": 1,
+  "canvas": 0,
+  "title": "Sleep and GPA: sleep matters most for students who work 15+ hours a week",
+  "h1": "Sleep goes with better grades mainly for students who work 15+ hours a week",
+  "errors": [],
+  "failed_requests": [],
+  "outside_hosts": []
+ },
+ "controls": {
+  "1280x800": {
+   "checked": 24,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  },
+  "390x844": {
+   "checked": 24,
+   "fails": 0,
+   "fail_kinds": [],
+   "examples": []
+  }
+ }
+}

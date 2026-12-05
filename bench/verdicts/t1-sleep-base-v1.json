@@ -1,0 +1,46 @@
+{
+ "task": "t1-sleep",
+ "mapping": {
+  "A": "base",
+  "B": "v1"
+ },
+ "swap": false,
+ "effort": "high",
+ "cost_usd": 0.4569832000000001,
+ "verdict": {
+  "ideal": "Show the overall sleep\u2192GPA link, then clearly answer 'for whom' (paid work hours moderates it) with group slopes on a scatter, in a presentable slide mode plus an explorer, with caveats about correlation, small groups and outliers.",
+  "A": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": 8,
+   "craft": 8,
+   "phone": 7,
+   "overall": 9,
+   "best": "Answer-first hero plus a rich, well-argued sequence (partial correlations, 2\u00d72 short-sleep \u00d7 job table, outlier robustness, live S038 toggle) that suits a stats class",
+   "worst": "Present mode overlaps the chart and table at phone width; long page, and some explorer settings give cluttered CI bands"
+  },
+  "B": {
+   "fit": 8,
+   "answer": 6,
+   "truth": 8,
+   "interaction": 9,
+   "craft": 8,
+   "phone": 8,
+   "overall": 7,
+   "best": "Clean single scatterplot with tidy split, small-multiple and present modes that work well on phone and desktop",
+   "worst": "Opens on a guessing prompt so the answer is buried until step 3; the automatic 'Sleep matters most for Arts majors' headline ignores the outlier driving it; jargon-heavy reply"
+  },
+  "truth_checks": [
+   "Overall r=0.487, slope 0.124: both show .49 / +0.12, correct",
+   "A: \u226415h slope 0.049 (n=58), 16+ slope 0.369 r=.856 (n=22), correct",
+   "B: 0h 0.046 (n=33), 1\u201314h 0.013 (n=24), 15+ 0.343 r=.869 (n=23), correct",
+   "A: bedtime r=-.40, caffeine r=-.05, caffeine\u2013sleep r=-.41, short sleepers 3.15 vs 2.81 (n=13), all correct",
+   "B: caffeine groups all about +0.13/hr, correct; Arts +0.30 is driven by S038 (GPA 1.91), which A flags and B does not"
+  ],
+  "winner": "A",
+  "strength": 2,
+  "reason": "Both are numerically accurate. A states the answer immediately and builds a persuasive, rigorous presentation: confounding by bedtime and caffeine, the work-hours moderator, robustness without the outliers, and the S038 caveat on major. It also has a full explorer. B is clean and phone-friendly but hides the finding behind a guessing step, auto-headlines a subgroup driven by one outlier, and its reply is padded with jargon."
+ },
+ "winner_condition": "base"
+}

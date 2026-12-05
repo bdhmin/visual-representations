@@ -1,0 +1,1 @@
+These are my DESeq2 results comparing TGF-β-treated vs control human dermal fibroblasts, 3 replicates each (deseq_results.csv). My PI wants to see which genes matter. Make something we can look through together in lab meeting on Thursday.

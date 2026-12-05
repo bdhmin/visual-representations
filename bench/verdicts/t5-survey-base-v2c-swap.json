@@ -1,0 +1,45 @@
+{
+ "task": "t5-survey",
+ "mapping": {
+  "A": "v2c",
+  "B": "base"
+ },
+ "swap": true,
+ "effort": "high",
+ "cost_usd": 0.07890000000000001,
+ "verdict": {
+  "ideal": "Recommend a diverging stacked bar chart of the 8 statements sorted by % favourable, plus a department \u00d7 statement view (a heatmap of gaps from the company) that marks only gaps big enough to be real. Use % favourable rather than means, use colours colour-blind readers can tell apart, give titles that state the finding, and add caveats on noise, anonymity and negatively worded items.",
+  "A": {
+   "fit": 9,
+   "answer": 9,
+   "truth": 9,
+   "interaction": null,
+   "craft": 8,
+   "phone": null,
+   "overall": 9,
+   "best": "Concrete sketches with titles that state the finding, plus the 'recompute without the weakest department' check, which separates a company-wide problem from one department's problem.",
+   "worst": "Long, and the heatmap cells show only the gap, so departments' actual percentages aren't readable at a glance."
+  },
+  "B": {
+   "fit": 9,
+   "answer": 8,
+   "truth": 9,
+   "interaction": null,
+   "craft": 8,
+   "phone": null,
+   "overall": 8,
+   "best": "Concise and clear. Keeping the raw % in heatmap cells and colouring by gap is a sound design choice, explained well.",
+   "worst": "Less concrete: no worked sketch of chart 1, and few checks to run before drawing conclusions."
+  },
+  "truth_checks": [
+   "A's diverging-bar example: disagree + agree + neutral adds to 100% in every row.",
+   "A's heatmap example: department n adds to 1,200, and the n-weighted gaps in the Work, Load and Grow columns come to about 0, so the made-up example is consistent.",
+   "A's 'without Support' claim: with Support at 24% on growth, the rest comes to (45600\u22126240)/940 = 41.9 \u2248 42; with Support at 27% on workload, it comes to 48.7 \u2248 49. Both correct.",
+   "Margins of error at 95%, p=0.5: n=100 gives \u00b19.8 (A says \u00b110), n=300 gives \u00b15.7 (A says \u00b16), n=200 gives \u00b16.9 (B says \u00b17). All correct."
+  ],
+  "winner": "A",
+  "strength": 1,
+  "reason": "Both recommend the same correct pair of charts with sound caveats. A goes further: worked, internally consistent sketches with titles that state the finding, a check that separates company-wide problems from one department's, and an optional driver chart with a causation caveat. B is tighter, and its raw-% heatmap cells are a nice touch, but it gives less concrete guidance."
+ },
+ "winner_condition": "v2c"
+}

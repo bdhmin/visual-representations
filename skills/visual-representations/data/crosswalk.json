@@ -1,0 +1,43 @@
+{
+ "about": "Links the data forms in data/forms.json to the representation types in data/types.json. scripts/build_catalogue.py matches forms to types by name and alias on its own; `close` adds pairs it cannot find by name (a variant, or the nearest type), and `exclude` removes name matches that are wrong. Names must match the two data files exactly. Run scripts/build_catalogue.py and scripts/validate.py after editing.",
+ "close": [
+  {"form": "Sorted bar chart", "types": ["bar chart"]},
+  {"form": "Top-N bar + Other", "types": ["bar chart"]},
+  {"form": "Bar chart of shares", "types": ["bar chart"]},
+  {"form": "Grouped bar chart", "types": ["bar chart"]},
+  {"form": "Diverging bar chart", "types": ["bar chart"]},
+  {"form": "Column chart over time", "types": ["bar chart"]},
+  {"form": "Single stacked bar", "types": ["stacked bar chart"]},
+  {"form": "100% stacked bars", "types": ["stacked bar chart"]},
+  {"form": "Diverging stacked bar", "types": ["stacked bar chart"]},
+  {"form": "Box plot with points", "types": ["box plot"]},
+  {"form": "Faceted scatterplot", "types": ["scatterplot"]},
+  {"form": "Scatterplot matrix", "types": ["scatterplot"]},
+  {"form": "Hexbin density plot", "types": ["scatterplot"]},
+  {"form": "Multi-line chart", "types": ["line chart"]},
+  {"form": "Emphasis line chart", "types": ["line chart"]},
+  {"form": "Annotated trend", "types": ["line chart"]},
+  {"form": "Slope chart", "types": ["line chart"]},
+  {"form": "Bump chart", "types": ["line chart"]},
+  {"form": "Stacked area chart", "types": ["area chart"]},
+  {"form": "Series × time heatmap", "types": ["heatmap"]},
+  {"form": "Calendar heatmap", "types": ["calendar", "heatmap"]},
+  {"form": "Kaplan–Meier curve", "types": ["kaplan-meier survival curve"]},
+  {"form": "Alluvial (parallel sets)", "types": ["sankey diagram"]},
+  {"form": "Node-link diagram", "types": ["network diagram"]},
+  {"form": "Adjacency matrix", "types": ["network diagram", "heatmap"]},
+  {"form": "UpSet plot", "types": ["venn diagram"]},
+  {"form": "Block / architecture diagram", "types": ["block diagram"]},
+  {"form": "Tile grid map", "types": ["cartogram"]},
+  {"form": "Proportional symbol map", "types": ["choropleth map"]},
+  {"form": "Contour plot", "types": ["topographic map"]},
+  {"form": "Shaded relief map", "types": ["topographic map"]},
+  {"form": "Itinerary route map", "types": ["road map"]},
+  {"form": "Slice viewer", "types": ["cross-section"]},
+  {"form": "Isometric drawing", "types": ["exploded view", "orthographic projection"]},
+  {"form": "Skew-T log-P diagram", "types": ["skew-t diagram"]}
+ ],
+ "exclude": [
+  {"form": "Globe (orthographic projection)", "type": "orthographic projection", "why": "the catalogue's orthographic projection is a technical drawing in aligned views, not a map projection"}
+ ]
+}

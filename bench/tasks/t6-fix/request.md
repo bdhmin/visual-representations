@@ -1,0 +1,1 @@
+My team's sales dashboard (dashboard.html) is unreadable and half the filter buttons don't do anything. Can you fix it? We use it every month to see which regions and product lines are falling behind target.
